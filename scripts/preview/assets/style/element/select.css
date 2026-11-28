@@ -1,0 +1,152 @@
+/* Select — Element Plus 组件换肤 */
+
+.el-select-dropdown.is-multiple .el-select-dropdown__item.is-selected {
+  background-color: transparent;
+}
+.el-select-dropdown.is-multiple .el-select-dropdown__item.is-selected::after {
+  display: none;
+}
+.el-select-dropdown.is-multiple .el-select-dropdown__item.is-hovering {
+  background-color: transparent;
+}
+.el-select__popper.el-popper:not(.el-tree-select__popper) {
+  border-radius: var(--radius-lg);
+}
+
+.el-select__popper:not(.el-tree-select__popper) .el-select-dropdown .el-select-dropdown__wrap {
+  padding: var(--spacing-0);
+}
+
+.el-select__popper:not(.el-tree-select__popper) .el-select-dropdown .el-select-group {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacing-0-5);
+}
+
+.el-select__popper:not(.el-tree-select__popper) .el-select-dropdown .el-select-group__title {
+  padding-inline: var(--spacing-2);
+}
+
+.el-select__popper:not(.el-tree-select__popper) .el-select-dropdown :is(.el-select-dropdown__list, .el-select-group) > .el-select-dropdown__item {
+  margin-block: var(--spacing-0);
+}
+
+.el-select__popper:not(.el-tree-select__popper) .el-select-dropdown .el-select-dropdown__item:not(.is-disabled) {
+  color: var(--el-text-color-regular);
+}
+
+.el-select__popper:not(.el-tree-select__popper) .el-select-dropdown .el-select-dropdown__item.is-hovering:not(.is-disabled) {
+  background-color: var(--el-fill-color-light);
+}
+
+.el-select__popper:not(.el-tree-select__popper) .el-select-dropdown .el-select-dropdown__item.is-selected:not(.is-disabled) {
+  color: var(--el-color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.el-select__popper:not(.el-tree-select__popper) .el-select-dropdown .el-select-dropdown__item.is-disabled {
+  color: var(--el-text-color-placeholder);
+  background-color: transparent;
+}
+
+/* Virtual rows use the inline height and offset supplied by Element Plus. */
+.el-select-dropdown > .el-vl__wrapper {
+  padding: var(--spacing-1);
+}
+
+.el-select-dropdown .el-select-dropdown__list.el-vl__window {
+  max-inline-size: 100%;
+  margin-block: var(--spacing-0);
+  padding: var(--spacing-0);
+}
+
+.el-select__popper .el-select-dropdown .el-vl__window .el-select-dropdown__item {
+  isolation: isolate;
+  padding-block-end: var(--spacing-0-5);
+  background: transparent;
+}
+
+.el-select__popper .el-select-dropdown .el-vl__window .el-select-dropdown__item:is(.is-hovering, .is-selected) {
+  background: transparent;
+}
+
+.el-select-dropdown .el-vl__window .el-select-dropdown__item:not(.is-disabled)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 var(--spacing-0-5);
+  z-index: -1;
+  border-radius: var(--radius-base);
+  pointer-events: none;
+}
+
+.el-select-dropdown .el-vl__window .el-select-dropdown__item.is-selected::before {
+  background: var(--color-select);
+}
+
+.el-select-dropdown .el-vl__window .el-select-dropdown__item.is-hovering:not(.is-selected)::before {
+  background: var(--el-fill-color-light);
+}
+
+.el-select:not(.el-select--small, .el-select--large) .el-select__wrapper {
+  min-height: var(--input-height-default);
+}
+
+.el-select__wrapper .el-select__selection:has(> .el-select__selected-item .el-tag) {
+  gap: var(--spacing-0-5);
+}
+
+.el-select__wrapper .el-icon {
+  width: 14px;
+  height: 14px;
+}
+.el-select__wrapper .el-icon svg {
+  width: 14px;
+  height: 14px;
+}
+.dark .el-select .el-tag {
+  background-color: rgb(from var(--gray-05) r g b / 0.2);
+  color: var(--color-text-primary);
+}
+.dark .el-select .el-tag .el-tag__close {
+  color: var(--color-text-primary);
+}
+
+.hota-select-checklist .el-select-dropdown__header {
+  padding: var(--spacing-1) var(--spacing-1) 0;
+  border-bottom: 0;
+}
+
+.hota-select-checklist .el-select-dropdown__header .el-checkbox {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--menu-option-height);
+  box-sizing: border-box;
+  padding-inline: var(--spacing-2);
+  border-radius: var(--radius-base);
+  font: var(--font-body-2);
+}
+
+.hota-select-checklist .el-select-dropdown__header .el-checkbox__label {
+  padding-inline-start: var(--spacing-2);
+  font: inherit;
+}
+
+.hota-select-checklist .el-select-dropdown__header .el-checkbox:hover {
+  background-color: var(--el-fill-color-light);
+}
+
+.el-select__popper.hota-select-checklist:not(.el-tree-select__popper) .el-select-dropdown .el-select-dropdown__list {
+  padding-block-start: var(--spacing-0-5);
+}
+
+.hota-select-checklist .el-select-dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.hota-select-checklist .el-select-dropdown__item > .el-checkbox {
+  flex: none;
+  pointer-events: none;
+}

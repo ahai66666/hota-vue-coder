@@ -1,0 +1,19 @@
+{
+  "id": "switch",
+  "name": "开关",
+  "english": "Switch",
+  "when": "用于在开与关两种状态之间切换。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model：开关值；disabled：禁止操作；@change：处理状态变化。",
+  "language": "vue",
+  "example": "<el-switch v-model=\"enabled\" aria-label=\"启用通知\" />",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · switch",
+  "tokens": [
+    [
+      "--color-action",
+      "开启状态背景"
+    ]
+  ],
+  "preview": "#controls/switch",
+  "elementPlus": "2.13.5"
+}

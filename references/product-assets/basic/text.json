@@ -1,0 +1,31 @@
+{
+  "id": "text",
+  "name": "文本",
+  "english": "Text",
+  "when": "用于呈现带尺寸或语义颜色的短文本。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "页面级标题使用 hota-text-page-title，区块标题使用 hota-text-heading，说明文字使用 hota-text-description。tag 按页面层级选择标题标签。type 设置语义颜色，size 指定可选尺寸，truncated 控制溢出省略。",
+  "language": "vue",
+  "example": "<el-text tag=\"h1\" class=\"hota-text-page-title\">页面级标题</el-text>\n<el-text tag=\"h2\" class=\"hota-text-heading\">标题文本</el-text>\n<el-text>普通文本</el-text>\n<el-text type=\"info\" class=\"hota-text-description\">最近更新</el-text>",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · text",
+  "preview": "#controls/text",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--font-headline-5",
+      "页面级标题"
+    ],
+    [
+      "--font-headline-3",
+      "标题文本"
+    ],
+    [
+      "--font-body-2",
+      "正文默认样式"
+    ],
+    [
+      "--font-body-1",
+      "说明文字"
+    ]
+  ]
+}

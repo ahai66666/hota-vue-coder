@@ -1,0 +1,13 @@
+{
+  "id": "skeleton",
+  "name": "骨架屏",
+  "english": "Skeleton",
+  "when": "用于等待数据时占位，保持页面结构稳定。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "loading：是否显示骨架；animated：是否显示动画；#template：自定义骨架。",
+  "language": "vue",
+  "example": "<el-skeleton :loading=\"loading\" animated><p>{{ content }}</p></el-skeleton>",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · skeleton",
+  "preview": "#controls/skeleton",
+  "elementPlus": "2.13.5"
+}

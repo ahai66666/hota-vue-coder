@@ -1,0 +1,13 @@
+{
+  "id": "loading",
+  "name": "加载遮罩",
+  "english": "Loading",
+  "when": "用于在局部区域等待数据时显示加载遮罩。",
+  "use": "HOTA 项目已注册此 Element Plus 指令。",
+  "api": "v-loading：布尔加载状态；element-loading-text：遮罩提示。",
+  "language": "vue",
+  "example": "<div v-loading=\"loading\" element-loading-text=\"加载中\"><p>设备列表</p></div>",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · loading",
+  "preview": "#controls/loading",
+  "elementPlus": "2.13.5"
+}

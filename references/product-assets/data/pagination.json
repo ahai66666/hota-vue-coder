@@ -1,0 +1,27 @@
+{
+  "id": "pagination",
+  "name": "分页",
+  "english": "Pagination",
+  "when": "用于切换长列表的页码与每页数量。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model:current-page / v-model:page-size：页码与页容量；total：记录总数；layout：显示哪些控制项。",
+  "language": "vue",
+  "example": "<el-pagination v-model:current-page=\"page\" v-model:page-size=\"pageSize\" :total=\"total\" layout=\"prev, pager, next\" />",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · pagination",
+  "preview": "#controls/pagination",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--gray-05",
+      "当前选中页码的背景"
+    ],
+    [
+      "--gray-90",
+      "当前选中页码的文字颜色"
+    ],
+    [
+      "--size_level8",
+      "分页器左右箭头图标尺寸，16 × 16px"
+    ]
+  ]
+}

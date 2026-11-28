@@ -1,0 +1,13 @@
+{
+  "id": "badge",
+  "name": "徽章",
+  "english": "Badge",
+  "when": "用于在图标或控件上显示数量或提示点。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "value：内容；max：显示上限；is-dot：仅显示圆点。",
+  "language": "vue",
+  "example": "<el-badge :value=\"unread\" :max=\"99\">\n<el-button>消息</el-button></el-badge>",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · badge",
+  "preview": "#controls/badge",
+  "elementPlus": "2.13.5"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "cascader",
+  "name": "级联选择器",
+  "english": "Cascader",
+  "when": "用于从有父子层级的选项中选择路径，例如区域和机房。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model / options：选择值和由 value、label、children 组成的选项树；filterable：启用搜索；@change：接收变更，默认返回所选路径。",
+  "language": "vue",
+  "example": "<el-cascader v-model=\"region\" :options=\"regions\" placeholder=\"选择区域和机房\" clearable filterable />",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · cascader",
+  "methods": [
+    "focus()：聚焦输入区。",
+    "getCheckedNodes(true)：读取选中的叶子节点。"
+  ],
+  "parts": [
+    "弹层外壳：用 popper-class 添加实例类名。",
+    "选项内容：用默认插槽读取 node 和 data，定制内容。",
+    "选项选中后，对号位于该行最右侧。"
+  ],
+  "tokens": [
+    [
+      "--input-height-default",
+      "默认单行控件高度，引用 --size_level16（32px）"
+    ],
+    [
+      "--color-bg-2",
+      "下拉面板背景"
+    ],
+    [
+      "--color-action",
+      "激活路径和选中项文字颜色"
+    ],
+    [
+      "--radius-overlay",
+      "弹层外壳圆角"
+    ],
+    [
+      "--spacing-1",
+      "每列菜单列表的四边内间距，当前为 4px"
+    ],
+    [
+      "--radius-lg",
+      "级联面板和列菜单的圆角，当前为 8px"
+    ],
+    [
+      "--radius-base",
+      "菜单选项的圆角，当前为 4px"
+    ],
+    [
+      "--spacing-2",
+      "选项左右内间距，以及文字与右侧图标的 Gap，当前为 8px"
+    ],
+    [
+      "--cascader-option-height",
+      "菜单选项固定高度，与自动补全共用 --menu-option-height（36px）"
+    ],
+    [
+      "--spacing-0-5",
+      "同列相邻选项的上下间距，当前为 2px"
+    ]
+  ],
+  "setup": "const region = ref([])\nconst regions = [{ value: 'north', label: '北区', children: [{ value: 'room-a', label: 'A 机房' }] }]",
+  "preview": "#controls/cascader",
+  "elementPlus": "2.13.5"
+}

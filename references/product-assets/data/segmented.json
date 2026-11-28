@@ -1,0 +1,55 @@
+{
+  "id": "segmented",
+  "name": "分段控件",
+  "english": "Segmented",
+  "when": "用于在少量并列模式或视图之间快速切换。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model：当前值；options：候选项；size：尺寸。 disabled 禁用整组。单项可在 options 中设置 disabled: true。",
+  "language": "vue",
+  "example": "<el-segmented v-model=\"view\" :options=\"['列表', '卡片']\" />\n\n<el-segmented model-value=\"卡片\" :options=\"['列表', '卡片', '详情']\" disabled />\n\n<el-segmented v-model=\"view\" :options=\"['列表', { label: '详情', value: '详情', disabled: true }]\" />",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · segmented",
+  "tokens": [
+    [
+      "--radius-md",
+      "常规和大尺寸外框圆角"
+    ],
+    [
+      "--radius-base",
+      "选中项圆角"
+    ],
+    [
+      "--spacing-0-5",
+      "相邻分段子项的间距，2px"
+    ],
+    [
+      "--surface-accent-subtle",
+      "常规分段控件的底槽背景，--blue-60 以 5% 不透明度叠加"
+    ],
+    [
+      "--gray-0",
+      "可用选中项背景"
+    ],
+    [
+      "--gray-90",
+      "可用选中项在白底上的一级文本颜色"
+    ],
+    [
+      "--color-text-secondary",
+      "常规未选中项的二级文本颜色，随主题变化"
+    ],
+    [
+      "--gray-05",
+      "整组禁用时的底槽背景"
+    ],
+    [
+      "--gray-10",
+      "禁用选中项背景"
+    ],
+    [
+      "--gray-30",
+      "禁用项使用三级文本色，包含已选中的禁用项，#AEAEAE"
+    ]
+  ],
+  "preview": "#controls/segmented",
+  "elementPlus": "2.13.5"
+}

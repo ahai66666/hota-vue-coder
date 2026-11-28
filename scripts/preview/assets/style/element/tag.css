@@ -1,0 +1,175 @@
+/* Tag — Element Plus 组件换肤 */
+
+.el-tag__content {
+  display: inline-flex;
+  align-items: center;
+}
+.el-tag {
+  --el-tag-border-radius: var(--radius-base);
+  /* Element Plus draws the close icon 2px smaller than its button. */
+  --el-icon-size: var(--size_level7);
+  padding: 0 var(--spacing-2);
+}
+.el-tag--large {
+  --el-tag-font-size: 14px;
+  height: 28px;
+  padding: 0 var(--spacing-3);
+}
+.el-tag.is-closable {
+  padding: 0 var(--spacing-2);
+}
+.el-tag .el-tag__close {
+  margin-left: var(--spacing-0-5);
+}
+.el-tag .el-tag__close:hover {
+  color: inherit;
+  background-color: transparent;
+}
+.el-tag.el-tag--primary,
+.el-tag.el-tag--success,
+.el-tag.el-tag--info,
+.el-tag.el-tag--warning,
+.el-tag.el-tag--processing,
+.el-tag.el-tag--danger {
+  --el-tag-border-color: transparent;
+}
+.el-tag--dark.el-tag--primary,
+.el-tag--dark.el-tag--success,
+.el-tag--dark.el-tag--warning,
+.el-tag--dark.el-tag--danger,
+.el-tag--dark.el-tag--processing,
+.el-tag--dark.el-tag--info {
+  --el-tag-text-color: var(--gray-0);
+  --el-tag-border-color: transparent;
+}
+.el-tag--plain.el-tag--primary,
+.el-tag--plain.el-tag--success,
+.el-tag--plain.el-tag--info,
+.el-tag--plain.el-tag--warning,
+.el-tag--plain.el-tag--danger {
+  --el-tag-bg-color: var(--color-bg-2);
+}
+.el-tag.el-tag--default {
+  --el-tag-border-color: transparent;
+}
+.el-tag.el-tag--default:hover {
+  --el-tag-bg-color: var(--gray-10);
+}
+.el-tag.el-tag--default:not(.is-closable):active,
+.el-tag.el-tag--default:not(.is-closable):focus {
+  --el-tag-text-color: var(--color-action);
+  --el-tag-bg-color: var(--color-select);
+  --el-tag-border-color: var(--color-action);
+}
+.dark .el-tag.el-tag--default {
+  --el-tag-border-color: transparent;
+}
+.dark .el-tag.el-tag--default .el-tag__content svg {
+  stroke: var(--gray-40);
+}
+.dark .el-tag.el-tag--default:hover {
+  --el-tag-bg-color: var(--gray-60);
+}
+.dark .el-tag.el-tag--default:not(.is-closable):active,
+.dark .el-tag.el-tag--default:not(.is-closable):focus {
+  --el-tag-text-color: var(--gray-0);
+  --el-tag-bg-color: var(--color-select);
+  --el-tag-border-color: var(--color-brand-hover);
+}
+
+/* HOTA palette tags */
+.el-tag.hota-tag {
+  --el-tag-text-color: var(--hota-tag-ink, var(--hota-tag-neutral-ink));
+  --el-tag-bg-color: var(--hota-tag-fill, var(--hota-tag-neutral-fill));
+  --el-tag-border-color: transparent;
+}
+
+:is(.el-tag, .el-check-tag).hota-tag {
+  --hota-tag-neutral-ink: var(--gray-90);
+  --hota-tag-neutral-fill: var(--gray-05);
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--size_level12);
+  padding-inline: var(--spacing-2);
+  font: var(--font-body-1);
+}
+
+:is(.el-tag, .el-check-tag).hota-tag[data-hota-tag-size="mini"] {
+  height: var(--size_level10);
+  padding-inline: var(--spacing-1);
+}
+
+.el-check-tag.hota-tag {
+  padding-block: 0;
+  color: var(--hota-tag-neutral-ink);
+  background-color: var(--hota-tag-neutral-fill);
+  border-radius: var(--radius-base);
+}
+
+.el-check-tag.hota-tag[data-hota-tag-size="medium"] {
+  height: var(--size_level16);
+  padding-inline: var(--spacing-3);
+  font: var(--font-body-2);
+}
+
+.el-check-tag.hota-tag.is-checked:not(.is-disabled),
+.el-check-tag.hota-tag.is-checked:not(.is-disabled):hover {
+  background-color: var(--hota-tag-neutral-ink);
+  color: var(--gray-0);
+}
+
+.hota-tag[data-hota-tag-color="red"] {
+  --hota-tag-ink: var(--red-50);
+  --hota-tag-fill: var(--red-05);
+}
+
+.hota-tag[data-hota-tag-color="rose"] {
+  --hota-tag-ink: var(--rose-50);
+  --hota-tag-fill: var(--rose-05);
+}
+
+.hota-tag[data-hota-tag-color="orange"] {
+  --hota-tag-ink: var(--orange-50);
+  --hota-tag-fill: var(--orange-05);
+}
+
+.hota-tag[data-hota-tag-color="yellow"] {
+  --hota-tag-ink: var(--yellow-50);
+  --hota-tag-fill: var(--yellow-05);
+}
+
+.hota-tag[data-hota-tag-color="green"] {
+  --hota-tag-ink: var(--green-50);
+  --hota-tag-fill: var(--green-05);
+}
+
+.hota-tag[data-hota-tag-color="mint"] {
+  --hota-tag-ink: var(--mint-50);
+  --hota-tag-fill: var(--mint-05);
+}
+
+.hota-tag[data-hota-tag-color="cyan"] {
+  --hota-tag-ink: var(--cyan-50);
+  --hota-tag-fill: var(--cyan-05);
+}
+
+.hota-tag[data-hota-tag-color="blue"] {
+  --hota-tag-ink: var(--blue-50);
+  --hota-tag-fill: var(--blue-05);
+}
+
+.hota-tag[data-hota-tag-color="indigo"] {
+  --hota-tag-ink: var(--indigo-50);
+  --hota-tag-fill: var(--indigo-05);
+}
+
+.hota-tag[data-hota-tag-color="purple"] {
+  --hota-tag-ink: var(--purple-50);
+  --hota-tag-fill: var(--purple-05);
+}
+
+.hota-tag[data-hota-tag-color="pink"] {
+  --hota-tag-ink: var(--pink-50);
+  --hota-tag-fill: var(--pink-05);
+}

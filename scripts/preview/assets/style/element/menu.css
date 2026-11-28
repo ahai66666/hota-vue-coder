@@ -1,0 +1,179 @@
+/* Menu — Element Plus 组件换肤 */
+
+.el-menu {
+  --el-menu-horizontal-height: 48px;
+  --el-menu-item-height: 48px;
+  --el-menu-base-level-padding: var(--spacing-4);
+  --el-menu-level-padding: calc(var(--spacing-6) + var(--spacing-1));
+  --el-menu-text-color: var(--color-text-primary);
+  --el-menu-bg-color: var(--color-bg-2);
+  --el-menu-border-color: var(--gray-10);
+}
+.el-sub-menu .el-sub-menu__icon-arrow {
+  font-size: 10px;
+}
+.el-sub-menu .el-sub-menu__icon-arrow svg path {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 80px;
+}
+.el-menu--vertical {
+  --el-menu-item-height: var(--size_level20);
+  --el-menu-sub-item-height: var(--size_level20);
+  --el-menu-level-padding: var(--spacing-3);
+  padding-top: var(--spacing-3);
+}
+.el-menu--vertical .el-menu--inline {
+  --el-menu-level-padding: var(--spacing-3);
+  --el-menu-item-height: var(--size_level20);
+  --el-menu-sub-item-height: var(--size_level20);
+}
+.el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container),
+.el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) :is(.el-sub-menu, .el-menu--inline) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+.el-menu.el-menu--vertical {
+  border-right: 0;
+}
+.el-menu--vertical :is(.el-menu-item, .el-sub-menu__title) {
+  font: var(--font-body-2);
+  border-radius: var(--radius-lg);
+}
+/* Keep the additional leading-icon space on the left only. */
+.el-menu--vertical:not(.el-menu--inline) > .el-sub-menu:has(> .el-sub-menu__title > .hota-menu-leading-icon) > .el-menu--inline {
+  --hota-menu-icon-indent: calc(var(--size_level8) + var(--spacing-2));
+}
+.el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) :is(.el-menu-item, .el-sub-menu__title, .el-menu-item-group__title) {
+  padding-inline-start: calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding) + var(--hota-menu-icon-indent, 0px));
+}
+.el-menu--vertical .hota-menu-leading-icon {
+  flex: none;
+  margin-inline-end: var(--spacing-2);
+}
+.el-menu--vertical .el-sub-menu .el-menu .hota-menu-leading-icon {
+  display: none;
+}
+.el-menu--vertical .el-sub-menu__title {
+  overflow: hidden;
+}
+.el-menu--vertical .el-sub-menu__title > span:not(.hui-svg-icon) {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.el-menu--vertical .el-menu-item:hover,
+.el-menu--vertical .el-sub-menu__title:hover {
+  background-color: rgb(from var(--gray-90) r g b / 0.05);
+}
+.el-menu--vertical .el-icon el-sub-menu__icon-arrow svg {
+  transform: rotateZ(270deg);
+}
+.el-menu--vertical .el-sub-menu .el-icon.el-sub-menu__icon-arrow {
+  width: var(--size_level8);
+  height: var(--size_level8);
+  margin-top: calc(var(--size_level8) / -2);
+  font-size: var(--size_level8);
+  transform: rotateZ(-90deg) !important;
+}
+.el-menu--vertical .el-sub-menu .el-sub-menu__icon-arrow svg[viewBox="0 0 1024 1024"] > path {
+  d: path("M 208 360 L 512 664 L 816 360");
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.el-menu--vertical .el-sub-menu.is-opened > .el-sub-menu__title {
+  color: var(--color-action);
+}
+.el-menu--vertical .el-sub-menu.is-opened > .el-sub-menu__title .el-icon.el-sub-menu__icon-arrow {
+  transform: rotateZ(0deg) !important;
+}
+.el-menu--vertical .el-sub-menu.is-opened > .el-sub-menu__title .el-icon.el-sub-menu__icon-arrow svg path {
+  stroke: var(--color-action);
+}
+.el-menu--vertical .el-sub-menu.is-opened > .el-menu {
+  background-color: transparent;
+}
+.el-menu--vertical .el-menu-item.is-active {
+  position: relative;
+  font: var(--font-headline-2);
+  color: var(--color-action);
+  background-color: var(--surface-accent-subtle);
+}
+.el-menu--vertical .el-menu-item.is-active::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc(50% - var(--size_level10) / 2);
+  inline-size: var(--size_level1);
+  block-size: var(--size_level10);
+  border-radius: var(--radius-full);
+  background-color: var(--red-60);
+  pointer-events: none;
+}
+.el-menu--horizontal.el-menu {
+  background-color: transparent;
+  border-bottom-color: transparent !important;
+}
+.el-menu--horizontal .el-menu-item {
+  transition: none;
+  font-weight: 400;
+  border-bottom: none;
+}
+.el-menu--horizontal .el-menu-item:not(.is-disabled):hover,
+.el-menu--horizontal .el-menu-item:not(.is-disabled):focus {
+  background-color: transparent;
+  color: var(--color-brand-hover);
+}
+.el-menu--horizontal > .el-menu-item.is-active {
+  position: relative;
+  border-bottom-color: transparent;
+  color: var(--color-action) !important;
+}
+.el-menu--horizontal > .el-menu-item.is-active::after {
+  content: '';
+  position: absolute;
+  left: var(--el-menu-base-level-padding);
+  right: var(--el-menu-base-level-padding);
+  bottom: 0px;
+  height: 2px;
+  background-color: var(--color-action);
+}
+.el-menu--collapse > .el-menu-item,
+.el-menu--collapse > .el-sub-menu > .el-sub-menu__title,
+.el-menu--collapse > .el-menu-item-group > ul > .el-sub-menu > .el-sub-menu__title {
+  justify-content: center;
+}
+.dark .el-menu {
+  --el-menu-border-color: rgb(from var(--gray-05) r g b / 0.15);
+}
+.dark .el-menu .el-menu-item:not(.is-active) .lucide {
+  stroke: var(--gray-10);
+}
+.dark .el-sub-menu .el-sub-menu__icon-arrow svg path {
+  stroke: var(--color-text-primary);
+}
+.dark .el-menu--vertical .el-sub-menu.is-opened > .el-sub-menu__title .el-icon.el-sub-menu__icon-arrow svg path {
+  stroke: currentColor;
+}
+.dark .el-menu--vertical .el-menu-item:hover,
+.dark .el-menu--vertical .el-sub-menu__title:hover {
+  color: var(--gray-0);
+  background: rgb(from var(--gray-05) r g b / 0.2);
+}
+.dark .el-menu--vertical .el-menu-item.is-active {
+  background-color: var(--surface-accent-subtle);
+  color: var(--gray-0);
+}
+.dark .el-menu--vertical .is-active.is-opened > .el-sub-menu__title {
+  color: var(--gray-10);
+}
+.dark .el-menu--vertical .is-active.is-opened > .el-sub-menu__title .el-sub-menu__icon-arrow svg path,
+.dark .el-menu--vertical .is-active.is-opened > .el-sub-menu__title .lucide {
+  stroke: currentColor;
+}

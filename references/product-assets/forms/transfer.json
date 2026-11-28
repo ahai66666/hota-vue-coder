@@ -1,0 +1,52 @@
+{
+  "id": "transfer",
+  "name": "穿梭框",
+  "english": "Transfer",
+  "when": "用于在待选与已选两列之间移动条目。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "data：包含 key、label 的候选列表；v-model：右栏各条目的 key。 filterable：在两侧启用搜索；filter-placeholder：搜索提示；filter-method：可选的自定义筛选规则。",
+  "language": "vue",
+  "example": "<el-transfer v-model=\"selectedIds\" :data=\"items\" />\n\n<el-transfer\n  v-model=\"filterableSelectedIds\"\n  :data=\"devices\"\n  filterable\n  filter-placeholder=\"搜索设备名称\"\n/>",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · transfer",
+  "preview": "#controls/transfer",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--gray-0",
+      "两侧面板头部背景"
+    ],
+    [
+      "--font-body-1",
+      "两侧面板标题和计数，与全选复选框垂直居中"
+    ],
+    [
+      "--font-body-2",
+      "选项文字，与复选框垂直居中"
+    ],
+    [
+      "--spacing-2",
+      "复选框与选项文字之间，以及两枚移动按钮之间的间距，8px"
+    ],
+    [
+      "--spacing-3",
+      "相邻选项的垂直间距，12px"
+    ],
+    [
+      "--button-height-medium",
+      "移动按钮默认尺寸，28px"
+    ],
+    [
+      "--spacing-4",
+      "标题计数距面板右侧的内间距"
+    ],
+    [
+      "--input-height-default",
+      "搜索框默认高度，32px"
+    ]
+  ],
+  "parts": [
+    "默认移动按钮复用描边图标按钮样式，按从上到下的顺序左移和右移。",
+    "两侧选项从列表顶部排列，标题计数靠右对齐。",
+    "候选项较多时启用 filterable，可分别按名称筛选可选设备和已选设备，再勾选并移动所需条目。"
+  ]
+}

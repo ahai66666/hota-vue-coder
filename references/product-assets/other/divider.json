@@ -1,0 +1,19 @@
+{
+  "id": "divider",
+  "name": "分割线",
+  "english": "Divider",
+  "when": "用于分隔同一页面上的内容区。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "direction：方向；content-position：带文字时的对齐位置。",
+  "language": "vue",
+  "example": "<el-divider content-position=\"left\">运行记录</el-divider>",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · divider",
+  "preview": "#controls/divider",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--divider",
+      "横向和纵向分割线，引用 --gray-10"
+    ]
+  ]
+}

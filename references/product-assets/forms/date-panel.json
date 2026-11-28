@@ -1,0 +1,13 @@
+{
+  "id": "date-panel",
+  "name": "日期选择器面板",
+  "english": "Date Picker Panel",
+  "when": "用于直接展示日期选择面板。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model：日期选择值。",
+  "language": "vue",
+  "example": "<el-date-picker-panel v-model=\"date\" />",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · date-panel",
+  "preview": "#controls/date-panel",
+  "elementPlus": "2.13.5"
+}

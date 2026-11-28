@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "icon",
+      "kind": "builtin",
+      "description": "本地图标优先显示；按项目显式开启在线替换",
+      "source": "scripts/preview/assets/shared/icon.js",
+      "props": [
+        "name",
+        "src",
+        "size",
+        "color",
+        "variant"
+      ],
+      "events": [],
+      "slots": [],
+      "states": [
+        "offline",
+        "online-pending",
+        "online-resolved",
+        "fallback"
+      ],
+      "dependencies": [],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "chart",
+      "kind": "builtin",
+      "description": "ECharts 声明式封装，主题和容器尺寸跟随",
+      "source": "scripts/preview/assets/shared/chart.js",
+      "props": [
+        "option"
+      ],
+      "events": [
+        "rendered"
+      ],
+      "slots": [],
+      "states": [
+        "visible",
+        "hidden",
+        "dark"
+      ],
+      "dependencies": [],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "ip-input",
+      "kind": "builtin",
+      "description": "IPv4/IPv6/MAC 分段输入；支持 IPv6 :: 展开",
+      "source": "scripts/preview/assets/shared/ip-input.js",
+      "props": [
+        "modelValue",
+        "type",
+        "size",
+        "status",
+        "disabled",
+        "id"
+      ],
+      "events": [
+        "update:modelValue",
+        "focus",
+        "blur"
+      ],
+      "slots": [],
+      "states": [
+        "normal",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "dependencies": [],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "section-card",
+      "kind": "component",
+      "description": "内容容器与标题、操作区、页脚",
+      "props": [
+        "title",
+        "subtitle"
+      ],
+      "events": [],
+      "slots": [
+        "header",
+        "actions",
+        "default",
+        "footer"
+      ],
+      "states": [
+        "normal"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/section-card/index.vue",
+          "target": "src/components/section-card/index.vue"
+        }
+      ],
+      "version": "0.1.2",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "status-tag",
+      "kind": "component",
+      "description": "同时用文字与颜色表达状态",
+      "props": [
+        "text",
+        "tone"
+      ],
+      "events": [],
+      "slots": [],
+      "states": [
+        "success",
+        "warning",
+        "error",
+        "info",
+        "neutral"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/status-tag/index.vue",
+          "target": "src/components/status-tag/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "content-state",
+      "kind": "component",
+      "description": "按语义区分初次、加载、空结果、失败与无权限",
+      "props": [
+        "state",
+        "message",
+        "description",
+        "actionLabel"
+      ],
+      "events": [
+        "action"
+      ],
+      "slots": [],
+      "states": [
+        "initial",
+        "loading",
+        "empty",
+        "filtered",
+        "error",
+        "forbidden"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/content-state/index.vue",
+          "target": "src/components/content-state/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "form-field",
+      "kind": "component",
+      "description": "标签、帮助、错误关联；业务方拥有校验与提交",
+      "props": [
+        "forId",
+        "label",
+        "required",
+        "error",
+        "help"
+      ],
+      "events": [],
+      "slots": [
+        "default(inputId,errorId,invalid)"
+      ],
+      "states": [
+        "normal",
+        "error"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/form-field/index.vue",
+          "target": "src/components/form-field/index.vue"
+        }
+      ],
+      "version": "0.1.1",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "read-only-form",
+      "kind": "component",
+      "description": "按上下或左右布局展示只读字段",
+      "props": [
+        "fields",
+        "labelPosition",
+        "labelWidth",
+        "emptyText"
+      ],
+      "events": [],
+      "slots": [],
+      "states": [
+        "populated",
+        "empty-field"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/read-only-form/index.vue",
+          "target": "src/components/read-only-form/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "split-panel",
+      "kind": "pattern",
+      "description": "宽屏左右分栏，窄屏重排",
+      "props": [
+        "asideLabel"
+      ],
+      "events": [],
+      "slots": [
+        "aside",
+        "default"
+      ],
+      "states": [
+        "wide",
+        "narrow"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/patterns/split-panel/index.vue",
+          "target": "src/views/split-panel/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "query-table",
+      "kind": "pattern",
+      "description": "受控查询、分页、错误重试和详情入口",
+      "props": [
+        "title",
+        "keyword",
+        "searchLabel",
+        "rows",
+        "columns",
+        "total",
+        "page",
+        "pageSize",
+        "rowKey",
+        "loading",
+        "error",
+        "showOpen"
+      ],
+      "events": [
+        "update:keyword",
+        "search",
+        "reset",
+        "retry",
+        "page-change",
+        "open"
+      ],
+      "slots": [
+        "actions",
+        "filters",
+        "cell(row,column)"
+      ],
+      "states": [
+        "loading",
+        "data",
+        "empty",
+        "filtered",
+        "error"
+      ],
+      "dependencies": [
+        "content-state"
+      ],
+      "files": [
+        {
+          "source": "assets/patterns/query-table/index.vue",
+          "target": "src/views/query-table/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "button-actions",
+      "kind": "component",
+      "description": "2 至 4 个操作的右对齐按钮组，主要按钮置于最右侧",
+      "props": [
+        "primaryAction",
+        "secondaryActions"
+      ],
+      "events": [
+        "action"
+      ],
+      "slots": [],
+      "states": [
+        "enabled",
+        "disabled"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/button-actions/index.vue",
+          "target": "src/components/button-actions/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    }
+  ]
+}

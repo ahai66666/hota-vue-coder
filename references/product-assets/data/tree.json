@@ -1,0 +1,50 @@
+{
+  "id": "tree",
+  "name": "树形控件",
+  "english": "Tree",
+  "when": "用于展示可展开的层级结构。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "data 传入树数据，node-key 指定稳定节点标识。show-checkbox 启用多选，highlight-current 高亮直接点击的单选节点。带单选框时，在 #default 插槽放入 ElRadio，用同一个值同步 current-node-key 和节点点击。",
+  "language": "vue",
+  "example": "<el-tree :data=\"nodes\" node-key=\"id\" :indent=\"24\"\n  class=\"hota-selectable-tree\" :show-checkbox=\"treeSelectionMode === 'multiple'\"\n  :highlight-current=\"treeSelectionMode === 'single'\" :expand-on-click-node=\"treeSelectionMode === 'multiple'\"\n  :current-node-key=\"treeCurrentKey\" @node-click=\"treeCurrentKey = $event.id\" :class=\"{ 'hota-tree-with-lines': showTreeLines }\">\n  <template #default=\"{ node }\">\n    <span v-if=\"showTreeLines\" class=\"hota-tree-node-lines\" aria-hidden=\"true\" :style=\"{ '--hota-tree-level': node.level }\">\n      <span v-if=\"node.level > 1\" class=\"hota-tree-node-lines__branch\"></span>\n      <span v-if=\"node.expanded && !node.isLeaf\" class=\"hota-tree-node-lines__stem\"></span>\n    </span>\n    <el-radio\n      v-if=\"treeSelectionMode === 'radio'\"\n      v-model=\"treeCurrentKey\"\n      class=\"hota-tree-node-radio\"\n      name=\"device-tree-node\"\n      :value=\"node.key\"\n      :label=\"node.label\"\n      @click.stop\n      @keydown.stop\n    />\n    <span class=\"hota-tree-node-label\">\n      <Icon v-if=\"showIcons\" class=\"hota-tree-node-label__icon\" name=\"folder\" size=\"var(--size_level8)\" />\n      <span>{{ node.label }}</span>\n    </span>\n  </template>\n</el-tree>",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · tree",
+  "preview": "#controls/tree",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--font-body-2",
+      "各级节点文字"
+    ],
+    [
+      "--size_level8",
+      "展开与收起箭头的热区和文字前图标均为 16 × 16px"
+    ],
+    [
+      "--spacing-2",
+      "各级节点的箭头、单选框或复选框、图标和文字之间的间距，8px"
+    ],
+    [
+      "--size_level6",
+      "热区内居中的 12 × 12px 箭头图标，描边 0.75px"
+    ],
+    [
+      "--size_level12",
+      "层级缩进，24px"
+    ],
+    [
+      "--divider",
+      "层级连线，引用 --gray-10。叶子节点的横线延伸至箭头热区的末端。"
+    ],
+    [
+      "--color-select",
+      "直接点击单选时的节点高亮背景"
+    ]
+  ],
+  "parts": [
+    "选择方式有三种：直接点击单选时高亮节点；带单选框时，点击圆形单选框或整行都可选中该节点；多选时使用复选框。",
+    "节点默认插槽可在单选框或复选框与文字之间加入可选的文件夹图标。图标关闭时，选择控件与文字之间保留 8px 间距。",
+    "每级缩进 24px，等于 16px 箭头热区加 8px 间距。有复选框时，子级箭头中心与父级复选框中心沿同一竖线对齐。",
+    "showTreeLines 为 true 时，展开父级会显示连接到各子级的引导线。关闭时连线消失，节点缩进与间距保持一致。"
+  ],
+  "setup": "在 setup() 中用 ref 保存 treeSelectionMode 和 treeCurrentKey。模式为 single、radio 或 multiple。若同页有多棵树，各树使用独立的单选框 name 和选中值。"
+}

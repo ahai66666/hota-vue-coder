@@ -1,0 +1,26 @@
+<template>
+  <div class="hota-state" :role="state === 'error' ? 'alert' : 'status'" :aria-busy="state === 'loading' ? 'true' : undefined">
+    <span v-if="state === 'loading'" class="hota-state__spinner" aria-hidden="true"></span>
+    <p class="hota-state__message">{{ message || defaultMessage }}</p>
+    <p v-if="description" class="hota-state__description">{{ description }}</p>
+    <button v-if="actionLabel && state !== 'loading'" type="button" class="hota-state__action" @click="$emit('action')">{{ actionLabel }}</button>
+  </div>
+</template>
+<script lang="ts">
+export default {
+  name: "ContentState",
+  props: { state: { type: String, default: "empty", validator: (value: string) => ["initial","loading","empty","filtered","error","forbidden"].includes(value) }, message: { type: String, default: "" }, description: { type: String, default: "" }, actionLabel: { type: String, default: "" } },
+  emits: ["action"],
+  computed: { defaultMessage() { return ({ initial: "开始使用", loading: "正在加载", empty: "暂无数据", filtered: "没有符合条件的结果", error: "加载失败，请重试", forbidden: "暂无查看权限" } as Record<string,string>)[this.state] || "暂无数据"; } },
+};
+</script>
+<style>
+.hota-state { min-height: 10rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-inline); padding: var(--spacing-inset); text-align: center; color: var(--on-surface-variant); }
+.hota-state__message { margin: 0; font: var(--font-body-2); }
+.hota-state__description { margin: 0; max-width: 34rem; font: var(--font-body-1); }
+.hota-state__action { border: none; background: transparent; color: var(--interactive-link); font: var(--font-body-2); cursor: pointer; padding: var(--spacing-1) var(--spacing-2); }
+.hota-state__action:focus-visible { outline: var(--outline-width-focus) solid var(--focus-ring); outline-offset: var(--outline-offset-gap); }
+.hota-state__spinner { width: 1.25rem; height: 1.25rem; border: 2px solid var(--outline-variant); border-top-color: var(--primary); border-radius: var(--radius-full); animation: hota-state-spin 0.8s linear infinite; }
+@keyframes hota-state-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hota-state__spinner { animation: none; } }
+</style>

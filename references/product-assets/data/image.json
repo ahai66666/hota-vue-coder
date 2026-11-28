@@ -1,0 +1,13 @@
+{
+  "id": "image",
+  "name": "图片与查看器",
+  "english": "Image / Image Viewer",
+  "when": "用于展示图片，必要时打开大图预览。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "src：图片地址；fit：填充方式；preview-src-list：预览图片列表。",
+  "language": "vue",
+  "example": "<el-image :src=\"imageUrl\" :preview-src-list=\"[imageUrl]\" fit=\"cover\" />",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · image",
+  "preview": "#controls/image",
+  "elementPlus": "2.13.5"
+}

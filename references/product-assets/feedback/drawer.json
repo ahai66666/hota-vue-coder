@@ -1,0 +1,48 @@
+{
+  "id": "drawer",
+  "name": "抽屉",
+  "english": "Drawer",
+  "when": "用于从页面边缘展开详情或表单。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model：显示状态；direction：弹出方向；size：展开尺寸。",
+  "language": "vue",
+  "example": "<el-drawer v-model=\"drawer\" title=\"通知详情\" size=\"min(360px, 90vw)\">\n  <p>设备已完成状态同步。</p>\n  <template #footer>\n    <ButtonActions\n      :primary-action=\"{ id: 'confirm', label: '确认' }\"\n      :secondary-actions=\"[{ id: 'cancel', label: '取消' }]\"\n      @action=\"drawer = false\"\n    />\n  </template>\n</el-drawer>",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · drawer",
+  "parts": [
+    "#header 自定义页头，标题行与正文之间留 24px。",
+    "#footer 放置操作按钮，复用 ButtonActions，按钮组位于抽屉右下角，主要按钮在最右。正文滚动时操作区留在底部。"
+  ],
+  "tokens": [
+    [
+      "--surface-container-highest",
+      "抽屉背景"
+    ],
+    [
+      "--spacing-6",
+      "左右内边距及标题与正文间距，24px"
+    ],
+    [
+      "--spacing-4",
+      "抽屉上下内边距，16px"
+    ],
+    [
+      "--font-headline-3",
+      "抽屉标题字体"
+    ],
+    [
+      "--color-text-primary",
+      "抽屉标题颜色"
+    ],
+    [
+      "--size_level10",
+      "关闭按钮和图标，20 × 20px"
+    ],
+    [
+      "--color-text-secondary",
+      "关闭按钮颜色"
+    ]
+  ],
+  "preview": "#controls/drawer",
+  "elementPlus": "2.13.5",
+  "setup": "按资产 ID button-actions 装配 ButtonActions，在 setup() 中准备 drawer 控制显示。"
+}

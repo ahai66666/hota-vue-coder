@@ -1,0 +1,50 @@
+{
+  "id": "select-v2",
+  "name": "虚拟化选择器",
+  "english": "Virtualized Select",
+  "when": "用于大批量候选项的虚拟化选择。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model：选择值；options：选项数组；filterable：启用过滤。",
+  "language": "vue",
+  "example": "<el-select-v2 v-model=\"deviceId\" :options=\"devices\" filterable />",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · select-v2",
+  "preview": "#controls/select-v2",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--input-height-default",
+      "默认最小高度，内容换行时可增高，引用 --size_level16（32px）"
+    ],
+    [
+      "--radius-lg",
+      "下拉面板圆角，8px"
+    ],
+    [
+      "--spacing-1",
+      "列表四边内间距，4px"
+    ],
+    [
+      "--spacing-0-5",
+      "相邻选项的上下间距，2px"
+    ],
+    [
+      "--radius-base",
+      "选项圆角，4px"
+    ],
+    [
+      "--spacing-2",
+      "选项左右内间距，8px"
+    ],
+    [
+      "--menu-option-height",
+      "选项高度，引用 --size_level18（36px）"
+    ],
+    [
+      "--font-body-2",
+      "选项正文样式"
+    ]
+  ],
+  "parts": [
+    "虚拟列表默认按选项高度和上下间距计算行距，保持滚动定位与菜单样式一致。"
+  ]
+}

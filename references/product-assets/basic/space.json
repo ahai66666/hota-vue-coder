@@ -1,0 +1,30 @@
+{
+  "id": "space",
+  "name": "间距",
+  "english": "Space",
+  "when": "把属于同一组的按钮、标签或状态项包进 ElSpace，让组内元素等距排列。",
+  "use": "项目已全局注册 ElSpace。需要遵循 HOTA 间距时，把 CSS gap 接到对应 Token。",
+  "api": "direction 决定方向，默认横排；vertical 表示竖排。wrap 允许横排换行。size 可指定组件内置间距或像素数。按 HOTA 规范排间距时，直接用 CSS gap 引用 Token。",
+  "language": "vue",
+  "example": "<!-- 横排按钮，宽度不足时自动换行 -->\n<el-space wrap style=\"gap: var(--spacing-inline)\">\n  <el-button>编辑</el-button>\n  <el-button>复制</el-button>\n  <el-button>导出</el-button>\n</el-space>\n\n<!-- 竖排状态提示，左对齐 -->\n<el-space direction=\"vertical\" alignment=\"flex-start\" style=\"gap: var(--spacing-2)\">\n  <el-tag type=\"success\">网关运行正常</el-tag>\n  <el-tag type=\"warning\">交换机待检查</el-tag>\n</el-space>",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · space",
+  "preview": "#controls/space",
+  "elementPlus": "2.13.5",
+  "scenarios": [
+    "工具栏按钮横排，例如把编辑、复制、导出按相同距离摆在一行。",
+    "标签或筛选项数量不固定时用横排加 wrap，宽度不够时自动换到下一行。",
+    "两条状态提示竖排时用 direction=\"vertical\"，配合 alignment=\"flex-start\" 让它们左对齐。",
+    "页面左右分栏或按 24 份分配列宽时使用栅格布局。"
+  ],
+  "tokens": [
+    [
+      "--spacing-inline",
+      "横排操作示例，当前为 8px"
+    ],
+    [
+      "--spacing-2",
+      "竖排状态示例，当前为 8px"
+    ]
+  ],
+  "setup": "两个例子分别演示横排和竖排。业务事件由调用方接入。"
+}

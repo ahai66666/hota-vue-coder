@@ -1,0 +1,65 @@
+/* Segmented — Element Plus 组件换肤 */
+
+.el-segmented {
+  --el-segmented-color: var(--color-text-secondary);
+  --el-segmented-bg-color: var(--surface-accent-subtle);
+  --el-segmented-padding: var(--spacing-0-5);
+  --el-segmented-item-selected-color: var(--gray-90);
+  --el-segmented-item-selected-bg-color: var(--gray-0);
+  --el-segmented-item-selected-disabled-bg-color: var(--gray-10);
+  --el-segmented-item-hover-color: var(--color-text-primary);
+  --el-segmented-item-hover-bg-color: var(--el-segmented-bg-color);
+  --el-segmented-item-active-bg-color: var(--el-segmented-bg-color);
+  --el-segmented-item-disabled-color: var(--gray-30);
+}
+.el-segmented {
+  border-radius: var(--radius-md);
+}
+.el-segmented__item-selected {
+  border-radius: var(--radius-base);
+}
+.el-segmented:has(.el-segmented__item.is-disabled):not(:has(.el-segmented__item:not(.is-disabled))) {
+  --el-segmented-bg-color: var(--gray-05);
+}
+.el-segmented__item.is-selected.is-disabled {
+  color: var(--el-segmented-item-disabled-color);
+}
+.el-segmented__group {
+  gap: var(--spacing-0-5);
+}
+.el-segmented__item-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-1);
+}
+.el-segmented__item {
+  padding: 0 var(--spacing-4) !important;
+  border-radius: var(--radius-base) !important;
+}
+.el-segmented__item.is-selected:not(.is-disabled) {
+  pointer-events: none;
+}
+.el-segmented.icon-only .el-segmented__item {
+  padding: 0 var(--spacing-inline) !important;
+}
+.el-segmented--small {
+  border-radius: var(--radius-base);
+  min-height: 28px;
+}
+.el-segmented--small .el-segmented__item {
+  padding: 0 var(--spacing-3) !important;
+}
+.el-segmented--small .el-segmented__item-selected {
+  border-radius: var(--radius-base);
+}
+.el-segmented--large {
+  border-radius: var(--radius-md);
+  min-height: 36px;
+}
+.el-segmented--large .el-segmented__item {
+  padding: 0 var(--spacing-6) !important;
+}
+.el-segmented--large .el-segmented__item-selected {
+  border-radius: var(--radius-base);
+}

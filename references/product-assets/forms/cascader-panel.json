@@ -1,0 +1,43 @@
+{
+  "id": "cascader-panel",
+  "name": "级联选择器面板",
+  "english": "Cascader Panel",
+  "when": "用于把层级选择面板直接放在页面中。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model：选中值；options：层级选项；@change：接收选中值变化。 props.multiple：启用多选，v-model 返回多条选中路径。#default 可定制节点内容。",
+  "language": "vue",
+  "example": "<el-cascader-panel v-model=\"region\" :options=\"regions\" />\n\n<el-cascader-panel\n  v-model=\"selectedRegions\"\n  :options=\"regions\"\n  :props=\"{ multiple: true }\"\n/>",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · cascader-panel",
+  "preview": "#controls/cascader-panel",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--spacing-1",
+      "每列菜单列表的四边内间距，当前为 4px"
+    ],
+    [
+      "--radius-lg",
+      "级联面板和列菜单的圆角，当前为 8px"
+    ],
+    [
+      "--radius-base",
+      "菜单选项的圆角，当前为 4px"
+    ],
+    [
+      "--spacing-2",
+      "选项左右内间距，以及左侧复选框或右侧图标与文字之间的 Gap，当前为 8px"
+    ],
+    [
+      "--cascader-option-height",
+      "菜单选项固定高度，与自动补全共用 --menu-option-height（36px）"
+    ],
+    [
+      "--spacing-0-5",
+      "同列相邻选项的上下间距，当前为 2px"
+    ]
+  ],
+  "parts": [
+    "单选使用行尾的状态位置，选中后在文字右侧显示对号。",
+    "多选使用行首的状态位置，在文字左侧显示 Checkbox，复选框与文字垂直居中，支持勾选多个子项。"
+  ]
+}

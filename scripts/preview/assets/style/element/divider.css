@@ -1,0 +1,43 @@
+/* Divider — Element Plus 组件换肤 */
+
+.el-divider {
+  --el-border-color: var(--divider);
+}
+
+.el-divider__text {
+  font-weight: var(--font-weight-bold);
+  padding: 0 var(--spacing-2);
+}
+
+/* Internal rules between sections of Element Plus components. */
+.el-autocomplete-suggestion__header,
+.el-card__header,
+.el-cascader__header,
+.el-date-table th,
+.el-date-picker__time-header,
+.el-date-picker__header--bordered,
+.el-date-range-picker__time-header,
+.el-mention-dropdown__header,
+.el-select-dropdown__header {
+  border-bottom-color: var(--divider);
+}
+
+.el-autocomplete-suggestion__footer,
+.el-autocomplete-suggestion li.divider,
+.el-card__footer,
+.el-cascader__footer,
+.el-dropdown-menu__item--divided,
+.el-mention-dropdown__footer,
+.el-page-header.is-contentful .el-page-header__main,
+.el-picker-panel__footer,
+.el-select-dropdown__footer,
+.el-table-filter__bottom,
+.el-time-panel__footer {
+  border-top-color: var(--divider);
+}
+
+.el-date-range-picker__content.is-left,
+.el-picker-panel [slot="sidebar"],
+.el-picker-panel__sidebar {
+  border-right-color: var(--divider);
+}

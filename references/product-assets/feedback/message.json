@@ -1,0 +1,59 @@
+{
+  "id": "message",
+  "name": "消息提示",
+  "english": "Message",
+  "when": "用于短暂反馈用户刚完成的操作。",
+  "use": "从 element-plus 命名导入 ElMessage，在操作处理函数中调用。",
+  "api": "ElMessage 的类型方法：按 success、warning、error 等显示对应提示。",
+  "language": "ts",
+  "example": "ElMessage.success(\"已保存\")",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · message",
+  "tokens": [
+    [
+      "--radius-overlay",
+      "提示圆角"
+    ],
+    [
+      "--spacing-stack",
+      "垂直内边距"
+    ],
+    [
+      "--gray-0",
+      "消息提示背景和描边"
+    ],
+    [
+      "--font-body-2",
+      "提示文字字体"
+    ],
+    [
+      "--color-text-primary",
+      "浅色模式中的提示文字"
+    ],
+    [
+      "--gray-90",
+      "深色模式下固定白底上的一级提示文字"
+    ],
+    [
+      "--success",
+      "成功图标颜色"
+    ],
+    [
+      "--info",
+      "消息图标颜色"
+    ],
+    [
+      "--warning",
+      "告警图标颜色"
+    ],
+    [
+      "--error",
+      "错误图标颜色"
+    ],
+    [
+      "--shadow-lg",
+      "浅色模式的阴影。深色模式固定白底，阴影同样为 0 8px 24px 0、黑色 16% 不透明度。"
+    ]
+  ],
+  "preview": "#controls/message",
+  "elementPlus": "2.13.5"
+}

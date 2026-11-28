@@ -1,0 +1,33 @@
+{
+  "id": "form",
+  "name": "表单",
+  "english": "Form",
+  "when": "用于填写和校验一组字段。HOTA 表单默认使用上下布局。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "label-position 设为 top 时，标签在上、输入框在下。设为 left 时，标签在左、输入框在右。label-width 设置左侧标签列宽。规则含 required: true 时，组件显示必填星号；选填项省略该规则。可用 #label 自定义标签内容。",
+  "language": "vue",
+  "example": "<!-- 上下布局（默认） -->\n<el-form label-position=\"top\" :model=\"topForm\" :rules=\"rules\">\n  <el-form-item label=\"设备名称\" prop=\"name\">\n    <el-input v-model=\"topForm.name\" />\n  </el-form-item>\n  <el-form-item label=\"备注\" prop=\"remark\">\n    <el-input v-model=\"topForm.remark\" placeholder=\"选填\" />\n  </el-form-item>\n</el-form>\n\n<!-- 左右布局 -->\n<el-form label-position=\"left\" label-width=\"var(--size_level40)\"\n  :model=\"leftForm\" :rules=\"rules\">\n  <el-form-item label=\"设备名称\" prop=\"name\">\n    <el-input v-model=\"leftForm.name\" />\n  </el-form-item>\n  <el-form-item label=\"备注\" prop=\"remark\">\n    <el-input v-model=\"leftForm.remark\" placeholder=\"选填\" />\n  </el-form-item>\n</el-form>",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · form",
+  "methods": [
+    "validate()：校验全部字段。",
+    "resetFields()：重置具备 prop 的字段，并清除校验结果。"
+  ],
+  "setup": "在 setup() 中准备两个独立的数据对象，各含 name 和 remark。rules 可定义为 { name: [{ required: true, message: \"请输入设备名称\", trigger: \"blur\" }] }。",
+  "preview": "#controls/form",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--spacing-1",
+      "必填星号与标签文字的间距，4px"
+    ],
+    [
+      "--size_level40",
+      "左右布局示例的标签列宽，80px"
+    ]
+  ],
+  "scenarios": [
+    "上下布局（默认）：用于日常填写，例如新增设备、编辑资料或提交申请。标签在上，输入框在下，两者左边缘对齐。",
+    "左右布局：用于配置和购买场景，例如设置设备参数、选择商品配置或填写购买数量。标签在左，字段在右，方便逐行查看参数和值。",
+    "必填星号位于标签文字左侧。选填项隐藏星号，标签和输入框位置一致。"
+  ]
+}

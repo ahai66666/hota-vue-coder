@@ -1,0 +1,46 @@
+{
+  "id": "status-tag",
+  "name": "状态标签",
+  "english": "Status Tag",
+  "when": "用于表达设备或业务状态。",
+  "use": "按资产 ID status-tag 复制，从项目 src/components/status-tag/index.vue 导入并注册。",
+  "api": "text 提供状态文案，tone 设置圆点的语义色。",
+  "language": "vue",
+  "example": "<StatusTag text=\"在线\" tone=\"success\" />",
+  "source": "scripts/gallery/template/src/views/assets/index.vue · status-tag",
+  "tokens": [
+    [
+      "--size_level4",
+      "圆点宽高，8 × 8px"
+    ],
+    [
+      "--radius-full",
+      "圆点圆角"
+    ],
+    [
+      "--spacing-0",
+      "左右内边距，0px"
+    ],
+    [
+      "--spacing-1",
+      "圆点和文字间距，4px"
+    ],
+    [
+      "--color-text-primary",
+      "全部状态的一级文本色"
+    ],
+    [
+      "--font-body-2",
+      "状态标签文字字体"
+    ]
+  ],
+  "preview": "#controls/status-tag",
+  "assetId": "status-tag",
+  "assetSources": [
+    "assets/reusable/status-tag/index.vue"
+  ],
+  "contract": "text 与 tone(success/warning/error/info/neutral)，业务负责 code 到文字/语义映射。",
+  "parts": [
+    "状态标签背景透明。各状态统一使用一级文本色，以圆点颜色区分。"
+  ]
+}

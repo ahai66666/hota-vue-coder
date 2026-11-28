@@ -1,0 +1,13 @@
+{
+  "id": "breadcrumb",
+  "name": "面包屑",
+  "english": "Breadcrumb",
+  "when": "用于表示当前页面在层级导航中的位置。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "separator：分隔符；el-breadcrumb-item 的 to：路由目标。",
+  "language": "vue",
+  "example": "<el-breadcrumb separator=\"/\">\n<el-breadcrumb-item>设备管理</el-breadcrumb-item>\n<el-breadcrumb-item>设备详情</el-breadcrumb-item></el-breadcrumb>",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · breadcrumb",
+  "preview": "#controls/breadcrumb",
+  "elementPlus": "2.13.5"
+}

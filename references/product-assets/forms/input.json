@@ -1,0 +1,41 @@
+{
+  "id": "input",
+  "name": "输入框",
+  "english": "Input",
+  "when": "用于输入普通文本、多行内容或密码。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model 绑定输入内容。type=\"textarea\" 用于多行输入，rows 设置初始行数。可编辑的多行框默认可拖动右下角调整宽高，disabled 用于禁用。单行框可用 clearable 添加清除入口。",
+  "language": "vue",
+  "example": "<!-- 单行 -->\n<el-input v-model=\"keyword\" placeholder=\"输入设备名称\" clearable />\n<el-input model-value=\"设备编号\" disabled />\n\n<!-- 多行 -->\n<el-input v-model=\"memo\" type=\"textarea\" :rows=\"3\" placeholder=\"填写备注\" />\n<el-input type=\"textarea\" :rows=\"3\" model-value=\"这条备注暂不可编辑。\" disabled />",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · input",
+  "methods": [
+    "focus()：聚焦输入框。",
+    "select()：选中输入文字。"
+  ],
+  "parts": [
+    "#prefix / #suffix：输入框内的前后内容。",
+    "多行模式使用 type=\"textarea\"。"
+  ],
+  "tokens": [
+    [
+      "--input-height-default",
+      "默认单行控件高度，引用 --size_level16（32px）"
+    ],
+    [
+      "--radius-base",
+      "输入外框圆角"
+    ],
+    [
+      "--color-action",
+      "输入框聚焦内描边"
+    ]
+  ],
+  "preview": "#controls/input",
+  "elementPlus": "2.13.5",
+  "scenarios": [
+    "单行输入适合设备名称、关键词和编号。",
+    "多行输入适合备注和描述。右下角可以同时调整宽度和高度。",
+    "禁用示例用于展示当前不可编辑的已填内容。"
+  ],
+  "setup": "用 keyword 和 memo 分别绑定单行及多行内容。把可拖动的多行框放进能留出横向空间的容器中。"
+}

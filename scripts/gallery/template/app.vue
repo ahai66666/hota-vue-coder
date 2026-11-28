@@ -1,0 +1,207 @@
+<template>
+  <el-config-provider :locale="zhCn">
+    <div class="gallery">
+      <header class="gallery-top">
+        <a class="gallery-brand" href="#type" @click.prevent="navigate('type')"><span>H</span> HOTA <small>设计资产</small></a>
+        <el-button @click="toggleDark"><Icon :name="app.isDark ? 'sun' : 'moon'" /> {{ app.isDark ? '浅色模式' : '深色模式' }}</el-button>
+      </header>
+      <div class="gallery-layout" :style="layoutColumns">
+        <aside id="gallery-sidebar" class="gallery-sidebar">
+          <nav aria-label="资产分类">
+            <div v-for="group in groups" :key="group.title" class="gallery-nav-group">
+              <span>{{ group.title }}</span>
+              <div v-for="item in group.items" :key="item.id">
+                <template v-if="item.id === 'controls'">
+                  <button type="button" class="gallery-nav-toggle" :class="{ 'is-active': tab === 'controls' }" :aria-expanded="controlsOpen" aria-controls="gallery-component-nav" @click="toggleControls">
+                    <span>所有组件</span><Icon name="chevron-right" size="0.875rem" />
+                  </button>
+                  <div v-show="controlsOpen" id="gallery-component-nav" class="gallery-component-nav">
+                    <div v-for="category in componentGroups" :key="category.id" class="gallery-nav-category">
+                      <button type="button" class="gallery-category-toggle" :aria-expanded="openGroups.includes(category.id)" :aria-controls="'category-' + category.id" @click="toggleGroup(category.id)">
+                        <span>{{ category.label }}</span><span class="gallery-category-count">{{ category.items.length }}</span><Icon name="chevron-right" size="0.75rem" />
+                      </button>
+                      <ul v-show="openGroups.includes(category.id)" :id="'category-' + category.id">
+                        <li v-for="entry in category.items" :key="entry.id">
+                          <a :href="'#controls/' + entry.id" :title="entry.english + ' · ' + entry.label" :aria-current="tab === 'controls' && component === entry.id ? 'page' : undefined" @click.prevent="navigate('controls/' + entry.id)"><span lang="en">{{ entry.english }}</span> · {{ entry.label }}</a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </template>
+                <a v-else :href="'#' + item.id" :aria-current="tab === item.id ? 'page' : undefined" @click.prevent="navigate(item.id)">{{ item.label }}</a>
+              </div>
+            </div>
+          </nav>
+          <div class="gallery-sidebar-resizer" :class="{ 'is-dragging': resizingSidebar }"
+            role="separator" tabindex="0" aria-label="调整左侧导航宽度" aria-orientation="vertical"
+            aria-controls="gallery-sidebar" :aria-valuemin="minSidebarWidth" :aria-valuemax="maxSidebarWidth"
+            :aria-valuenow="sidebarWidth" :aria-valuetext="sidebarWidth + ' 像素'"
+            @pointerdown="startSidebarResize" @pointermove="moveSidebarResize"
+            @pointerup="stopSidebarResize" @pointercancel="stopSidebarResize"
+            @lostpointercapture="stopSidebarResize" @keydown="resizeSidebarWithKeys"></div>
+        </aside>
+        <main id="gallery-main" class="gallery-main">
+          <p class="gallery-path">HOTA / {{ activeGroup }}<span v-if="tab === 'controls'"> / {{ activeCategory.label }}</span></p>
+          <h1>{{ tab === 'controls' ? activeComponent.label : current.label }}<span v-if="tab === 'controls'" class="gallery-title-english" lang="en"> · {{ activeComponent.english }}</span></h1>
+          <p v-if="tab === 'controls' && activeComponent.api" class="gallery-intro"><code>{{ activeComponent.api }}</code></p>
+          <p v-else-if="tab !== 'controls'" class="gallery-intro">{{ current.description }}</p>
+          <Foundations v-if="['type','spacing','tokens'].includes(tab)" :section="tab" :dark="app.isDark" />
+          <ControlSamples v-if="tab === 'controls' && !activeComponent.asset" :key="component" :component="component" />
+          <AssetSamples v-if="tab === 'controls' && (activeComponent.asset || component === 'icon')" :key="component" :section="component" />
+          <ComponentGuide v-if="tab === 'controls' && componentGuide.components[component]" :key="component" :info="componentGuide.components[component]" />
+          <AssetSamples v-if="tab === 'blocks' || tab === 'patterns'" :section="tab" />
+          <section v-if="extraAssets.length" class="gallery-box gallery-extra"><h2>已登记资产</h2><ul class="gallery-stack"><li v-for="item in extraAssets" :key="item.id"><code>{{ item.id }}</code> · {{ item.version }}<p class="gallery-note">{{ item.description }} · 暂无交互示例</p></li></ul></section>
+        </main>
+      </div>
+    </div>
+  </el-config-provider>
+</template>
+<script lang="ts">
+import { computed, onMounted, onUnmounted, ref } from "vue";
+import zhCn from "./assets/shared/element-zh.js";
+import { Icon } from "./assets/shared/icon.js";
+import { useApp, toggleDark } from "./src/context.ts";
+import Foundations from "./src/views/foundations/index.vue";
+import ControlSamples from "./src/views/controls/index.vue";
+import { componentGroups } from "./src/views/controls/catalog.ts";
+import ComponentGuide from "./src/views/controls/guide.vue";
+import { componentGuide } from "./src/views/controls/guide-data.ts";
+import AssetSamples from "./src/views/assets/index.vue";
+import { galleryCatalog } from "./src/views/foundations/data.ts";
+import "./app.css";
+export default {
+  components: { Icon, Foundations, ControlSamples, AssetSamples, ComponentGuide },
+  setup() {
+    const app = useApp();
+    const minSidebarWidth = 200;
+    const defaultSidebarWidth = 352;
+    const preferredSidebarWidth = ref(defaultSidebarWidth);
+    const viewportWidth = ref(1440);
+    const resizingSidebar = ref(false);
+    const maxSidebarWidth = computed(() => Math.max(minSidebarWidth, Math.min(560, viewportWidth.value - 420)));
+    const sidebarWidth = computed(() => Math.min(preferredSidebarWidth.value, maxSidebarWidth.value));
+    const layoutColumns = computed(() => viewportWidth.value > 820 ? { gridTemplateColumns: sidebarWidth.value + "px minmax(0, 1fr)" } : undefined);
+    let sidebarDrag = null;
+
+    function syncViewportWidth() {
+      viewportWidth.value = document.documentElement.clientWidth || window.innerWidth || 1440;
+    }
+    function setSidebarWidth(width: number) {
+      preferredSidebarWidth.value = Math.min(maxSidebarWidth.value, Math.max(minSidebarWidth, width));
+    }
+    function saveSidebarWidth() {
+      try { window.localStorage.setItem("hota-gallery-sidebar-width", String(preferredSidebarWidth.value)); }
+      catch { /* The preview can still resize when browser storage is unavailable. */ }
+    }
+    function startSidebarResize(event: PointerEvent) {
+      if (event.button !== 0 || sidebarDrag) return;
+      event.preventDefault();
+      const handle = event.currentTarget as HTMLElement;
+      handle.focus({ preventScroll: true });
+      handle.setPointerCapture(event.pointerId);
+      sidebarDrag = { id: event.pointerId, x: event.clientX, width: sidebarWidth.value };
+      resizingSidebar.value = true;
+    }
+    function moveSidebarResize(event: PointerEvent) {
+      if (sidebarDrag?.id !== event.pointerId) return;
+      setSidebarWidth(sidebarDrag.width + event.clientX - sidebarDrag.x);
+    }
+    function stopSidebarResize(event: PointerEvent) {
+      if (sidebarDrag?.id !== event.pointerId) return;
+      sidebarDrag = null;
+      resizingSidebar.value = false;
+      saveSidebarWidth();
+    }
+    function resizeSidebarWithKeys(event: KeyboardEvent) {
+      const widths = {
+        ArrowLeft: sidebarWidth.value - 16,
+        ArrowRight: sidebarWidth.value + 16,
+        Home: minSidebarWidth,
+        End: maxSidebarWidth.value,
+      };
+      if (!Object.hasOwn(widths, event.key)) return;
+      event.preventDefault();
+      setSidebarWidth(widths[event.key]);
+      saveSidebarWidth();
+    }
+
+    const groups = [
+      { title:"设计基础", items:[
+        { id:"type",label:"字体与排版",description:"15 个文字角色，查看实际字形、字号、字重与行高。" },
+        { id:"spacing",label:"间距与圆角",description:"查看 15 档间距、6 档圆角，以及边框和焦点的尺寸。" },
+        { id:"tokens",label:"Token 总表",description:"按基础、主题或页面层查找 Token。切换主题可对照浅色和深色。" },
+      ] },
+      { title:"组件库", items:[
+        { id:"controls",label:"所有组件" },
+      ] },
+      { title:"组合资产", items:[
+        { id:"blocks",label:"Block",description:"按钮组的区块预览。" },
+        { id:"patterns",label:"Pattern",description:"左右分栏和查询表格的本地演示。" },
+      ] }
+    ];
+    const tabs = groups.flatMap(group => group.items);
+    const tab = ref("type");
+    const component = ref("button");
+    const controlsOpen = ref(false);
+    const openGroups = ref(["basic"]);
+    const components = componentGroups.flatMap(category => category.items);
+    const activeComponent = computed(() => components.find(entry => entry.id === component.value) || components[0]);
+    const activeCategory = computed(() => componentGroups.find(category => category.items.includes(activeComponent.value)));
+    const current = computed(() => tabs.find(item => item.id === tab.value) || tabs[0]);
+    const activeGroup = computed(() => groups.find(group => group.items.includes(current.value))?.title);
+    const extraAssets = computed(() => {
+      const kinds = {blocks:["block"],patterns:["pattern"]};
+      if (tab.value === "controls" && component.value === "index") return galleryCatalog.filter(item => !item.hasDemo && ["builtin","component"].includes(item.kind));
+      return galleryCatalog.filter(item => !item.hasDemo && (kinds[tab.value] || []).includes(item.kind));
+    });
+    function openGroup(id: string) {
+      if (!openGroups.value.includes(id)) openGroups.value.push(id);
+    }
+    function toggleGroup(id: string) {
+      if (openGroups.value.includes(id)) openGroups.value = openGroups.value.filter(group => group !== id);
+      else openGroup(id);
+    }
+    function applyRoute(route: string) {
+      const [routeSection, routeChild] = route.split("/");
+      const section = routeSection === "assets" ? "controls" : routeSection;
+      const child = routeSection === "assets" ? "section-card" : routeChild;
+      if (!tabs.some(item => item.id === section)) return;
+      tab.value = section;
+      if (section === "controls") {
+        component.value = components.some(entry => entry.id === child) ? child : "button";
+        controlsOpen.value = true;
+        openGroup(activeCategory.value.id);
+      }
+    }
+    function syncLocation() { applyRoute(window.location.hash.slice(1)); }
+    function navigate(route: string) {
+      applyRoute(route);
+      const next = "#" + route;
+      if (typeof history !== "undefined" && window.location.hash !== next) history.pushState(null,"",next);
+      if (typeof window.scrollTo === "function") window.scrollTo(0,0);
+    }
+    function toggleControls() {
+      if (controlsOpen.value) { controlsOpen.value = false; return; }
+      controlsOpen.value = true;
+      if (tab.value !== "controls") navigate("controls/" + component.value);
+    }
+    onMounted(() => {
+      syncViewportWidth();
+      try {
+        const stored = Number(window.localStorage.getItem("hota-gallery-sidebar-width"));
+        if (Number.isInteger(stored) && stored >= minSidebarWidth && stored <= 560) preferredSidebarWidth.value = stored;
+      } catch { /* Keep the default when browser storage is unavailable. */ }
+      window.addEventListener("resize", syncViewportWidth);
+      syncLocation();
+      window.addEventListener("hashchange",syncLocation);
+      window.addEventListener("popstate",syncLocation);
+    });
+    onUnmounted(() => {
+      window.removeEventListener("resize", syncViewportWidth);
+      window.removeEventListener("hashchange",syncLocation);
+      window.removeEventListener("popstate",syncLocation);
+    });
+    return { componentGuide, minSidebarWidth, maxSidebarWidth, sidebarWidth, layoutColumns, resizingSidebar, startSidebarResize, moveSidebarResize, stopSidebarResize, resizeSidebarWithKeys, zhCn, groups, tab, current, activeGroup, componentGroups, component, activeComponent, activeCategory, controlsOpen, openGroups, toggleControls, toggleGroup, extraAssets, navigate, app, toggleDark };
+  }
+};
+</script>

@@ -1,0 +1,39 @@
+{
+  "id": "form-field",
+  "name": "表单字段",
+  "english": "Form Field",
+  "when": "用于给自定义输入控件提供标签、提示和错误关联。",
+  "use": "按资产 ID form-field 复制，从项目 src/components/form-field/index.vue 导入并注册。",
+  "api": "for-id 与 label 关联标签和控件。required 控制左侧必填星号，error 与 help 提供提示。默认插槽提供 inputId、errorId、invalid。",
+  "language": "vue",
+  "example": "<FormField for-id=\"name\" label=\"名称\">\n<template #default=\"{ inputId, errorId, invalid }\">\n<el-input :id=\"inputId\" :aria-describedby=\"errorId\" :aria-invalid=\"invalid\" v-model=\"name\" /></template></FormField>",
+  "source": "scripts/gallery/template/src/views/assets/index.vue · form-field",
+  "preview": "#controls/form-field",
+  "assetId": "form-field",
+  "assetSources": [
+    "assets/reusable/form-field/index.vue"
+  ],
+  "contract": "forId、label、required、error、help；默认作用域插槽给 inputId/errorId/invalid。业务校验与 pending 在父级，不等同完整表单库。",
+  "scenarios": [
+    "单独使用字段时，标签在输入框上方，左边缘按 Form 上下布局对齐。必填星号置于文字左侧。",
+    "提示和校验结果由调用方传入。"
+  ],
+  "tokens": [
+    [
+      "--font-body-2",
+      "标签文字"
+    ],
+    [
+      "--form-label-line-height",
+      "与 Form 顶部标签共用的行高"
+    ],
+    [
+      "--spacing-2",
+      "标签与输入框之间的间距"
+    ],
+    [
+      "--spacing-1",
+      "必填星号与标签文字之间的间距"
+    ]
+  ]
+}

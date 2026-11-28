@@ -1,0 +1,65 @@
+{
+  "id": "statistic",
+  "name": "统计与倒计时",
+  "english": "Statistic / Countdown",
+  "when": "用于展示关键数值，也可用 ElCountdown 展示倒计时。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "Statistic 的 title / value 用于设置标题和值。Countdown 的 title / value 用于设置标题和倒计时目标时间。",
+  "language": "vue",
+  "example": "<el-statistic title=\"在线设备\" :value=\"onlineCount\" suffix=\"台\" />\n<el-statistic title=\"在线设备\" :value=\"onlineCount\" suffix=\"台\">\n  <template #prefix>\n    <span class=\"hota-statistic-icon\" aria-hidden=\"true\">\n      <Icon name=\"server\" size=\"var(--size_level12)\" />\n    </span>\n  </template>\n</el-statistic>\n<el-statistic class=\"hota-statistic-inline\" title=\"在线设备\" :value=\"onlineCount\" />\n<el-countdown title=\"下一次刷新\" :value=\"refreshAt\" />",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · statistic",
+  "preview": "#controls/statistic",
+  "elementPlus": "2.13.5",
+  "parts": [
+    "默认数据在上，标题在下。",
+    "上下排版可在 #prefix 槽位放入 hota-statistic-icon 图标容器，图标与右侧内容垂直居中。省略槽位即可使用无图标布局。",
+    "横排统计使用 hota-statistic-inline，数值在左，标题在右，文字底部视觉对齐。",
+    "统计数值右侧可通过 suffix 填写单位或名称，如“台”。需要自定义内容时使用 #suffix 插槽。"
+  ],
+  "tokens": [
+    [
+      "--font-headline-5",
+      "统计数值和倒计时"
+    ],
+    [
+      "--font-display-2",
+      "横排统计数值"
+    ],
+    [
+      "--font-body-2",
+      "标题和数值右侧的单位或名称"
+    ],
+    [
+      "--color-text-secondary",
+      "标题的二级文本颜色"
+    ],
+    [
+      "--spacing-0",
+      "上下排版时数值与标题的间距，0px"
+    ],
+    [
+      "--spacing-3",
+      "横排数值与标题的间距，12px"
+    ],
+    [
+      "--spacing-4",
+      "左侧图标底框与右侧内容的间距，16px"
+    ],
+    [
+      "--size_level24",
+      "图标底框，48 × 48px"
+    ],
+    [
+      "--size_level12",
+      "图标，24 × 24px"
+    ],
+    [
+      "--radius-lg",
+      "图标底框圆角，8px"
+    ],
+    [
+      "--surface-accent-subtle",
+      "图标底框背景"
+    ]
+  ]
+}

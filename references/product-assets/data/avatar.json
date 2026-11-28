@@ -1,0 +1,19 @@
+{
+  "id": "avatar",
+  "name": "头像",
+  "english": "Avatar",
+  "when": "用于显示用户、组织或设备的头像。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "src：图片来源；size：头像尺寸，默认 24 × 24px；默认插槽可作文字占位。",
+  "language": "vue",
+  "example": "<el-avatar :src=\"avatarUrl\">王</el-avatar>",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · avatar",
+  "preview": "#controls/avatar",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--size_level12",
+      "头像默认宽度和高度，24px"
+    ]
+  ]
+}

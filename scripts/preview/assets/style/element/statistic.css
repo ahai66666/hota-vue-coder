@@ -1,0 +1,67 @@
+/* Statistic / Countdown — Element Plus 组件换肤 */
+
+.el-statistic {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-0);
+}
+
+.el-statistic > .el-statistic__content {
+  order: -1;
+  font: var(--font-headline-5);
+}
+
+.el-statistic__content > .el-statistic__suffix {
+  vertical-align: 1px;
+  font: var(--font-body-2);
+}
+
+.el-statistic > .el-statistic__head {
+  margin: 0;
+  font: var(--font-body-2);
+  color: var(--color-text-secondary);
+}
+
+.el-statistic.hota-statistic-inline {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--spacing-3);
+}
+
+.hota-statistic-inline > .el-statistic__head {
+  transform: translateY(-2px);
+}
+
+.hota-statistic-inline > .el-statistic__content {
+  font: var(--font-display-2);
+}
+
+.el-statistic:not(.hota-statistic-inline):has(> .el-statistic__content > .el-statistic__prefix > .hota-statistic-icon) {
+  position: relative;
+  min-block-size: var(--size_level24);
+  padding-inline-start: calc(var(--size_level24) + var(--spacing-4));
+  justify-content: center;
+}
+
+.el-statistic:not(.hota-statistic-inline) > .el-statistic__content > .el-statistic__prefix:has(> .hota-statistic-icon) {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+.hota-statistic-icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--size_level24);
+  block-size: var(--size_level24);
+  border-radius: var(--radius-lg);
+  background: var(--surface-accent-subtle);
+  color: var(--color-text-secondary);
+}
+
+.hota-statistic-icon > svg {
+  inline-size: var(--size_level12);
+  block-size: var(--size_level12);
+}

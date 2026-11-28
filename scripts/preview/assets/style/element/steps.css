@@ -1,0 +1,172 @@
+/* Steps — Element Plus 组件换肤 */
+
+.el-step .el-step__title {
+  font: var(--font-body-2);
+}
+.el-step.is-vertical .el-step__title {
+  line-height: var(--line-height-base);
+}
+.el-step__title:is(.is-finish, .is-success, .is-process) {
+  color: var(--color-text-primary);
+}
+.el-step__title.is-wait {
+  color: var(--color-text-secondary);
+}
+.el-step.is-horizontal:not(.is-simple) .el-step__icon {
+  vertical-align: top;
+}
+.el-step.is-horizontal:not(.is-simple) .el-step__head {
+  line-height: 0;
+}
+.el-step.is-horizontal:not(.is-simple) .el-step__main {
+  margin-top: var(--spacing-2);
+}
+.el-step__description {
+  font-size: var(--el-font-size-small);
+  color: var(--el-text-color-secondary);
+}
+.el-step__description.is-finish {
+  color: var(--el-text-color-secondary);
+}
+.el-step__description.is-process {
+  color: var(--color-action);
+}
+.el-step__description.is-wait {
+  color: var(--el-text-color-secondary);
+}
+.el-step__icon.is-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.el-step__icon.is-text {
+  border: 1px solid var(--gray-20);
+  background: rgb(from var(--gray-90) r g b / 0.05);
+  color: var(--gray-50);
+}
+.el-step__icon-inner {
+  font-weight: var(--el-font-weight-primary);
+}
+.el-step__line {
+  background-color: var(--step-line-color, var(--gray-10));
+}
+.dark .el-step {
+  --step-line-color: rgb(from var(--gray-05) r g b / 0.15);
+}
+.el-step__head:is(.is-finish, .is-success) {
+  --step-line-color: var(--gray-100);
+}
+.el-step__line-inner {
+  display: none;
+}
+.el-step.is-horizontal .el-step__line {
+  height: var(--border-width-thin);
+  top: calc((var(--size_level12) - var(--border-width-thin)) / 2);
+  left: calc(var(--size_level12) + var(--spacing-2));
+  right: var(--spacing-2);
+}
+.el-step.is-horizontal.is-center .el-step__line {
+  left: calc(50% + var(--size_level12) / 2 + var(--spacing-2));
+  right: calc(-50% + var(--size_level12) / 2 + var(--spacing-2));
+}
+.el-step.is-vertical .el-step__line {
+  width: var(--border-width-thin);
+  left: calc((var(--size_level12) - var(--border-width-thin)) / 2);
+  top: calc(var(--size_level12) + var(--spacing-2));
+  bottom: var(--spacing-2);
+}
+.el-step.is-vertical .el-step__main {
+  padding-bottom: var(--spacing-3);
+}
+.el-steps--vertical {
+  height: auto;
+}
+.el-step__head.is-finish .el-step__icon.is-text {
+  border-color: var(--border-primary);
+  color: var(--color-action);
+  background-color: var(--color-info-primary-subtler);
+}
+.el-step__head.is-finish .el-step__icon::before {
+  content: '';
+  display: inline-block;
+  border: 2px solid var(--color-action);
+  border-left: 0;
+  border-top: 0;
+  height: 12px;
+  width: 7px;
+  position: absolute;
+  transform: rotate(45deg) scaleY(0.9);
+  transform-origin: center;
+}
+.el-step__head.is-finish .el-step__icon .el-step__icon-inner {
+  display: none;
+}
+.el-step__head.is-process {
+  color: var(--color-action);
+}
+.el-step__head.is-process .el-step__icon.is-text {
+  background: var(--color-action);
+  border-color: var(--border-primary);
+  color: var(--color-on-action);
+}
+.el-step__head.is-wait {
+  color: var(--gray-20);
+}
+.dark .el-step__icon.is-text {
+  border: 1px solid var(--gray-50);
+  color: var(--gray-40);
+}
+.dark .el-step__description.is-process {
+  color: var(--gray-10);
+}
+.dark .el-step__head.is-finish {
+  color: var(--color-brand-hover);
+}
+.dark .el-step__head.is-finish .el-step__icon.is-text {
+  color: var(--gray-10);
+  border-color: var(--color-brand-hover);
+  background-color: var(--primary-container);
+}
+.dark .el-step__head.is-process .el-step__icon.is-text {
+  border: none;
+}
+
+/* The step marker uses the task timeline palette with room for its number or check. */
+.el-step:not(.is-simple) .el-step__head:is(.is-finish, .is-success, .is-process, .is-wait) .el-step__icon.is-text {
+  width: var(--size_level12);
+  height: var(--size_level12);
+  border: var(--border-width-thin) solid var(--step-marker-border, transparent);
+  background: var(--step-marker-background);
+  color: var(--step-marker-color);
+}
+
+.el-step:not(.is-simple) .el-step__head:is(.is-finish, .is-success) .el-step__icon.is-text::before {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 5px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.el-step:not(.is-simple) .el-step__head:is(.is-finish, .is-success) .el-step__icon.is-text .el-step__icon-inner {
+  display: none;
+}
+
+.el-step__head:is(.is-finish, .is-success) {
+  --step-marker-background: var(--gray-0);
+  --step-marker-border: var(--color-text-primary);
+  --step-marker-color: var(--gray-90);
+}
+
+.el-step__head.is-process {
+  --step-marker-background: var(--gray-100);
+  --step-marker-color: var(--gray-0);
+}
+
+.el-step__head.is-wait {
+  --step-marker-background: var(--gray-05);
+  --step-marker-border: var(--gray-20);
+  --step-marker-color: var(--color-text-placeholder);
+}

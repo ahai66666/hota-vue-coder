@@ -1,0 +1,13 @@
+{
+  "id": "slider",
+  "name": "滑块",
+  "english": "Slider",
+  "when": "用于拖动选择连续范围内的数值。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model：数值；min / max：范围；step：步长。",
+  "language": "vue",
+  "example": "<el-slider v-model=\"threshold\" :min=\"0\" :max=\"100\" />",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · slider",
+  "preview": "#controls/slider",
+  "elementPlus": "2.13.5"
+}

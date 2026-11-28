@@ -1,0 +1,19 @@
+{
+  "id": "collapse",
+  "name": "折叠面板",
+  "english": "Collapse",
+  "when": "用于展开或折叠内容，并保留区块标题。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model：展开项；accordion：一次只展开一项；子项使用 name 标识。",
+  "tokens": [
+    [
+      "--size_level6",
+      "展开和收起箭头图标，12 × 12px，描边 0.75px"
+    ]
+  ],
+  "language": "vue",
+  "example": "<el-collapse v-model=\"expanded\">\n<el-collapse-item name=\"overview\" title=\"设备概况\">设备内容</el-collapse-item></el-collapse>",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · collapse",
+  "preview": "#controls/collapse",
+  "elementPlus": "2.13.5"
+}

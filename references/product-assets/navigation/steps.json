@@ -1,0 +1,68 @@
+{
+  "id": "steps",
+  "name": "步骤条",
+  "english": "Steps",
+  "when": "用于标示流程阶段。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "active：当前步骤索引；finish-status：已完成步骤状态；el-step 的 title：步骤名。",
+  "language": "vue",
+  "example": "<el-steps :active=\"step\" finish-status=\"success\">\n  <el-step title=\"创建\" />\n  <el-step title=\"审核\" />\n  <el-step title=\"完成\" />\n</el-steps>",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · steps",
+  "preview": "#controls/steps",
+  "elementPlus": "2.13.5",
+  "parts": [
+    "普通步骤条按从左到右的顺序编号，从 1 开始。进行中和未开始显示原编号，已完成显示对号。",
+    "已完成使用白底和一级文本色描边，进行中使用黑底白字，未开始使用浅灰底和灰色描边。",
+    "从已完成节点引出的连接线为黑色，其余为灰色。连接线两端与圆圈各留 8px。"
+  ],
+  "tokens": [
+    [
+      "--font-body-2",
+      "各状态的步骤标题"
+    ],
+    [
+      "--spacing-2",
+      "横向步骤条圆圈与下方标题的间距，8px，也用于连接线两端与圆圈的间距"
+    ],
+    [
+      "--size_level12",
+      "步骤编号或对号的圆形底，24 × 24px"
+    ],
+    [
+      "--gray-0",
+      "已完成圆形底和进行中数字颜色"
+    ],
+    [
+      "--color-text-primary",
+      "已完成圆点描边、已完成和进行中的标题"
+    ],
+    [
+      "--gray-100",
+      "进行中圆点背景及已完成连接线"
+    ],
+    [
+      "--gray-05",
+      "未开始圆点背景、深色模式未完成连接线的基色（15% 不透明度）"
+    ],
+    [
+      "--gray-20",
+      "未开始圆点描边"
+    ],
+    [
+      "--gray-90",
+      "已完成对号颜色"
+    ],
+    [
+      "--color-text-placeholder",
+      "未开始编号的三级文本色"
+    ],
+    [
+      "--color-text-secondary",
+      "未开始标题的二级文本色"
+    ],
+    [
+      "--gray-10",
+      "浅色模式未完成连接线"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+.el-link,
+.el-link.el-link--primary {
+  --el-link-text-color: var(--interactive-link);
+  --el-link-hover-text-color: var(--interactive-link-hover);
+  --el-link-disabled-text-color: var(--interactive-link-disabled);
+}
+
+.el-link:is(.el-link--default, .el-link--primary):active:not(.is-disabled) {
+  color: var(--interactive-link-active);
+}
+
+.el-link:is(.el-link--default, .el-link--primary):active:not(.is-disabled)::after {
+  border-color: var(--interactive-link-active);
+}
+
+.el-link.hota-link-with-arrow {
+  --el-link-text-color: var(--on-surface);
+  --el-link-hover-text-color: var(--blue-50);
+  --interactive-link-active: var(--blue-60);
+}
+
+.el-link.hota-link-with-arrow::after {
+  display: none;
+}
+
+.el-link.hota-link-with-arrow .el-link__inner {
+  gap: var(--spacing-0);
+}
+
+.el-link.hota-link-with-arrow:focus-visible {
+  outline: var(--outline-width-focus) solid var(--focus-ring);
+  outline-offset: var(--outline-offset-gap);
+}

@@ -1,0 +1,13 @@
+{
+  "id": "radio",
+  "name": "单选框",
+  "english": "Radio",
+  "when": "用于从多个可见选项中选一个。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "组的 v-model：选中值；单项的 value：对应值。",
+  "language": "vue",
+  "example": "<el-radio-group v-model=\"mode\">\n<el-radio value=\"standard\">标准</el-radio>\n<el-radio value=\"compact\">紧凑</el-radio></el-radio-group>",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · radio",
+  "preview": "#controls/radio",
+  "elementPlus": "2.13.5"
+}

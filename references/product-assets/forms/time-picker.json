@@ -1,0 +1,19 @@
+{
+  "id": "time-picker",
+  "name": "时间选择器",
+  "english": "Time Picker",
+  "when": "用于选择具体时刻或时间范围。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model：时间值；is-range：选范围；value-format：绑定值格式。",
+  "language": "vue",
+  "example": "<el-time-picker v-model=\"time\" value-format=\"HH:mm:ss\" placeholder=\"选择时间\" />",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · time-picker",
+  "preview": "#controls/time-picker",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--input-height-default",
+      "默认单行控件高度，引用 --size_level16（32px）"
+    ]
+  ]
+}

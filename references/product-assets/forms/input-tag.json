@@ -1,0 +1,19 @@
+{
+  "id": "input-tag",
+  "name": "标签输入框",
+  "english": "Input Tag",
+  "when": "用于输入和管理一组文本标签。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model：字符串数组；placeholder：空白时的输入提示。",
+  "language": "vue",
+  "example": "<el-input-tag v-model=\"tags\" placeholder=\"输入标签后按 Enter\" />",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · input-tag",
+  "preview": "#controls/input-tag",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--input-height-default",
+      "默认最小高度，内容换行时可增高，引用 --size_level16（32px）"
+    ]
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "transition",
+  "name": "折叠过渡",
+  "english": "Collapse Transition",
+  "when": "用于给折叠内容加高度变化动画。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "在 ElCollapseTransition 内对内容使用 v-show 控制显隐。",
+  "language": "vue",
+  "example": "<el-collapse-transition><div v-show=\"expanded\">详情</div></el-collapse-transition>",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · transition",
+  "preview": "#controls/transition",
+  "elementPlus": "2.13.5",
+  "parts": [
+    "展开使用 cubic-bezier(0.2, 0.75, 0.35, 1)，快速展开并在末段减速。收起沿用 ease-in-out，时长由 --el-transition-duration 控制。"
+  ]
+}

@@ -1,0 +1,31 @@
+:is(.el-form-item--label-top, .el-form-item--label-left) > .el-form-item__label,
+:is(.el-form-item--label-top, .el-form-item--label-left) > .el-form-item__label-wrap > .el-form-item__label,
+.hota-field__label {
+  position: relative;
+}
+
+:is(.el-form-item--label-top, .el-form-item--label-left).is-required:not(.is-no-asterisk).asterisk-left > .el-form-item__label::before,
+:is(.el-form-item--label-top, .el-form-item--label-left).is-required:not(.is-no-asterisk).asterisk-left > .el-form-item__label-wrap > .el-form-item__label::before,
+.hota-field__required {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: calc(100% + var(--spacing-1));
+  margin: 0;
+}
+
+.el-form-item--label-top .el-form-item__label,
+.hota-field .hota-field__label {
+  line-height: var(--form-label-line-height);
+}
+
+.el-form-item--label-top .el-form-item__label {
+  margin-bottom: var(--spacing-2);
+}
+
+.hota-field__required {
+  color: var(--el-color-danger);
+}
+
+.hota-field.is-error .el-input__wrapper {
+  box-shadow: 0 0 0 var(--border-width-thin) var(--el-color-danger) inset;
+}

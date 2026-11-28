@@ -1,0 +1,22 @@
+{
+  "id": "carousel",
+  "name": "走马灯",
+  "english": "Carousel",
+  "when": "用于轮播一组同位置的内容。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "height：展示区域高度；autoplay：是否自动播放；@change：切换时回调。 arrow=\"hover\"：悬停轮播区时显示切换箭头。",
+  "language": "vue",
+  "example": "<el-carousel height=\"12rem\" :autoplay=\"false\" arrow=\"hover\">\n<el-carousel-item v-for=\"item in slides\" :key=\"item.id\">{{ item.title }}</el-carousel-item></el-carousel>",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · carousel",
+  "preview": "#controls/carousel",
+  "elementPlus": "2.13.5",
+  "parts": [
+    "左右箭头使用一级文本色，按钮背景透明。"
+  ],
+  "tokens": [
+    [
+      "--spacing-4",
+      "左右箭头按钮距轮播区域对应边缘的间距，16px"
+    ]
+  ]
+}

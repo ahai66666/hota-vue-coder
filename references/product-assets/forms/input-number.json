@@ -1,0 +1,19 @@
+{
+  "id": "input-number",
+  "name": "数字输入框",
+  "english": "Input Number",
+  "when": "用于限制范围的数值录入。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model：数值；min / max：范围；step：增减步长。",
+  "language": "vue",
+  "example": "<el-input-number v-model=\"quantity\" :min=\"1\" :max=\"20\" />",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · input-number",
+  "preview": "#controls/input-number",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--input-height-default",
+      "默认单行控件高度，引用 --size_level16（32px）"
+    ]
+  ]
+}

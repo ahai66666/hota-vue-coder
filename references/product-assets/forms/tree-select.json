@@ -1,0 +1,19 @@
+{
+  "id": "tree-select",
+  "name": "树形选择器",
+  "english": "Tree Select",
+  "when": "用于把树形选项放进可收起的选择框。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "data：树数据；v-model：选中值；node-key：节点标识字段。",
+  "language": "vue",
+  "example": "<el-tree-select v-model=\"nodeId\" :data=\"nodes\" node-key=\"id\" />",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · tree-select",
+  "preview": "#controls/tree-select",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--input-height-default",
+      "默认最小高度，内容换行时可增高，引用 --size_level16（32px）"
+    ]
+  ]
+}

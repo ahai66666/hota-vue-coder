@@ -1,0 +1,66 @@
+/* Alert — HOTA semantic status colors */
+
+.el-alert {
+  --el-alert-padding: var(--spacing-inline) var(--spacing-gutter);
+  --el-alert-border-radius-base: var(--radius-lg);
+}
+
+.el-alert--primary {
+  --el-alert-bg-color: var(--primary-container);
+  --alert-accent: var(--primary);
+  --alert-text: var(--on-primary-container);
+  --alert-solid-text: var(--on-primary);
+}
+
+.el-alert--success {
+  --el-alert-bg-color: var(--success-container);
+  --alert-accent: var(--success);
+  --alert-text: var(--on-success-container);
+  --alert-solid-text: var(--on-success);
+}
+
+.el-alert--warning {
+  --el-alert-bg-color: var(--warning-container);
+  --alert-accent: var(--warning);
+  --alert-text: var(--on-warning-container);
+  --alert-solid-text: var(--on-warning);
+}
+
+.el-alert--error {
+  --el-alert-bg-color: var(--error-container);
+  --alert-accent: var(--error);
+  --alert-text: var(--on-error-container);
+  --alert-solid-text: var(--on-error);
+}
+
+.el-alert--info {
+  --el-alert-bg-color: var(--info-container);
+  --alert-accent: var(--info);
+  --alert-text: var(--on-info-container);
+  --alert-solid-text: var(--on-info);
+}
+
+.el-alert.is-light {
+  color: var(--alert-text);
+}
+
+.el-alert.is-light .el-alert__description {
+  color: inherit;
+}
+
+.el-alert.is-light .el-alert__icon {
+  color: var(--alert-accent);
+}
+
+.el-alert.is-light .el-alert__close-btn {
+  color: var(--color-text-secondary);
+}
+
+.el-alert.is-dark {
+  background-color: var(--alert-accent);
+  color: var(--alert-solid-text);
+}
+
+.el-alert.is-dark :is(.el-alert__description, .el-alert__close-btn) {
+  color: inherit;
+}

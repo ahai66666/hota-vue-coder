@@ -1,0 +1,77 @@
+{
+  "id": "dialog",
+  "name": "对话框",
+  "english": "Dialog",
+  "when": "用于需要集中注意力的编辑、确认或交互。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model 控制显示状态。#header 放置标题与状态图标，用 titleId 关联对话框名称。#footer 复用 ButtonActions。",
+  "language": "vue",
+  "example": "<el-dialog v-model=\"dialog\" width=\"min(400px, 90vw)\">\n  <template #header=\"{ titleId, titleClass }\">\n    <span :id=\"titleId\" :class=\"[titleClass, 'hota-dialog-title']\" role=\"heading\" aria-level=\"2\">\n      <svg\n        :class=\"['hota-dialog-status', 'hota-dialog-status--' + dialogExample.type]\"\n        viewBox=\"0 0 24 24\" aria-hidden=\"true\"\n      >\n        <path v-if=\"dialogExample.type === 'warning'\" class=\"hota-dialog-status__fill\" d=\"M10.3 3.1a2 2 0 0 1 3.4 0l9 15.4a2 2 0 0 1-1.7 3H3a2 2 0 0 1-1.7-3z\" />\n        <circle v-else class=\"hota-dialog-status__fill\" cx=\"12\" cy=\"12\" r=\"11\" />\n        <path :d=\"dialogExample.symbol\" class=\"hota-dialog-status__symbol\" />\n      </svg>\n      <span>{{ dialogExample.title }}</span>\n    </span>\n  </template>\n  <p>{{ dialogExample.message }}</p>\n  <template #footer>\n    <ButtonActions\n      :primary-action=\"{ id: 'confirm', label: '确认' }\"\n      :secondary-actions=\"[{ id: 'cancel', label: '取消' }]\"\n      @action=\"dialog = false\"\n    />\n  </template>\n</el-dialog>",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · dialog",
+  "parts": [
+    "消息使用蓝底白色 i，成功使用绿底白色对号，告警使用黄底三角形与白色感叹号，错误使用红底圆形与白色叉号。",
+    "底部使用 ButtonActions，次要按钮在左，主要按钮排在最右侧。",
+    "状态图标、标题与关闭按钮在同一行垂直居中。带状态图标时，正文与标题左边缘对齐，距弹窗左边框 56px。"
+  ],
+  "tokens": [
+    [
+      "--radius-overlay",
+      "弹窗圆角"
+    ],
+    [
+      "--spacing-6",
+      "弹窗上下左右内边距，24px"
+    ],
+    [
+      "--surface-container-highest",
+      "弹窗背景"
+    ],
+    [
+      "--size_level12",
+      "状态图标，24 × 24px"
+    ],
+    [
+      "--spacing-2",
+      "标题与状态图标间距，8px"
+    ],
+    [
+      "--info",
+      "消息图标底色"
+    ],
+    [
+      "--success",
+      "成功图标底色"
+    ],
+    [
+      "--warning",
+      "告警图标底色"
+    ],
+    [
+      "--error",
+      "错误图标底色"
+    ],
+    [
+      "--color-text-inverse",
+      "图标内部白色符号"
+    ],
+    [
+      "--size_level10",
+      "关闭图标，20 × 20px"
+    ],
+    [
+      "--spacing-5",
+      "标题行与正文的间距，20px"
+    ],
+    [
+      "--font-headline-3",
+      "标题字体"
+    ],
+    [
+      "--font-body-2",
+      "正文字体"
+    ]
+  ],
+  "preview": "#controls/dialog",
+  "elementPlus": "2.13.5",
+  "setup": "按资产 ID button-actions 装配 ButtonActions。准备 dialog 与 dialogExample，后者包含 type、symbol、title、message。type 支持 info、success、warning 和 error。"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "content-state",
+  "name": "内容状态",
+  "english": "Content State",
+  "when": "用于统一加载、无结果、异常等内容状态。",
+  "use": "按资产 ID content-state 复制，从项目 src/components/content-state/index.vue 导入并注册。",
+  "api": "state：当前状态；action-label：操作文案；@action：执行业务动作。",
+  "language": "vue",
+  "example": "<ContentState state=\"error\" action-label=\"重试\" @action=\"reload\" />",
+  "source": "scripts/gallery/template/src/views/assets/index.vue · content-state",
+  "preview": "#controls/content-state",
+  "assetId": "content-state",
+  "assetSources": [
+    "assets/reusable/content-state/index.vue"
+  ],
+  "contract": "state/message/description/actionLabel；action 事件。只有接入实际重试、新建或清除筛选动作才提供按钮。"
+}

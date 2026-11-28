@@ -1,0 +1,49 @@
+{
+  "id": "tree-v2",
+  "name": "虚拟化树形控件",
+  "english": "Virtualized Tree",
+  "when": "用于节点多的虚拟化树形控件。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "data 和 props 设置树数据及字段映射，height 设置可视区域高度。item-size 设为 36，indent 设为 24，采用普通树的节点规格。",
+  "language": "vue",
+  "example": "<el-tree-v2 :data=\"nodes\" :height=\"288\" :item-size=\"36\" :indent=\"24\"\n  class=\"hota-selectable-tree\" :show-checkbox=\"multiple\"\n  :highlight-current=\"!multiple\" :expand-on-click-node=\"multiple\" />",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · tree-v2",
+  "preview": "#controls/tree-v2",
+  "elementPlus": "2.13.5",
+  "parts": [
+    "单选模式隐藏复选框，点击节点直接选中并高亮，点击箭头展开或收起。多选模式显示复选框。",
+    "节点默认插槽可在复选框与文字之间加入图标。示例使用文件夹图标，既可统一显示，也可按节点决定是否渲染。省略图标时，文字与复选框保留 8px 间距。",
+    "每级缩进 24px，等于 16px 箭头热区加 8px 间距。有复选框时，子级箭头中心与父级复选框中心沿同一竖线对齐。",
+    "虚拟化节点按可视行渲染。启用层级连线时，需要按节点的父级和兄弟顺序绘制当前行的分支与祖先引导线。完整用法见组件预览。"
+  ],
+  "tokens": [
+    [
+      "--font-body-2",
+      "各级节点文字"
+    ],
+    [
+      "--size_level8",
+      "展开与收起箭头的热区和文字前图标均为 16 × 16px"
+    ],
+    [
+      "--spacing-2",
+      "各级节点的箭头、复选框、图标和文字之间的间距，8px"
+    ],
+    [
+      "--size_level6",
+      "热区内居中的 12 × 12px 箭头图标，描边 0.75px"
+    ],
+    [
+      "--size_level12",
+      "层级缩进，24px"
+    ],
+    [
+      "--divider",
+      "层级连线，引用 --gray-10。叶子节点的横线延伸至箭头热区的末端。"
+    ],
+    [
+      "--color-select",
+      "单选节点的高亮背景"
+    ]
+  ]
+}

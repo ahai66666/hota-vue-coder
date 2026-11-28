@@ -1,0 +1,206 @@
+/* Tree — Element Plus 组件换肤 */
+
+.el-tree {
+  --el-tree-node-content-height: 36px;
+  --el-tree-node-hover-bg-color: transparent;
+  --el-tree-text-color: var(--el-text-color-regular);
+  --el-tree-expand-icon-color: var(--color-text-secondary);
+  background: var(--el-fill-color-blank);
+  color: var(--el-tree-text-color);
+  font-size: var(--el-font-size-base);
+}
+.el-tree-node__expand-icon {
+  width: 16px;
+  height: 16px;
+}
+.el-tree-node__expand-icon::before {
+  content: '';
+  display: inline-block;
+  border: 2px solid var(--gray-90);
+  padding: var(--spacing-0-5);
+  border-width: 0 1px 1px 0;
+  transform: rotate(-45deg);
+  -webkit-transform: rotate(-45deg);
+}
+.el-tree-node__expand-icon:hover::before {
+  border: 2px solid var(--color-brand-hover);
+  border-width: 0 1px 1px 0;
+}
+.el-tree-node__expand-icon:active::before {
+  border: 2px solid var(--color-brand-active);
+  border-width: 0 1px 1px 0;
+}
+.el-tree-node__expand-icon + .custom-tree-node {
+  margin-left: var(--spacing-1);
+}
+.el-tree-node__expand-icon + .el-checkbox {
+  margin-left: var(--spacing-2);
+}
+.el-tree-node__expand-icon svg {
+  display: none;
+}
+.custom-tree-node {
+  flex: 1;
+  height: 28px;
+  line-height: 28px;
+  font-weight: 400;
+  border-radius: var(--radius-base);
+  padding-left: var(--spacing-1);
+}
+.custom-tree-node:hover {
+  background-color: rgb(from var(--gray-90) r g b / 0.05);
+}
+.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+  background-color: transparent;
+}
+.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content .custom-tree-node {
+  background-color: var(--color-select);
+}
+.el-tree-node__content > label.el-checkbox {
+  margin-right: var(--spacing-1);
+}
+.el-tree-node__content > .el-tree-node__expand-icon {
+  padding: 0;
+}
+.dark .el-tree-node__expand-icon::before {
+  border: 2px solid var(--gray-10);
+  border-width: 0 1px 1px 0;
+}
+.dark .el-tree-node__expand-icon:hover::before {
+  border: 2px solid var(--color-brand-disabled);
+  border-width: 0 1px 1px 0;
+}
+.dark .el-tree-node__expand-icon:active::before {
+  border: 2px solid var(--color-brand-hover);
+  border-width: 0 1px 1px 0;
+}
+.dark .custom-tree-node svg {
+  color: var(--gray-10);
+}
+.dark .custom-tree-node:hover {
+  background-color: rgb(from var(--gray-05) r g b / 0.2);
+}
+.dark .el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+  background-color: transparent;
+}
+.dark .el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content .custom-tree-node {
+  background-color: var(--color-select);
+}
+.dark .is-checked + .custom-tree-node {
+  background-color: var(--color-select);
+}
+
+.el-tree .el-tree-node__content {
+  column-gap: var(--spacing-2);
+}
+.el-tree .el-tree-node__content > .el-tree-node__expand-icon {
+  flex: none;
+  width: var(--size_level8);
+  height: var(--size_level8);
+  color: var(--color-text-primary);
+}
+.el-tree .el-tree-node__content > .el-tree-node__expand-icon::before {
+  width: var(--size_level6);
+  height: var(--size_level6);
+  padding: 0;
+  border: 0;
+  background: currentColor;
+  transform: none;
+  clip-path: polygon(25.2903% 12.7097%, 29.7097% 8.2903%, 71.4194% 50.0000%, 29.7097% 91.7097%, 25.2903% 87.2903%, 62.5806% 50.0000%);
+}
+.el-tree .el-tree-node__content > label.el-checkbox,
+.el-tree .el-tree-node__content > .custom-tree-node {
+  margin-inline: 0;
+}
+.el-tree .el-tree-node__content > .custom-tree-node {
+  padding-inline-start: 0;
+}
+.el-tree .el-tree-node__content > :is(.el-tree-node__label, .custom-tree-node) {
+  font: var(--font-body-2);
+}
+
+.hota-tree-node-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-width: 0;
+  font: var(--font-body-2);
+}
+
+.hota-tree-node-label__icon {
+  flex: none;
+  width: var(--size_level8);
+  height: var(--size_level8);
+}
+
+.hota-tree-with-lines:not(.hota-virtual-tree) .el-tree-node {
+  position: relative;
+}
+
+.hota-tree-node-lines {
+  --hota-tree-line-center: calc(var(--el-tree-node-content-height) / 2);
+  --hota-tree-arrow-center: calc(var(--size_level8) / 2);
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 0;
+  pointer-events: none;
+}
+
+.hota-tree-node-lines__branch,
+.hota-tree-node-lines__stem {
+  position: absolute;
+  border-inline-start: var(--border-width-thin) solid var(--divider);
+}
+
+.hota-tree-node-lines__branch {
+  inset-block: 0;
+  inset-inline-start: calc((var(--hota-tree-level) - 2) * var(--size_level12) + var(--hota-tree-arrow-center));
+}
+
+.hota-tree-with-lines:not(.hota-virtual-tree) .el-tree-node:last-child > .el-tree-node__content .hota-tree-node-lines__branch,
+.hota-tree-node-lines__branch--last {
+  block-size: var(--hota-tree-line-center);
+  inset-block-end: auto;
+}
+
+.hota-tree-node-lines__branch::after {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--hota-tree-line-center);
+  inset-inline-start: calc(-1 * var(--border-width-thin));
+  inline-size: calc(var(--size_level12) - var(--hota-tree-arrow-center));
+  border-block-start: var(--border-width-thin) solid var(--divider);
+}
+
+.el-tree-node__content:has(> .el-tree-node__expand-icon.is-leaf) .hota-tree-node-lines__branch::after {
+  inline-size: calc(var(--size_level12) + var(--hota-tree-arrow-center));
+}
+
+.hota-tree-node-lines__stem {
+  inset-block-start: calc(var(--hota-tree-line-center) + var(--hota-tree-arrow-center));
+  block-size: calc(var(--hota-tree-line-center) - var(--hota-tree-arrow-center));
+  inset-inline-start: calc((var(--hota-tree-level) - 1) * var(--size_level12) + var(--hota-tree-arrow-center));
+}
+
+.el-tree.hota-selectable-tree.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+  background-color: var(--color-select);
+}
+
+.hota-tree-node-lines__continuation::after {
+  content: none;
+}
+
+.el-tree .el-tree-node__content > .hota-tree-node-radio {
+  flex: none;
+  margin-inline: 0;
+}
+
+.el-tree .hota-tree-node-radio .el-radio__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

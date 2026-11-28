@@ -1,0 +1,23 @@
+{
+  "id": "ip-input",
+  "name": "IP 地址输入",
+  "english": "IP Address Input",
+  "when": "用于分段录入 IPv4、IPv6 或 MAC 地址。",
+  "use": "从项目 assets/shared/ip-input.js 默认导入 IpInput 并注册。",
+  "api": "v-model：地址；type：地址类型。",
+  "language": "vue",
+  "example": "<IpInput v-model=\"address\" type=\"ipv4\" />",
+  "source": "scripts/gallery/template/src/views/assets/index.vue · ip-input",
+  "methods": [
+    "isValid：通过组件 ref 读取当前地址是否完整有效。"
+  ],
+  "preview": "#controls/ip-input",
+  "assetId": "ip-input",
+  "runtimeReference": "references/runtime-contract.md",
+  "tokens": [
+    [
+      "--input-height-default",
+      "默认单行控件高度，引用 --size_level16（32px）"
+    ]
+  ]
+}

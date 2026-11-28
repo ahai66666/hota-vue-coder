@@ -1,0 +1,13 @@
+{
+  "id": "dropdown",
+  "name": "下拉菜单",
+  "english": "Dropdown",
+  "when": "用于把多条操作放到一个菜单中。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "trigger：展开方式；#dropdown：菜单内容；@command：接收被选中的操作。",
+  "language": "vue",
+  "example": "<el-dropdown trigger=\"click\" @command=\"runAction\">\n<el-button>更多操作</el-button>\n<template #dropdown>\n<el-dropdown-menu>\n<el-dropdown-item command=\"export\">导出</el-dropdown-item></el-dropdown-menu></template></el-dropdown>",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · dropdown",
+  "preview": "#controls/dropdown",
+  "elementPlus": "2.13.5"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tour",
+  "name": "漫游式引导",
+  "english": "Tour",
+  "when": "用于按步骤引导用户熟悉界面。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model：显示状态；el-tour-step 的 target / title：定位目标和说明。",
+  "language": "vue",
+  "example": "<el-tour v-model=\"showTour\">\n<el-tour-step target=\"#save-button\" title=\"保存修改\" /></el-tour>",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · tour",
+  "preview": "#controls/tour",
+  "elementPlus": "2.13.5"
+}

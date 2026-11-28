@@ -1,0 +1,51 @@
+{
+  "id": "autocomplete",
+  "name": "自动补全输入框",
+  "english": "Autocomplete",
+  "when": "用于允许自由输入并提供文本建议。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model：输入文本；fetch-suggestions：提供建议；@select：接收点选的建议项。",
+  "language": "vue",
+  "example": "<el-autocomplete v-model=\"keyword\" :fetch-suggestions=\"suggest\" @select=\"pickSuggestion\" />",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · autocomplete",
+  "parts": [
+    "建议项：用默认插槽定制建议项内容。",
+    "建议浮层：用 popper-class 添加实例类名。"
+  ],
+  "preview": "#controls/autocomplete",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--input-height-default",
+      "默认单行控件高度，引用 --size_level16（32px）"
+    ],
+    [
+      "--radius-lg",
+      "建议面板圆角，8px"
+    ],
+    [
+      "--spacing-1",
+      "建议列表四边内间距，4px"
+    ],
+    [
+      "--spacing-0-5",
+      "相邻建议项的上下间距，2px"
+    ],
+    [
+      "--radius-base",
+      "建议项圆角，4px"
+    ],
+    [
+      "--spacing-2",
+      "建议项左右内间距，8px"
+    ],
+    [
+      "--menu-option-height",
+      "建议项高度，引用 --size_level18（36px）"
+    ],
+    [
+      "--font-body-2",
+      "建议项正文样式"
+    ]
+  ]
+}

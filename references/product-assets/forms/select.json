@@ -1,0 +1,52 @@
+{
+  "id": "select",
+  "name": "选择器",
+  "english": "Select",
+  "when": "用于从一组候选值中选择。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "v-model 绑定选择值。multiple 启用多选，filterable 启用过滤。使用 #header 在选项前加入「全部」。",
+  "language": "vue",
+  "example": "<template>\n  <!-- 单选 -->\n  <el-select v-model=\"status\" placeholder=\"选择状态\">\n    <el-option label=\"在线\" value=\"online\" />\n  </el-select>\n\n  <!-- 多选 -->\n  <el-select\n    v-model=\"selectedDevices\"\n    multiple\n    popper-class=\"hota-select-checklist\"\n    aria-label=\"多选设备分类\"\n    placeholder=\"请选择设备分类\"\n  >\n    <template #header>\n      <el-checkbox\n        :model-value=\"allDevicesSelected\"\n        :indeterminate=\"someDevicesSelected\"\n        @change=\"setAllDevices\"\n      >全部</el-checkbox>\n    </template>\n    <el-option\n      v-for=\"option in multiSelectOptions\"\n      :key=\"option.value\"\n      :label=\"option.label\"\n      :value=\"option.value\"\n    >\n      <span class=\"el-checkbox\" aria-hidden=\"true\">\n        <span class=\"el-checkbox__input\" :class=\"{ 'is-checked': selectedDevices.includes(option.value) }\">\n          <span class=\"el-checkbox__inner\"></span>\n        </span>\n      </span>\n      <span>{{ option.label }}</span>\n    </el-option>\n  </el-select>\n</template>\n\n<script lang=\"ts\">\nimport { computed, ref } from \"vue\";\n\nexport default {\n  setup() {\n    const status = ref(\"\");\n    const multiSelectOptions = [\n      { value: \"gateway\", label: \"网关\" },\n      { value: \"switch\", label: \"交换机\" },\n      { value: \"access-point\", label: \"接入点\" },\n    ];\n    const selectedDevices = ref<string[]>([]);\n    const allDevicesSelected = computed(() => selectedDevices.value.length === multiSelectOptions.length);\n    const someDevicesSelected = computed(() => selectedDevices.value.length > 0 && !allDevicesSelected.value);\n    function setAllDevices(checked: boolean) {\n      selectedDevices.value = checked ? multiSelectOptions.map(option => option.value) : [];\n    }\n    return { status, multiSelectOptions, selectedDevices, allDevicesSelected, someDevicesSelected, setAllDevices };\n  },\n};\n</script>",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · select",
+  "preview": "#controls/select",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--input-height-default",
+      "默认最小高度，内容换行时可增高，引用 --size_level16（32px）"
+    ],
+    [
+      "--radius-lg",
+      "下拉面板圆角，8px"
+    ],
+    [
+      "--spacing-1",
+      "列表四边内间距，4px"
+    ],
+    [
+      "--spacing-0-5",
+      "下拉选项的上下间距和已选标签之间的间距，2px"
+    ],
+    [
+      "--radius-base",
+      "选项圆角，4px"
+    ],
+    [
+      "--spacing-2",
+      "选项左右内间距，8px"
+    ],
+    [
+      "--menu-option-height",
+      "选项高度，引用 --size_level18（36px）"
+    ],
+    [
+      "--font-body-2",
+      "选项正文样式"
+    ]
+  ],
+  "parts": [
+    "多选时，选择部分选项会让「全部」显示半选状态。勾选「全部」选择所有选项，取消「全部」清空选择。",
+    "每个选中项都会在输入框中显示为可关闭的标签。取消勾选会移除对应标签，关闭标签也会取消对应选项。",
+    "「全部」及各选项的复选框和文字在各自行内垂直居中。"
+  ]
+}

@@ -1,0 +1,54 @@
+/* Upload — Element Plus 组件换肤 */
+
+.hota-upload-dropzone .el-upload-dragger {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-2);
+  background-color: var(--surface-container-low);
+  border: var(--border-width-thin) dashed var(--outline);
+}
+
+.hota-upload-dropzone .el-upload-dragger:hover,
+.hota-upload-dropzone .el-upload-dragger.is-dragover {
+  border-color: var(--color-action);
+  background-color: var(--color-select);
+}
+
+.hota-upload-dropzone .el-upload:focus-visible .el-upload-dragger {
+  outline: var(--outline-width-focus) solid var(--focus-ring);
+  outline-offset: var(--outline-offset-gap);
+}
+
+.hota-upload-illustration {
+  display: grid;
+  place-items: center;
+  inline-size: var(--size_level28);
+  block-size: var(--size_level28);
+  margin-block-end: var(--spacing-1);
+  border: var(--border-width-thin) solid var(--outline);
+  border-radius: var(--radius-lg);
+  color: var(--color-action);
+  background: var(--surface-container);
+  box-shadow: var(--spacing-1) var(--spacing-1) var(--spacing-0) var(--color-select);
+}
+
+.hota-upload-title,
+.hota-upload-description,
+.hota-upload-error {
+  margin: var(--spacing-0);
+}
+
+.hota-upload-title {
+  font: var(--font-headline-1);
+  color: var(--on-surface);
+}
+
+.hota-upload-description {
+  font: var(--font-body-1);
+  color: var(--on-surface-variant);
+}
+
+.hota-upload-error {
+  font: var(--font-body-1);
+  color: var(--error);
+}

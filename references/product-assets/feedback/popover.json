@@ -1,0 +1,49 @@
+{
+  "id": "popover",
+  "name": "气泡弹出框",
+  "english": "Popover",
+  "when": "用于在触发控件附近显示补充内容。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "trigger 使用 click，点击触发控件打开气泡。placement 支持 top、bottom、left、right。effect 为 light（白底黑字）或 dark（黑底白字）。width 设为 max-content 时，气泡按内容宽度收缩。",
+  "language": "vue",
+  "example": "<el-popover trigger=\"click\" placement=\"top\" effect=\"light\" width=\"max-content\" content=\"已完成同步\">\n  <template #reference><el-button>查看说明</el-button></template>\n</el-popover>",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · popover",
+  "parts": [
+    "#reference：触发控件。",
+    "默认插槽：弹层内容。",
+    "靠近视口边缘时，弹层可自动换向以保持内容可见。阴影为 0 8px 24px 0，黑色 16% 不透明度。",
+    "简短文字的右侧仅保留 8px 内边距。长内容可在接近视口宽度时换行。"
+  ],
+  "tokens": [
+    [
+      "--radius-overlay",
+      "弹层圆角"
+    ],
+    [
+      "--spacing-2",
+      "气泡四边内边距，8px"
+    ],
+    [
+      "--gray-0",
+      "白底样式背景、黑底样式的一级文本色"
+    ],
+    [
+      "--gray-100",
+      "黑底样式背景与阴影基色"
+    ],
+    [
+      "--gray-10",
+      "白底样式的描边"
+    ],
+    [
+      "--gray-90",
+      "白底样式的一级文本色"
+    ],
+    [
+      "--font-body-2",
+      "气泡正文字体"
+    ]
+  ],
+  "preview": "#controls/popover",
+  "elementPlus": "2.13.5"
+}

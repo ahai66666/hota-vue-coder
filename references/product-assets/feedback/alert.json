@@ -1,0 +1,46 @@
+{
+  "id": "alert",
+  "name": "警告提示",
+  "english": "Alert",
+  "when": "用于在页面中持续显示提示。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "title：提示内容；type：提示类型；closable：是否可关闭。",
+  "language": "vue",
+  "example": "<el-alert title=\"有一项任务待处理\" type=\"warning\" :closable=\"false\" />",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · alert",
+  "preview": "#controls/alert",
+  "elementPlus": "2.13.5",
+  "parts": [
+    "默认浅底样式使用各状态的容器色，图标使用状态色。实色样式使用状态色作背景，并引用对应的前景色。深浅主题由 HOTA Token 切换。"
+  ],
+  "tokens": [
+    [
+      "--radius-lg",
+      "警告提示圆角，8px"
+    ],
+    [
+      "--primary-container / --primary",
+      "主要提示的浅底 / 状态色"
+    ],
+    [
+      "--success-container / --success",
+      "成功提示的浅底 / 状态色"
+    ],
+    [
+      "--warning-container / --warning",
+      "警告提示的浅底 / 状态色"
+    ],
+    [
+      "--error-container / --error",
+      "错误提示的浅底 / 状态色"
+    ],
+    [
+      "--info-container / --info",
+      "信息提示的浅底 / 状态色"
+    ],
+    [
+      "--color-text-secondary",
+      "浅底提示关闭图标的颜色"
+    ]
+  ]
+}

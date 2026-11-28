@@ -1,0 +1,19 @@
+{
+  "id": "datetime-picker",
+  "name": "日期时间选择器",
+  "english": "DateTime Picker",
+  "when": "用于在同一控件中选择日期和时间。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "使用 ElDatePicker；type 取 datetime 或 datetimerange；v-model 绑定结果。 placement 设为 bottom-start，与输入框左侧对齐。下方空间不足时用 top-start。",
+  "language": "vue",
+  "example": "<el-date-picker v-model=\"dateTime\" type=\"datetime\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\" placeholder=\"选择日期和时间\" />",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · datetime-picker",
+  "preview": "#controls/datetime-picker",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--input-height-default",
+      "默认单行控件高度，引用 --size_level16（32px）"
+    ]
+  ]
+}

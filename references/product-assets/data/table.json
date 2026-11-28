@@ -1,0 +1,68 @@
+{
+  "id": "table",
+  "name": "表格",
+  "english": "Table",
+  "when": "用于按列展示和操作结构化数据。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "data：行列表；el-table-column 的 prop / label：字段和列头；@selection-change：接收多选结果。",
+  "language": "vue",
+  "example": "<!-- 无辅助列时省略首列配置。有序号或多选需求时设置 leadingColumn。 -->\n<el-table :data=\"rows\" row-key=\"id\">\n  <el-table-column v-if=\"leadingColumn === 'index'\" type=\"index\" label=\"序号\" width=\"64\" align=\"center\" />\n  <el-table-column v-else-if=\"leadingColumn === 'selection'\" type=\"selection\" width=\"56\" align=\"center\" />\n  <el-table-column prop=\"name\" label=\"设备名称\" :class-name=\"!leadingColumn ? 'hota-table-leading-data' : ''\" />\n  <el-table-column label=\"操作\" width=\"112\" fixed=\"right\">\n    <template #default=\"{ row }\">\n      <!-- 在此按操作数量渲染图标按钮或更多菜单。 -->\n    </template>\n  </el-table-column>\n</el-table>",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · table",
+  "methods": [
+    "clearSelection()：清空多选行。"
+  ],
+  "parts": [
+    "表头：使用 #header 插槽定制。",
+    "单元格：使用列的默认插槽读取 row。",
+    "无辅助列：直接从业务字段开始。用 hota-table-leading-data 标记首个业务列，表头与表体的起始内边距均为 12px。",
+    "序号列：首列使用 type=\"index\"，按当前显示顺序自动编号。",
+    "多选列：首列使用 type=\"selection\"，支持逐行勾选和表头全选，通过 selection-change 获取选中行。",
+    "末列使用 fixed=\"right\" 固定在右侧，列宽超出视口时其左侧内容可以横向滚动。最后一列为操作列。1–3 个操作直接显示无底图标按钮，按钮间距 8px。4 个及以上保留前两个操作图标，从第 3 个起收进「更多」菜单。所有可见图标之间保持 8px 间距。",
+    "列设置位于固定操作列表头右侧，齿轮图标使用二级文本色 --color-text-secondary。菜单开关即时控制业务列的显示。菜单只列出可显隐和排序的业务列。序号列、复选框列和操作列始终显示，操作列固定在最右侧。",
+    "列设置中的业务列可拖动六点手柄排序，表格会即时跟随。业务列表头右侧的分隔线可水平拖动调整列宽。序号、复选框与操作列保留各自位置。"
+  ],
+  "tokens": [
+    [
+      "--spacing-3",
+      "无辅助列时首列的起始内边距，12px"
+    ],
+    [
+      "--gray-05",
+      "表体悬停背景"
+    ],
+    [
+      "--surface-accent-subtle",
+      "表头背景，--blue-60 以 5% 不透明度叠加"
+    ],
+    [
+      "--color-select",
+      "选中行背景"
+    ],
+    [
+      "--size_level20",
+      "表头和表体行高，40px"
+    ],
+    [
+      "--font-headline-2",
+      "表头字体"
+    ],
+    [
+      "--font-body-2",
+      "表体字体"
+    ],
+    [
+      "--color-text-primary",
+      "表头和表体文字"
+    ],
+    [
+      "--divider",
+      "表头和表体行分割线，引用 --gray-10"
+    ],
+    [
+      "--spacing-2",
+      "操作图标按钮间距，8px"
+    ]
+  ],
+  "preview": "#controls/table",
+  "elementPlus": "2.13.5"
+}

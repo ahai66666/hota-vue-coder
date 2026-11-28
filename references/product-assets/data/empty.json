@@ -1,0 +1,13 @@
+{
+  "id": "empty",
+  "name": "空状态",
+  "english": "Empty",
+  "when": "用于表示没有数据或内容。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "description：空态说明；默认插槽可以放后续操作。",
+  "language": "vue",
+  "example": "<el-empty description=\"暂无设备\" />",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · empty",
+  "preview": "#controls/empty",
+  "elementPlus": "2.13.5"
+}

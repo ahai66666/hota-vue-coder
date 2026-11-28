@@ -1,0 +1,23 @@
+{
+  "id": "splitter",
+  "name": "分隔面板",
+  "english": "Splitter",
+  "when": "用于让用户拖动分隔条调整面板尺寸。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "layout：排列方向；面板的 size / min / max：尺寸与边界。",
+  "language": "vue",
+  "example": "<el-splitter>\n<el-splitter-panel>列表</el-splitter-panel>\n<el-splitter-panel>详情</el-splitter-panel></el-splitter>",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · splitter",
+  "preview": "#controls/splitter",
+  "elementPlus": "2.13.5",
+  "tokens": [
+    [
+      "--border-width-thin",
+      "可见分割线的线宽，当前为 1px"
+    ],
+    [
+      "--divider",
+      "分隔面板的可见分割线，引用 --gray-10"
+    ]
+  ]
+}

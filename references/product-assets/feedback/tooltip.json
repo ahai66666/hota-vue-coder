@@ -1,0 +1,50 @@
+{
+  "id": "tooltip",
+  "name": "文字提示",
+  "english": "Tooltip",
+  "when": "用于悬停或聚焦时显示简短说明。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "api": "content 设置提示内容，trigger 使用 hover 和 focus。placement 支持 top、bottom、left、right。effect 使用 light（白底深字）或 dark（黑底白字）。popper-class 设为 hota-tooltip 以应用气泡样式。 offset 设为 4，使气泡边缘距触发控件 4px。",
+  "language": "vue",
+  "example": "<el-tooltip :trigger=\"['hover', 'focus']\" placement=\"top\" effect=\"light\"\n  :offset=\"4\" popper-class=\"hota-tooltip\" content=\"复制设备名称\">\n  <el-button>复制</el-button>\n</el-tooltip>",
+  "source": "scripts/gallery/template/src/views/controls/official/index.vue · tooltip",
+  "preview": "#controls/tooltip",
+  "elementPlus": "2.13.5",
+  "parts": [
+    "文字提示与 Popover 共用字体、配色、圆角和阴影。气泡随文字宽度收缩，阴影为 0 8px 24px 0、黑色 16% 不透明度。"
+  ],
+  "tokens": [
+    [
+      "--font-body-2",
+      "文字提示字体"
+    ],
+    [
+      "--spacing-1",
+      "上下内边距，4px"
+    ],
+    [
+      "--spacing-2",
+      "左右内边距，8px"
+    ],
+    [
+      "--radius-overlay",
+      "气泡圆角"
+    ],
+    [
+      "--gray-0",
+      "白底样式背景、黑底样式的文字颜色"
+    ],
+    [
+      "--gray-90",
+      "白底样式的一级文本色"
+    ],
+    [
+      "--gray-100",
+      "黑底样式背景与阴影基色"
+    ],
+    [
+      "--gray-10",
+      "白底样式描边"
+    ]
+  ]
+}

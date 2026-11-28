@@ -1,0 +1,18 @@
+{
+  "id": "chart",
+  "name": "图表",
+  "english": "Chart",
+  "when": "用于渲染 ECharts 数据图。",
+  "use": "从项目 assets/shared/chart.js 默认导入 Chart 并注册。",
+  "api": "option：ECharts 配置；容器需有明确高度。",
+  "language": "vue",
+  "example": "<Chart :option=\"chartOption\" class=\"metrics-chart\" />",
+  "source": "scripts/gallery/template/src/views/assets/index.vue · chart",
+  "methods": [
+    "getEchartsInstance()：取回图表实例，用于需要直接调用 ECharts 的场景。"
+  ],
+  "setup": "为 metrics-chart 设置高度。chartOption 使用标准 ECharts option。",
+  "preview": "#controls/chart",
+  "assetId": "chart",
+  "runtimeReference": "references/runtime-contract.md"
+}

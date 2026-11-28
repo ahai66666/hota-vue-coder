@@ -1,0 +1,28 @@
+{
+  "id": "button-actions",
+  "name": "按钮组",
+  "english": "Button Actions",
+  "when": "用于弹窗、表单或页面操作区同时展示 2 至 4 个操作。",
+  "use": "按资产 ID button-actions 复制，并从项目 src/components/button-actions/index.vue 导入。",
+  "api": "primary-action 传入唯一主要操作，secondary-actions 传入 1 至 3 个次要操作。操作字段为 id、label 和可选的 disabled。action 事件返回点击项的 id，由调用方处理业务。",
+  "parts": [
+    "2 个按钮放 1 个次要按钮和 1 个主要按钮。",
+    "3 个按钮放 2 个次要按钮和 1 个主要按钮。",
+    "4 个按钮放 3 个次要按钮和 1 个主要按钮。",
+    "整组右对齐，次要按钮从左到右依次排列，主要按钮始终排在最后。空间不足时，按钮换行并保持右对齐。"
+  ],
+  "tokens": [
+    [
+      "--spacing-2",
+      "按钮之间的间距，8px"
+    ]
+  ],
+  "language": "vue",
+  "example": "<ButtonActions\n  :primary-action=\"{ id: 'confirm', label: '确定' }\"\n  :secondary-actions=\"[{ id: 'cancel', label: '取消' }, { id: 'preview', label: '预览' }]\"\n  @action=\"handleAction\"\n/>",
+  "source": "assets/reusable/button-actions/index.vue",
+  "preview": "#blocks",
+  "assetId": "button-actions",
+  "assetSources": [
+    "assets/reusable/button-actions/index.vue"
+  ]
+}

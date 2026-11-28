@@ -1,0 +1,50 @@
+# 离线运行契约
+
+## Vue 与 TypeScript
+- app.vue 为入口，default-export 组件 options；每个业务 SFC script 使用 lang="ts"，写 Options API 或显式 setup() 并返回模板所需成员。
+- 一个 template、至多一个 script；支持多个纯 CSS style。禁止 script setup、scoped、Less、CSS modules 与 template/style 其他属性。
+- 原生类型擦除只支持可擦除 TS（interface/type/annotation/generics/as/import type 等），不做类型检查；enum、namespace、参数属性、decorator 等不支持。
+- 模板表达式是 JavaScript，不写 TS 断言。模板组件必须 components 注册；Element Plus el-* 已全局注册，命令式 API 才导入。
+- Vue 插槽 template 可正常嵌套。不要把块闭合标签作为脚本字符串塞进 SFC 块中。
+
+## 模块
+支持静态相对路径导入 .vue/.ts/.js/.mjs/.css，明确扩展名。导出按文件隔离，同名内容不会互相覆盖。
+支持 default import、命名 import、CSS side-effect import；不支持 import * as、{a as b}、重导出、export 列表、export class、动态 import、顶层 await 和循环依赖。
+命名导出用 export const 或 export function / export async function；每条 const 声明只导出一个简单名称。跨组件可变值通过稳定 ref/reactive 对象导出，不 export let/var。
+SFC 仅 default export；公共函数放旁边 .ts。默认导出支持具名 function、已声明标识符、对象/数组表达式；异步默认函数请先声明再导出标识符。
+这是受控模块子集，不宣称完整 ES module 语义。修改导出的引用属性/对象有效，不能依赖导出绑定重新赋值的动态同步。
+
+外部模块白名单：
+```ts
+import { ref, reactive, computed, onMounted, onUnmounted } from "vue";
+import { ElMessage, ElNotification } from "element-plus";
+import dayjs from "dayjs";
+import echarts from "echarts";
+import { createI18n, useI18n } from "vue-i18n";
+import zhCn from "./assets/shared/element-zh.js";
+import { Icon } from "./assets/shared/icon.js";
+import Chart from "./assets/shared/chart.js";
+import IpInput from "./assets/shared/ip-input.js";
+```
+不安装未映射 npm 包，不从源目录外导入模块；图片/字体通过路径字符串引用，不 import 文件。图标不用 @element-plus/icons-vue。
+
+## 官方组件与兼容版本
+随包运行时为 Vue 3.5 系列与 Element Plus 2.13.5。构建读取本地运行库验证版本、组件标签和导入。可用组件、服务与指令包括布局、表单、上传、穿梭框、引导和虚拟化组件。HOTA 构建对颜色选择器和颜色选择器面板报错。随包使用原版 Element Plus 运行库。使用此版本的实际 API。
+HOTA 自有资产与 Element Plus 可以组合使用。基础变量桥接与已提供的组件皮肤由技能统一加载，尚无独立皮肤的控件使用官方样式与共享变量。上传示例默认不自动上传，正式页面按业务需求接入服务。
+
+## 图标与图表
+Icon 的 name 必须在本地 Lucide 目录中，size 用 rem 字符串。默认继承文字颜色，显式在线色值用六位 hex。
+构建提取字面量 name、icon 配置和条件表达式中的图标名；无法静态提取的动态名称放项目配置 icons.include 数组。未知图标构建失败；用户自带资源用 src。
+默认 icons.online=false，无需联网。本地立即渲染；显式开启在线替换时有超时和回退，在线结果只缓存于当前页面内存，不会自动固化到文件。
+Chart 的 option 是标准 ECharts option，父容器明确高度。换肤会重建实例；必须长期保留的缩放/选中等状态由调用方拥有。实例通过 getEchartsInstance() 取回。
+IpInput 支持 IPv4、完整八段 IPv6 / :: 压缩展开和 MAC 冒号/连字符输入；不支持带 zone 的 IPv6 或嵌入 IPv4，不能代替网络业务合法性校验。实例 isValid 为当前完整字符串检查结果。
+
+## 主题与国际化
+html .dark 单轨换肤。普通 CSS 引用 theme.css 的语义别名；禁止页面裸 :root/.dark 块、覆盖全局 Token 或业务内重写 --el-*。
+中文默认接好 EP 与 dayjs。仅用户要求多语言时创建 src/i18n.ts，default-export createI18n 实例；构建自动安装。UI 词典分离中文与英文并保持 key 对应，同一语言状态驱动词典、EP locale 与 dayjs locale，不创建两份页面。
+主题切换 UI 同样按需；context 仅供真正应用共享状态，不把页面草稿全部放进去。
+
+## 检查范围
+build 验证语法、导入导出、图标、Token 和直接引用的本地资源，记录源码/资源指纹。verify 使用真实运行库与模拟 DOM，只覆盖首屏挂载和短暂更新；不检查 CSS 实际布局和交互全路径。
+package 要求当前构建、执行模拟挂载后输出实体资源包；需要发给用户的是真实目录，不是技能路径链接。
+接入生产工程时使用其路由、依赖、ECharts 与图标接线、类型检查和测试。HANDOFF.md 说明共享封装的迁移边界。

@@ -1,0 +1,40 @@
+{
+  "id": "section-card",
+  "name": "内容卡片",
+  "english": "Section Card",
+  "when": "用于容纳一组业务内容。需要说明内容主题时带标题，只展示正文时省略标题。",
+  "use": "按资产 ID section-card 复制，从项目 src/components/section-card/index.vue 导入并注册。",
+  "api": "title：可选左上标题；subtitle：可选副标题；#actions：右上操作；#default：卡片正文；#footer：可选页脚。",
+  "language": "vue",
+  "example": "<!-- 带标题 -->\n<SectionCard title=\"设备概览\">\n  <template #actions>\n    <el-link class=\"hota-link-with-arrow\" href=\"/devices\">\n      <span>查看详情</span>\n      <Icon name=\"chevron-right\" size=\"1rem\" aria-hidden=\"true\" />\n    </el-link>\n  </template>\n  <p>当前有 128 台在线设备。</p>\n</SectionCard>\n\n<!-- 不带标题 -->\n<SectionCard>\n  <p>设备每小时自动同步一次运行状态。</p>\n</SectionCard>",
+  "source": "scripts/gallery/template/src/views/assets/index.vue · section-card",
+  "tokens": [
+    [
+      "--gray-0",
+      "卡片纯白背景"
+    ],
+    [
+      "--spacing-4",
+      "卡片四边内间距、标题区与正文槽位之间的间距"
+    ],
+    [
+      "--font-headline-3",
+      "左上标题"
+    ],
+    [
+      "--on-surface",
+      "一级文本颜色，白底使用 --gray-90"
+    ],
+    [
+      "--radius-container",
+      "外框圆角"
+    ]
+  ],
+  "preview": "#controls/section-card",
+  "assetId": "section-card",
+  "assetSources": [
+    "assets/reusable/section-card/index.vue"
+  ],
+  "contract": "带标题时左上放标题、右上可用 #actions 放操作，正文放在默认插槽。纯内容容器只传默认插槽即可。两种卡片的四边内间距和背景一致。",
+  "setup": "右上操作跳转到详情页时，在 #actions 中放入 ElLink，可选右箭头图标。"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "notification",
+  "name": "通知",
+  "english": "Notification",
+  "when": "用于显示相对独立、需要用户留意的通知。",
+  "use": "从 element-plus 命名导入 ElNotification，在操作处理函数中调用。",
+  "api": "ElNotification() 的 title / message：通知标题和正文；type：语义状态。",
+  "language": "ts",
+  "example": "ElNotification({ title: \"设备通知\", message: \"同步已完成\", type: \"success\" })",
+  "source": "scripts/gallery/template/src/views/controls/index.vue · notification",
+  "tokens": [
+    [
+      "--radius-overlay",
+      "通知圆角"
+    ],
+    [
+      "--shadow-popover",
+      "通知阴影"
+    ],
+    [
+      "--spacing-4",
+      "通知四边内边距，16px"
+    ],
+    [
+      "--font-headline-3",
+      "通知标题字体"
+    ],
+    [
+      "--color-text-primary",
+      "通知标题颜色"
+    ],
+    [
+      "--font-body-2",
+      "通知正文字体"
+    ],
+    [
+      "--color-text-secondary",
+      "通知正文颜色"
+    ],
+    [
+      "--spacing-stack",
+      "有图标时，图标与文字组的间距，12px"
+    ]
+  ],
+  "preview": "#controls/notification",
+  "elementPlus": "2.13.5",
+  "parts": [
+    "无图标时，文字组与通知内容区左边缘对齐。"
+  ]
+}
