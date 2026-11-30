@@ -4,7 +4,7 @@
 
 | Layer | File | Scope | Role |
 |---|---|---|---|
-| Primitive | `assets/style/base.css` | `:root` + `.dark` | Single black brand token, neutral and functional palettes, typography, radii and spacing |
+| Primitive | `assets/style/base.css` | `:root` + `.dark` | Brand, neutral and functional palettes, typography, radii and spacing |
 | Semantic (light) | `assets/style/light.css` | `:root` | `--color-*` role tokens mapped to primitives (default theme) |
 | **Theme (AI-facing)** | `assets/style/theme.css` | `:root` | **The layer custom CSS writes against first** — semantic aliases |
 | Semantic (dark) | `assets/style/dark.css` | `.dark` | Dark-mode values for the full semantic set — overrides light via cascade order |
@@ -17,7 +17,7 @@ Custom CSS uses the THEME layer first. Dark mode is free: any token reference au
 
 ### Primary / Brand
 
-The sole primitive brand token is \`--brand: #000000\`. Semantic action colors use black in light mode and neutral white in dark mode for contrast. Hover, active, disabled and selection colors use the neutral palette. Chart series retain their existing palette.
+The action brand token is \`--brand: #000000\`. Semantic action colors use black in light mode and neutral white in dark mode for contrast. Hover, active, disabled and selection colors use the neutral palette. The chart palette also uses `--brand-20` (#8ABEF3).
 
 | Token | Value | Usage |
 |-------|-------|-------|
@@ -239,6 +239,8 @@ Raw scale: `--font-size-sm(10) / base(12) / md(14) / lg(16) / xl(18) / 2xl(20) /
 ### Chart colors
 
 Chart palette is token-driven (`--color-chart-1` … `--color-chart-25`, defined in light/dark layers) — the built-in `<Chart>` reads them at runtime, keep consistent per-category mapping across charts. Set `option.color` only when the user explicitly requests custom colors.
+
+The first twelve colors follow this order in both themes: `--blue-50` → `--cyan-40` → `--indigo-50` → `--brand-20` → `--pink-30` → `--green-40` → `--yellow-60` → `--mint-40` → `--purple-30` → `--rose-40` → `--orange-30` → `--red-40`.
 
 ## Design Rules
 

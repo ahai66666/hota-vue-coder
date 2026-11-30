@@ -6,13 +6,103 @@
   "use": "从项目 assets/shared/chart.js 默认导入 Chart 并注册。",
   "api": "option：ECharts 配置；容器需有明确高度。",
   "language": "vue",
-  "example": "<Chart :option=\"chartOption\" class=\"metrics-chart\" />",
+  "example": "<template>\n  <Chart :option=\"option\" style=\"height: 15rem\" />\n</template>\n\n<script lang=\"ts\">\nimport Chart from \"./assets/shared/chart.js\";\n\nexport default {\n  components: { Chart },\n  setup() {\n    const option = {\n      xAxis: { type: \"category\", data: [\"周一\", \"周二\", \"周三\"] },\n      yAxis: { type: \"value\" },\n      series: [{ type: \"line\", smooth: true, data: [82, 91, 86] }],\n    };\n    return { option };\n  },\n};\n</script>",
   "source": "scripts/gallery/template/src/views/assets/index.vue · chart",
   "methods": [
     "getEchartsInstance()：取回图表实例，用于需要直接调用 ECharts 的场景。"
   ],
-  "setup": "为 metrics-chart 设置高度。chartOption 使用标准 ECharts option。",
+  "setup": "为图表容器设置高度，按图表类型传入标准 ECharts option。展台提供八种图表，饼图和环形图均可在各自的示例中切换布局与可选内容，配置源文件位于 scripts/gallery/template/src/views/chart-options.ts。",
   "preview": "#controls/chart",
   "assetId": "chart",
-  "runtimeReference": "references/runtime-contract.md"
+  "runtimeReference": "references/runtime-contract.md",
+  "parts": [
+    "进度条使用横向 bar，数值轴范围为 0–100。轨道有 4px 和 8px 两档粗细，默认 8px。填充与轨道均引用 2px 圆角。百分比统一放在轨道右端并使用一级文本色。左侧可选标题使用二级文本色，可按行省略 title 或关闭全部标题。",
+    "图表按推荐色板依次取色，前 12 个颜色为 --blue-50、--cyan-40、--indigo-50、--brand-20、--pink-30、--green-40、--yellow-60、--mint-40、--purple-30、--rose-40、--orange-30、--red-40。",
+    "饼图与环形图使用 pie。环形图的 radius 数组分别指定内半径、外半径。",
+    "曲线图与折线图使用 line。曲线图设 smooth: true，用连续曲线展示趋势并隐藏数据点圆标。折线图设 smooth: false。横纵轴刻度文字使用三级文本色，绘图区只绘制横向网格线，横向网格线、横轴刻度线和底部横轴使用分割线色，底部横轴为 2px。绘图区左侧按纵轴刻度文字的实际宽度留位。横轴各类别等距排列，刻度线与标签居中对齐。横轴两端仅留出容纳首尾文字所需的空间，刻度和数据点向两侧展开。纵轴上方显示「单位：{axisUnit}」，示例为「单位：台」。图例在图表下方居中，距横轴刻度文字 12px。支持切换单系列与多系列，多系列共用时间轴，分别使用推荐色板中的颜色，可通过图例独立切换每条线。",
+    "柱状图、横向分组条形图与横向堆叠条形图沿用趋势图的坐标轴样式。刻度文字用三级文本色。柱状图绘图区使用横向网格线，底部横轴为同色的 2px 线。横向分组和堆叠条形图只显示纵向网格线，网格线与数值标签居中对齐，底部隐藏横轴线。0 刻度线宽 2px，条形左端贴齐 0 刻度线右边缘，间距为 0。图例居中放在图表下方，间距 8px。",
+    "柱状图的柱宽引用 --size_level4（8px），顶部两个角引用 --radius-xs（2px）。",
+    "横向分组条形图和横向堆叠条形图均使用 8px 条高。分组条形和堆叠条形的左端为直角，最右端为 2px 圆角。",
+    "横向分组条形图使用数值 X 轴和类别 Y 轴。每组显示两个 bar 系列，同组条形垂直间距引用 --size_level1（2px），可在图例或悬停提示中对比。",
+    "横向堆叠条形图使用数值 X 轴和类别 Y 轴。同一设备类别的各状态系列使用相同的 stack 值，在同一根条形上依次累加。相邻色段之间留 2px 空白，连接处的圆角为 0。悬停可查看各状态的数量，点击图例可切换系列。",
+    "饼图和环形图的相邻分段使用等宽 2px 白色分隔线，从内到外粗细一致。环形图环带宽 8px。",
+    "环心指标适用于环形图。数值在上，说明文字在下，两者作为一组居中。可用 centerSummary.unit 配置单位，单位显示在数值右侧，在基线对齐的位置上移 2px。省略单位时，数值单独居中。",
+    "饼图和环形图共用左图右图例及上图下图例规则。上下布局中，图形外缘到第一行图例的间距引用 --spacing-5（20px），适用于有数值和无数值的图例。两种图表均可独立切换图例位置、数值显隐及示例数据，环形图也可切换环心单位。右侧图例的相邻项垂直间距引用 --spacing-2（8px）。右侧图例显示数值时，圆点和名称左对齐，数值按列右对齐。底部图例单行显示时按内容宽度居中排列。多行显示数值时采用网格，圆点和名称靠左，数值靠右。两种布局的图例名称与数值最小间距均引用 --spacing-2（8px）。网格列数随可用宽度变化。",
+    "复用 6 项带数值图例时，配置上图下图例并开启图例数值。图例按数据顺序自动排成 2 列 3 行，每列按本列最宽的图例项定宽，图例区水平居中，宽度受可用空间限制。名称单行显示，超出列宽时显示省略号，悬停可查看完整名称。设备数量示例默认展示此布局。",
+    "数量场景在环心显示统计总量与可选单位，图例可显示各类别的数量。成功率和进度等比例场景通常用两到三个分段，环心突出关键分段的比例，图例显示各分段的原始数值，例如成功和失败的实际次数。"
+  ],
+  "tokens": [
+    [
+      "--color-text-placeholder",
+      "趋势图及柱条图的横纵轴刻度文字、趋势图纵轴单位，三级文本色"
+    ],
+    [
+      "--color-border-separator",
+      "趋势图及柱条图的网格线、横轴刻度线和底部横轴颜色，引用 --gray-10"
+    ],
+    [
+      "--size_level1",
+      "趋势图与柱状图的底部横轴线宽、横向条形图零线宽度、堆叠色段间距，2px"
+    ],
+    [
+      "--spacing-5",
+      "饼图与环形图外缘到下方图例的间距，20px"
+    ],
+    [
+      "--spacing-2",
+      "柱条图的底部图例间距、右侧图例项的垂直间距及图例名称与数值的最小间距，8px"
+    ],
+    [
+      "--spacing-3",
+      "曲线图与折线图的底部图例间距，12px"
+    ],
+    [
+      "--spacing-4",
+      "相邻图例项之间的默认间距，16px"
+    ],
+    [
+      "--size_level4",
+      "柱状图 8px 柱宽、横向条形图 8px 条高、进度条 8px 粗细与 8 × 8px 图例圆点"
+    ],
+    [
+      "--size_level2",
+      "进度条 4px 粗细"
+    ],
+    [
+      "--radius-xs",
+      "柱状图顶部圆角、横向条形图圆角、进度条轨道与填充圆角，2px"
+    ],
+    [
+      "--gray-0",
+      "饼图和环形图分段之间的白色分隔"
+    ],
+    [
+      "--font-display-2",
+      "环形图中心数值"
+    ],
+    [
+      "--font-body-1",
+      "图例名称与数值"
+    ],
+    [
+      "--font-body-2",
+      "环形图中心说明文字与单位"
+    ],
+    [
+      "--color-text-primary",
+      "进度百分比、图例数值、环形图中心数值与单位的一级文本颜色"
+    ],
+    [
+      "--color-text-secondary",
+      "进度标题、图例名称与环形图中心说明文字的二级文本颜色"
+    ],
+    [
+      "--spacing-0-5",
+      "环形图中心单位上移距离，2px"
+    ],
+    [
+      "--spacing-1",
+      "环形图中心数值与单位的水平间距，以及与下方说明文字的垂直间距，均为 4px"
+    ]
+  ]
 }

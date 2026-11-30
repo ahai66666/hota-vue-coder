@@ -4,7 +4,7 @@ import vm from "node:vm";
 import { excludedElementPlusComponents } from "../element-plus-policy.mjs";
 import { listFiles } from "../project.mjs";
 
-const colorName = /^--(?:color-|brand$|primary(?:-|$)|on-|surface(?:-|$)|inverse-|interactive-|text-|scrim$|divider$|selected$|focus-ring$|outline$|outline-variant$|(?:gray|red|rose|orange|yellow|green|mint|cyan|blue|indigo|purple|pink|border|icon)-)/;
+const colorName = /^--(?:color-|brand(?:-|$)|primary(?:-|$)|on-|surface(?:-|$)|inverse-|interactive-|text-|scrim$|divider$|selected$|focus-ring$|outline$|outline-variant$|(?:gray|red|rose|orange|yellow|green|mint|cyan|blue|indigo|purple|pink|border|icon)-)/;
 const layers = ["base","light","dark","theme"];
 function tokenRows(root, layer) {
   const css = readFileSync(path.join(root,"assets/style",layer+".css"),"utf8");

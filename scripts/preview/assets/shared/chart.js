@@ -12,8 +12,8 @@ import { h } from "vue";
 
 // Chart.md 默认色板(token 读取失败时的回退)
 const FALLBACK_PALETTE = [
-  "#2070f3", "#62B42E", "#715AFB", "#2CB8C9", "#F69E39",
-  "#5CA2E9", "#BF68FA", "#ED448A", "#BFB9FA", "#D19F00", "#B8D9F9",
+  "#2070F3", "#55CCD9", "#715AFB", "#8ABEF3", "#EB74DF", "#87C859",
+  "#D19F00", "#36C18D", "#CB8EFB", "#ED448A", "#F9B766", "#E7434A",
 ];
 
 function readToken(name, fallback) {
@@ -22,6 +22,27 @@ function readToken(name, fallback) {
     return v || fallback;
   } catch (e) {
     return fallback;
+  }
+}
+
+function readLegendFont(fontFamily) {
+  if (typeof document === "undefined" || !document.body) {
+    return { fontFamily, fontSize: 12, fontWeight: 400, lineHeight: 20 };
+  }
+  const probe = document.createElement("span");
+  probe.hidden = true;
+  probe.style.font = "var(--font-body-1)";
+  document.body.append(probe);
+  try {
+    const font = getComputedStyle(probe);
+    return {
+      fontFamily: font.fontFamily,
+      fontSize: Number.parseFloat(font.fontSize),
+      fontWeight: Number.parseFloat(font.fontWeight),
+      lineHeight: Number.parseFloat(font.lineHeight),
+    };
+  } finally {
+    probe.remove();
   }
 }
 
@@ -43,6 +64,25 @@ function buildBaseOption(option = {}) {
   const tooltipBg = readToken("--color-bg-2", "#FFFFFF");
   const fontFamily = readToken("--font-family", "'HarmonyOS Sans', 'Microsoft YaHei', Arial, sans-serif");
 
+  const legendIconSize = Number.parseFloat(readToken("--size_level4", "8px"));
+  const legendGap = readToken("--spacing-4", "16px");
+  const legendGapPx = Number.parseFloat(legendGap) *
+    (legendGap.endsWith("rem") ? Number.parseFloat(readToken("font-size", "16px")) : 1);
+  const legendStyle = {
+    itemGap: legendGapPx,
+    icon: "circle",
+    itemWidth: legendIconSize,
+    itemHeight: legendIconSize,
+    textStyle: {
+      ...readLegendFont(fontFamily),
+      color: textSecondary,
+      rich: {
+        legendName: { color: textSecondary },
+        legendValue: { color: textPrimary },
+      },
+    },
+  };
+
   const axisStyle = {
     axisLine: { lineStyle: { color: separator } },
     axisTick: { lineStyle: { color: separator } },
@@ -53,7 +93,7 @@ function buildBaseOption(option = {}) {
   return {
     color: palette,
     textStyle: { color: textPrimary, fontFamily },
-    legend: { textStyle: { color: textSecondary } },
+    legend: Array.isArray(option.legend) ? option.legend.map(() => ({ ...legendStyle })) : legendStyle,
     tooltip: {
       backgroundColor: tooltipBg,
       borderColor: separator,
