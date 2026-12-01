@@ -7,7 +7,7 @@
   "api": "v-model：显示状态；direction：弹出方向；size：展开尺寸。",
   "language": "vue",
   "example": "<el-drawer v-model=\"drawer\" title=\"通知详情\" size=\"min(360px, 90vw)\">\n  <p>设备已完成状态同步。</p>\n  <template #footer>\n    <ButtonActions\n      :primary-action=\"{ id: 'confirm', label: '确认' }\"\n      :secondary-actions=\"[{ id: 'cancel', label: '取消' }]\"\n      @action=\"drawer = false\"\n    />\n  </template>\n</el-drawer>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · drawer",
+  "source": "scripts/gallery/template/src/views/controls/drawer/index.vue",
   "parts": [
     "#header 自定义页头，标题行与正文之间留 24px。",
     "#footer 放置操作按钮，复用 ButtonActions，按钮组位于抽屉右下角，主要按钮在最右。正文滚动时操作区留在底部。"
@@ -44,5 +44,8 @@
   ],
   "preview": "#controls/drawer",
   "elementPlus": "2.13.5",
-  "setup": "按资产 ID button-actions 装配 ButtonActions，在 setup() 中准备 drawer 控制显示。"
+  "setup": "按资产 ID button-actions 装配 ButtonActions，在 setup() 中准备 drawer 控制显示。",
+  "implementation": {
+    "runtime": "ElDrawer"
+  }
 }

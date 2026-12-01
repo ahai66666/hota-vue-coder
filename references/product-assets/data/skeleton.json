@@ -7,7 +7,11 @@
   "api": "loading：是否显示骨架；animated：是否显示动画；#template：自定义骨架。",
   "language": "vue",
   "example": "<el-skeleton :loading=\"loading\" animated><p>{{ content }}</p></el-skeleton>",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · skeleton",
+  "source": "scripts/gallery/template/src/views/controls/skeleton/index.vue",
   "preview": "#controls/skeleton",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElSkeleton",
+    "style": "scripts/preview/assets/style/element/skeleton.css"
+  }
 }

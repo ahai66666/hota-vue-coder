@@ -7,7 +7,7 @@
   "api": "ElMessage 的类型方法：按 success、warning、error 等显示对应提示。",
   "language": "ts",
   "example": "ElMessage.success(\"已保存\")",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · message",
+  "source": "scripts/gallery/template/src/views/controls/message/index.vue",
   "tokens": [
     [
       "--radius-overlay",
@@ -55,5 +55,8 @@
     ]
   ],
   "preview": "#controls/message",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElMessage"
+  }
 }

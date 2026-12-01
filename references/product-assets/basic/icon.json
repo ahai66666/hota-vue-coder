@@ -2,14 +2,23 @@
   "id": "icon",
   "name": "图标",
   "english": "Icon",
-  "when": "用于显示已有图标。项目内的 HOTA Icon 支持按名称取图。",
-  "use": "HOTA 图标从项目 assets/shared/icon.js 导入 Icon 并注册。<el-icon> 已全局注册。",
-  "api": "ElIcon 的默认插槽接收图形；HOTA Icon 的 name 是本地图标名称。",
+  "when": "操作图标以线性图标为主，用于搜索、设置等操作。装饰图标以面型图标为主，用于内容和视觉识别。",
+  "use": "从项目 assets/shared/icon.js 导入并注册 Icon 和 DecorativeIcon。",
+  "api": "Icon 使用 name 指定本地图标，size 和 stroke-width 控制尺寸和描边。DecorativeIcon 使用 size 选择 small 或 large，tone 选择色阶，默认插槽可传入使用 currentColor 的面型图形。",
   "language": "vue",
-  "example": "<el-icon>\n<Icon name=\"search\" /></el-icon>",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · icon",
+  "example": "<Icon name=\"search\" size=\"var(--size_level8)\" :stroke-width=\"1.5\" />\n<DecorativeIcon size=\"small\" tone=\"yellow\" />\n<DecorativeIcon size=\"large\" tone=\"red\" />",
+  "source": "scripts/gallery/template/src/views/controls/icon/index.vue",
   "preview": "#controls/icon",
   "elementPlus": "2.13.5",
   "assetId": "icon",
-  "runtimeReference": "references/runtime-contract.md"
+  "runtimeReference": "references/runtime-contract.md",
+  "parts": [
+    "线性操作图标的尺寸为 12、16、20、24px，对应描边粗细为 0.75、1、1.25、1.5px。",
+    "小尺寸装饰图标为 20 × 20px，图形使用色阶 -50。",
+    "大尺寸装饰图标的底框为 48 × 48px，使用色阶 -05，居中的 24 × 24px 图形使用同色阶 -50。底框使用 8px 圆角。",
+    "两种尺寸共享 12 个色阶，分别为 gray、red、rose、orange、yellow、green、mint、cyan、blue、indigo、purple、pink。"
+  ],
+  "implementation": {
+    "source": "scripts/preview/assets/shared/icon.js"
+  }
 }

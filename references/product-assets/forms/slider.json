@@ -7,7 +7,11 @@
   "api": "v-model：数值；min / max：范围；step：步长。",
   "language": "vue",
   "example": "<el-slider v-model=\"threshold\" :min=\"0\" :max=\"100\" />",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · slider",
+  "source": "scripts/gallery/template/src/views/controls/slider/index.vue",
   "preview": "#controls/slider",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElSlider",
+    "style": "scripts/preview/assets/style/element/slider.css"
+  }
 }

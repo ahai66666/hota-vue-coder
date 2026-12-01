@@ -7,7 +7,7 @@
   "api": "v-model：当前页签；el-tab-pane 的 name / label：标识和显示名称。",
   "language": "vue",
   "example": "<el-tabs v-model=\"tab\">\n<el-tab-pane name=\"overview\" label=\"概览\">设备概况</el-tab-pane></el-tabs>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · tabs",
+  "source": "scripts/gallery/template/src/views/controls/tabs/index.vue",
   "preview": "#controls/tabs",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -31,5 +31,9 @@
       "--color-text-placeholder",
       "禁用标签的三级文本色"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElTabs",
+    "style": "scripts/preview/assets/style/element/tabs.css"
+  }
 }

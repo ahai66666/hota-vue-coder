@@ -7,7 +7,7 @@
   "api": "layout：排列方向；面板的 size / min / max：尺寸与边界。",
   "language": "vue",
   "example": "<el-splitter>\n<el-splitter-panel>列表</el-splitter-panel>\n<el-splitter-panel>详情</el-splitter-panel></el-splitter>",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · splitter",
+  "source": "scripts/gallery/template/src/views/controls/splitter/index.vue",
   "preview": "#controls/splitter",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -19,5 +19,9 @@
       "--divider",
       "分隔面板的可见分割线，引用 --gray-10"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElSplitter",
+    "style": "scripts/preview/assets/style/element/splitter.css"
+  }
 }

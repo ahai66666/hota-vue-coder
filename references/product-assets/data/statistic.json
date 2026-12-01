@@ -7,7 +7,7 @@
   "api": "Statistic 的 title / value 用于设置标题和值。Countdown 的 title / value 用于设置标题和倒计时目标时间。",
   "language": "vue",
   "example": "<el-statistic title=\"在线设备\" :value=\"onlineCount\" suffix=\"台\" />\n<el-statistic title=\"在线设备\" :value=\"onlineCount\" suffix=\"台\">\n  <template #prefix>\n    <span class=\"hota-statistic-icon\" aria-hidden=\"true\">\n      <Icon name=\"server\" size=\"var(--size_level12)\" />\n    </span>\n  </template>\n</el-statistic>\n<el-statistic class=\"hota-statistic-inline\" title=\"在线设备\" :value=\"onlineCount\" />\n<el-countdown title=\"下一次刷新\" :value=\"refreshAt\" />",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · statistic",
+  "source": "scripts/gallery/template/src/views/controls/statistic/index.vue",
   "preview": "#controls/statistic",
   "elementPlus": "2.13.5",
   "parts": [
@@ -61,5 +61,9 @@
       "--surface-accent-subtle",
       "图标底框背景"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElStatistic / ElCountdown",
+    "style": "scripts/preview/assets/style/element/statistic.css"
+  }
 }

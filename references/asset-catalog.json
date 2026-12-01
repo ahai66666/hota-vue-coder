@@ -218,32 +218,6 @@
       "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
     },
     {
-      "id": "split-panel",
-      "kind": "pattern",
-      "description": "宽屏左右分栏，窄屏重排",
-      "props": [
-        "asideLabel"
-      ],
-      "events": [],
-      "slots": [
-        "aside",
-        "default"
-      ],
-      "states": [
-        "wide",
-        "narrow"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "source": "assets/patterns/split-panel/index.vue",
-          "target": "src/views/split-panel/index.vue"
-        }
-      ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
-    },
-    {
       "id": "query-table",
       "kind": "pattern",
       "description": "受控查询、分页、错误重试和详情入口",
@@ -299,7 +273,8 @@
       "description": "2 至 4 个操作的右对齐按钮组，主要按钮置于最右侧",
       "props": [
         "primaryAction",
-        "secondaryActions"
+        "secondaryActions",
+        "size"
       ],
       "events": [
         "action"
@@ -314,6 +289,58 @@
         {
           "source": "assets/reusable/button-actions/index.vue",
           "target": "src/components/button-actions/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "header-block",
+      "kind": "component",
+      "description": "用于页面顶部的品牌与快捷操作区。",
+      "props": [],
+      "events": [],
+      "slots": [
+        "logo",
+        "actions"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/header-block/index.vue",
+          "target": "src/components/header-block/index.vue"
+        },
+        {
+          "source": "assets/reusable/header-block/hota-server-logo.png",
+          "target": "assets/images/hota-server-logo.png"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "aside-block",
+      "kind": "component",
+      "description": "用于页面侧边的导航区域。",
+      "props": [
+        "collapsed"
+      ],
+      "events": [
+        "update:collapsed"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [
+        "expanded",
+        "collapsed"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/aside-block/index.vue",
+          "target": "src/components/aside-block/index.vue"
         }
       ],
       "version": "0.1.0",

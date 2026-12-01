@@ -7,7 +7,7 @@
   "api": "v-model:current-page / v-model:page-size：页码与页容量；total：记录总数；layout：显示哪些控制项。",
   "language": "vue",
   "example": "<el-pagination v-model:current-page=\"page\" v-model:page-size=\"pageSize\" :total=\"total\" layout=\"prev, pager, next\" />",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · pagination",
+  "source": "scripts/gallery/template/src/views/controls/pagination/index.vue",
   "preview": "#controls/pagination",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -23,5 +23,9 @@
       "--size_level8",
       "分页器左右箭头图标尺寸，16 × 16px"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElPagination",
+    "style": "scripts/preview/assets/style/element/pagination.css"
+  }
 }

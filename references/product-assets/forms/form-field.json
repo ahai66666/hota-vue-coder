@@ -7,7 +7,7 @@
   "api": "for-id 与 label 关联标签和控件。required 控制左侧必填星号，error 与 help 提供提示。默认插槽提供 inputId、errorId、invalid。",
   "language": "vue",
   "example": "<FormField for-id=\"name\" label=\"名称\">\n<template #default=\"{ inputId, errorId, invalid }\">\n<el-input :id=\"inputId\" :aria-describedby=\"errorId\" :aria-invalid=\"invalid\" v-model=\"name\" /></template></FormField>",
-  "source": "scripts/gallery/template/src/views/assets/index.vue · form-field",
+  "source": "scripts/gallery/template/src/views/controls/form-field/index.vue",
   "preview": "#controls/form-field",
   "assetId": "form-field",
   "assetSources": [
@@ -35,5 +35,8 @@
       "--spacing-1",
       "必填星号与标签文字之间的间距"
     ]
-  ]
+  ],
+  "implementation": {
+    "source": "assets/reusable/form-field/index.vue"
+  }
 }

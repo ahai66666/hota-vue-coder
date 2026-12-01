@@ -7,7 +7,7 @@
   "api": "v-model / options：选择值和由 value、label、children 组成的选项树；filterable：启用搜索；@change：接收变更，默认返回所选路径。",
   "language": "vue",
   "example": "<el-cascader v-model=\"region\" :options=\"regions\" placeholder=\"选择区域和机房\" clearable filterable />",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · cascader",
+  "source": "scripts/gallery/template/src/views/controls/cascader/index.vue",
   "methods": [
     "focus()：聚焦输入区。",
     "getCheckedNodes(true)：读取选中的叶子节点。"
@@ -61,5 +61,9 @@
   ],
   "setup": "const region = ref([])\nconst regions = [{ value: 'north', label: '北区', children: [{ value: 'room-a', label: 'A 机房' }] }]",
   "preview": "#controls/cascader",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElCascader",
+    "style": "scripts/preview/assets/style/element/cascader.css"
+  }
 }

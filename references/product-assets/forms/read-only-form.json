@@ -8,7 +8,7 @@
   "language": "vue",
   "example": "<ReadOnlyForm :fields=\"fields\" />\n<ReadOnlyForm :fields=\"fields\" label-position=\"left\" />",
   "setup": "在 setup() 返回 fields，例如 [{ id: \"name\", label: \"设备名称\", value: \"核心交换机 01\" }]。value 接收文本或数字，空值默认显示「—」。",
-  "source": "scripts/gallery/template/src/views/assets/index.vue · read-only-form",
+  "source": "scripts/gallery/template/src/views/controls/read-only-form/index.vue",
   "preview": "#controls/read-only-form",
   "assetId": "read-only-form",
   "assetSources": [
@@ -43,5 +43,8 @@
       "--size_level40",
       "左右布局默认标签列宽，80px"
     ]
-  ]
+  ],
+  "implementation": {
+    "source": "assets/reusable/read-only-form/index.vue"
+  }
 }

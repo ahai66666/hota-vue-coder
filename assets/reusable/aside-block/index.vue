@@ -1,0 +1,65 @@
+<template>
+  <aside class="hota-aside-block" :class="{ 'hota-aside-block--collapsed': collapsed }">
+    <div class="hota-aside-block__content">
+      <slot :collapsed="collapsed" />
+    </div>
+    <footer class="hota-aside-block__footer">
+      <el-button
+        text
+        size="large"
+        class="hota-icon-button hota-aside-block__toggle"
+        :aria-label="collapsed ? '展开导航' : '收起导航'"
+        :title="collapsed ? '展开导航' : '收起导航'"
+        :aria-expanded="!collapsed"
+        @click="$emit('update:collapsed', !collapsed)"
+      >
+        <Icon :name="collapsed ? 'panel-left-open' : 'panel-left-close'" size="var(--size_level10)" :stroke-width="1.5" />
+      </el-button>
+    </footer>
+  </aside>
+</template>
+
+<script lang="ts">
+import { Icon } from "../../../assets/shared/icon.js";
+
+export default {
+  name: "AsideBlock",
+  components: { Icon },
+  props: { collapsed: Boolean },
+  emits: ["update:collapsed"],
+};
+</script>
+
+<style>
+.hota-aside-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface-container);
+}
+
+.hota-aside-block__content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--spacing-4) var(--spacing-4) 0;
+}
+
+.hota-aside-block__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 var(--size_level32);
+  margin-block-start: auto;
+  padding-inline: var(--spacing-4);
+}
+.hota-aside-block--collapsed > :is(.hota-aside-block__content, .hota-aside-block__footer) {
+  padding-inline: var(--spacing-2);
+}
+
+.el-button.hota-aside-block__toggle {
+  --el-button-size: var(--size_level20);
+  border-radius: var(--radius-lg);
+}
+</style>

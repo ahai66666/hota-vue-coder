@@ -41,6 +41,11 @@
       <p v-if="info.setup" class="gallery-note">{{ info.setup }}</p>
       <p v-else-if="info.language === 'vue'" class="gallery-note">示例中引用的数据和回调由调用方提供，完整接线见下方示例源码。</p>
       <p class="gallery-note">示例源码 <code>{{ info.source }}</code></p>
+      <template v-if="info.implementation">
+        <p v-if="info.implementation.runtime" class="gallery-note">运行组件 <code>{{ info.implementation.runtime }}</code></p>
+        <p v-if="info.implementation.source" class="gallery-note">实现源码 <code>{{ info.implementation.source }}</code></p>
+        <p v-if="info.implementation.style" class="gallery-note">HOTA 样式 <code>{{ info.implementation.style }}</code></p>
+      </template>
     </details>
   </section>
 </template>

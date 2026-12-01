@@ -1,0 +1,46 @@
+{
+  "id": "header-block",
+  "name": "页头",
+  "english": "Header",
+  "when": "用于页面顶部的品牌与快捷操作区。",
+  "use": "按资产 ID header-block 复制，并从项目 src/components/header-block/index.vue 导入。",
+  "api": "默认品牌区显示 Logo 图片与 HOTA Server，可用 logo 插槽自定义，actions 插槽放置 size=\"large\" 的无底图标按钮，使用 text 与 hota-icon-button，每个按钮提供可访问名称。",
+  "tokens": [
+    [
+      "--size_level22",
+      "页头固定高度 44px"
+    ],
+    [
+      "--spacing-6",
+      "左右内边距 24px"
+    ],
+    [
+      "--size_level14",
+      "Logo 图片为 28 × 28px"
+    ],
+    [
+      "--spacing-2",
+      "Logo 与产品名称之间的间距为 8px"
+    ],
+    [
+      "--button-height-large",
+      "右侧无底图标按钮为 32 × 32px"
+    ],
+    [
+      "--spacing-1",
+      "右侧图标按钮之间的间距为 4px"
+    ]
+  ],
+  "language": "vue",
+  "example": "<HeaderBlock>\n  <template #actions>\n    <el-button size=\"large\" text class=\"hota-icon-button\" aria-label=\"设置\" @click=\"openSettings\">\n      <Icon name=\"settings\" size=\"var(--size_level8)\" :stroke-width=\"1.5\" />\n    </el-button>\n  </template>\n</HeaderBlock>",
+  "source": "scripts/gallery/template/src/views/controls/header-block/index.vue",
+  "preview": "#blocks/header-block",
+  "assetId": "header-block",
+  "assetSources": [
+    "assets/reusable/header-block/index.vue",
+    "assets/reusable/header-block/hota-server-logo.png"
+  ],
+  "implementation": {
+    "source": "assets/reusable/header-block/index.vue"
+  }
+}

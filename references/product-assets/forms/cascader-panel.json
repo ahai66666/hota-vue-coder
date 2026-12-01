@@ -7,7 +7,7 @@
   "api": "v-model：选中值；options：层级选项；@change：接收选中值变化。 props.multiple：启用多选，v-model 返回多条选中路径。#default 可定制节点内容。",
   "language": "vue",
   "example": "<el-cascader-panel v-model=\"region\" :options=\"regions\" />\n\n<el-cascader-panel\n  v-model=\"selectedRegions\"\n  :options=\"regions\"\n  :props=\"{ multiple: true }\"\n/>",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · cascader-panel",
+  "source": "scripts/gallery/template/src/views/controls/cascader-panel/index.vue",
   "preview": "#controls/cascader-panel",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -39,5 +39,9 @@
   "parts": [
     "单选使用行尾的状态位置，选中后在文字右侧显示对号。",
     "多选使用行首的状态位置，在文字左侧显示 Checkbox，复选框与文字垂直居中，支持勾选多个子项。"
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElCascaderPanel",
+    "style": "scripts/preview/assets/style/element/cascader.css"
+  }
 }

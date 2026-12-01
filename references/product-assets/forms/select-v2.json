@@ -7,7 +7,7 @@
   "api": "v-model：选择值；options：选项数组；filterable：启用过滤。",
   "language": "vue",
   "example": "<el-select-v2 v-model=\"deviceId\" :options=\"devices\" filterable />",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · select-v2",
+  "source": "scripts/gallery/template/src/views/controls/select-v2/index.vue",
   "preview": "#controls/select-v2",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -46,5 +46,9 @@
   ],
   "parts": [
     "虚拟列表默认按选项高度和上下间距计算行距，保持滚动定位与菜单样式一致。"
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElSelectV2",
+    "style": "scripts/preview/assets/style/element/select.css"
+  }
 }

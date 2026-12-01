@@ -7,7 +7,7 @@
   "api": "v-model：开关值；disabled：禁止操作；@change：处理状态变化。",
   "language": "vue",
   "example": "<el-switch v-model=\"enabled\" aria-label=\"启用通知\" />",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · switch",
+  "source": "scripts/gallery/template/src/views/controls/switch/index.vue",
   "tokens": [
     [
       "--color-action",
@@ -15,5 +15,9 @@
     ]
   ],
   "preview": "#controls/switch",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElSwitch",
+    "style": "scripts/preview/assets/style/element/switch.css"
+  }
 }

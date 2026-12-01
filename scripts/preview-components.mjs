@@ -25,7 +25,7 @@ if ((args.length && (args.length !== 2 || args[0] !== "--port")) || !Number.isIn
 const temp = mkdtempSync(path.join(tmpdir(), "hota-gallery-"));
 process.on("exit", () => rmSync(temp, { recursive: true, force: true }));
 const folders = [gallery, productAssets, path.join(scripts, "preview/assets"), path.join(skill,"assets")];
-const samples = new Set(["icon","chart","ip-input","section-card","status-tag","read-only-form","form-field","content-state","button-actions","split-panel","query-table"]);
+const samples = new Set(["icon","chart","ip-input","section-card","status-tag","read-only-form","form-field","content-state","button-actions","header-block","aside-block","query-table"]);
 let revision = 0;
 let current;
 let lastAttempt = "";

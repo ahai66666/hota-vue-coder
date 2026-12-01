@@ -7,7 +7,7 @@
   "api": "v-model：数值；min / max：范围；step：增减步长。",
   "language": "vue",
   "example": "<el-input-number v-model=\"quantity\" :min=\"1\" :max=\"20\" />",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · input-number",
+  "source": "scripts/gallery/template/src/views/controls/input-number/index.vue",
   "preview": "#controls/input-number",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -15,5 +15,9 @@
       "--input-height-default",
       "默认单行控件高度，引用 --size_level16（32px）"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElInputNumber",
+    "style": "scripts/preview/assets/style/element/input-number.css"
+  }
 }

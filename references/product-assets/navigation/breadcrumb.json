@@ -7,7 +7,11 @@
   "api": "separator：分隔符；el-breadcrumb-item 的 to：路由目标。",
   "language": "vue",
   "example": "<el-breadcrumb separator=\"/\">\n<el-breadcrumb-item>设备管理</el-breadcrumb-item>\n<el-breadcrumb-item>设备详情</el-breadcrumb-item></el-breadcrumb>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · breadcrumb",
+  "source": "scripts/gallery/template/src/views/controls/breadcrumb/index.vue",
   "preview": "#controls/breadcrumb",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElBreadcrumb",
+    "style": "scripts/preview/assets/style/element/breadcrumb.css"
+  }
 }

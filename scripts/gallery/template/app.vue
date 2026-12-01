@@ -28,6 +28,18 @@
                     </div>
                   </div>
                 </template>
+                <template v-else-if="componentGuide.composites[item.id]">
+                  <button type="button" class="gallery-nav-toggle" :class="{ 'is-active': tab === item.id }"
+                    :aria-expanded="openGroups.includes(item.id)" :aria-controls="'category-' + item.id" @click="toggleComposite(item.id)">
+                    <span>{{ item.label }}</span><Icon name="chevron-right" size="0.875rem" />
+                  </button>
+                  <ul v-show="openGroups.includes(item.id)" :id="'category-' + item.id" class="gallery-component-nav">
+                    <li v-for="entry in componentGuide.composites[item.id]" :key="entry.id">
+                      <a :href="entry.preview" :aria-current="tab === item.id && asset === entry.id ? 'page' : undefined"
+                        @click.prevent="navigate(item.id + '/' + entry.id)"><span lang="en">{{ entry.english }}</span> · {{ entry.name }}</a>
+                    </li>
+                  </ul>
+                </template>
                 <a v-else :href="'#' + item.id" :aria-current="tab === item.id ? 'page' : undefined" @click.prevent="navigate(item.id)">{{ item.label }}</a>
               </div>
             </div>
@@ -41,15 +53,18 @@
             @lostpointercapture="stopSidebarResize" @keydown="resizeSidebarWithKeys"></div>
         </aside>
         <main id="gallery-main" class="gallery-main">
-          <p class="gallery-path">HOTA / {{ activeGroup }}<span v-if="tab === 'controls'"> / {{ activeCategory.label }}</span></p>
-          <h1>{{ tab === 'controls' ? activeComponent.label : current.label }}<span v-if="tab === 'controls'" class="gallery-title-english" lang="en"> · {{ activeComponent.english }}</span></h1>
+          <p class="gallery-path">HOTA / {{ activeGroup }}<span v-if="tab === 'controls'"> / {{ activeCategory.label }}</span><span v-else-if="activeAsset"> / {{ current.label }}</span></p>
+          <h1>{{ tab === 'controls' ? activeComponent.label : activeAsset?.name || current.label }}<span v-if="tab === 'controls' || activeAsset" class="gallery-title-english" lang="en"> · {{ activeAsset?.english || activeComponent.english }}</span></h1>
           <p v-if="tab === 'controls' && activeComponent.api" class="gallery-intro"><code>{{ activeComponent.api }}</code></p>
-          <p v-else-if="tab !== 'controls'" class="gallery-intro">{{ current.description }}</p>
+          <p v-else-if="activeAsset" class="gallery-intro">{{ activeAsset.when }}</p>
+          <p v-else-if="current.description" class="gallery-intro">{{ current.description }}</p>
           <Foundations v-if="['type','spacing','tokens'].includes(tab)" :section="tab" :dark="app.isDark" />
-          <ControlSamples v-if="tab === 'controls' && !activeComponent.asset" :key="component" :component="component" />
-          <AssetSamples v-if="tab === 'controls' && (activeComponent.asset || component === 'icon')" :key="component" :section="component" />
+          <div v-if="activeSample && tab === 'controls'" class="gallery-controls gallery-stack">
+            <component :is="activeSample" :key="component" />
+          </div>
+          <component v-else-if="activeSample" :is="activeSample" :key="asset" />
           <ComponentGuide v-if="tab === 'controls' && componentGuide.components[component]" :key="component" :info="componentGuide.components[component]" />
-          <AssetSamples v-if="tab === 'blocks' || tab === 'patterns'" :section="tab" />
+          <ComponentGuide v-if="activeAsset" :key="asset" :info="activeAsset" />
           <section v-if="extraAssets.length" class="gallery-box gallery-extra"><h2>已登记资产</h2><ul class="gallery-stack"><li v-for="item in extraAssets" :key="item.id"><code>{{ item.id }}</code> · {{ item.version }}<p class="gallery-note">{{ item.description }} · 暂无交互示例</p></li></ul></section>
         </main>
       </div>
@@ -62,15 +77,14 @@ import zhCn from "./assets/shared/element-zh.js";
 import { Icon } from "./assets/shared/icon.js";
 import { useApp, toggleDark } from "./src/context.ts";
 import Foundations from "./src/views/foundations/index.vue";
-import ControlSamples from "./src/views/controls/index.vue";
 import { componentGroups } from "./src/views/controls/catalog.ts";
 import ComponentGuide from "./src/views/controls/guide.vue";
+import { gallerySamples } from "./src/views/controls/samples-data.ts";
 import { componentGuide } from "./src/views/controls/guide-data.ts";
-import AssetSamples from "./src/views/assets/index.vue";
 import { galleryCatalog } from "./src/views/foundations/data.ts";
 import "./app.css";
 export default {
-  components: { Icon, Foundations, ControlSamples, AssetSamples, ComponentGuide },
+  components: { Icon, Foundations, ComponentGuide },
   setup() {
     const app = useApp();
     const minSidebarWidth = 200;
@@ -135,13 +149,20 @@ export default {
         { id:"controls",label:"所有组件" },
       ] },
       { title:"组合资产", items:[
-        { id:"blocks",label:"Block",description:"按钮组的区块预览。" },
-        { id:"patterns",label:"Pattern",description:"左右分栏和查询表格的本地演示。" },
+        { id:"blocks",label:"Block" },
+        { id:"patterns",label:"Pattern" },
       ] }
     ];
     const tabs = groups.flatMap(group => group.items);
     const tab = ref("type");
     const component = ref("button");
+    const asset = ref("");
+    const defaultAssets = { blocks: "header-block", patterns: "query-table" };
+    const activeAsset = computed(() => componentGuide.composites[tab.value]?.find(entry => entry.id === asset.value));
+    const activeSample = computed(() => {
+      const id = tab.value === "controls" ? component.value : activeAsset.value?.id;
+      return id ? gallerySamples[id] : undefined;
+    });
     const controlsOpen = ref(false);
     const openGroups = ref(["basic"]);
     const components = componentGroups.flatMap(category => category.items);
@@ -172,8 +193,23 @@ export default {
         controlsOpen.value = true;
         openGroup(activeCategory.value.id);
       }
+      const entries = componentGuide.composites[section];
+      if (entries) {
+        asset.value = entries.some(entry => entry.id === child) ? child : defaultAssets[section];
+        openGroup(section);
+      }
     }
-    function syncLocation() { applyRoute(window.location.hash.slice(1)); }
+    function toggleComposite(section: string) {
+      const wasOpen = openGroups.value.includes(section);
+      toggleGroup(section);
+      if (!wasOpen && tab.value !== section) navigate(section + "/" + defaultAssets[section]);
+    }
+    function syncLocation() {
+      if (window.location.hash === "#controls/progress") {
+        history.replaceState(null, "", "#controls/chart");
+      }
+      applyRoute(window.location.hash.slice(1));
+    }
     function navigate(route: string) {
       applyRoute(route);
       const next = "#" + route;
@@ -201,7 +237,7 @@ export default {
       window.removeEventListener("hashchange",syncLocation);
       window.removeEventListener("popstate",syncLocation);
     });
-    return { componentGuide, minSidebarWidth, maxSidebarWidth, sidebarWidth, layoutColumns, resizingSidebar, startSidebarResize, moveSidebarResize, stopSidebarResize, resizeSidebarWithKeys, zhCn, groups, tab, current, activeGroup, componentGroups, component, activeComponent, activeCategory, controlsOpen, openGroups, toggleControls, toggleGroup, extraAssets, navigate, app, toggleDark };
+    return { componentGuide, activeSample, activeAsset, asset, toggleComposite, minSidebarWidth, maxSidebarWidth, sidebarWidth, layoutColumns, resizingSidebar, startSidebarResize, moveSidebarResize, stopSidebarResize, resizeSidebarWithKeys, zhCn, groups, tab, current, activeGroup, componentGroups, component, activeComponent, activeCategory, controlsOpen, openGroups, toggleControls, toggleGroup, extraAssets, navigate, app, toggleDark };
   }
 };
 </script>

@@ -7,7 +7,10 @@
   "api": "v-model：文本内容；options：候选项；@select：接收选中的候选项。",
   "language": "vue",
   "example": "<el-mention v-model=\"message\" :options=\"people\" />",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · mention",
+  "source": "scripts/gallery/template/src/views/controls/mention/index.vue",
   "preview": "#controls/mention",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElMention"
+  }
 }

@@ -7,7 +7,7 @@
   "api": "href 设置目标地址，type 设置视觉强调，disabled 设置禁用状态。右侧图标可选，需要时放在链接内容槽的文字后面。",
   "language": "vue",
   "example": "<el-link href=\"/help\">查看帮助</el-link>\n\n<el-link class=\"hota-link-with-arrow\" href=\"/devices\">\n  <span>查看详情</span>\n  <Icon name=\"chevron-right\" size=\"1rem\" aria-hidden=\"true\" />\n</el-link>",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · link",
+  "source": "scripts/gallery/template/src/views/controls/link/index.vue",
   "preview": "#controls/link",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -40,5 +40,9 @@
       "文字和右箭头之间的间距"
     ]
   ],
-  "setup": "带右箭头的链接默认使用一级文本色，悬停和按下时文字与图标同步变色，均无下划线。用 hota-link-with-arrow 并从项目的 assets/shared/icon.js 导入和注册 Icon。"
+  "setup": "带右箭头的链接默认使用一级文本色，悬停和按下时文字与图标同步变色，均无下划线。用 hota-link-with-arrow 并从项目的 assets/shared/icon.js 导入和注册 Icon。",
+  "implementation": {
+    "runtime": "ElLink",
+    "style": "scripts/preview/assets/style/element/link.css"
+  }
 }

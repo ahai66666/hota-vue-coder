@@ -438,3 +438,53 @@ export const Icon = {
     });
   },
 };
+
+export const decorativeIconTones = Object.freeze([
+  "gray", "red", "rose", "orange", "yellow", "green",
+  "mint", "cyan", "blue", "indigo", "purple", "pink",
+]);
+
+export const DecorativeIcon = {
+  name: "DecorativeIcon",
+  props: {
+    size: {
+      type: String,
+      default: "small",
+      validator: value => value === "small" || value === "large",
+    },
+    tone: {
+      type: String,
+      default: "gray",
+      validator: value => decorativeIconTones.includes(value),
+    },
+  },
+  render() {
+    const large = this.size === "large";
+    const tone = decorativeIconTones.includes(this.tone) ? this.tone : "gray";
+    const glyphSize = large ? "var(--size_level12)" : "var(--size_level10)";
+    const boxSize = large ? "var(--size_level24)" : glyphSize;
+
+    return h("span", {
+      class: "hota-decorative-icon",
+      "aria-hidden": "true",
+      style: {
+        display: "inline-grid",
+        placeItems: "center",
+        flex: "none",
+        width: boxSize,
+        height: boxSize,
+        borderRadius: large ? "var(--radius-lg)" : undefined,
+        backgroundColor: large ? `var(--${tone}-05)` : undefined,
+        color: `var(--${tone}-50)`,
+      },
+    }, [
+      h("span", {
+        style: { display: "grid", width: glyphSize, height: glyphSize },
+      }, this.$slots.default?.() ?? [
+        h("svg", { viewBox: "0 0 24 24", width: "100%", height: "100%", fill: "currentColor" }, [
+          h("path", { d: "M4 4h5.17a2 2 0 0 1 1.42.59L13 7h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" }),
+        ]),
+      ]),
+    ]);
+  },
+};

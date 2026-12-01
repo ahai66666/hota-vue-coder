@@ -7,7 +7,7 @@
   "api": "active：当前步骤索引；finish-status：已完成步骤状态；el-step 的 title：步骤名。",
   "language": "vue",
   "example": "<el-steps :active=\"step\" finish-status=\"success\">\n  <el-step title=\"创建\" />\n  <el-step title=\"审核\" />\n  <el-step title=\"完成\" />\n</el-steps>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · steps",
+  "source": "scripts/gallery/template/src/views/controls/steps/index.vue",
   "preview": "#controls/steps",
   "elementPlus": "2.13.5",
   "parts": [
@@ -64,5 +64,9 @@
       "--gray-10",
       "浅色模式未完成连接线"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElSteps",
+    "style": "scripts/preview/assets/style/element/steps.css"
+  }
 }

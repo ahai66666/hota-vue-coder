@@ -7,7 +7,7 @@
   "api": "data：行列表；el-table-column 的 prop / label：字段和列头；@selection-change：接收多选结果。",
   "language": "vue",
   "example": "<!-- 无辅助列时省略首列配置。有序号或多选需求时设置 leadingColumn。 -->\n<el-table :data=\"rows\" row-key=\"id\">\n  <el-table-column v-if=\"leadingColumn === 'index'\" type=\"index\" label=\"序号\" width=\"64\" align=\"center\" />\n  <el-table-column v-else-if=\"leadingColumn === 'selection'\" type=\"selection\" width=\"56\" align=\"center\" />\n  <el-table-column prop=\"name\" label=\"设备名称\" :class-name=\"!leadingColumn ? 'hota-table-leading-data' : ''\" />\n  <el-table-column label=\"操作\" width=\"112\" fixed=\"right\">\n    <template #default=\"{ row }\">\n      <!-- 在此按操作数量渲染图标按钮或更多菜单。 -->\n    </template>\n  </el-table-column>\n</el-table>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · table",
+  "source": "scripts/gallery/template/src/views/controls/table/index.vue",
   "methods": [
     "clearSelection()：清空多选行。"
   ],
@@ -64,5 +64,9 @@
     ]
   ],
   "preview": "#controls/table",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElTable",
+    "style": "scripts/preview/assets/style/element/table.css"
+  }
 }

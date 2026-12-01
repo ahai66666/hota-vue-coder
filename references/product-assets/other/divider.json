@@ -7,7 +7,7 @@
   "api": "direction：方向；content-position：带文字时的对齐位置。",
   "language": "vue",
   "example": "<el-divider content-position=\"left\">运行记录</el-divider>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · divider",
+  "source": "scripts/gallery/template/src/views/controls/divider/index.vue",
   "preview": "#controls/divider",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -15,5 +15,9 @@
       "--divider",
       "横向和纵向分割线，引用 --gray-10"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElDivider",
+    "style": "scripts/preview/assets/style/element/divider.css"
+  }
 }

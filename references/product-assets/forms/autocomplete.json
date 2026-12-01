@@ -7,7 +7,7 @@
   "api": "v-model：输入文本；fetch-suggestions：提供建议；@select：接收点选的建议项。",
   "language": "vue",
   "example": "<el-autocomplete v-model=\"keyword\" :fetch-suggestions=\"suggest\" @select=\"pickSuggestion\" />",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · autocomplete",
+  "source": "scripts/gallery/template/src/views/controls/autocomplete/index.vue",
   "parts": [
     "建议项：用默认插槽定制建议项内容。",
     "建议浮层：用 popper-class 添加实例类名。"
@@ -47,5 +47,8 @@
       "--font-body-2",
       "建议项正文样式"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElAutocomplete"
+  }
 }

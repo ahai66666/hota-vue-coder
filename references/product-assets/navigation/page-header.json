@@ -7,7 +7,7 @@
   "api": "一级页面直接使用 Text 的页面级标题。二级页面使用 Page Header，#content 放置标题，#icon 放置返回图标，@back 处理返回。",
   "language": "vue",
   "example": "<!-- 一级页面 -->\n<el-text tag=\"h1\" class=\"hota-text-page-title\">设备管理</el-text>\n\n<!-- 二级页面 -->\n<el-page-header class=\"hota-page-header-icon-only\" title=\"返回\" @back=\"goBack\">\n  <template #icon>\n    <Icon name=\"arrow-left\" size=\"var(--size_level10)\" :stroke-width=\"1.5\" />\n  </template>\n  <template #content>\n    <el-text tag=\"h1\" class=\"hota-text-page-title\">设备详情</el-text>\n  </template>\n</el-page-header>",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · page-header",
+  "source": "scripts/gallery/template/src/views/controls/page-header/index.vue",
   "preview": "#controls/page-header",
   "elementPlus": "2.13.5",
   "setup": "从项目 assets/shared/icon.js 导入 Icon 并注册。使用 hota-page-header-icon-only 隐藏可见的返回文字，保留按钮的无障碍名称。按页面层级选择标题标签。",
@@ -20,5 +20,9 @@
       "--size_level10",
       "返回图标，20 × 20px"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElPageHeader",
+    "style": "scripts/preview/assets/style/element/page-header.css"
+  }
 }

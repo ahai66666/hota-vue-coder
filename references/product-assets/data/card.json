@@ -7,7 +7,7 @@
   "api": "shadow：阴影时机；#header / #footer：卡片页头和页脚。",
   "language": "vue",
   "example": "<el-card shadow=\"never\">\n<template #header>设备信息</template>内容</el-card>",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · card",
+  "source": "scripts/gallery/template/src/views/controls/card/index.vue",
   "tokens": [
     [
       "--surface-container-highest",
@@ -23,5 +23,8 @@
     ]
   ],
   "preview": "#controls/card",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElCard"
+  }
 }

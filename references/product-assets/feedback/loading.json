@@ -7,7 +7,10 @@
   "api": "v-loading：布尔加载状态；element-loading-text：遮罩提示。",
   "language": "vue",
   "example": "<div v-loading=\"loading\" element-loading-text=\"加载中\"><p>设备列表</p></div>",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · loading",
+  "source": "scripts/gallery/template/src/views/controls/loading/index.vue",
   "preview": "#controls/loading",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "v-loading"
+  }
 }

@@ -7,7 +7,7 @@
   "api": "ElHeader、ElAside、ElMain、ElFooter 声明布局区域。默认渲染 ElAside。无侧栏时 Main 和 Footer 填满内容宽度。",
   "language": "vue",
   "example": "<!-- 带侧栏（默认） -->\n<el-container>\n  <el-header>页头</el-header>\n  <el-container>\n    <el-aside>导航</el-aside>\n    <el-container direction=\"vertical\">\n      <el-main>内容区</el-main>\n      <el-footer>页脚</el-footer>\n    </el-container>\n  </el-container>\n</el-container>\n\n<!-- 无侧栏 -->\n<el-container direction=\"vertical\">\n  <el-header>页头</el-header>\n  <el-main>内容区</el-main>\n  <el-footer>页脚</el-footer>\n</el-container>",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · container",
+  "source": "scripts/gallery/template/src/views/controls/container/index.vue",
   "tokens": [
     [
       "--layout-header-height",
@@ -24,5 +24,8 @@
   ],
   "preview": "#controls/container",
   "elementPlus": "2.13.5",
-  "setup": "按页面需要选用其中一种结构。Footer 始终位于 Main 下方。"
+  "setup": "按页面需要选用其中一种结构。Footer 始终位于 Main 下方。",
+  "implementation": {
+    "runtime": "ElContainer"
+  }
 }

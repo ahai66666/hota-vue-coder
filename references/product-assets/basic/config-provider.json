@@ -7,8 +7,11 @@
   "api": "locale 设置组件自带文案的语言，size 设置支持尺寸的子组件的默认大小。",
   "language": "vue",
   "example": "<el-config-provider size=\"small\">\n  <div style=\"display: flex; gap: var(--spacing-inline)\">\n    <el-button type=\"primary\">主要按钮</el-button>\n    <el-button>次要按钮</el-button>\n  </div>\n</el-config-provider>",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · config-provider",
+  "source": "scripts/gallery/template/src/views/controls/config-provider/index.vue",
   "preview": "#controls/config-provider",
   "elementPlus": "2.13.5",
-  "setup": "两个按钮直接使用 ElButton。外层设置 size=\"small\" 后，主要按钮和次要按钮都会继承小尺寸。"
+  "setup": "两个按钮直接使用 ElButton。外层设置 size=\"small\" 后，主要按钮和次要按钮都会继承小尺寸。",
+  "implementation": {
+    "runtime": "ElConfigProvider"
+  }
 }

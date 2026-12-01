@@ -7,7 +7,7 @@
   "api": "使用 ElDatePicker；type 取 datetime 或 datetimerange；v-model 绑定结果。 placement 设为 bottom-start，与输入框左侧对齐。下方空间不足时用 top-start。",
   "language": "vue",
   "example": "<el-date-picker v-model=\"dateTime\" type=\"datetime\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\" placeholder=\"选择日期和时间\" />",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · datetime-picker",
+  "source": "scripts/gallery/template/src/views/controls/datetime-picker/index.vue",
   "preview": "#controls/datetime-picker",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -15,5 +15,9 @@
       "--input-height-default",
       "默认单行控件高度，引用 --size_level16（32px）"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElDatePicker · datetime / datetimerange",
+    "style": "scripts/preview/assets/style/element/date-picker.css"
+  }
 }

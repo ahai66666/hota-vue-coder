@@ -7,7 +7,7 @@
   "api": "data 和 props 设置树数据及字段映射，height 设置可视区域高度。item-size 设为 36，indent 设为 24，采用普通树的节点规格。",
   "language": "vue",
   "example": "<el-tree-v2 :data=\"nodes\" :height=\"288\" :item-size=\"36\" :indent=\"24\"\n  class=\"hota-selectable-tree\" :show-checkbox=\"multiple\"\n  :highlight-current=\"!multiple\" :expand-on-click-node=\"multiple\" />",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · tree-v2",
+  "source": "scripts/gallery/template/src/views/controls/tree-v2/index.vue",
   "preview": "#controls/tree-v2",
   "elementPlus": "2.13.5",
   "parts": [
@@ -45,5 +45,9 @@
       "--color-select",
       "单选节点的高亮背景"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElTreeV2",
+    "style": "scripts/preview/assets/style/element/tree.css"
+  }
 }

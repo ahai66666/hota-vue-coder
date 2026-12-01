@@ -7,7 +7,7 @@
   "api": "direction 决定方向，默认横排；vertical 表示竖排。wrap 允许横排换行。size 可指定组件内置间距或像素数。按 HOTA 规范排间距时，直接用 CSS gap 引用 Token。",
   "language": "vue",
   "example": "<!-- 横排按钮，宽度不足时自动换行 -->\n<el-space wrap style=\"gap: var(--spacing-inline)\">\n  <el-button>编辑</el-button>\n  <el-button>复制</el-button>\n  <el-button>导出</el-button>\n</el-space>\n\n<!-- 竖排状态提示，左对齐 -->\n<el-space direction=\"vertical\" alignment=\"flex-start\" style=\"gap: var(--spacing-2)\">\n  <el-tag type=\"success\">网关运行正常</el-tag>\n  <el-tag type=\"warning\">交换机待检查</el-tag>\n</el-space>",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · space",
+  "source": "scripts/gallery/template/src/views/controls/space/index.vue",
   "preview": "#controls/space",
   "elementPlus": "2.13.5",
   "scenarios": [
@@ -26,5 +26,8 @@
       "竖排状态示例，当前为 8px"
     ]
   ],
-  "setup": "两个例子分别演示横排和竖排。业务事件由调用方接入。"
+  "setup": "两个例子分别演示横排和竖排。业务事件由调用方接入。",
+  "implementation": {
+    "runtime": "ElSpace"
+  }
 }

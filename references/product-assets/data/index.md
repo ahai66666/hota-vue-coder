@@ -13,7 +13,6 @@
 | [Content State · 内容状态](content-state.json) | 用于统一加载、无结果、异常等内容状态。 |
 | [Image / Image Viewer · 图片与查看器](image.json) | 用于展示图片，必要时打开大图预览。 |
 | [Pagination · 分页](pagination.json) | 用于切换长列表的页码与每页数量。 |
-| [Progress · 进度条](progress.json) | 用于表达任务完成进度。 |
 | [Segmented · 分段控件](segmented.json) | 用于在少量并列模式或视图之间快速切换。 |
 | [Skeleton · 骨架屏](skeleton.json) | 用于等待数据时占位，保持页面结构稳定。 |
 | [Statistic / Countdown · 统计与倒计时](statistic.json) | 用于展示关键数值，也可用 ElCountdown 展示倒计时。 |

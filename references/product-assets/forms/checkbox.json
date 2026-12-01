@@ -7,8 +7,11 @@
   "api": "单个 ElCheckbox 的 v-model 是布尔值。成组时用 ElCheckboxGroup 绑定选中值数组，每项通过 value 提供选项值。indeterminate 表示部分选中。",
   "language": "vue",
   "example": "<el-checkbox v-model=\"enabled\">启用通知</el-checkbox>\n\n<el-checkbox-group v-model=\"deviceTypes\" aria-label=\"设备类型\">\n  <el-checkbox value=\"网关\">网关</el-checkbox>\n  <el-checkbox value=\"交换机\">交换机</el-checkbox>\n</el-checkbox-group>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · checkbox",
+  "source": "scripts/gallery/template/src/views/controls/checkbox/index.vue",
   "preview": "#controls/checkbox",
   "elementPlus": "2.13.5",
-  "setup": "在 setup() 中声明 enabled = ref(false) 和 deviceTypes = ref(['网关'])，并返回它们。"
+  "setup": "在 setup() 中声明 enabled = ref(false) 和 deviceTypes = ref(['网关'])，并返回它们。",
+  "implementation": {
+    "runtime": "ElCheckbox"
+  }
 }

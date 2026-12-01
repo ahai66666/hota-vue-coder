@@ -1,0 +1,45 @@
+{
+  "id": "aside-block",
+  "name": "侧栏",
+  "english": "Aside",
+  "when": "用于页面侧边的导航区域。",
+  "use": "按资产 ID aside-block 复制，并从项目 src/components/aside-block/index.vue 导入。",
+  "api": "底部按钮切换 v-model:collapsed。默认插槽提供 collapsed 状态，绑定到 Menu 的 collapse。由外层布局提供高度和折叠宽度，导航区滚动时操作区留在底部。",
+  "tokens": [
+    [
+      "--spacing-4",
+      "纵向内容区顶部内边距、展开时左右内边距均为 16px"
+    ],
+    [
+      "--size_level32",
+      "底部操作区高度 64px"
+    ],
+    [
+      "--size_level20",
+      "展开和收起导航按钮的点击热区 40 × 40px"
+    ],
+    [
+      "--radius-lg",
+      "展开和收起导航按钮的圆角 8px"
+    ],
+    [
+      "--size_level10",
+      "左对齐的导航按钮图标 20 × 20px"
+    ],
+    [
+      "--size_level20 + 2 × --spacing-2",
+      "折叠宽度为 56px，包含 40px 菜单热区与左右各 8px 内边距"
+    ]
+  ],
+  "language": "vue",
+  "example": "<AsideBlock v-slot=\"{ collapsed }\" v-model:collapsed=\"navigationCollapsed\" style=\"height: 20rem\">\n  <el-menu :collapse=\"collapsed\" :collapse-transition=\"false\" aria-label=\"设备菜单\" :default-openeds=\"['devices', 'inventory']\" default-active=\"设备列表\">\n    <el-sub-menu index=\"devices\">\n      <template #title>\n        <Icon class=\"hota-menu-leading-icon\" name=\"server\" size=\"1rem\" />\n        <span>设备管理</span>\n      </template>\n      <el-sub-menu index=\"inventory\">\n        <template #title>设备资源</template>\n        <el-menu-item index=\"设备列表\">设备列表</el-menu-item>\n        <el-menu-item index=\"设备分组\">设备分组</el-menu-item>\n      </el-sub-menu>\n      <el-menu-item index=\"设备告警\">设备告警</el-menu-item>\n    </el-sub-menu>\n    <el-sub-menu index=\"reports\">\n      <template #title>\n        <Icon class=\"hota-menu-leading-icon\" name=\"file-chart-column\" size=\"1rem\" />\n        <span>运维报表</span>\n      </template>\n      <el-menu-item index=\"运行报告\">运行报告</el-menu-item>\n    </el-sub-menu>\n    <el-menu-item index=\"系统设置\">\n      <Icon class=\"hota-menu-leading-icon\" name=\"settings\" size=\"1rem\" />\n      <template #title>系统设置</template>\n    </el-menu-item>\n  </el-menu>\n</AsideBlock>",
+  "source": "scripts/gallery/template/src/views/controls/aside-block/index.vue",
+  "preview": "#blocks/aside-block",
+  "assetId": "aside-block",
+  "assetSources": [
+    "assets/reusable/aside-block/index.vue"
+  ],
+  "implementation": {
+    "source": "assets/reusable/aside-block/index.vue"
+  }
+}

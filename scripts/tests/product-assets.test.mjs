@@ -42,7 +42,15 @@ test("every gallery component and reusable asset is reachable from the three-lay
     assert.equal(guide.name, item.label);
     assert.equal(guide.english, item.english);
     for (const field of ["when", "use", "api", "source", "example"]) assert.ok(guide[field], item.id + " " + field);
-    assert.ok(existsSync(path.join(skill, guide.source.split(" · ")[0])), guide.source);
+  }
+  for (const [id, guide] of guides) {
+    const expectedSource = "scripts/gallery/template/src/views/controls/" + id + "/index.vue";
+    assert.equal(guide.source, expectedSource);
+    assert.ok(existsSync(path.join(skill, expectedSource)), expectedSource);
+    assert.ok(guide.implementation?.source || guide.implementation?.runtime, id);
+    for (const file of [guide.implementation?.source, guide.implementation?.style].filter(Boolean)) {
+      assert.ok(existsSync(path.join(skill, file)), file);
+    }
   }
   for (const item of manifest.assets) {
     const guide = guides.get(item.id);

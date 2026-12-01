@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { excludedElementPlusComponents } from "../element-plus-policy.mjs";
@@ -23,8 +23,9 @@ function officialInventory(root) {
   for (const file of ["vue.global.prod.js","element-plus.full.min.js"]) {
     vm.runInContext(readFileSync(path.join(root,"assets/library",file),"utf8"),context,{timeout:5000});
   }
-  const tags = ["app.vue","src/views/controls/index.vue","src/views/controls/official/index.vue"]
-    .map(file => readFileSync(path.join(root,file),"utf8")).join("\n");
+  const sampleFiles = listFiles(path.join(root, "src/views/controls")).filter(file => file.endsWith(".vue"));
+  const tags = [path.join(root, "app.vue"), ...sampleFiles]
+    .map(file => readFileSync(file, "utf8")).join("\n");
   const seen = new Set([...tags.matchAll(/<(el-[a-z0-9-]+)(?=[\s/>])/g)].map(match =>
     match[1].replace(/(^|-)([a-z])/g,(_,prefix,letter) => letter.toUpperCase())
   ));
@@ -75,11 +76,29 @@ export function writeGalleryData(root,catalog,samples,productAssets) {
   const entries = catalog.map(({id,kind,version,description}) => ({id,kind,version,description,hasDemo:samples.has(id)}));
   const out = path.join(root,"src/views/foundations/data.ts");
   const literal = value => JSON.stringify(value,null,2).replaceAll("<","\\u003c");
+  const guides = [...readProductAssetGuides(productAssets)];
+  const sampleDirectory = path.join(root, "src/views/controls");
+  const samplePrefix = "scripts/gallery/template/src/views/controls/";
+  const routes = [...guides.map(([id, guide]) => [id, guide.source]), ["index", samplePrefix + "index/index.vue"]];
+  const imports = routes.map(([id, source], index) => {
+    if (source !== samplePrefix + id + "/index.vue" || !existsSync(path.join(sampleDirectory, id, "index.vue"))) {
+      throw new Error("Missing independent gallery source for " + id + ": " + source);
+    }
+    return `import Sample${index} from "./${id}/index.vue";`;
+  });
+  const registrations = routes.map(([id], index) => `  ${JSON.stringify(id)}: Sample${index},`);
+  writeFileSync(path.join(sampleDirectory, "samples-data.ts"), [
+    ...imports, "", "export const gallerySamples = {", ...registrations, "};", "",
+  ].join("\n"));
   const components = Object.fromEntries(
-    [...readProductAssetGuides(productAssets)].filter(([id, guide]) => guide.preview === "#controls/" + id)
+    guides.filter(([id, guide]) => guide.preview === "#controls/" + id)
   );
+  const composites = Object.fromEntries(["blocks", "patterns"].map(section => [
+    section,
+    guides.filter(([id, guide]) => guide.preview === "#" + section + "/" + id).map(([, guide]) => guide),
+  ]));
   const guideFile = path.join(root,"src/views/controls/guide-data.ts");
-  writeFileSync(guideFile, "export const componentGuide = " + literal({components}) + ";\n");
+  writeFileSync(guideFile, "export const componentGuide = " + literal({components, composites}) + ";\n");
   const exports = Object.entries({tokenLayers,typeSamples,galleryCatalog:entries,officialCatalog:officialInventory(root)});
   writeFileSync(out,exports.map(([name,value]) => "export const "+name+" = "+literal(value)+";\n").join(""));
 }

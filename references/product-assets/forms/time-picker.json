@@ -7,7 +7,7 @@
   "api": "v-model：时间值；is-range：选范围；value-format：绑定值格式。",
   "language": "vue",
   "example": "<el-time-picker v-model=\"time\" value-format=\"HH:mm:ss\" placeholder=\"选择时间\" />",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · time-picker",
+  "source": "scripts/gallery/template/src/views/controls/time-picker/index.vue",
   "preview": "#controls/time-picker",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -15,5 +15,9 @@
       "--input-height-default",
       "默认单行控件高度，引用 --size_level16（32px）"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElTimePicker",
+    "style": "scripts/preview/assets/style/element/time-picker.css"
+  }
 }

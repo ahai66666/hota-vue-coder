@@ -3,10 +3,11 @@
     <el-button
       v-for="action in secondaryActions"
       :key="action.id"
+      :size="size"
       :disabled="action.disabled"
       @click="$emit('action', action.id)"
     >{{ action.label }}</el-button>
-    <el-button type="primary" :disabled="primaryAction.disabled" @click="$emit('action', primaryAction.id)">
+    <el-button type="primary" :size="size" :disabled="primaryAction.disabled" @click="$emit('action', primaryAction.id)">
       {{ primaryAction.label }}
     </el-button>
   </div>
@@ -24,6 +25,7 @@ type ButtonAction = {
 export default {
   name: "ButtonActions",
   props: {
+    size: String as PropType<"large" | "default" | "small">,
     primaryAction: { type: Object as PropType<ButtonAction>, required: true },
     secondaryActions: {
       type: Array as PropType<readonly ButtonAction[]>,

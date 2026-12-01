@@ -7,7 +7,7 @@
   "api": "height：展示区域高度；autoplay：是否自动播放；@change：切换时回调。 arrow=\"hover\"：悬停轮播区时显示切换箭头。",
   "language": "vue",
   "example": "<el-carousel height=\"12rem\" :autoplay=\"false\" arrow=\"hover\">\n<el-carousel-item v-for=\"item in slides\" :key=\"item.id\">{{ item.title }}</el-carousel-item></el-carousel>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · carousel",
+  "source": "scripts/gallery/template/src/views/controls/carousel/index.vue",
   "preview": "#controls/carousel",
   "elementPlus": "2.13.5",
   "parts": [
@@ -18,5 +18,9 @@
       "--spacing-4",
       "左右箭头按钮距轮播区域对应边缘的间距，16px"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElCarousel",
+    "style": "scripts/preview/assets/style/element/carousel.css"
+  }
 }

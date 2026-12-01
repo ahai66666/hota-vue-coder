@@ -7,7 +7,7 @@
   "api": "v-model:file-list 管理文件列表。drag 开启拖拽，multiple 支持多文件，accept 提示系统文件选择器可选格式。auto-upload 控制选完是否立即上传，action 指定上传地址。可用 before-upload 校验文件。",
   "language": "vue",
   "example": "<el-upload v-model:file-list=\"files\" :auto-upload=\"false\">\n<el-button size=\"large\">选择文件</el-button></el-upload>\n\n<el-upload\n  v-model:file-list=\"dropFiles\"\n  class=\"hota-upload-dropzone\"\n  drag\n  multiple\n  accept=\".pdf,.png,.jpg,.jpeg\"\n  :auto-upload=\"false\"\n>\n  <div class=\"hota-upload-illustration\" aria-hidden=\"true\">\n    <Icon name=\"file-up\" size=\"var(--size_level14)\" />\n  </div>\n  <p class=\"hota-upload-title\">将文件拖入此处或点击导入</p>\n  <p class=\"hota-upload-description\">支持 PDF、PNG、JPG 和 JPEG，可一次导入多个文件。</p>\n</el-upload>",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · upload",
+  "source": "scripts/gallery/template/src/views/controls/upload/index.vue",
   "preview": "#controls/upload",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -39,5 +39,9 @@
   "parts": [
     "点击虚线框，或聚焦后按 Enter 或空格，打开系统文件选择器。将文件拖入虚线框也可加入文件列表。",
     "副标题应与实际支持的格式一致。预览用本地文件列表演示。接入业务时配置 action 或 http-request，并在上传前校验文件。"
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElUpload",
+    "style": "scripts/preview/assets/style/element/upload.css"
+  }
 }

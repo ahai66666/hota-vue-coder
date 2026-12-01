@@ -2,19 +2,24 @@
   "id": "input",
   "name": "输入框",
   "english": "Input",
-  "when": "用于输入普通文本、多行内容或密码。",
+  "when": "用于输入单行文本、多行内容、密码或搜索关键词。",
   "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "v-model 绑定输入内容。type=\"textarea\" 用于多行输入，rows 设置初始行数。可编辑的多行框默认可拖动右下角调整宽高，disabled 用于禁用。单行框可用 clearable 添加清除入口。",
+  "api": "v-model 绑定输入内容。type=\"textarea\" 用于多行输入，rows 设置初始行数。可编辑的多行框默认可拖动右下角调整宽高，disabled 用于禁用。单行框可用 clearable 添加清除入口。 密码框使用 type=\"password\" 与 show-password。搜索框和复合搜索框均支持按 Enter 或点击输入框右侧的搜索图标提交。",
   "language": "vue",
-  "example": "<!-- 单行 -->\n<el-input v-model=\"keyword\" placeholder=\"输入设备名称\" clearable />\n<el-input model-value=\"设备编号\" disabled />\n\n<!-- 多行 -->\n<el-input v-model=\"memo\" type=\"textarea\" :rows=\"3\" placeholder=\"填写备注\" />\n<el-input type=\"textarea\" :rows=\"3\" model-value=\"这条备注暂不可编辑。\" disabled />",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · input",
+  "example": "<!-- 单行 -->\n<el-input v-model=\"keyword\" placeholder=\"输入设备名称\" clearable />\n<el-input model-value=\"设备编号\" disabled />\n\n<!-- 多行 -->\n<el-input v-model=\"memo\" type=\"textarea\" :rows=\"3\" placeholder=\"填写备注\" />\n<el-input type=\"textarea\" :rows=\"3\" model-value=\"这条备注暂不可编辑。\" disabled />\n\n<!-- 密码框 -->\n<el-input v-model=\"password\" type=\"password\" show-password aria-label=\"密码\" />\n\n<!-- 搜索框 -->\n<form role=\"search\" aria-label=\"关键词搜索\"\n  @submit.prevent=\"searchResult = searchDevices(searchKeyword)\">\n  <el-input v-model=\"searchKeyword\" class=\"hota-search-input\" aria-label=\"搜索设备\"\n    placeholder=\"搜索设备\" clearable @clear=\"searchResult = ''\">\n    <template #suffix>\n      <el-button size=\"small\" text class=\"hota-icon-button\" native-type=\"submit\" aria-label=\"搜索\">\n        <Icon name=\"search\" size=\"var(--size_level8)\" :stroke-width=\"1.5\" />\n      </el-button>\n    </template>\n  </el-input>\n  <p v-if=\"searchResult\" role=\"status\">{{ searchResult }}</p>\n</form>\n\n<!-- 复合搜索框 -->\n<form role=\"search\" aria-label=\"按范围搜索\"\n  @submit.prevent=\"compositeResult = searchDevices(compositeKeyword, searchScope)\">\n  <div class=\"hota-composite-search\">\n    <el-select v-model=\"searchScope\" aria-label=\"搜索范围\" class=\"hota-search-scope\"\n      popper-class=\"hota-search-scope-menu\" @change=\"compositeResult = ''\">\n      <el-option v-for=\"(label, scope) in searchScopes\" :key=\"scope\" :label=\"label\" :value=\"scope\" />\n    </el-select>\n    <el-input v-model=\"compositeKeyword\" class=\"hota-search-input\" aria-label=\"输入搜索关键词\" placeholder=\"输入搜索关键词\"\n      clearable @clear=\"compositeResult = ''\">\n      <template #suffix>\n        <el-button size=\"small\" text class=\"hota-icon-button\" native-type=\"submit\" aria-label=\"搜索\">\n          <Icon name=\"search\" size=\"var(--size_level8)\" :stroke-width=\"1.5\" />\n        </el-button>\n      </template>\n    </el-input>\n  </div>\n  <p v-if=\"compositeResult\" role=\"status\">{{ compositeResult }}</p>\n</form>",
+  "source": "scripts/gallery/template/src/views/controls/input/index.vue",
   "methods": [
     "focus()：聚焦输入框。",
     "select()：选中输入文字。"
   ],
   "parts": [
     "#prefix / #suffix：输入框内的前后内容。",
-    "多行模式使用 type=\"textarea\"。"
+    "多行模式使用 type=\"textarea\"。",
+    "密码默认以掩码显示。输入后，点击右侧眼睛图标显示明文，再点一次恢复遮挡。",
+    "搜索框用 #suffix 放置可点击的搜索图标，支持清空关键词。",
+    "复合搜索框左侧组合单选 Select 选择器，宽度跟随当前选项文字。右侧输入区沿用搜索框交互。",
+    "复合搜索范围沿用 Select 的默认、悬停、聚焦、展开和禁用样式。",
+    "复合搜索框的 Select 和 Input 共用中间的 1px 描边。聚焦侧优先显示其描边颜色，其次是悬停侧。"
   ],
   "tokens": [
     [
@@ -28,6 +33,18 @@
     [
       "--color-action",
       "输入框聚焦内描边"
+    ],
+    [
+      "--font-body-2",
+      "搜索框、范围下拉和搜索结果提示的文字"
+    ],
+    [
+      "--spacing-3",
+      "搜索框和复合搜索框的搜索图标距输入框右边缘 12px"
+    ],
+    [
+      "--border-width-thin",
+      "复合搜索框中间的共用描边，1px"
     ]
   ],
   "preview": "#controls/input",
@@ -35,7 +52,12 @@
   "scenarios": [
     "单行输入适合设备名称、关键词和编号。",
     "多行输入适合备注和描述。右下角可以同时调整宽度和高度。",
-    "禁用示例用于展示当前不可编辑的已填内容。"
+    "禁用示例用于展示当前不可编辑的已填内容。",
+    "搜索框适合关键词查询，复合搜索适合需要先指定名称、区域等查询范围的场景。"
   ],
-  "setup": "用 keyword 和 memo 分别绑定单行及多行内容。把可拖动的多行框放进能留出横向空间的容器中。"
+  "setup": "用 keyword 和 memo 分别绑定单行及多行内容。把可拖动的多行框放进能留出横向空间的容器中。 搜索框的 Icon 从 assets/shared/icon.js 导入并注册。由调用方处理查询，示例默认搜索全部范围，Select 的 v-model 绑定搜索范围。",
+  "implementation": {
+    "runtime": "ElInput / ElSelect / ElButton",
+    "style": "scripts/preview/assets/style/element/input.css"
+  }
 }

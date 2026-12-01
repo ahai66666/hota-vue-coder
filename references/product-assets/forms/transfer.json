@@ -7,7 +7,7 @@
   "api": "data：包含 key、label 的候选列表；v-model：右栏各条目的 key。 filterable：在两侧启用搜索；filter-placeholder：搜索提示；filter-method：可选的自定义筛选规则。",
   "language": "vue",
   "example": "<el-transfer v-model=\"selectedIds\" :data=\"items\" />\n\n<el-transfer\n  v-model=\"filterableSelectedIds\"\n  :data=\"devices\"\n  filterable\n  filter-placeholder=\"搜索设备名称\"\n/>",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · transfer",
+  "source": "scripts/gallery/template/src/views/controls/transfer/index.vue",
   "preview": "#controls/transfer",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -48,5 +48,9 @@
     "默认移动按钮复用描边图标按钮样式，按从上到下的顺序左移和右移。",
     "两侧选项从列表顶部排列，标题计数靠右对齐。",
     "候选项较多时启用 filterable，可分别按名称筛选可选设备和已选设备，再勾选并移动所需条目。"
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElTransfer",
+    "style": "scripts/preview/assets/style/element/transfer.css"
+  }
 }

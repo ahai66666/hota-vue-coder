@@ -7,7 +7,11 @@
   "api": "v-model：日期选择值。",
   "language": "vue",
   "example": "<el-date-picker-panel v-model=\"date\" />",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · date-panel",
+  "source": "scripts/gallery/template/src/views/controls/date-panel/index.vue",
   "preview": "#controls/date-panel",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElDatePickerPanel",
+    "style": "scripts/preview/assets/style/element/date-picker.css"
+  }
 }

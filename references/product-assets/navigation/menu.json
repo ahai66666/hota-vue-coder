@@ -4,18 +4,23 @@
   "english": "Menu",
   "when": "用于在模块或页面间导航。",
   "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "mode：方向；default-active：默认高亮项；@select：接收所选 index。",
+  "api": "mode：方向；default-active：默认高亮项；@select：接收所选 index。 collapse 控制纵向菜单折叠。",
   "language": "vue",
-  "example": "<el-menu aria-label=\"设备菜单\" :default-openeds=\"['devices', 'inventory']\">\n  <el-sub-menu index=\"devices\">\n    <template #title>\n      <Icon v-if=\"showPrimaryMenuIcons\" class=\"hota-menu-leading-icon\" name=\"server\" size=\"1rem\" />\n      <span>设备管理</span>\n    </template>\n    <el-sub-menu index=\"inventory\">\n      <template #title>设备资源</template>\n      <el-menu-item index=\"设备列表\">设备列表</el-menu-item>\n      <el-menu-item index=\"设备分组\">设备分组</el-menu-item>\n    </el-sub-menu>\n    <el-menu-item index=\"设备告警\">设备告警</el-menu-item>\n  </el-sub-menu>\n  <el-sub-menu index=\"reports\">\n    <template #title>\n      <Icon v-if=\"showPrimaryMenuIcons\" class=\"hota-menu-leading-icon\" name=\"file-chart-column\" size=\"1rem\" />\n      <span>运维报表</span>\n    </template>\n    <el-menu-item index=\"运行报告\">运行报告</el-menu-item>\n  </el-sub-menu>\n  <el-menu-item index=\"系统设置\">\n    <Icon v-if=\"showPrimaryMenuIcons\" class=\"hota-menu-leading-icon\" name=\"settings\" size=\"1rem\" />\n    <span>系统设置</span>\n  </el-menu-item>\n</el-menu>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · menu",
+  "example": "<el-menu :collapse=\"menuCollapsed\" :collapse-transition=\"false\" aria-label=\"设备菜单\" :default-openeds=\"['devices', 'inventory']\">\n  <el-sub-menu index=\"devices\">\n    <template #title>\n      <Icon v-if=\"menuCollapsed || showPrimaryMenuIcons\" class=\"hota-menu-leading-icon\" name=\"server\" size=\"1rem\" />\n      <span>设备管理</span>\n    </template>\n    <el-sub-menu index=\"inventory\">\n      <template #title>设备资源</template>\n      <el-menu-item index=\"设备列表\">设备列表</el-menu-item>\n      <el-menu-item index=\"设备分组\">设备分组</el-menu-item>\n    </el-sub-menu>\n    <el-menu-item index=\"设备告警\">设备告警</el-menu-item>\n  </el-sub-menu>\n  <el-sub-menu index=\"reports\">\n    <template #title>\n      <Icon v-if=\"menuCollapsed || showPrimaryMenuIcons\" class=\"hota-menu-leading-icon\" name=\"file-chart-column\" size=\"1rem\" />\n      <span>运维报表</span>\n    </template>\n    <el-menu-item index=\"运行报告\">运行报告</el-menu-item>\n  </el-sub-menu>\n  <el-menu-item index=\"系统设置\">\n    <Icon v-if=\"menuCollapsed || showPrimaryMenuIcons\" class=\"hota-menu-leading-icon\" name=\"settings\" size=\"1rem\" />\n    <template #title>系统设置</template>\n  </el-menu-item>\n</el-menu>",
+  "source": "scripts/gallery/template/src/views/controls/menu/index.vue",
   "preview": "#controls/menu",
   "elementPlus": "2.13.5",
   "parts": [
-    "侧边栏使用竖向菜单，右侧无边线。一、二、三级菜单行高统一为 40px，相邻可见菜单行的上下间距均为 4px。",
+    "侧边栏使用竖向菜单，菜单顶部内边距为 0px，右侧无边线。一、二、三级菜单行高统一为 40px，相邻可见菜单行的上下间距均为 4px。",
+    "竖向菜单各级使用 8px 的左右基础内边距。二级、三级叠加原有左侧层级缩进，有展开箭头的菜单标题在右侧预留图标空间。",
     "一级折叠标题的 title 插槽提供前置图标位。整组菜单使用同一个配置切换全部一级图标。二、三级标题与菜单项显示文字和必要的展开箭头。",
     "展开区域使用透明背景。二级、三级文字起点各比上一级向右 12px。一级有图标时，缩进从一级文字起点计算。",
-    "所有级别的选中菜单项均在左侧显示垂直居中的 2 × 20px 红色指示线。",
-    "同一菜单可混排多个层级。一级直达项用 el-menu-item，直接放在 el-menu 下，与带二、三级入口的 el-sub-menu 并列。"
+    "展开状态下，各级选中菜单项左侧均显示垂直居中的 2 × 20px 红色指示线。",
+    "同一菜单可混排多个层级。一级直达项用 el-menu-item，直接放在 el-menu 下，与带二、三级入口的 el-sub-menu 并列。",
+    "折叠时，导航栏仅显示居中的一级菜单图标。一级直达项通过 title 插槽提供名称，展开时显示文字，折叠时悬停可查看名称。",
+    "折叠后的二、三级弹出菜单使用 8px 圆角，四边内边距均为 4px。",
+    "折叠后，弹出菜单的子菜单箭头始终朝右。",
+    "折叠状态下，选中二级或三级项会高亮所属的一级图标，一级使用选中底色和左侧指示线。二级项选中或包含选中的三级项时只显示选中底色。选中的三级项同时显示底色和左侧指示线。"
   ],
   "tokens": [
     [
@@ -28,7 +33,7 @@
     ],
     [
       "--spacing-2",
-      "一级图标与文字的间距，8px"
+      "各级菜单左右基础内边距、一级图标与文字间距，8px"
     ],
     [
       "--size_level8",
@@ -40,7 +45,7 @@
     ],
     [
       "--radius-lg",
-      "竖向菜单项和折叠标题的基础圆角，8px。悬停、移出及选中时均使用此圆角。"
+      "竖向菜单项和折叠标题的基础圆角，8px。悬停、移出及选中时均使用此圆角。 折叠后的二、三级弹出菜单也使用此圆角。"
     ],
     [
       "--size_level10",
@@ -60,16 +65,20 @@
     ],
     [
       "--size_level20",
-      "竖向一、二、三级菜单行高，40px"
+      "竖向一、二、三级菜单行高 40px，一级菜单折叠后热区 40 × 40px"
     ],
     [
       "--spacing-1",
-      "同级菜单项、父菜单与首个子项之间的垂直间距，4px"
+      "相邻菜单项的垂直间距及折叠后二、三级弹出菜单的四边内边距，4px"
     ],
     [
       "--surface-accent-subtle",
       "选中菜单项背景"
     ]
   ],
-  "setup": "showPrimaryMenuIcons 为 true 时使用有图标变体，为 false 时隐藏整组一级菜单的前置图标。"
+  "setup": "showPrimaryMenuIcons 为 true 时使用有图标变体，为 false 时隐藏整组一级菜单的前置图标。 menuCollapsed 控制折叠状态，折叠时显示一级图标。",
+  "implementation": {
+    "runtime": "ElMenu / ElSubMenu / ElMenuItem",
+    "style": "scripts/preview/assets/style/element/menu.css"
+  }
 }

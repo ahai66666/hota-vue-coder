@@ -7,7 +7,7 @@
   "api": "size 支持大（large，32px）、中（default，28px）和小（small，24px）。省略 size 时使用中尺寸。type=\"primary\" 为主要按钮，默认外观为次要按钮。无底图标按钮使用 text 与 hota-icon-button。有边框图标按钮仅使用 hota-icon-button，复用次要按钮的外观和交互。图文按钮使用 text 与 hota-icon-text-button，悬停和按下背景与无底图标按钮一致。disabled 与 loading 控制状态。",
   "language": "vue",
   "example": "<el-button size=\"large\" type=\"primary\" @click=\"save\">保存</el-button>\n<el-button @click=\"cancel\">取消</el-button>\n<el-button size=\"small\" class=\"hota-icon-button\" text aria-label=\"搜索\" @click=\"search\">\n  <Icon name=\"search\" size=\"1rem\" />\n</el-button>\n<el-button class=\"hota-icon-button\" aria-label=\"搜索\" @click=\"search\">\n  <Icon name=\"search\" size=\"1rem\" />\n</el-button>\n<el-button size=\"small\" class=\"hota-icon-text-button\" text @click=\"viewImage\">\n  <Icon name=\"image\" size=\"1rem\" aria-hidden=\"true\" />\n  <span>查看图片</span>\n</el-button>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · button",
+  "source": "scripts/gallery/template/src/views/controls/button/index.vue",
   "tokens": [
     [
       "--button-height-large",
@@ -68,5 +68,9 @@
   ],
   "preview": "#controls/button",
   "elementPlus": "2.13.5",
-  "setup": "无底图标按钮与图文按钮默认透明，悬停时显示背景。有边框图标按钮沿用次要按钮的默认、悬停、按下、焦点及禁用样式。两种图标按钮都使用共享 Icon，并通过 aria-label 描述操作。事件及加载状态由调用方接入。"
+  "setup": "无底图标按钮与图文按钮默认透明，悬停时显示背景。有边框图标按钮沿用次要按钮的默认、悬停、按下、焦点及禁用样式。两种图标按钮都使用共享 Icon，并通过 aria-label 描述操作。事件及加载状态由调用方接入。",
+  "implementation": {
+    "runtime": "ElButton",
+    "style": "scripts/preview/assets/style/element/button.css"
+  }
 }

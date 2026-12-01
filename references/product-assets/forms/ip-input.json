@@ -7,7 +7,7 @@
   "api": "v-model：地址；type：地址类型。",
   "language": "vue",
   "example": "<IpInput v-model=\"address\" type=\"ipv4\" />",
-  "source": "scripts/gallery/template/src/views/assets/index.vue · ip-input",
+  "source": "scripts/gallery/template/src/views/controls/ip-input/index.vue",
   "methods": [
     "isValid：通过组件 ref 读取当前地址是否完整有效。"
   ],
@@ -19,5 +19,8 @@
       "--input-height-default",
       "默认单行控件高度，引用 --size_level16（32px）"
     ]
-  ]
+  ],
+  "implementation": {
+    "source": "scripts/preview/assets/shared/ip-input.js"
+  }
 }

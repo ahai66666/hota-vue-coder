@@ -150,7 +150,7 @@ test("IPv6 compressed values expand without moving the final address groups",()=
 });
 
 function iconRuntime(options,fetchImpl) {
-  let source=fs.readFileSync(path.join(scripts,"preview/assets/shared/icon.js"),"utf8").replace(/^import[^\n]*;\r?\n/gm,"").replace("export const Icon =","const Icon =");
+  let source=fs.readFileSync(path.join(scripts,"preview/assets/shared/icon.js"),"utf8").replace(/^import[^\n]*;\r?\n/gm,"").replace(/^export (?=const )/gm,"");
   return new Function("h","fetch","__HOTA_ICON_OPTIONS__","LUCIDE",source+"\nreturn { Icon, ensurePlus };")((tag,props,children)=>({tag,props,children}),fetchImpl,options,{search:[["circle",{cx:10,cy:10,r:5}]]});
 }
 test("local icons render while online probe is pending, and default mode performs no fetch",async()=>{

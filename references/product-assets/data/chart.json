@@ -7,7 +7,7 @@
   "api": "option：ECharts 配置；容器需有明确高度。",
   "language": "vue",
   "example": "<template>\n  <Chart :option=\"option\" style=\"height: 15rem\" />\n</template>\n\n<script lang=\"ts\">\nimport Chart from \"./assets/shared/chart.js\";\n\nexport default {\n  components: { Chart },\n  setup() {\n    const option = {\n      xAxis: { type: \"category\", data: [\"周一\", \"周二\", \"周三\"] },\n      yAxis: { type: \"value\" },\n      series: [{ type: \"line\", smooth: true, data: [82, 91, 86] }],\n    };\n    return { option };\n  },\n};\n</script>",
-  "source": "scripts/gallery/template/src/views/assets/index.vue · chart",
+  "source": "scripts/gallery/template/src/views/controls/chart/index.vue",
   "methods": [
     "getEchartsInstance()：取回图表实例，用于需要直接调用 ECharts 的场景。"
   ],
@@ -104,5 +104,8 @@
       "--spacing-1",
       "环形图中心数值与单位的水平间距，以及与下方说明文字的垂直间距，均为 4px"
     ]
-  ]
+  ],
+  "implementation": {
+    "source": "scripts/preview/assets/shared/chart.js"
+  }
 }

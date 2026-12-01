@@ -7,7 +7,10 @@
   "api": "description：空态说明；默认插槽可以放后续操作。",
   "language": "vue",
   "example": "<el-empty description=\"暂无设备\" />",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · empty",
+  "source": "scripts/gallery/template/src/views/controls/empty/index.vue",
   "preview": "#controls/empty",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElEmpty"
+  }
 }

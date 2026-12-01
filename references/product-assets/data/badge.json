@@ -7,7 +7,11 @@
   "api": "value：内容；max：显示上限；is-dot：仅显示圆点。",
   "language": "vue",
   "example": "<el-badge :value=\"unread\" :max=\"99\">\n<el-button>消息</el-button></el-badge>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · badge",
+  "source": "scripts/gallery/template/src/views/controls/badge/index.vue",
   "preview": "#controls/badge",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElBadge",
+    "style": "scripts/preview/assets/style/element/badge.css"
+  }
 }

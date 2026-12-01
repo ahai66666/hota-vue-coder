@@ -7,7 +7,7 @@
   "api": "v-model：选择结果；type：如 date / daterange；value-format：设置绑定值的格式。 placement 设为 bottom-start，与输入框左侧对齐。下方空间不足时用 top-start。",
   "language": "vue",
   "example": "<el-date-picker v-model=\"date\" type=\"date\" value-format=\"YYYY-MM-DD\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\" placeholder=\"选择日期\" />",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · date-picker",
+  "source": "scripts/gallery/template/src/views/controls/date-picker/index.vue",
   "preview": "#controls/date-picker",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -15,5 +15,9 @@
       "--input-height-default",
       "默认单行控件高度，引用 --size_level16（32px）"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElDatePicker",
+    "style": "scripts/preview/assets/style/element/date-picker.css"
+  }
 }

@@ -13,7 +13,11 @@
   ],
   "language": "vue",
   "example": "<el-collapse v-model=\"expanded\">\n<el-collapse-item name=\"overview\" title=\"设备概况\">设备内容</el-collapse-item></el-collapse>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · collapse",
+  "source": "scripts/gallery/template/src/views/controls/collapse/index.vue",
   "preview": "#controls/collapse",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElCollapse",
+    "style": "scripts/preview/assets/style/element/collapse.css"
+  }
 }

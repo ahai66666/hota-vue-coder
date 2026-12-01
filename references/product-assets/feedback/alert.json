@@ -4,14 +4,15 @@
   "english": "Alert",
   "when": "用于在页面中持续显示提示。",
   "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "title：提示内容；type：提示类型；closable：是否可关闭。",
+  "api": "title：提示内容；type：提示类型；closable：是否显示右侧关闭按钮，可配置。",
   "language": "vue",
-  "example": "<el-alert title=\"有一项任务待处理\" type=\"warning\" :closable=\"false\" />",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · alert",
+  "example": "<el-alert title=\"检查连接状态\" type=\"warning\" show-icon :closable=\"alertClosable\" />",
+  "source": "scripts/gallery/template/src/views/controls/alert/index.vue",
   "preview": "#controls/alert",
   "elementPlus": "2.13.5",
   "parts": [
-    "默认浅底样式使用各状态的容器色，图标使用状态色。实色样式使用状态色作背景，并引用对应的前景色。深浅主题由 HOTA Token 切换。"
+    "默认浅底样式使用各状态的容器色，图标使用状态色。实色样式使用状态色作背景，并引用对应的前景色。深浅主题由 HOTA Token 切换。",
+    "右侧关闭按钮由 closable 配置显示或隐藏。"
   ],
   "tokens": [
     [
@@ -42,5 +43,9 @@
       "--color-text-secondary",
       "浅底提示关闭图标的颜色"
     ]
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElAlert",
+    "style": "scripts/preview/assets/style/element/alert.css"
+  }
 }

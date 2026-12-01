@@ -7,7 +7,11 @@
   "api": "组的 v-model：选中值；单项的 value：对应值。",
   "language": "vue",
   "example": "<el-radio-group v-model=\"mode\">\n<el-radio value=\"standard\">标准</el-radio>\n<el-radio value=\"compact\">紧凑</el-radio></el-radio-group>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · radio",
+  "source": "scripts/gallery/template/src/views/controls/radio/index.vue",
   "preview": "#controls/radio",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElRadio",
+    "style": "scripts/preview/assets/style/element/radio-group.css"
+  }
 }

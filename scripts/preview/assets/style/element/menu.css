@@ -18,12 +18,14 @@
   stroke-width: 80px;
 }
 .el-menu--vertical {
+  --el-menu-base-level-padding: var(--spacing-2);
   --el-menu-item-height: var(--size_level20);
   --el-menu-sub-item-height: var(--size_level20);
   --el-menu-level-padding: var(--spacing-3);
-  padding-top: var(--spacing-3);
+  padding-block-start: var(--spacing-0);
 }
 .el-menu--vertical .el-menu--inline {
+  --el-menu-base-level-padding: var(--spacing-2);
   --el-menu-level-padding: var(--spacing-3);
   --el-menu-item-height: var(--size_level20);
   --el-menu-sub-item-height: var(--size_level20);
@@ -34,6 +36,19 @@
   flex-direction: column;
   gap: var(--spacing-1);
 }
+/* Keep rows at their full height while Element Plus measures the animated list. */
+.el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) .el-menu--inline > li {
+  flex-shrink: 0;
+}
+
+.el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) .el-sub-menu:has(> .el-menu--inline) {
+  gap: var(--spacing-0);
+}
+
+.el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) .el-menu--inline > li:first-child {
+  margin-block-start: var(--spacing-1);
+}
+
 .el-menu.el-menu--vertical {
   border-right: 0;
 }
@@ -105,7 +120,8 @@
   color: var(--color-action);
   background-color: var(--surface-accent-subtle);
 }
-.el-menu--vertical .el-menu-item.is-active::before {
+.el-menu--vertical .el-menu-item.is-active::before,
+.el-menu--vertical.el-menu--collapse > .el-sub-menu.is-active > .el-sub-menu__title::before {
   content: "";
   position: absolute;
   inset-inline-start: 0;
@@ -144,10 +160,39 @@
   height: 2px;
   background-color: var(--color-action);
 }
+.el-popper:has(> .el-menu--vertical.el-menu--popup-container),
+.el-menu--vertical.el-menu--popup-container > .el-menu--popup {
+  border-radius: var(--radius-lg);
+}
+
+.el-menu--vertical.el-menu--popup-container > .el-menu--popup {
+  padding: var(--spacing-1);
+}
+
+.el-menu--vertical.el-menu--collapse {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  width: var(--size_level20);
+  max-width: 100%;
+}
+
 .el-menu--collapse > .el-menu-item,
 .el-menu--collapse > .el-sub-menu > .el-sub-menu__title,
-.el-menu--collapse > .el-menu-item-group > ul > .el-sub-menu > .el-sub-menu__title {
+.el-menu--collapse > .el-menu-item-group > ul > .el-sub-menu > .el-sub-menu__title,
+.el-menu--collapse > .el-menu-item > .el-menu-tooltip__trigger {
   justify-content: center;
+  padding-inline: var(--spacing-0);
+}
+
+.el-menu--collapse > .el-sub-menu > .el-sub-menu__title > span:not(.hota-menu-leading-icon) {
+  display: none;
+}
+
+.el-menu--collapse .hota-menu-leading-icon {
+  flex: none;
+  visibility: visible;
+  margin-inline-end: var(--spacing-0);
 }
 .dark .el-menu {
   --el-menu-border-color: rgb(from var(--gray-05) r g b / 0.15);
@@ -176,4 +221,25 @@
 .dark .el-menu--vertical .is-active.is-opened > .el-sub-menu__title .el-sub-menu__icon-arrow svg path,
 .dark .el-menu--vertical .is-active.is-opened > .el-sub-menu__title .lucide {
   stroke: currentColor;
+}
+
+/* The first popup is level two. Level three opens inside that popup. */
+.el-menu--vertical.el-menu--popup-container .el-sub-menu.is-opened > .el-sub-menu__title .el-icon.el-sub-menu__icon-arrow {
+  transform: rotateZ(-90deg) !important;
+}
+
+.el-menu--vertical.el-menu--collapse > .el-sub-menu.is-active > .el-sub-menu__title,
+.el-menu--vertical.el-menu--popup-container:not(.el-menu--popup-container *) > .el-menu--popup > .el-sub-menu.is-active > .el-sub-menu__title {
+  font: var(--font-headline-2);
+  color: var(--color-action);
+  background-color: var(--surface-accent-subtle);
+}
+
+.dark .el-menu--vertical.el-menu--collapse > .el-sub-menu.is-active > .el-sub-menu__title,
+.dark .el-menu--vertical.el-menu--popup-container:not(.el-menu--popup-container *) > .el-menu--popup > .el-sub-menu.is-active > .el-sub-menu__title {
+  color: var(--gray-0);
+}
+
+.el-menu--vertical.el-menu--popup-container:not(.el-menu--popup-container *) > .el-menu--popup > .el-menu-item.is-active::before {
+  content: none;
 }

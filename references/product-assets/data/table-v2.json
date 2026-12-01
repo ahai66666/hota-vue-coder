@@ -7,7 +7,7 @@
   "api": "data / columns：行和列结构；width / height：视口尺寸。header-height / row-height：传入 --size_level20 对应的数值 40。",
   "language": "vue",
   "example": "<el-table-v2 fixed :data=\"rows\" :columns=\"columns\" :width=\"width\" :height=\"height\" :header-height=\"40\" :row-height=\"40\" />",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · table-v2",
+  "source": "scripts/gallery/template/src/views/controls/table-v2/index.vue",
   "preview": "#controls/table-v2",
   "elementPlus": "2.13.5",
   "tokens": [
@@ -54,5 +54,9 @@
     "启用表格的 fixed 模式，末列的列配置使用 fixed: \"right\"，列宽超出视口时其左侧内容可以横向滚动。最后一列为操作列。1–3 个操作直接显示无底图标按钮，按钮间距 8px。4 个及以上保留前两个操作图标，从第 3 个起收进「更多」菜单。所有可见图标之间保持 8px 间距。",
     "列设置位于固定操作列表头右侧，齿轮图标使用二级文本色 --color-text-secondary。菜单开关即时控制业务列的显示。菜单只列出可显隐和排序的业务列。序号列、复选框列和操作列始终显示，操作列固定在最右侧。",
     "列设置中的业务列可拖动六点手柄排序，表格会即时跟随。业务列表头右侧的分隔线可水平拖动调整列宽。序号、复选框与操作列保留各自位置。"
-  ]
+  ],
+  "implementation": {
+    "runtime": "ElTableV2",
+    "style": "scripts/preview/assets/style/element/table.css"
+  }
 }

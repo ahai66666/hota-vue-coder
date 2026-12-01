@@ -7,7 +7,7 @@
   "api": "text 提供状态文案，tone 设置圆点的语义色。",
   "language": "vue",
   "example": "<StatusTag text=\"在线\" tone=\"success\" />",
-  "source": "scripts/gallery/template/src/views/assets/index.vue · status-tag",
+  "source": "scripts/gallery/template/src/views/controls/status-tag/index.vue",
   "tokens": [
     [
       "--size_level4",
@@ -42,5 +42,8 @@
   "contract": "text 与 tone(success/warning/error/info/neutral)，业务负责 code 到文字/语义映射。",
   "parts": [
     "状态标签背景透明。各状态统一使用一级文本色，以圆点颜色区分。"
-  ]
+  ],
+  "implementation": {
+    "source": "assets/reusable/status-tag/index.vue"
+  }
 }

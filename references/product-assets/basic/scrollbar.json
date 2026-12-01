@@ -7,7 +7,10 @@
   "api": "height / max-height：定义可滚动区域；@scroll：读取滚动位置。",
   "language": "vue",
   "example": "<el-scrollbar max-height=\"12rem\"><p v-for=\"item in items\" :key=\"item.id\">{{ item.label }}</p></el-scrollbar>",
-  "source": "scripts/gallery/template/src/views/controls/index.vue · scrollbar",
+  "source": "scripts/gallery/template/src/views/controls/scrollbar/index.vue",
   "preview": "#controls/scrollbar",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElScrollbar"
+  }
 }

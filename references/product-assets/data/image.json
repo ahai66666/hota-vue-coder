@@ -7,7 +7,10 @@
   "api": "src：图片地址；fit：填充方式；preview-src-list：预览图片列表。",
   "language": "vue",
   "example": "<el-image :src=\"imageUrl\" :preview-src-list=\"[imageUrl]\" fit=\"cover\" />",
-  "source": "scripts/gallery/template/src/views/controls/official/index.vue · image",
+  "source": "scripts/gallery/template/src/views/controls/image/index.vue",
   "preview": "#controls/image",
-  "elementPlus": "2.13.5"
+  "elementPlus": "2.13.5",
+  "implementation": {
+    "runtime": "ElImage / ElImageViewer"
+  }
 }

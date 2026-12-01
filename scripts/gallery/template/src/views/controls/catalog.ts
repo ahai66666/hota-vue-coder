@@ -285,12 +285,6 @@ export const componentGroups = [
         "api": "ElPagination"
       },
       {
-        "id": "progress",
-        "label": "进度条",
-        "english": "Progress",
-        "api": "Chart / ECharts"
-      },
-      {
         "id": "segmented",
         "label": "分段控件",
         "english": "Segmented",
@@ -499,4 +493,3 @@ export const componentGroups = [
     ]
   }
 ];
-export const extensionIds = ["container","grid","icon","link","text","space","splitter","config-provider","autocomplete","cascader-panel","date-panel","form","mention","transfer","upload","avatar","card","image","skeleton","statistic","table-v2","tree-v2","anchor","page-header","alert","loading","popover","tooltip","tour","transition","watermark"];
