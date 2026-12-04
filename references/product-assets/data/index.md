@@ -6,7 +6,6 @@
 | --- | --- |
 | [Avatar · 头像](avatar.json) | 用于显示用户、组织或设备的头像。 |
 | [Badge · 徽章](badge.json) | 用于在图标或控件上显示数量或提示点。 |
-| [Card · 卡片](card.json) | 用于承载一组相关内容。 |
 | [Carousel · 走马灯](carousel.json) | 用于轮播一组同位置的内容。 |
 | [Collapse · 折叠面板](collapse.json) | 用于展开或折叠内容，并保留区块标题。 |
 | [Empty · 空状态](empty.json) | 用于表示没有数据或内容。 |
@@ -15,7 +14,7 @@
 | [Pagination · 分页](pagination.json) | 用于切换长列表的页码与每页数量。 |
 | [Segmented · 分段控件](segmented.json) | 用于在少量并列模式或视图之间快速切换。 |
 | [Skeleton · 骨架屏](skeleton.json) | 用于等待数据时占位，保持页面结构稳定。 |
-| [Statistic / Countdown · 统计与倒计时](statistic.json) | 用于展示关键数值，也可用 ElCountdown 展示倒计时。 |
+| [Statistic · 统计数据](statistic.json) | 用于展示关键数值。 |
 | [Chart · 图表](chart.json) | 用于渲染 ECharts 数据图。 |
 | [Table · 表格](table.json) | 用于按列展示和操作结构化数据。 |
 | [Virtualized Table · 虚拟化表格](table-v2.json) | 用于行数多的虚拟化表格。 |

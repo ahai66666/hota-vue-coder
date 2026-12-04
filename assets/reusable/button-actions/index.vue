@@ -7,7 +7,7 @@
       :disabled="action.disabled"
       @click="$emit('action', action.id)"
     >{{ action.label }}</el-button>
-    <el-button type="primary" :size="size" :disabled="primaryAction.disabled" @click="$emit('action', primaryAction.id)">
+    <el-button v-if="primaryAction" type="primary" :size="size" :disabled="primaryAction.disabled" @click="$emit('action', primaryAction.id)">
       {{ primaryAction.label }}
     </el-button>
   </div>
@@ -26,11 +26,14 @@ export default {
   name: "ButtonActions",
   props: {
     size: String as PropType<"large" | "default" | "small">,
-    primaryAction: { type: Object as PropType<ButtonAction>, required: true },
+    primaryAction: Object as PropType<ButtonAction>,
     secondaryActions: {
       type: Array as PropType<readonly ButtonAction[]>,
-      required: true,
-      validator: (actions: readonly ButtonAction[]) => actions.length >= 1 && actions.length <= 3,
+      default: () => [],
+      validator: (actions: readonly ButtonAction[], props: { primaryAction?: ButtonAction }) => {
+        const total = actions.length + (props.primaryAction ? 1 : 0);
+        return total >= 1 && total <= 4;
+      },
     },
   },
   emits: ["action"],

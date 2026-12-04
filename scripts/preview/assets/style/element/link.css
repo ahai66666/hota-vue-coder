@@ -5,6 +5,10 @@
   --el-link-disabled-text-color: var(--interactive-link-disabled);
 }
 
+.el-link.hota-link-title {
+  font: var(--font-headline-5);
+}
+
 .el-link:is(.el-link--default, .el-link--primary):active:not(.is-disabled) {
   color: var(--interactive-link-active);
 }
@@ -14,7 +18,7 @@
 }
 
 .el-link.hota-link-with-arrow {
-  --el-link-text-color: var(--on-surface);
+  --el-link-text-color: var(--on-surface-variant);
   --el-link-hover-text-color: var(--blue-50);
   --interactive-link-active: var(--blue-60);
 }
@@ -24,7 +28,13 @@
 }
 
 .el-link.hota-link-with-arrow .el-link__inner {
+  display: inline-flex;
+  align-items: center;
   gap: var(--spacing-0);
+}
+
+.el-link.hota-link-with-arrow .el-link__inner > svg {
+  flex: none;
 }
 
 .el-link.hota-link-with-arrow:focus-visible {

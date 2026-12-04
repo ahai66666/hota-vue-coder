@@ -1,0 +1,87 @@
+<template>
+  <section class="gallery-stack" data-pattern="first-level-page">
+    <div class="gallery-row">
+      <el-switch v-model="showTitleDescription" active-text="显示标题描述" aria-label="显示标题描述" />
+      <el-switch v-model="showTitleButton" active-text="显示标题右侧按钮" aria-label="显示标题右侧按钮" />
+    </div>
+    <FirstLevelPage v-model:collapsed="collapsed" :title="activePage" title-tag="h2" class="gallery-first-level-page"
+      account-name="管理员" @account-click="showAccount = !showAccount">
+      <template #navigation="{ collapsed: isCollapsed }">
+        <el-menu :collapse="isCollapsed" :collapse-transition="false" :default-active="activePage"
+          aria-label="一级页面导航" @select="activePage = $event">
+          <el-menu-item index="设备概览">
+            <Icon name="server" class="hota-menu-leading-icon" size="var(--size_level8)" />
+            <template #title>设备概览</template>
+          </el-menu-item>
+          <el-menu-item index="运维报表">
+            <Icon name="file-chart-column" class="hota-menu-leading-icon" size="var(--size_level8)" />
+            <template #title>运维报表</template>
+          </el-menu-item>
+        </el-menu>
+      </template>
+      <template v-if="showTitleDescription" #title-description>演示数据</template>
+      <template v-if="showTitleButton" #title-actions>
+        <el-button size="large" @click="refreshCards">刷新</el-button>
+      </template>
+
+      <el-alert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
+      <template v-if="activePage === '设备概览'">
+        <SectionCard class="hota-section--flat"><DeviceStatistic :value="onlineDevices" /></SectionCard>
+        <SectionCard title="设备信息" class="hota-section--flat">
+          <FormBlock :fields="deviceFields" readonly />
+        </SectionCard>
+      </template>
+      <SectionCard v-else title="运行报告" class="hota-section--flat">
+        <p>本周已完成 {{ completedUpgrades }} 台设备升级。</p>
+      </SectionCard>
+    </FirstLevelPage>
+  </section>
+</template>
+
+<script lang="ts">
+import { ref } from "vue";
+import { Icon } from "../../../../assets/shared/icon.js";
+import FirstLevelPage from "../../first-level-page/index.vue";
+import SectionCard from "../../../components/section-card/index.vue";
+import FormBlock from "../../../components/form-block/index.vue";
+import DeviceStatistic from "../../../components/card-block/device-statistic.vue";
+
+export default {
+  name: "GalleryFirstLevelPageSample",
+  components: { FirstLevelPage, SectionCard, FormBlock, DeviceStatistic, Icon },
+  setup() {
+    const activePage = ref("设备概览");
+    const collapsed = ref(false);
+    const showTitleDescription = ref(false);
+    const showTitleButton = ref(false);
+    const showAccount = ref(false);
+    const onlineDevices = ref(128);
+    const completedUpgrades = ref(100);
+
+    function refreshCards() {
+      if (activePage.value === "设备概览") {
+        onlineDevices.value = onlineDevices.value === 128 ? 132 : 128;
+      } else {
+        completedUpgrades.value = completedUpgrades.value === 100 ? 104 : 100;
+      }
+    }
+
+    const deviceFields = [
+      { id: "name", label: "设备名称", value: "核心交换机 01" },
+      { id: "location", label: "区域", value: "台北机房" },
+      { id: "owner", label: "负责人", value: "网络运维组" },
+      { id: "version", label: "固件版本", value: "V2.1.0" },
+    ];
+    return { activePage, collapsed, showTitleDescription, showTitleButton, showAccount, deviceFields, onlineDevices, completedUpgrades, refreshCards };
+  },
+};
+</script>
+
+<style>
+.gallery-first-level-page {
+  block-size: 30rem;
+  border-radius: var(--radius-container);
+  overflow: hidden;
+  border: var(--border-width-thin) solid var(--divider);
+}
+</style>

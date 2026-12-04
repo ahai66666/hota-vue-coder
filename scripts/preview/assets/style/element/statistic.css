@@ -1,4 +1,4 @@
-/* Statistic / Countdown — Element Plus 组件换肤 */
+/* Statistic — Element Plus 组件换肤 */
 
 .el-statistic {
   display: flex;
@@ -41,6 +41,7 @@
   min-block-size: var(--size_level24);
   padding-inline-start: calc(var(--size_level24) + var(--spacing-4));
   justify-content: center;
+  text-align: start;
 }
 
 .el-statistic:not(.hota-statistic-inline) > .el-statistic__content > .el-statistic__prefix:has(> .hota-statistic-icon) {
@@ -51,7 +52,7 @@
   transform: translateY(-50%);
 }
 
-.hota-statistic-icon {
+.hota-statistic-icon:not(.hota-decorative-icon) {
   display: grid;
   place-items: center;
   inline-size: var(--size_level24);
@@ -61,7 +62,7 @@
   color: var(--color-text-secondary);
 }
 
-.hota-statistic-icon > svg {
+.hota-statistic-icon:not(.hota-decorative-icon) > svg {
   inline-size: var(--size_level12);
   block-size: var(--size_level12);
 }

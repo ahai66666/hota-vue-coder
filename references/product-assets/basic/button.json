@@ -4,11 +4,15 @@
   "english": "Button",
   "when": "用于提交、保存和其他明确的操作。",
   "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "size 支持大（large，32px）、中（default，28px）和小（small，24px）。省略 size 时使用中尺寸。type=\"primary\" 为主要按钮，默认外观为次要按钮。无底图标按钮使用 text 与 hota-icon-button。有边框图标按钮仅使用 hota-icon-button，复用次要按钮的外观和交互。图文按钮使用 text 与 hota-icon-text-button，悬停和按下背景与无底图标按钮一致。disabled 与 loading 控制状态。",
+  "api": "size 支持大（large，32px）、中（default，28px）和小（small，24px）。大、中尺寸按钮最小宽度为 88px。省略 size 时使用中尺寸。type=\"primary\" 为主要按钮，默认外观为次要按钮。无底图标按钮使用 text 与 hota-icon-button。超大尺寸仅适用于无描边图标按钮，额外添加 hota-icon-button--xl，点击热区为 40 × 40px，Icon 使用 --size_level10，图标为 20 × 20px。有边框图标按钮仅使用 hota-icon-button，复用次要按钮的外观和交互。图文按钮使用 text 与 hota-icon-text-button，悬停和按下背景与无底图标按钮一致。禁用时保留原有的 type、plain、text 和样式类，并添加 disabled，使用该按钮类型对应的禁用外观。loading 用于加载状态。",
   "language": "vue",
-  "example": "<el-button size=\"large\" type=\"primary\" @click=\"save\">保存</el-button>\n<el-button @click=\"cancel\">取消</el-button>\n<el-button size=\"small\" class=\"hota-icon-button\" text aria-label=\"搜索\" @click=\"search\">\n  <Icon name=\"search\" size=\"1rem\" />\n</el-button>\n<el-button class=\"hota-icon-button\" aria-label=\"搜索\" @click=\"search\">\n  <Icon name=\"search\" size=\"1rem\" />\n</el-button>\n<el-button size=\"small\" class=\"hota-icon-text-button\" text @click=\"viewImage\">\n  <Icon name=\"image\" size=\"1rem\" aria-hidden=\"true\" />\n  <span>查看图片</span>\n</el-button>",
+  "example": "<el-button size=\"large\" type=\"primary\" @click=\"save\">保存</el-button>\n<el-button @click=\"cancel\">取消</el-button>\n<el-button type=\"primary\" disabled>保存</el-button>\n<el-button disabled>取消</el-button>\n<el-button type=\"danger\" plain disabled>删除</el-button>\n<el-button text class=\"hota-icon-button hota-icon-button--xl\" aria-label=\"搜索\" @click=\"search\">\n  <Icon name=\"search\" size=\"var(--size_level10)\" aria-hidden=\"true\" />\n</el-button>\n<el-button size=\"small\" class=\"hota-icon-button\" text aria-label=\"搜索\" @click=\"search\">\n  <Icon name=\"search\" size=\"1rem\" />\n</el-button>\n<el-button class=\"hota-icon-button\" aria-label=\"搜索\" @click=\"search\">\n  <Icon name=\"search\" size=\"1rem\" />\n</el-button>\n<el-button size=\"small\" class=\"hota-icon-text-button\" text @click=\"viewImage\">\n  <Icon name=\"image\" size=\"1rem\" aria-hidden=\"true\" />\n  <span>查看图片</span>\n</el-button>",
   "source": "scripts/gallery/template/src/views/controls/button/index.vue",
   "tokens": [
+    [
+      "--size_level20 / --size_level10",
+      "超大尺寸无描边图标按钮的点击热区为 40 × 40px，图标为 20 × 20px"
+    ],
     [
       "--button-height-large",
       "大按钮高度，引用 --size_level16（32px）"
@@ -27,15 +31,23 @@
     ],
     [
       "--gray-05",
-      "次要和描边按钮的按下背景，含描边图标按钮"
+      "次要按钮和有边框图标按钮的按下及禁用背景"
+    ],
+    [
+      "--red-05",
+      "危险按钮的禁用背景，包含描边样式"
     ],
     [
       "--radius-base",
-      "三档尺寸共用此圆角，包含图标和图文按钮"
+      "按钮共用此圆角，包含图标和图文按钮"
     ],
     [
-      "--spacing-gutter",
-      "常规文字按钮水平内边距"
+      "--spacing-3",
+      "大、中尺寸主按钮、次按钮、危险、禁用、加载状态及图文按钮的左右内边距，12px"
+    ],
+    [
+      "--spacing-2",
+      "小尺寸主按钮、次按钮、危险、禁用、加载状态及图文按钮的左右内边距，8px；宽度随内容变化，无固定最小宽度"
     ],
     [
       "--spacing-1",

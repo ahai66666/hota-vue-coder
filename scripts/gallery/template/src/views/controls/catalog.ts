@@ -125,6 +125,13 @@ export const componentGroups = [
         "api": "ElForm"
       },
       {
+        "id": "advanced-filter",
+        "label": "高级筛选",
+        "english": "Advanced Filter",
+        "api": "AdvancedFilter",
+        "asset": true
+      },
+      {
         "id": "read-only-form",
         "label": "只读表单",
         "english": "Read-only Form",
@@ -136,6 +143,12 @@ export const componentGroups = [
         "label": "输入框",
         "english": "Input",
         "api": "ElInput"
+      },
+      {
+        "id": "search-input",
+        "label": "搜索",
+        "english": "Search",
+        "api": "SearchInput"
       },
       {
         "id": "form-field",
@@ -242,12 +255,6 @@ export const componentGroups = [
         "api": "ElBadge"
       },
       {
-        "id": "card",
-        "label": "卡片",
-        "english": "Card",
-        "api": "ElCard"
-      },
-      {
         "id": "carousel",
         "label": "走马灯",
         "english": "Carousel",
@@ -298,9 +305,9 @@ export const componentGroups = [
       },
       {
         "id": "statistic",
-        "label": "统计与倒计时",
-        "english": "Statistic / Countdown",
-        "api": "ElStatistic / ElCountdown"
+        "label": "统计数据",
+        "english": "Statistic",
+        "api": "ElStatistic"
       },
       {
         "id": "chart",
@@ -383,10 +390,16 @@ export const componentGroups = [
         "api": "ElMenu"
       },
       {
+        "id": "collapsible-menu",
+        "label": "折叠菜单",
+        "english": "Collapsible Menu",
+        "api": "CollapsibleMenu"
+      },
+      {
         "id": "page-header",
         "label": "标题栏",
         "english": "Page Header",
-        "api": "ElPageHeader"
+        "api": "PageHeader"
       },
       {
         "id": "steps",

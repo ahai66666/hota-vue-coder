@@ -11,7 +11,6 @@
 
 /* Internal rules between sections of Element Plus components. */
 .el-autocomplete-suggestion__header,
-.el-card__header,
 .el-cascader__header,
 .el-date-table th,
 .el-date-picker__time-header,
@@ -24,7 +23,6 @@
 
 .el-autocomplete-suggestion__footer,
 .el-autocomplete-suggestion li.divider,
-.el-card__footer,
 .el-cascader__footer,
 .el-dropdown-menu__item--divided,
 .el-mention-dropdown__footer,

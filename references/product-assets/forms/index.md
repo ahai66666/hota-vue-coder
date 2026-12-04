@@ -12,8 +12,10 @@
 | [Date Picker · 日期选择器](date-picker.json) | 用于选择日期或日期范围。 |
 | [DateTime Picker · 日期时间选择器](datetime-picker.json) | 用于在同一控件中选择日期和时间。 |
 | [Form · 表单](form.json) | 用于收集成组字段并触发表单校验。 |
+| [Advanced Filter · 高级筛选](advanced-filter.json) | 用于从工具栏展开并编辑多项筛选条件。 |
 | [Read-only Form · 只读表单](read-only-form.json) | 用于查看已保存的字段内容。 |
 | [Input · 输入框](input.json) | 用于输入普通文本、多行内容或密码。 |
+| [Search · 搜索](search-input.json) | 普通搜索框与带范围选择器的复合搜索框。 |
 | [Form Field · 表单字段](form-field.json) | 用于给自定义输入控件提供标签、提示和错误关联。 |
 | [IP Address Input · IP 地址输入](ip-input.json) | 用于分段录入 IPv4、IPv6 或 MAC 地址。 |
 | [Input Number · 数字输入框](input-number.json) | 用于限制范围的数值录入。 |

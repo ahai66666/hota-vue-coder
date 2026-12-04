@@ -1,0 +1,47 @@
+{
+  "id": "advanced-filter",
+  "name": "高级筛选",
+  "english": "Advanced Filter",
+  "when": "用于从列表或表格工具栏按多项条件筛选。入口默认收起。",
+  "use": "按资产 ID advanced-filter 复制，从 src/components/advanced-filter/index.vue 导入。",
+  "api": "fields 按顺序配置 { id, label, type?, options? }。type 支持 select、date、time，默认使用下拉选择器。下拉选项使用 { label, value }，日期和时间仅通过面板选择。展台可切换 2 至 8 项。v-model 保存已应用条件，defaults 配置重置值，label 配置入口文案。#field 接收 field、value、update，可自定义控件。",
+  "parts": [
+    "入口沿用无边框选择器的 Body-2 字体、4px 左右内边距和文字与箭头间距。点击入口后，面板在页面内展开，随表单内容增高，后续内容随之下移。展开入口下方有一段与按钮等宽的 16px 灰底，衔接同色面板，表单和底部操作都在底色内。区域内使用可编辑上下布局 Form Block，字段按可用宽度换行，表单与按钮组间距为 24px。",
+    "底部使用大尺寸 Button Actions。「保存筛选条件」通过 save 传出当前草稿，保存位置由调用方决定。「重置」将草稿恢复为默认值并触发 reset。「确定」更新 v-model、触发 apply 并收起面板。再次点击入口或按 Esc 可收起并保留当前选择。",
+    "未选择的字段统一提示「请选择」。收起后，入口下方间隔 16px 横向排列可关闭标签，只显示选中值，空间不足时换行。关闭标签会清除对应字段的当前选择。再次展开可继续编辑，点击「确定」后才应用条件。",
+    "调用方在 apply 后执行查询或本地筛选，保存条件时处理 save。装入设备表格时可使用 DeviceTableCard 的 #advanced-filter 插槽。"
+  ],
+  "tokens": [
+    [
+      "--font-body-2",
+      "入口文字"
+    ],
+    [
+      "--spacing-1",
+      "入口左右内边距与文字和箭头间距，4px"
+    ],
+    [
+      "--surface-variant",
+      "展开入口与面板共用的底色，也用于入口键盘聚焦，浅色主题引用 --gray-05"
+    ],
+    [
+      "--spacing-4",
+      "入口下方灰底高度、面板内边距及收起时入口到标签组的间距，均为 16px"
+    ],
+    [
+      "--spacing-6",
+      "表单与按钮组间距，24px"
+    ]
+  ],
+  "language": "vue",
+  "example": "<AdvancedFilter v-model=\"applied\" :fields=\"[\n  { id: 'region', label: '区域', options: regionOptions },\n  { id: 'onlineDate', label: '上线日期', type: 'date' }\n]\" @save=\"saveConditions\" @apply=\"queryDevices\" />",
+  "source": "scripts/gallery/template/src/views/controls/advanced-filter/index.vue",
+  "preview": "#controls/advanced-filter",
+  "assetId": "advanced-filter",
+  "assetSources": [
+    "assets/reusable/advanced-filter/index.vue"
+  ],
+  "implementation": {
+    "source": "assets/reusable/advanced-filter/index.vue"
+  }
+}

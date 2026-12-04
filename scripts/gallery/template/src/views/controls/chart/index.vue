@@ -37,11 +37,13 @@
           </div>
         </div>
         <p v-if="example.axisUnit" class="gallery-chart-axis-unit">单位：{{ example.axisUnit }}</p>
-        <div class="gallery-chart-frame">
+        <CircularChartRight v-if="'rightLegend' in example && example.rightLegend"
+          :key="example.chartKey" :example="example" :show-unit="showDoughnutUnit" />
+        <div v-else class="gallery-chart-frame">
           <Chart
             :key="example.chartKey ?? example.id"
             class="gallery-chart"
-            :style="example.bottomLegend?.plotHeight ? { height: example.bottomLegend.plotHeight + 'px' } : undefined"
+            :style="'plotHeight' in example ? { height: example.plotHeight } : undefined"
             :option="example.option"
             @rendered="onGalleryChartRendered($event, example)" />
           <div
@@ -56,32 +58,14 @@
             <span class="gallery-chart-center-label">{{ example.centerSummary.label }}</span>
           </div>
         </div>
-        <ul
+        <ChartBottomLegend
           v-if="example.bottomLegend"
-          class="gallery-chart-bottom-legend"
-          :class="{
-            'gallery-chart-bottom-legend--bar': example.option.series[0].type === 'bar',
-            'gallery-chart-legend-grid': example.bottomLegend.showValues && example.bottomLegend.items.length > 2,
-            'gallery-chart-legend-grid--six-items': example.bottomLegend.showValues && example.bottomLegend.items.length === 6,
-          }"
-          aria-label="图例"
-        >
-          <li v-for="(item, index) in example.bottomLegend.items" :key="item.name">
-            <component
-              :is="example.bottomLegend.selectable ? 'button' : 'div'"
-              class="gallery-chart-legend-item"
-              :type="example.bottomLegend.selectable ? 'button' : undefined"
-              :aria-pressed="example.bottomLegend.selectable ? legendSelection[example.id]?.[item.name] !== false : undefined"
-              @click="example.bottomLegend.selectable && dispatchLegendAction(example.id, 'legendToggleSelect', item.name)"
-              @pointerenter="dispatchLegendAction(example.id, 'highlight', item.name)"
-              @pointerleave="dispatchLegendAction(example.id, 'downplay', item.name)"
-            >
-              <span class="gallery-chart-legend-dot" :style="{ backgroundColor: 'var(--color-chart-' + (index + 1) + ')' }" aria-hidden="true"></span>
-              <span class="gallery-chart-legend-name" :title="item.name">{{ item.name }}</span>
-              <span v-if="example.bottomLegend.showValues" class="gallery-chart-legend-value">{{ item.value }}</span>
-            </component>
-          </li>
-        </ul>
+          :legend="example.bottomLegend"
+          :layout="example.option.series[0].type === 'pie' ? 'circular'
+            : ['horizontal-bar', 'stacked-horizontal-bar'].includes(example.id) ? 'horizontal-bar' : 'axis'"
+          :selection="legendSelection[example.id]"
+          @action="(type, name) => dispatchLegendAction(example.id, type, name)"
+        />
       </section>
     </div>
   </div>
@@ -90,11 +74,13 @@
 <script lang="ts">
 import { computed, reactive, ref } from "vue";
 import Chart from "../../../../assets/shared/chart.js";
-import { addHorizontalBarSpacing, addPieSeparators, chartExamples, circularChartScenarios, createCircularChartExample, createDeviceTrendExample, createProgressOption } from "../../chart-options.ts";
+import ChartBottomLegend from "./chart-bottom-legend.vue";
+import CircularChartRight from "./circular-chart-right.vue";
+import { addHorizontalBarSpacing, addPieSeparators, addVerticalStackSpacing, chartExamples, circularChartScenarios, createCircularChartExample, createDeviceTrendExample, createProgressOption } from "../../chart-options.ts";
 
 export default {
   name: "GalleryChartSample",
-  components: { Chart },
+  components: { Chart, ChartBottomLegend, CircularChartRight },
   setup() {
     const showProgressTitles = ref(true);
     const progressThickness = ref<4 | 8>(8);
@@ -165,6 +151,9 @@ export default {
       if (example.id === "horizontal-bar" || example.id === "stacked-horizontal-bar") {
         addHorizontalBarSpacing(chart, example.id === "stacked-horizontal-bar");
       }
+      if (example.id === "stacked-bar") {
+        addVerticalStackSpacing(chart);
+      }
       if (!example.bottomLegend) return;
 
       chartsWithBottomLegend.set(example.id, chart);
@@ -189,6 +178,10 @@ export default {
 </script>
 
 <style>
+.gallery-box[data-chart] {
+  --gallery-chart-card-insets: calc(2 * (var(--gallery-box-padding) + var(--border-width-thin)));
+}
+
 .gallery-progress-heading,
 .gallery-chart-heading {
   justify-content: space-between;
@@ -203,119 +196,5 @@ export default {
   margin: 0;
   font: var(--font-body-1);
   color: var(--color-text-placeholder);
-}
-
-.gallery-chart-frame {
-  position: relative;
-}
-
-.gallery-chart-bottom-legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--spacing-4);
-  list-style: none;
-  margin: var(--spacing-5) 0 0;
-  padding: 0;
-}
-
-:is([data-chart="smooth-line"], [data-chart="line"]) > .gallery-chart-bottom-legend {
-  margin-block-start: var(--spacing-3);
-}
-
-.gallery-chart-bottom-legend--bar {
-  margin-block-start: var(--spacing-2);
-}
-
-.gallery-chart-bottom-legend > li {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.gallery-chart-legend-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
-}
-
-.gallery-chart-legend-grid--six-items {
-  grid-template-columns: repeat(2, minmax(0, max-content));
-  inline-size: fit-content;
-  max-inline-size: 100%;
-  margin-inline: auto;
-}
-
-.gallery-chart-legend-item {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: start;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  font: var(--font-body-1);
-}
-
-button.gallery-chart-legend-item {
-  cursor: pointer;
-}
-
-.gallery-chart-legend-item[aria-pressed="false"] {
-  opacity: 0.5;
-}
-
-.gallery-chart-legend-dot {
-  width: var(--size_level4);
-  height: var(--size_level4);
-  border-radius: var(--radius-full);
-  margin-top: calc((1lh - var(--size_level4)) / 2);
-}
-
-.gallery-chart-legend-name {
-  margin-inline-start: var(--spacing-1);
-  color: var(--color-text-secondary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.gallery-chart-legend-value {
-  margin-inline-start: var(--spacing-2);
-  color: var(--color-text-primary);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.gallery-chart-center {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--spacing-1);
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.gallery-chart-center-metric {
-  display: flex;
-  align-items: baseline;
-  gap: var(--spacing-1);
-}
-
-.gallery-chart-center-value {
-  font: var(--font-display-2);
-  color: var(--color-text-primary);
-}
-
-.gallery-chart-center-unit {
-  transform: translateY(calc(-1 * var(--spacing-0-5)));
-  font: var(--font-body-2);
-  color: var(--color-text-primary);
-}
-
-.gallery-chart-center-label {
-  font: var(--font-body-2);
-  color: var(--color-text-secondary);
 }
 </style>

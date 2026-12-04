@@ -194,34 +194,6 @@
   visibility: visible;
   margin-inline-end: var(--spacing-0);
 }
-.dark .el-menu {
-  --el-menu-border-color: rgb(from var(--gray-05) r g b / 0.15);
-}
-.dark .el-menu .el-menu-item:not(.is-active) .lucide {
-  stroke: var(--gray-10);
-}
-.dark .el-sub-menu .el-sub-menu__icon-arrow svg path {
-  stroke: var(--color-text-primary);
-}
-.dark .el-menu--vertical .el-sub-menu.is-opened > .el-sub-menu__title .el-icon.el-sub-menu__icon-arrow svg path {
-  stroke: currentColor;
-}
-.dark .el-menu--vertical .el-menu-item:hover,
-.dark .el-menu--vertical .el-sub-menu__title:hover {
-  color: var(--gray-0);
-  background: rgb(from var(--gray-05) r g b / 0.2);
-}
-.dark .el-menu--vertical .el-menu-item.is-active {
-  background-color: var(--surface-accent-subtle);
-  color: var(--gray-0);
-}
-.dark .el-menu--vertical .is-active.is-opened > .el-sub-menu__title {
-  color: var(--gray-10);
-}
-.dark .el-menu--vertical .is-active.is-opened > .el-sub-menu__title .el-sub-menu__icon-arrow svg path,
-.dark .el-menu--vertical .is-active.is-opened > .el-sub-menu__title .lucide {
-  stroke: currentColor;
-}
 
 /* The first popup is level two. Level three opens inside that popup. */
 .el-menu--vertical.el-menu--popup-container .el-sub-menu.is-opened > .el-sub-menu__title .el-icon.el-sub-menu__icon-arrow {
@@ -233,11 +205,6 @@
   font: var(--font-headline-2);
   color: var(--color-action);
   background-color: var(--surface-accent-subtle);
-}
-
-.dark .el-menu--vertical.el-menu--collapse > .el-sub-menu.is-active > .el-sub-menu__title,
-.dark .el-menu--vertical.el-menu--popup-container:not(.el-menu--popup-container *) > .el-menu--popup > .el-sub-menu.is-active > .el-sub-menu__title {
-  color: var(--gray-0);
 }
 
 .el-menu--vertical.el-menu--popup-container:not(.el-menu--popup-container *) > .el-menu--popup > .el-menu-item.is-active::before {

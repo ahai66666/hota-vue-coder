@@ -4,7 +4,6 @@ import { h } from "vue";
 //
 // 底层: assets/library/echarts.min.js(全局 echarts),option 原样透传给 setOption。
 // ICT 配色: 运行时用 getComputedStyle 读 token(--color-chart-1..25 / 文本色 / 分隔线色),
-//   亮暗模式自动跟随(.dark 切换 → dispose + 重建,同一条 init 路径);
 //   token 读取失败(无头环境等)时回退到内置 ICT 色板。
 // 尺寸: 图表填满根容器(100% × 100%),父级必须有可计算高度 —
 //   固定高度卡片或 flex-fill 区域,或直接给 <Chart style="height: x rem" />。
@@ -120,9 +119,6 @@ export default {
     option: { type: Object, required: true },
   },
   emits: ["rendered"],
-  data() {
-    return { isDark: false };
-  },
   watch: {
     // 深度监听:option 数据变化 → 增量 setOption(不重建实例)
     option: {
@@ -141,17 +137,9 @@ export default {
       if (this.chart && !this.chart.isDisposed()) this.chart.resize();
     });
     this._ro.observe(this.$refs.container);
-
-    // .dark 切换 → dispose + 重建(重新读 token,走同一条 init 路径)
-    this._mo = new MutationObserver(() => {
-      const dark = document.documentElement.classList.contains("dark");
-      if (dark !== this.isDark) this.initChart();
-    });
-    this._mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   },
   beforeUnmount() {
     if (this._ro) this._ro.disconnect();
-    if (this._mo) this._mo.disconnect();
     this.disposeChart();
   },
   methods: {
@@ -159,7 +147,6 @@ export default {
       const container = this.$refs.container;
       if (!container || typeof echarts === "undefined" || !echarts || !echarts.init) return;
       this.disposeChart();
-      this.isDark = document.documentElement.classList.contains("dark");
       this.chart = echarts.init(container, null, { renderer: "svg" });
       this.chart.setOption(buildBaseOption(this.option), true);
       this.chart.setOption(this.option);

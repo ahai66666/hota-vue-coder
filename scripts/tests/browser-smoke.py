@@ -26,6 +26,7 @@ with sync_playwright() as p:
     page.on("requestfailed", lambda request: failed_resources.append(request.url))
     page.on("request", lambda request: external.append(request.url) if request.url.startswith(("https://", "http://")) else None)
     page.goto((project / "index.page.html").as_uri(), wait_until="load")
+    assert page.evaluate("getComputedStyle(document.documentElement).colorScheme") == "light"
     expect(page.locator(".el-table__row")).to_have_count(10)
     expect(page.locator(".el-pagination__total")).to_contain_text("36")
     page.screenshot(path=str(output / "desktop-light.png"), full_page=True)
@@ -70,23 +71,20 @@ with sync_playwright() as p:
     expect(page.locator(".el-pagination__total")).to_contain_text("37")
     checks.append("validation, first-error focus, create service and refresh")
 
-    page.get_by_role("button", name="切换深色", exact=True).click()
-    expect(page.locator("html")).to_have_class("dark")
-    page.screenshot(path=str(output / "desktop-dark.png"), full_page=True)
     page.set_viewport_size({"width": 960, "height": 720})
     page.wait_for_timeout(400)
     expect(page.get_by_role("button", name="设备管理", exact=True)).to_be_visible()
     assert page.evaluate("getComputedStyle(document.documentElement).fontSize") == "16px"
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-    page.screenshot(path=str(output / "narrow-dark.png"), full_page=True)
-    checks.append("dark theme / narrow reflow / stable 16px root / no page overflow")
+    page.screenshot(path=str(output / "narrow-light.png"), full_page=True)
+    checks.append("light theme / narrow reflow / stable 16px root / no page overflow")
 
     page.get_by_role("button", name="运行概览", exact=True).click()
     expect(page.locator(".ict-chart svg")).to_be_visible()
     segments = page.locator("input[aria-label^='ipv6 segment']")
     expect(segments).to_have_count(8)
     assert segments.nth(2).input_value() == "0" and segments.nth(7).input_value() == "1"
-    page.screenshot(path=str(output / "overview-narrow-dark.png"), full_page=True)
+    page.screenshot(path=str(output / "overview-narrow-light.png"), full_page=True)
     checks.append("chart renders and IPv6 :: expands")
 
     actions = page.locator(".hota-button-actions")

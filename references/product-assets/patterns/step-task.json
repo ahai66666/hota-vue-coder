@@ -1,0 +1,28 @@
+{
+  "id": "step-task",
+  "name": "分步式任务",
+  "english": "Step-by-step Task",
+  "when": "适用于设备配置、购买等需要按顺序填写并在最后确认的任务。",
+  "use": "按资产 ID step-task 复制，从项目 src/views/step-task/index.vue 导入 StepTask。",
+  "api": "steps 传入至少两项有序的 { id, title } 列表，v-model:active 绑定从 0 开始的当前索引。默认插槽接收 step 和 index，传入一张当前步骤所需的 Card Block 卡片。用 next-disabled 控制前进按钮，submit-label 设置末步按钮文案。末步发出 submit，调用方提交成功后将 active 设为 steps.length，显示 #completed 插槽。",
+  "parts": [
+    "沿用 SecondLevelPage 的页头、侧栏、二级面包屑与右侧滚动内容区。通过同名插槽提供导航和面包屑。",
+    "右侧正文第一张固定复用 Card Block 的「卡片四 · 步骤条」（StepsCard），横向两侧各保留 9% 空白。",
+    "步骤条下方放一张按任务场景配置的卡片，可复用有标题或无标题卡片。右侧内容区底部是固定 60px 高的通栏，使用白色背景，仅上侧有 0.5px 描边，正文独立滚动。通栏右侧用大尺寸 Button Actions，次按钮为上一步，首步禁用。主按钮为下一步，末步改为提交。",
+    "填写资料的步骤使用左右布局表单，标签在左，字段在右。切换步骤时由调用方保留已填资料，确认步骤用只读表单汇总已填内容。"
+  ],
+  "language": "vue",
+  "example": "<StepTask v-model:active=\"active\" :steps=\"steps\" :next-disabled=\"invalid\"\n  submit-label=\"提交配置\" @submit=\"saveConfiguration\">\n  <template #default=\"{ step }\">\n    <TitledCard :title=\"step.title\">\n      <FormBlock v-if=\"step.id === 'review'\" :fields=\"reviewFields\" readonly label-position=\"left\" />\n      <FormBlock v-else v-model=\"valuesByStep[step.id]\" :fields=\"fieldsByStep[step.id]\" label-position=\"left\" />\n    </TitledCard>\n  </template>\n  <template #completed>配置已提交</template>\n</StepTask>",
+  "source": "scripts/gallery/template/src/views/controls/step-task/index.vue",
+  "preview": "#patterns/step-task",
+  "assetId": "step-task",
+  "assetSources": [
+    "assets/patterns/step-task/index.vue",
+    "assets/patterns/second-level-page/index.vue",
+    "assets/reusable/card-block/steps-card.vue"
+  ],
+  "implementation": {
+    "source": "assets/patterns/step-task/index.vue"
+  },
+  "setup": "TitledCard 由 card-block 提供，FormBlock 从 src/components/form-block/index.vue 导入。调用方按步骤 ID 提供 fieldsByStep 和 valuesByStep，校验当前字段后更新 next-disabled。示例用 review 作为确认步骤的 ID，由已填内容生成只读的 reviewFields。示例中的 saveConfiguration 在数据保存成功后将 active 设为 steps.length，失败时保留当前步骤和输入。"
+}

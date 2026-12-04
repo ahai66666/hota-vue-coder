@@ -8,10 +8,6 @@
 .el-input__suffix {
   color: var(--el-text-color-regular);
 }
-.dark .el-input__prefix,
-.dark .el-input__suffix {
-  color: var(--gray-30);
-}
 .el-input__inner {
   caret-color: var(--color-action);
 }
@@ -59,6 +55,10 @@
   padding-inline-end: calc(var(--spacing-3) - (var(--button-height-small) - var(--size_level8)) / 2);
 }
 
+.hota-search-input .el-input__suffix .hota-icon-button:not(:disabled) svg {
+  color: var(--color-text-secondary);
+}
+
 .hota-search-input .el-input__suffix-inner > .el-input__clear {
   order: -1;
 }
@@ -103,4 +103,24 @@
 .hota-composite-search .hota-search-input > .el-input__wrapper {
   border-start-start-radius: var(--spacing-0);
   border-end-start-radius: var(--spacing-0);
+}
+
+.hota-input-with-unit.el-input-group--append > .el-input-group__append {
+  padding: 0;
+  background-color: var(--el-fill-color-blank);
+}
+
+.hota-input-with-unit.el-input-group--append > .el-input-group__append > .el-select {
+  width: max-content;
+  margin: 0;
+}
+
+.hota-input-with-unit .el-input-group__append .el-select__placeholder {
+  position: static;
+  width: auto;
+  transform: none;
+}
+
+.hota-input-with-unit.el-input-group--append .el-input-group__append .el-select .el-select__wrapper.is-focused {
+  box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-action);
 }

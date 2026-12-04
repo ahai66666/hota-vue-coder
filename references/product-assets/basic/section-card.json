@@ -4,9 +4,9 @@
   "english": "Section Card",
   "when": "用于容纳一组业务内容。需要说明内容主题时带标题，只展示正文时省略标题。",
   "use": "按资产 ID section-card 复制，从项目 src/components/section-card/index.vue 导入并注册。",
-  "api": "title 和 subtitle 设置可选标题与副标题。#header 自定义左上标题区域，#actions 放右上操作，默认插槽放正文，#footer 放可选页脚。",
+  "api": "title 和 subtitle 设置可选标题与副标题。#header 自定义左上标题区域，#actions 配置右上内容，例如 Link、Text 或 Select，默认插槽放正文，#footer 放可选页脚。",
   "language": "vue",
-  "example": "<!-- 带标题 -->\n<SectionCard title=\"设备概览\">\n  <template #actions>\n    <el-link class=\"hota-link-with-arrow\" href=\"/devices\">\n      <span>查看详情</span>\n      <Icon name=\"chevron-right\" size=\"1rem\" aria-hidden=\"true\" />\n    </el-link>\n  </template>\n  <p>当前有 128 台在线设备。</p>\n</SectionCard>\n\n<!-- 不带标题 -->\n<SectionCard>\n  <p>设备每小时自动同步一次运行状态。</p>\n</SectionCard>",
+  "example": "<!-- 带标题 -->\n<SectionCard title=\"设备概览\">\n  <template #actions>\n    <el-link class=\"hota-link-with-arrow\" href=\"/devices\">\n      <span>查看详情</span>\n      <Icon name=\"chevron-right\" size=\"1rem\" aria-hidden=\"true\" />\n    </el-link>\n  </template>\n  <p>当前有 128 台在线设备。</p>\n</SectionCard>\n\n<!-- 右上角使用文本 -->\n<SectionCard title=\"同步状态\">\n  <template #actions>\n    <el-text type=\"info\" class=\"hota-text-description\">每小时同步</el-text>\n  </template>\n  <p>最近一次同步已完成。</p>\n</SectionCard>\n\n<!-- 右上角使用选择器 -->\n<SectionCard title=\"在线设备\">\n  <template #actions>\n    <el-select v-model=\"region\" class=\"hota-select--borderless\" aria-label=\"部署区域\">\n      <el-option label=\"全部区域\" value=\"all\" />\n      <el-option label=\"台北机房\" value=\"taipei\" />\n    </el-select>\n  </template>\n  <p>当前有 {{ onlineCount }} 台在线设备。</p>\n</SectionCard>\n\n<!-- 不带标题 -->\n<SectionCard>\n  <p>设备每小时自动同步一次运行状态。</p>\n</SectionCard>",
   "source": "scripts/gallery/template/src/views/controls/section-card/index.vue",
   "tokens": [
     [
@@ -15,7 +15,7 @@
     ],
     [
       "--spacing-4",
-      "卡片四边内间距、标题区与正文槽位之间的间距"
+      "卡片四边内间距为 16px，标题区与正文区之间的间距为 16px"
     ],
     [
       "--font-headline-3",
@@ -35,8 +35,8 @@
   "assetSources": [
     "assets/reusable/section-card/index.vue"
   ],
-  "contract": "带标题时左上放标题、右上可用 #actions 放操作，正文放在默认插槽。纯内容容器只传默认插槽即可。两种卡片的四边内间距和背景一致。",
-  "setup": "右上操作跳转到详情页时，在 #actions 中放入 ElLink，可选右箭头图标。",
+  "contract": "带标题时左上放标题、右上可用 #actions 放链接、文本或选择器。标题与右侧内容垂直居中对齐，正文放在默认插槽。纯内容容器只传默认插槽即可。两种卡片的四边内间距和背景一致。",
+  "setup": "在 #actions 中可放置带右箭头的 ElLink、用于状态说明的 ElText，或用于筛选正文的无边框 ElSelect。",
   "implementation": {
     "source": "assets/reusable/section-card/index.vue"
   },

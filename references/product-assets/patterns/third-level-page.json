@@ -1,0 +1,27 @@
+{
+  "id": "third-level-page",
+  "name": "三级页面",
+  "english": "Third-level Page",
+  "when": "用于需要继续深入查看的详情内容。默认显示独立三级页面，也可通过超链接在抽屉中打开部分三级内容。",
+  "use": "按资产 ID third-level-page 复制，从 src/views/third-level-page/index.vue 导入并注册。",
+  "api": "独立页面沿用一级页面布局，通过 #breadcrumb 传入三级 Breadcrumb。device-overview 配置第一张卡片的 name、description、tags 和 fields，#device-actions 可配置卡片右侧操作，默认插槽承载后续卡片。抽屉场景沿用 SecondLevelPage 并复用 Device Detail Drawer，用表格的 name-click 事件打开所选设备的详情。",
+  "parts": [
+    "默认显示独立三级页面：沿用页面 Header、Aside 和内容区布局，标题栏使用三级面包屑，最后一项为当前页面。",
+    "三级面包屑页面的右侧正文固定先显示 Card 中的「卡片二 · 设备说明」。后续卡片由默认插槽按业务场景配置，预览用一张空卡片演示该位置。",
+    "抽屉承载模式的二级页面使用 Card Group，页签切换设备状态表格。点击第一列的设备名称，打开 640px 的 Device Detail Drawer 查看所选设备的概览、基础信息和日志。关闭后仍停留在二级页面。删除和加入分组只影响预览中的示例数据。",
+    "一、二、三级页面共用滚动区域，长内容滚动到底部时均保留 24px 底部留白。",
+    "两种标题栏高度都跟随面包屑，不配置右侧描述和操作按钮。"
+  ],
+  "language": "vue",
+  "example": "<ThirdLevelPage title=\"设备详情\" v-model:collapsed=\"collapsed\" :device-overview=\"deviceOverview\">\n  <template #breadcrumb>\n    <el-breadcrumb separator=\"/\">\n      <el-breadcrumb-item><a :href=\"overviewUrl\">设备概览</a></el-breadcrumb-item>\n      <el-breadcrumb-item><a :href=\"listUrl\">设备列表</a></el-breadcrumb-item>\n      <el-breadcrumb-item>设备详情</el-breadcrumb-item>\n    </el-breadcrumb>\n  </template>\n  <SectionCard class=\"hota-section--flat\" aria-label=\"场景自定义卡片\" />\n</ThirdLevelPage>",
+  "source": "scripts/gallery/template/src/views/controls/third-level-page/index.vue",
+  "preview": "#patterns/third-level-page",
+  "assetId": "third-level-page",
+  "assetSources": [
+    "assets/patterns/third-level-page/index.vue",
+    "assets/reusable/card-block/device-info-card.vue"
+  ],
+  "implementation": {
+    "source": "assets/patterns/third-level-page/index.vue"
+  }
+}

@@ -3,10 +3,10 @@
   "name": "选择器",
   "english": "Select",
   "when": "用于从一组候选值中选择。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "v-model 绑定选择值。multiple 启用多选，filterable 启用过滤。使用 #header 在选项前加入「全部」。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。 多选可按资产 ID tag 复制并导入 ClosableTag。",
+  "api": "v-model 绑定选择值。multiple 启用多选，filterable 启用过滤。使用 #header 在选项前加入「全部」。单选且无需输入筛选时，可用 hota-select--borderless 切换为无边框样式，宽度随当前文字变化。 未选值时显示「请选择」，可用 placeholder 自定义。",
   "language": "vue",
-  "example": "<template>\n  <!-- 单选 -->\n  <el-select v-model=\"status\" placeholder=\"选择状态\">\n    <el-option label=\"在线\" value=\"online\" />\n  </el-select>\n\n  <!-- 多选 -->\n  <el-select\n    v-model=\"selectedDevices\"\n    multiple\n    popper-class=\"hota-select-checklist\"\n    aria-label=\"多选设备分类\"\n    placeholder=\"请选择设备分类\"\n  >\n    <template #header>\n      <el-checkbox\n        :model-value=\"allDevicesSelected\"\n        :indeterminate=\"someDevicesSelected\"\n        @change=\"setAllDevices\"\n      >全部</el-checkbox>\n    </template>\n    <el-option\n      v-for=\"option in multiSelectOptions\"\n      :key=\"option.value\"\n      :label=\"option.label\"\n      :value=\"option.value\"\n    >\n      <span class=\"el-checkbox\" aria-hidden=\"true\">\n        <span class=\"el-checkbox__input\" :class=\"{ 'is-checked': selectedDevices.includes(option.value) }\">\n          <span class=\"el-checkbox__inner\"></span>\n        </span>\n      </span>\n      <span>{{ option.label }}</span>\n    </el-option>\n  </el-select>\n</template>\n\n<script lang=\"ts\">\nimport { computed, ref } from \"vue\";\n\nexport default {\n  setup() {\n    const status = ref(\"\");\n    const multiSelectOptions = [\n      { value: \"gateway\", label: \"网关\" },\n      { value: \"switch\", label: \"交换机\" },\n      { value: \"access-point\", label: \"接入点\" },\n    ];\n    const selectedDevices = ref<string[]>([]);\n    const allDevicesSelected = computed(() => selectedDevices.value.length === multiSelectOptions.length);\n    const someDevicesSelected = computed(() => selectedDevices.value.length > 0 && !allDevicesSelected.value);\n    function setAllDevices(checked: boolean) {\n      selectedDevices.value = checked ? multiSelectOptions.map(option => option.value) : [];\n    }\n    return { status, multiSelectOptions, selectedDevices, allDevicesSelected, someDevicesSelected, setAllDevices };\n  },\n};\n</script>",
+  "example": "<template>\n  <!-- 单选 -->\n  <el-select v-model=\"status\" placeholder=\"请选择\">\n    <el-option label=\"在线\" value=\"online\" />\n  </el-select>\n\n  <!-- 无边框单选 -->\n  <el-select v-model=\"borderlessStatus\" class=\"hota-select--borderless\" placeholder=\"请选择\">\n    <el-option label=\"在线\" value=\"online\" />\n    <el-option label=\"维护中\" value=\"maintenance\" />\n  </el-select>\n\n  <!-- 多选 -->\n  <el-select\n    v-model=\"selectedDevices\"\n    multiple\n    popper-class=\"hota-select-checklist\"\n    aria-label=\"多选设备分类\"\n    placeholder=\"请选择\"\n  >\n    <template #tag=\"{ data, deleteTag, selectDisabled }\">\n      <div v-for=\"option in data\" :key=\"option.value\" class=\"el-select__selected-item\">\n        <ClosableTag :label=\"option.currentLabel\" :disabled=\"selectDisabled || option.isDisabled\"\n          @close=\"deleteTag($event, option)\" />\n      </div>\n    </template>\n    <template #header>\n      <el-checkbox\n        :model-value=\"allDevicesSelected\"\n        :indeterminate=\"someDevicesSelected\"\n        @change=\"setAllDevices\"\n      >全部</el-checkbox>\n    </template>\n    <el-option\n      v-for=\"option in multiSelectOptions\"\n      :key=\"option.value\"\n      :label=\"option.label\"\n      :value=\"option.value\"\n    >\n      <span class=\"el-checkbox\" aria-hidden=\"true\">\n        <span class=\"el-checkbox__input\" :class=\"{ 'is-checked': selectedDevices.includes(option.value) }\">\n          <span class=\"el-checkbox__inner\"></span>\n        </span>\n      </span>\n      <span>{{ option.label }}</span>\n    </el-option>\n  </el-select>\n</template>\n\n<script lang=\"ts\">\nimport { computed, ref } from \"vue\";\nimport ClosableTag from \"./src/components/tag/closable-tag.vue\";\n\nexport default {\n  components: { ClosableTag },\n  setup() {\n    const status = ref(\"\");\n    const borderlessStatus = ref(\"\");\n    const multiSelectOptions = [\n      { value: \"gateway\", label: \"网关\" },\n      { value: \"switch\", label: \"交换机\" },\n      { value: \"access-point\", label: \"接入点\" },\n    ];\n    const selectedDevices = ref<string[]>([]);\n    const allDevicesSelected = computed(() => selectedDevices.value.length === multiSelectOptions.length);\n    const someDevicesSelected = computed(() => selectedDevices.value.length > 0 && !allDevicesSelected.value);\n    function setAllDevices(checked: boolean) {\n      selectedDevices.value = checked ? multiSelectOptions.map(option => option.value) : [];\n    }\n    return { status, borderlessStatus, multiSelectOptions, selectedDevices, allDevicesSelected, someDevicesSelected, setAllDevices };\n  },\n};\n</script>",
   "source": "scripts/gallery/template/src/views/controls/select/index.vue",
   "preview": "#controls/select",
   "elementPlus": "2.13.5",
@@ -16,12 +16,16 @@
       "默认最小高度，内容换行时可增高，引用 --size_level16（32px）"
     ],
     [
+      "--gray-05",
+      "无边框选择器触发区在聚焦或展开时的背景，选中态无描边"
+    ],
+    [
       "--radius-lg",
       "下拉面板圆角，8px"
     ],
     [
       "--spacing-1",
-      "列表四边内间距，4px"
+      "列表四边内间距、无边框触发区左右内边距，以及文字与箭头的间距，均为 4px"
     ],
     [
       "--spacing-0-5",
@@ -33,7 +37,7 @@
     ],
     [
       "--spacing-2",
-      "选项左右内间距，8px"
+      "选项左右内边距为 8px"
     ],
     [
       "--menu-option-height",
@@ -41,12 +45,16 @@
     ],
     [
       "--font-body-2",
-      "选项正文样式"
+      "选项正文及无边框选择器的文字样式"
+    ],
+    [
+      "--color-text-placeholder",
+      "未选择时的占位提示，使用三级文本色"
     ]
   ],
   "parts": [
     "多选时，选择部分选项会让「全部」显示半选状态。勾选「全部」选择所有选项，取消「全部」清空选择。",
-    "每个选中项都会在输入框中显示为可关闭的标签。取消勾选会移除对应标签，关闭标签也会取消对应选项。",
+    "多选使用 #tag 渲染 ClosableTag。关闭标签时调用插槽提供的 deleteTag，同步取消对应选项。",
     "「全部」及各选项的复选框和文字在各自行内垂直居中。"
   ],
   "implementation": {

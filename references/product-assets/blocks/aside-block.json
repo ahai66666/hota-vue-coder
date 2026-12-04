@@ -29,6 +29,10 @@
     [
       "--size_level20 + 2 × --spacing-2",
       "折叠宽度为 56px，包含 40px 菜单热区与左右各 8px 内边距"
+    ],
+    [
+      "--divider",
+      "侧栏右侧的 0.5px 描边颜色"
     ]
   ],
   "language": "vue",

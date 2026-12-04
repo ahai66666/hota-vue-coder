@@ -23,7 +23,7 @@
     </div>
   </div>
   <section v-else class="gallery-box">
-    <div class="gallery-row"><el-input v-model="query" class="gallery-field-control" aria-label="搜索 Token" placeholder="搜索名称或值" clearable /><el-select v-model="layer" class="gallery-field-control" aria-label="Token 层"><el-option v-for="item in layers" :key="item.id" :label="item.label" :value="item.id" /></el-select><span class="gallery-note">{{ filtered.length }} 项 · {{ dark ? '深色' : '浅色' }}</span></div>
+    <div class="gallery-row"><el-input v-model="query" class="gallery-field-control" aria-label="搜索 Token" placeholder="搜索名称或值" clearable /><el-select v-model="layer" class="gallery-field-control" aria-label="Token 层"><el-option v-for="item in layers" :key="item.id" :label="item.label" :value="item.id" /></el-select><span class="gallery-note">{{ filtered.length }} 项</span></div>
     <div class="gallery-scroll">
       <table class="gallery-table">
         <thead><tr><th>Token</th><th>声明值</th><th>当前预览</th></tr></thead>
@@ -37,11 +37,11 @@
 import { computed, ref } from "vue";
 import { tokenLayers, typeSamples } from "./data.ts";
 export default {
-  props: { section:String, dark:Boolean },
-  setup(props) {
+  props: { section:String },
+  setup() {
     const query = ref("");
     const layer = ref("all");
-    const layers = [{id:"all",label:"全部 Token"},{id:"base",label:"基础 Token"},{id:"size",label:"尺寸 Token"},{id:"mode",label:"深浅主题 Token"},{id:"theme",label:"页面 Token"}];
+    const layers = [{id:"all",label:"全部 Token"},{id:"base",label:"基础 Token"},{id:"size",label:"尺寸 Token"},{id:"semantic",label:"语义 Token"},{id:"theme",label:"页面 Token"}];
     const fontGroups = [
       {label:"Display · 展示",sample:"设计一致性",roles:typeSamples.filter(role => role.name.includes("display"))},
       {label:"Headline · 标题",sample:"设备管理与运行概览",roles:typeSamples.filter(role => role.name.includes("headline"))},
@@ -53,12 +53,11 @@ export default {
     const focus = tokenLayers.theme.filter(item => /--(border-width|outline-width|outline-offset)/.test(item.name));
     const filtered = computed(() => {
       const key = layer.value;
-      const modeRows = props.dark ? tokenLayers.dark : tokenLayers.light;
       const rowsByLayer = {
-        all: [...tokenLayers.base, ...modeRows, ...tokenLayers.theme],
+        all: [...tokenLayers.base, ...tokenLayers.light, ...tokenLayers.theme],
         base: tokenLayers.base,
         size: tokenLayers.base.filter(item => item.name.startsWith("--size_level")),
-        mode: modeRows,
+        semantic: tokenLayers.light,
         theme: tokenLayers.theme,
       };
       const text = query.value.trim().toLowerCase();

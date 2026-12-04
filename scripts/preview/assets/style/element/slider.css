@@ -7,13 +7,3 @@
   --el-slider-button-wrapper-size: 24px;
   --el-slider-button-wrapper-offset: -10px;
 }
-.dark .el-slider {
-  --el-slider-main-bg-color: var(--color-action);
-  --el-slider-runway-bg-color: rgb(from var(--gray-05) r g b / 0.15);
-}
-.dark .el-slider .el-slider__button {
-  border-color: var(--gray-10);
-}
-.dark .el-slider .el-slider__marks-text {
-  color: var(--color-text-primary);
-}

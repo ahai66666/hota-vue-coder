@@ -1,5 +1,9 @@
 /* Select — Element Plus 组件换肤 */
 
+.el-select__wrapper:not(.is-disabled) .el-select__placeholder.is-transparent {
+  color: var(--color-text-placeholder);
+}
+
 .el-select-dropdown.is-multiple .el-select-dropdown__item.is-selected {
   background-color: transparent;
 }
@@ -103,13 +107,6 @@
   width: 14px;
   height: 14px;
 }
-.dark .el-select .el-tag {
-  background-color: rgb(from var(--gray-05) r g b / 0.2);
-  color: var(--color-text-primary);
-}
-.dark .el-select .el-tag .el-tag__close {
-  color: var(--color-text-primary);
-}
 
 .hota-select-checklist .el-select-dropdown__header {
   padding: var(--spacing-1) var(--spacing-1) 0;
@@ -149,4 +146,28 @@
 .hota-select-checklist .el-select-dropdown__item > .el-checkbox {
   flex: none;
   pointer-events: none;
+}
+
+/* Content-width trigger for a borderless single select. */
+.el-select.hota-select--borderless {
+  width: max-content;
+  max-inline-size: 100%;
+}
+
+.el-select.hota-select--borderless > .el-select__wrapper:not(.is-filterable) {
+  gap: var(--spacing-1);
+  padding-inline: var(--spacing-1);
+  background-color: transparent;
+  box-shadow: none;
+  font: var(--font-body-2);
+}
+
+.el-select.hota-select--borderless > .el-select__wrapper:is(.is-focused, :has(:focus-visible)) {
+  background-color: var(--gray-05);
+}
+
+.el-select.hota-select--borderless .el-select__placeholder {
+  position: static;
+  width: auto;
+  transform: none;
 }

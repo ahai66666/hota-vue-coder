@@ -2,13 +2,14 @@
   <section class="gallery-box gallery-stack" data-block="button-actions">
     <div class="gallery-row">
       <el-segmented v-model="buttonActionSize" :options="buttonActionSizes" aria-label="按钮组尺寸" />
+      <el-segmented v-model="buttonActionMode" :options="buttonActionModes" aria-label="按钮组样式" />
     </div>
-    <section v-for="example in buttonActionExamples" :key="example.actions.length">
-      <h3>{{ example.actions.length + 1 }} 个按钮</h3>
+    <section v-for="example in buttonActionExamples" :key="example.count">
+      <h3>{{ example.count }} 个按钮</h3>
       <ButtonActions
         :size="buttonActionSize"
-        :primary-action="confirmAction"
-        :secondary-actions="example.actions"
+        :primary-action="buttonActionMode === 'primary' ? confirmAction : undefined"
+        :secondary-actions="buttonActionMode === 'primary' ? example.actions : example.secondaryOnly"
         @action="buttonActionResult = $event"
       />
     </section>
@@ -28,11 +29,22 @@ export default {
     const cancelAction = { id: "cancel", label: "取消" };
     const previewAction = { id: "preview", label: "预览" };
     const draftAction = { id: "draft", label: "存为草稿" };
+    const exportAction = { id: "export", label: "导出" };
     const buttonActionExamples = [
+      { actions: [] },
       { actions: [cancelAction] },
       { actions: [cancelAction, previewAction] },
       { actions: [cancelAction, draftAction, previewAction] },
+    ].map(({ actions }) => ({
+      count: actions.length + 1,
+      actions,
+      secondaryOnly: [...actions, exportAction],
+    }));
+    const buttonActionModes = [
+      { label: "有主要按钮", value: "primary" },
+      { label: "全为次要按钮", value: "secondary" },
     ];
+    const buttonActionMode = ref<"primary" | "secondary">("primary");
     const buttonActionSizes = [
       { label: "大 · 32px", value: "large" },
       { label: "中 · 28px", value: "default" },
@@ -41,9 +53,9 @@ export default {
     const buttonActionSize = ref<"large" | "default" | "small">("default");
     const buttonActionResult = ref("");
     const buttonActionLabels = Object.fromEntries(
-      [confirmAction, cancelAction, previewAction, draftAction].map(action => [action.id, action.label]),
+      [confirmAction, cancelAction, previewAction, draftAction, exportAction].map(action => [action.id, action.label]),
     );
-    return { confirmAction, buttonActionExamples, buttonActionSizes, buttonActionSize, buttonActionResult, buttonActionLabels };
+    return { confirmAction, buttonActionExamples, buttonActionModes, buttonActionMode, buttonActionSizes, buttonActionSize, buttonActionResult, buttonActionLabels };
   },
 };
 </script>

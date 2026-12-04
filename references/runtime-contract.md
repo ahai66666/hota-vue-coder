@@ -36,13 +36,13 @@ HOTA 自有资产与 Element Plus 可以组合使用。基础变量桥接与已�
 Icon 的 name 必须在本地 Lucide 目录中，size 用 rem 字符串。默认继承文字颜色，显式在线色值用六位 hex。
 构建提取字面量 name、icon 配置和条件表达式中的图标名；无法静态提取的动态名称放项目配置 icons.include 数组。未知图标构建失败；用户自带资源用 src。
 默认 icons.online=false，无需联网。本地立即渲染；显式开启在线替换时有超时和回退，在线结果只缓存于当前页面内存，不会自动固化到文件。
-Chart 的 option 是标准 ECharts option，父容器明确高度。换肤会重建实例；必须长期保留的缩放/选中等状态由调用方拥有。实例通过 getEchartsInstance() 取回。
+Chart 的 option 是标准 ECharts option，父容器明确高度。缩放、选中等需要长期保留的状态由调用方管理。实例通过 getEchartsInstance() 取回。
 IpInput 支持 IPv4、完整八段 IPv6 / :: 压缩展开和 MAC 冒号/连字符输入；不支持带 zone 的 IPv6 或嵌入 IPv4，不能代替网络业务合法性校验。实例 isValid 为当前完整字符串检查结果。
 
 ## 主题与国际化
-html .dark 单轨换肤。普通 CSS 引用 theme.css 的语义别名；禁止页面裸 :root/.dark 块、覆盖全局 Token 或业务内重写 --el-*。
+页面使用浅色主题。普通 CSS 引用 theme.css 的语义别名。组件 CSS 禁止定义 :root、覆盖全局 Token 或在业务内重写 --el-*。
 中文默认接好 EP 与 dayjs。仅用户要求多语言时创建 src/i18n.ts，default-export createI18n 实例；构建自动安装。UI 词典分离中文与英文并保持 key 对应，同一语言状态驱动词典、EP locale 与 dayjs locale，不创建两份页面。
-主题切换 UI 同样按需；context 仅供真正应用共享状态，不把页面草稿全部放进去。
+context 仅供应用共享状态使用。
 
 ## 检查范围
 build 验证语法、导入导出、图标、Token 和直接引用的本地资源，记录源码/资源指纹。verify 使用真实运行库与模拟 DOM，只覆盖首屏挂载和短暂更新；不检查 CSS 实际布局和交互全路径。

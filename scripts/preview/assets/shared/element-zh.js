@@ -81,4 +81,10 @@ const zhCn =
     ? ElementPlusLocaleZhCn
     : { name: "zh-cn", el: {} };
 
-export default zhCn;
+export default {
+  ...zhCn,
+  el: {
+    ...zhCn.el,
+    pagination: { ...zhCn.el.pagination, goto: "跳至", pagesize: "条/页" },
+  },
+};

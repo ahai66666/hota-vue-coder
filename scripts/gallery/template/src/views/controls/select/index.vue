@@ -1,8 +1,14 @@
 <template>
   <section class="gallery-box gallery-stack" data-component="select">
     <section>
-      <h2>单选</h2>
-      <el-select v-model="select" class="gallery-field-control" aria-label="设备分类" placeholder="设备分类"><el-option-group :label="'设备'"><el-option label="网关" value="gateway" /><el-option label="交换机" value="switch" /><el-option label="已下线" value="offline" disabled /></el-option-group></el-select>
+      <h2>有边框单选</h2>
+      <el-select v-model="select" class="gallery-field-control" aria-label="设备分类" placeholder="请选择"><el-option-group :label="'设备'"><el-option label="网关" value="gateway" /><el-option label="交换机" value="switch" /><el-option label="已下线" value="offline" disabled /></el-option-group></el-select>
+    </section>
+    <section>
+      <h2>无边框单选</h2>
+      <el-select v-model="borderlessSelect" class="hota-select--borderless" aria-label="无边框设备分类" placeholder="请选择">
+        <el-option v-for="option in multiSelectOptions" :key="option.value" :label="option.label" :value="option.value" />
+      </el-select>
     </section>
     <section>
       <h2>多选</h2>
@@ -12,8 +18,14 @@
         multiple
         popper-class="hota-select-checklist"
         aria-label="多选设备分类"
-        placeholder="请选择设备分类"
+        placeholder="请选择"
       >
+        <template #tag="{ data, deleteTag, selectDisabled }">
+          <div v-for="option in data" :key="option.value" class="el-select__selected-item">
+            <ClosableTag :label="option.currentLabel" :disabled="selectDisabled || option.isDisabled"
+              @close="deleteTag($event, option)" />
+          </div>
+        </template>
         <template #header>
           <el-checkbox
             :model-value="allDevicesSelected"
@@ -41,11 +53,14 @@
 
 <script lang="ts">
 import { computed, ref } from "vue";
+import ClosableTag from "../../../components/tag/closable-tag.vue";
 
 export default {
   name: "GallerySelectSample",
+  components: { ClosableTag },
   setup() {
     const select = ref("");
+    const borderlessSelect = ref("");
     const multiSelectOptions = [
       { value: "gateway", label: "网关" },
       { value: "switch", label: "交换机" },
@@ -57,7 +72,7 @@ export default {
     function setAllDevices(checked: boolean) {
       selectedDevices.value = checked ? multiSelectOptions.map(option => option.value) : [];
     }
-    return { select, multiSelectOptions, selectedDevices, allDevicesSelected, someDevicesSelected, setAllDevices };
+    return { select, borderlessSelect, multiSelectOptions, selectedDevices, allDevicesSelected, someDevicesSelected, setAllDevices };
   },
 };
 </script>

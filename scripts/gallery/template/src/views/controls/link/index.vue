@@ -14,6 +14,10 @@
         <Icon name="chevron-right" size="1rem" aria-hidden="true" />
       </el-link>
     </div>
+    <div class="gallery-row" role="group" aria-label="标题链接">
+      <el-link class="hota-link-title" href="#controls/link" @click.prevent="status = '已触发标题链接'">标题链接</el-link>
+      <el-link class="hota-link-title" disabled>标题链接（禁用）</el-link>
+    </div>
     <p v-if="status" class="gallery-note" aria-live="polite">{{ status }}</p>
   </section>
 </template>

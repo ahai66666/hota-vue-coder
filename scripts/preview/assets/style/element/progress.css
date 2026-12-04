@@ -10,16 +10,3 @@
   min-width: auto;
   margin-left: var(--spacing-3);
 }
-.dark .el-progress-bar__inner {
-  background-color: var(--color-brand-hover);
-}
-.dark .el-progress-bar__outer {
-  background-color: rgb(from var(--gray-05) r g b / 0.15);
-}
-.dark .el-progress__text span {
-  color: var(--color-text-primary);
-  font-size: var(--el-font-size-small);
-}
-.dark .el-progress.is-success .el-progress-bar__inner {
-  background-color: var(--mint-40);
-}

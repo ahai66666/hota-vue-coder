@@ -1,0 +1,23 @@
+{
+  "id": "second-level-page",
+  "name": "二级页面",
+  "english": "Second-level Page",
+  "when": "用于从一级页面进入的详情或配置页面。",
+  "use": "按资产 ID second-level-page 复制，从 src/views/second-level-page/index.vue 导入并注册。",
+  "api": "通过 #breadcrumb 传入 Breadcrumb，第一项链接到一级页面，第二项显示当前页。v-model:collapsed 控制侧栏折叠。需要在当前页面展开更深层内容时，可在默认插槽组合 Drawer。",
+  "parts": [
+    "沿用一级页面的 Header、Aside 和内容区布局。标题栏只显示 Page Header 的面包屑，高度随面包屑。",
+    "默认插槽装配内容卡片；抽屉式三级内容由当前二级页面打开 Drawer 承载，关闭后保留原页面上下文。长内容滚动到底部时保留 24px 底部留白。"
+  ],
+  "language": "vue",
+  "example": "<SecondLevelPage title=\"设备详情\" v-model:collapsed=\"collapsed\">\n  <template #breadcrumb>\n    <el-breadcrumb separator=\"/\">\n      <el-breadcrumb-item><a :href=\"overviewUrl\">设备概览</a></el-breadcrumb-item>\n      <el-breadcrumb-item>设备详情</el-breadcrumb-item>\n    </el-breadcrumb>\n  </template>\n  <TitledCard title=\"设备信息\"><FormBlock :fields=\"fields\" readonly /></TitledCard>\n</SecondLevelPage>",
+  "source": "scripts/gallery/template/src/views/controls/second-level-page/index.vue",
+  "preview": "#patterns/second-level-page",
+  "assetId": "second-level-page",
+  "assetSources": [
+    "assets/patterns/second-level-page/index.vue"
+  ],
+  "implementation": {
+    "source": "assets/patterns/second-level-page/index.vue"
+  }
+}

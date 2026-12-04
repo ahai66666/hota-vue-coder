@@ -4,16 +4,31 @@
   "english": "Timeline",
   "when": "用于按时间顺序展示事件或跟踪任务进度。",
   "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "任务时间线使用 hota-task-timeline。节点用 data-task-state 设置 completed、current 或 pending，timestamp 提供时间。",
+  "api": "任务时间线使用 hota-task-timeline。节点用 data-task-state 设置 completed、current 或 pending，timestamp 接收补充信息文本，可填写时间或描述。小尺寸追加 hota-task-timeline--small 类。",
   "language": "vue",
-  "example": "<el-timeline class=\"hota-task-timeline\">\n  <el-timeline-item timestamp=\"09:30\" data-task-state=\"completed\">\n    <strong>设备接入</strong> · 已完成\n  </el-timeline-item>\n  <el-timeline-item timestamp=\"10:00\" data-task-state=\"current\" aria-current=\"step\">\n    <strong>首次状态检查</strong> · 进行中\n  </el-timeline-item>\n  <el-timeline-item data-task-state=\"pending\" hollow hide-timestamp>\n    <strong>发布检查结果</strong> · 未开始\n  </el-timeline-item>\n</el-timeline>",
+  "example": "<el-timeline class=\"hota-task-timeline\">\n  <el-timeline-item timestamp=\"09:30\" data-task-state=\"completed\">\n    <strong>设备接入</strong> · 已完成\n  </el-timeline-item>\n  <el-timeline-item timestamp=\"正在检测设备连通性\" data-task-state=\"current\" aria-current=\"step\">\n    <strong>首次状态检查</strong> · 进行中\n  </el-timeline-item>\n  <el-timeline-item timestamp=\"检查完成后发布结果\" data-task-state=\"pending\" hollow>\n    <strong>发布检查结果</strong> · 未开始\n  </el-timeline-item>\n</el-timeline>\n\n<!-- 小尺寸 -->\n<el-timeline class=\"hota-task-timeline hota-task-timeline--small\">\n  <el-timeline-item timestamp=\"正在检测设备连通性\" data-task-state=\"current\" aria-current=\"step\">\n    首次状态检查 · 进行中\n  </el-timeline-item>\n</el-timeline>",
   "source": "scripts/gallery/template/src/views/controls/timeline/index.vue",
   "preview": "#controls/timeline",
   "elementPlus": "2.13.5",
   "parts": [
-    "进行中使用黑色实心圆点，配合 aria-current=\"step\"。未开始使用浅灰底和灰色描边。已完成使用白底和一级文本色描边。"
+    "进行中使用黑色实心圆点，配合 aria-current=\"step\"。未开始使用浅灰底和灰色描边。已完成使用白底和一级文本色描边。",
+    "小尺寸的三个状态共用 8 × 8px 节点，正文使用 --font-headline-1，补充信息使用 --font-body-1。已完成、进行中的补充信息使用一级文本色，未开始使用二级文本色。",
+    "已完成、进行中、未开始节点均可显示补充信息，例如发生时间、当前进展或下一步说明。",
+    "小尺寸相邻节点中，上一项的补充信息到下一项标题的间距为 12px。"
   ],
   "tokens": [
+    [
+      "--size_level4",
+      "小尺寸节点，8 × 8px"
+    ],
+    [
+      "--font-headline-1",
+      "小尺寸正文"
+    ],
+    [
+      "--font-body-1",
+      "小尺寸补充信息"
+    ],
     [
       "--gray-100",
       "进行中圆点背景"
@@ -32,7 +47,15 @@
     ],
     [
       "--color-text-primary",
-      "已完成圆点描边，以及已完成到进行中的连接线"
+      "小尺寸已完成、进行中的补充信息文字、已完成圆点描边，以及已完成到进行中的连接线"
+    ],
+    [
+      "--spacing-3",
+      "小尺寸相邻节点的间距，12px"
+    ],
+    [
+      "--color-text-secondary",
+      "小尺寸未开始节点的补充信息文字"
     ]
   ],
   "implementation": {

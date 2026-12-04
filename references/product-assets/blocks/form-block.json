@@ -1,0 +1,38 @@
+{
+  "id": "form-block",
+  "name": "表单组合",
+  "english": "Form Block",
+  "when": "用于组合 2、3、4 或 4 个以上字段，适用于设备编辑和详情查看。",
+  "use": "按资产 ID form-block 复制，从 src/components/form-block/index.vue 导入。只读模式复用 ReadOnlyForm。",
+  "api": "fields 提供字段 id、label 和只读 value。可编辑使用 v-model 保存输入，#field 插槽可替换单个字段的输入控件。readonly 开启只读，label-position 选择 top（上下）或 left（左右）。",
+  "parts": [
+    "上下布局指字段内部的标签在上、输入或值在下。可编辑左右布局每行一个字段，标签左对齐，输入控件统一从标签列右侧开始，默认宽度为 224px，剩余空间留空。只读左右布局为标签居左、值居右。",
+    "宽度足够时，只读上下和只读左右布局统一使用四等分栅格，2 个或 3 个字段从左侧依次占用前 2 列或前 3 列，其余列留空；上下布局的标签在上、值在下，左右布局的标签居左、值居右。可编辑上下布局按字段数排列，每行最多 4 列。窄屏按容器宽度减少列数。"
+  ],
+  "tokens": [
+    [
+      "--spacing-4",
+      "字段列间距，16px"
+    ],
+    [
+      "--spacing-gutter",
+      "字段行间距，16px"
+    ],
+    [
+      "--size_level40",
+      "可编辑左右布局的标签列宽，80px"
+    ]
+  ],
+  "language": "vue",
+  "example": "<FormBlock v-model=\"deviceValues\" :fields=\"fields\" />\n<FormBlock v-model=\"deviceValues\" :fields=\"fields\" label-position=\"left\" />\n<FormBlock :fields=\"fields\" readonly />\n<FormBlock :fields=\"fields\" readonly label-position=\"left\" />",
+  "source": "scripts/gallery/template/src/views/controls/form-block/index.vue",
+  "preview": "#blocks/form-block",
+  "assetId": "form-block",
+  "assetSources": [
+    "assets/reusable/form-block/index.vue",
+    "assets/reusable/read-only-form/index.vue"
+  ],
+  "implementation": {
+    "source": "assets/reusable/form-block/index.vue"
+  }
+}

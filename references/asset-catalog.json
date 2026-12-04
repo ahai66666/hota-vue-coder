@@ -104,6 +104,32 @@
       "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
     },
     {
+      "id": "tag",
+      "kind": "component",
+      "description": "可移除的短标签，可用于展示多选结果。",
+      "props": [
+        "label",
+        "disabled"
+      ],
+      "events": [
+        "close"
+      ],
+      "slots": [],
+      "states": [
+        "normal",
+        "disabled"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/tag/closable-tag.vue",
+          "target": "src/components/tag/closable-tag.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
       "id": "status-tag",
       "kind": "component",
       "description": "同时用文字与颜色表达状态",
@@ -192,6 +218,61 @@
       "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
     },
     {
+      "id": "search-input",
+      "kind": "component",
+      "description": "普通和复合搜索框，支持关键词、可选搜索范围、清空和提交。",
+      "props": ["modelValue", "label", "placeholder", "scope", "scopes"],
+      "events": ["update:modelValue", "update:scope", "search", "clear"],
+      "slots": [],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/search-input/index.vue",
+          "target": "src/components/search-input/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "advanced-filter",
+      "kind": "component",
+      "description": "默认折叠的高级筛选，使用可配置的可编辑上下表单和大尺寸按钮组。",
+      "props": [
+        "label",
+        "fields",
+        "modelValue",
+        "defaults"
+      ],
+      "events": [
+        "update:modelValue",
+        "apply",
+        "save",
+        "reset"
+      ],
+      "slots": [
+        "field"
+      ],
+      "states": [
+        "collapsed",
+        "expanded"
+      ],
+      "dependencies": [
+        "form-block",
+        "button-actions",
+        "tag"
+      ],
+      "files": [
+        {
+          "source": "assets/reusable/advanced-filter/index.vue",
+          "target": "src/components/advanced-filter/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
       "id": "read-only-form",
       "kind": "component",
       "description": "按上下或左右布局展示只读字段",
@@ -201,11 +282,12 @@
         "labelWidth",
         "emptyText"
       ],
-      "events": [],
+      "events": ["edit"],
       "slots": [],
       "states": [
         "populated",
-        "empty-field"
+        "empty-field",
+        "editable-field"
       ],
       "dependencies": [],
       "files": [
@@ -218,50 +300,188 @@
       "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
     },
     {
-      "id": "query-table",
+      "id": "collapsible-menu",
+      "kind": "component",
+      "description": "蓝色文字与箭头触发的可折叠内容区域",
+      "props": ["label", "modelValue", "controls"],
+      "events": ["update:modelValue"],
+      "slots": ["default"],
+      "states": ["collapsed", "expanded"],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/collapsible-menu/index.vue",
+          "target": "src/components/collapsible-menu/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "step-task",
       "kind": "pattern",
-      "description": "受控查询、分页、错误重试和详情入口",
+      "description": "带步骤条、分步内容和底部操作的任务流程。",
+      "props": ["steps", "active", "nextDisabled", "submitLabel"],
+      "events": ["update:active", "submit"],
+      "slots": ["logo", "header-actions", "navigation(collapsed)", "breadcrumb", "default(step,index)", "completed"],
+      "states": ["in-progress", "completed"],
+      "dependencies": ["second-level-page", "card-block", "section-card", "button-actions", "read-only-form"],
+      "files": [
+        {
+          "source": "assets/patterns/step-task/index.vue",
+          "target": "src/views/step-task/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "first-level-page",
+      "kind": "pattern",
+      "description": "一级页面布局，复用页头、侧栏和标题栏，内容区按场景装配 Block 卡片。",
       "props": [
         "title",
-        "keyword",
-        "searchLabel",
-        "rows",
-        "columns",
-        "total",
-        "page",
-        "pageSize",
-        "rowKey",
-        "loading",
-        "error",
-        "showOpen"
+        "titleTag",
+        "collapsed",
+        "accountName"
       ],
       "events": [
-        "update:keyword",
-        "search",
-        "reset",
-        "retry",
-        "page-change",
-        "open"
+        "update:collapsed",
+        "account-click",
+        "account-command"
       ],
       "slots": [
-        "actions",
-        "filters",
-        "cell(row,column)"
+        "logo",
+        "header-actions",
+        "navigation(collapsed)",
+        "breadcrumb",
+        "title-description",
+        "title-actions",
+        "default",
+        "main-footer"
       ],
       "states": [
-        "loading",
-        "data",
-        "empty",
-        "filtered",
-        "error"
+        "expanded",
+        "collapsed"
       ],
       "dependencies": [
-        "content-state"
+        "header-block",
+        "aside-block",
+        "page-header",
+        "card-block"
       ],
       "files": [
         {
-          "source": "assets/patterns/query-table/index.vue",
-          "target": "src/views/query-table/index.vue"
+          "source": "assets/patterns/first-level-page/index.vue",
+          "target": "src/views/first-level-page/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "second-level-page",
+      "kind": "pattern",
+      "description": "复用一级页面布局，在标题栏左侧使用两级面包屑。",
+      "props": [
+        "title",
+        "titleTag",
+        "collapsed",
+        "accountName"
+      ],
+      "events": [
+        "update:collapsed",
+        "account-click",
+        "account-command"
+      ],
+      "slots": [
+        "logo",
+        "header-actions",
+        "navigation(collapsed)",
+        "breadcrumb",
+        "default",
+        "main-footer"
+      ],
+      "states": [
+        "expanded",
+        "collapsed"
+      ],
+      "dependencies": [
+        "first-level-page"
+      ],
+      "files": [
+        {
+          "source": "assets/patterns/second-level-page/index.vue",
+          "target": "src/views/second-level-page/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "third-level-page",
+      "kind": "pattern",
+      "description": "默认显示三级面包屑页面，也可通过超链接在抽屉中打开三级页面内容。",
+      "props": [
+        "title",
+        "titleTag",
+        "collapsed",
+        "accountName",
+        "deviceOverview"
+      ],
+      "events": [
+        "update:collapsed",
+        "account-click",
+        "account-command"
+      ],
+      "slots": [
+        "logo",
+        "header-actions",
+        "navigation(collapsed)",
+        "breadcrumb",
+        "device-actions",
+        "default"
+      ],
+      "states": [
+        "expanded",
+        "collapsed"
+      ],
+      "dependencies": [
+        "first-level-page",
+        "second-level-page",
+        "card-block",
+        "device-detail-drawer"
+      ],
+      "files": [
+        {
+          "source": "assets/patterns/third-level-page/index.vue",
+          "target": "src/views/third-level-page/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "page-header",
+      "kind": "component",
+      "description": "页面标题栏，一级页面显示标题，二级及以上页面显示面包屑，右侧可放页面操作。",
+      "props": [
+        "title",
+        "titleTag",
+        "titleId"
+      ],
+      "events": [],
+      "slots": [
+        "breadcrumb",
+        "description",
+        "actions"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/page-header/index.vue",
+          "target": "src/components/page-header/index.vue"
         }
       ],
       "version": "0.1.0",
@@ -270,7 +490,7 @@
     {
       "id": "button-actions",
       "kind": "component",
-      "description": "2 至 4 个操作的右对齐按钮组，主要按钮置于最右侧",
+      "description": "1 至 4 个操作的右对齐按钮组，主要按钮置于最右侧",
       "props": [
         "primaryAction",
         "secondaryActions",
@@ -295,11 +515,52 @@
       "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
     },
     {
+      "id": "drawer",
+      "kind": "component",
+      "description": "提供 640px 的 HOTA 抽屉框架。",
+      "props": ["modelValue", "title"],
+      "events": ["update:modelValue"],
+      "slots": ["default", "header", "footer"],
+      "states": ["closed", "open"],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/drawer/index.vue",
+          "target": "src/components/drawer/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "device-detail-drawer",
+      "kind": "block",
+      "description": "在右侧抽屉中展示单台设备的只读详情。",
+      "props": ["modelValue", "deviceName", "serialNumber", "systemVersion", "statusFields", "fields", "groups", "upgradeLogs", "userLogs", "remark"],
+      "events": ["update:modelValue", "action"],
+      "slots": [],
+      "states": ["closed", "open"],
+      "dependencies": ["drawer", "read-only-form", "button-actions"],
+      "files": [
+        {
+          "source": "assets/reusable/device-detail-drawer/index.vue",
+          "target": "src/components/device-detail-drawer/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
       "id": "header-block",
       "kind": "component",
-      "description": "用于页面顶部的品牌与快捷操作区。",
-      "props": [],
-      "events": [],
+      "description": "用于页面顶部的品牌展示与账号管理。",
+      "props": [
+        "accountName"
+      ],
+      "events": [
+        "account-click",
+        "account-command"
+      ],
       "slots": [
         "logo",
         "actions"
@@ -341,6 +602,118 @@
         {
           "source": "assets/reusable/aside-block/index.vue",
           "target": "src/components/aside-block/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "card-block",
+      "kind": "block",
+      "description": "提供有标题和无标题两类卡片组合。",
+      "props": [],
+      "events": [],
+      "slots": [],
+      "states": [],
+      "dependencies": [
+        "section-card",
+        "button-actions",
+        "form-block",
+        "collapsible-menu",
+        "search-input"
+      ],
+      "files": [
+        {
+          "source": "assets/reusable/card-block/device-info-card.vue",
+          "target": "src/components/card-block/device-info-card.vue"
+        },
+        {
+          "source": "assets/reusable/card-block/device-table-card.vue",
+          "target": "src/components/card-block/device-table-card.vue"
+        },
+        {
+          "source": "assets/reusable/card-block/tabbed-device-table-card.vue",
+          "target": "src/components/card-block/tabbed-device-table-card.vue"
+        },
+        {
+          "source": "assets/reusable/card-block/device-statistic.vue",
+          "target": "src/components/card-block/device-statistic.vue"
+        },
+        {
+          "source": "assets/reusable/card-block/titled-card.vue",
+          "target": "src/components/card-block/titled-card.vue"
+        },
+        {
+          "source": "assets/reusable/card-block/device-group-card.vue",
+          "target": "src/components/card-block/device-group-card.vue"
+        },
+        {
+          "source": "assets/reusable/card-block/steps-card.vue",
+          "target": "src/components/card-block/steps-card.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "card-group",
+      "kind": "block",
+      "description": "提供设备统计卡片页签，以及组合分组列表、设备说明和设备表格的「设备分组」示例。",
+      "props": [
+        "modelValue",
+        "tabs"
+      ],
+      "events": [
+        "update:modelValue"
+      ],
+      "slots": [
+        "tab(tab)",
+        "default(tab)"
+      ],
+      "states": [],
+      "dependencies": [
+        "card-block"
+      ],
+      "files": [
+        {
+          "source": "assets/reusable/card-group/index.vue",
+          "target": "src/components/card-group/index.vue"
+        },
+        {
+          "source": "assets/reusable/card-group/columns.vue",
+          "target": "src/components/card-group/columns.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "form-block",
+      "kind": "block",
+      "description": "可编辑和只读的多字段表单组合。",
+      "props": [
+        "fields",
+        "modelValue",
+        "readonly",
+        "labelPosition"
+      ],
+      "events": [
+        "update:modelValue"
+      ],
+      "slots": [
+        "field"
+      ],
+      "states": [
+        "editable",
+        "readonly"
+      ],
+      "dependencies": [
+        "read-only-form"
+      ],
+      "files": [
+        {
+          "source": "assets/reusable/form-block/index.vue",
+          "target": "src/components/form-block/index.vue"
         }
       ],
       "version": "0.1.0",

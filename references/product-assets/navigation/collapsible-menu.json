@@ -1,0 +1,25 @@
+{
+  "id": "collapsible-menu",
+  "name": "折叠菜单",
+  "english": "Collapsible Menu",
+  "when": "用于按需展开一组链接或补充内容。",
+  "use": "按资产 ID collapsible-menu 复制，从项目 src/components/collapsible-menu/index.vue 导入。",
+  "api": "label 设置触发文字，默认插槽放入折叠内容。初始为收起状态，可通过 v-model 控制展开状态。需要把内容放在其他位置时，传入 controls 指向内容区域的 ID，并通过 v-model 控制该区域的显示。",
+  "parts": [
+    "点击蓝色文字或右侧箭头可展开下方内容，同时箭头旋转 180°。再次点击会收起内容。键盘可用 Enter 或空格切换。"
+  ],
+  "tokens": [
+    ["--interactive-link", "触发文字和箭头的默认蓝色"],
+    ["--interactive-link-hover", "触发文字和箭头的悬停蓝色"],
+    ["--font-body-2", "触发文字字体"],
+    ["--spacing-1", "文字与箭头的间距，4px"],
+    ["--spacing-2", "触发器与展开内容的间距，8px"]
+  ],
+  "language": "vue",
+  "example": "<CollapsibleMenu label=\"设备管理\">\n  <el-link href=\"/devices\">设备列表</el-link>\n</CollapsibleMenu>",
+  "source": "scripts/gallery/template/src/views/controls/collapsible-menu/index.vue",
+  "preview": "#controls/collapsible-menu",
+  "assetId": "collapsible-menu",
+  "assetSources": ["assets/reusable/collapsible-menu/index.vue"],
+  "implementation": { "source": "assets/reusable/collapsible-menu/index.vue" }
+}

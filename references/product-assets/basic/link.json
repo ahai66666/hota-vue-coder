@@ -4,13 +4,17 @@
   "english": "Link",
   "when": "用于跳转到目标地址。",
   "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "href 设置目标地址，type 设置视觉强调，disabled 设置禁用状态。右侧图标可选，需要时放在链接内容槽的文字后面。",
+  "api": "href 设置目标地址，type 设置视觉强调，disabled 设置禁用状态。标题链接使用 hota-link-title。右侧图标可选，需要时放在链接内容槽的文字后面。",
   "language": "vue",
-  "example": "<el-link href=\"/help\">查看帮助</el-link>\n\n<el-link class=\"hota-link-with-arrow\" href=\"/devices\">\n  <span>查看详情</span>\n  <Icon name=\"chevron-right\" size=\"1rem\" aria-hidden=\"true\" />\n</el-link>",
+  "example": "<el-link href=\"/help\">查看帮助</el-link>\n\n<el-link class=\"hota-link-with-arrow\" href=\"/devices\">\n  <span>查看详情</span>\n  <Icon name=\"chevron-right\" size=\"1rem\" aria-hidden=\"true\" />\n</el-link>\n\n<el-link class=\"hota-link-title\" href=\"/devices\">设备详情</el-link>",
   "source": "scripts/gallery/template/src/views/controls/link/index.vue",
   "preview": "#controls/link",
   "elementPlus": "2.13.5",
   "tokens": [
+    [
+      "--font-headline-5",
+      "标题链接字体"
+    ],
     [
       "--interactive-link",
       "纯文字链接默认色，引用 --blue-50"
@@ -24,8 +28,8 @@
       "纯文字链接按下色，引用 --blue-70"
     ],
     [
-      "--on-surface",
-      "带右箭头链接的默认颜色，一级文本色"
+      "--on-surface-variant",
+      "带右箭头链接的文字和图标默认颜色，引用二级文本色 --color-text-secondary"
     ],
     [
       "--blue-50",
@@ -40,7 +44,7 @@
       "文字和右箭头之间的间距"
     ]
   ],
-  "setup": "带右箭头的链接默认使用一级文本色，悬停和按下时文字与图标同步变色，均无下划线。用 hota-link-with-arrow 并从项目的 assets/shared/icon.js 导入和注册 Icon。",
+  "setup": "带右箭头的链接文字块与图标垂直居中，默认使用二级文本色，悬停和按下时文字与图标同步变色，均无下划线。用 hota-link-with-arrow 并从项目的 assets/shared/icon.js 导入和注册 Icon。",
   "implementation": {
     "runtime": "ElLink",
     "style": "scripts/preview/assets/style/element/link.css"

@@ -3,11 +3,29 @@
     <div class="gallery">
       <header class="gallery-top">
         <a class="gallery-brand" href="#type" @click.prevent="navigate('type')"><span>H</span> HOTA <small>设计资产</small></a>
-        <el-button @click="toggleDark"><Icon :name="app.isDark ? 'sun' : 'moon'" /> {{ app.isDark ? '浅色模式' : '深色模式' }}</el-button>
       </header>
       <div class="gallery-layout" :style="layoutColumns">
         <aside id="gallery-sidebar" class="gallery-sidebar">
           <nav aria-label="资产分类">
+            <div class="gallery-nav-search" role="search" aria-label="搜索设计资产">
+              <el-input v-model="assetQuery" clearable placeholder="搜索组件、Block、Pattern" aria-label="搜索组件、Block、Pattern"
+                @keydown.enter="openFirstSearchResult" @keydown.esc="clearAssetSearch">
+                <template #prefix><Icon name="search" size="1rem" aria-hidden="true" /></template>
+              </el-input>
+            </div>
+            <template v-if="searchingAssets">
+              <p v-if="!assetSearchResults.length" class="gallery-note gallery-nav-search-empty" role="status">未找到匹配的资产</p>
+              <div v-for="group in assetSearchResults" :key="group.label" class="gallery-nav-group">
+                <span>{{ group.label }}</span>
+                <ul class="gallery-nav-search-results">
+                  <li v-for="entry in group.items" :key="entry.route">
+                    <a :href="'#' + entry.route" :aria-current="activeRoute === entry.route ? 'page' : undefined"
+                      @click.prevent="navigate(entry.route)"><span lang="en">{{ entry.english }}</span> · {{ entry.label }}</a>
+                  </li>
+                </ul>
+              </div>
+            </template>
+            <template v-else>
             <div v-for="group in groups" :key="group.title" class="gallery-nav-group">
               <span>{{ group.title }}</span>
               <div v-for="item in group.items" :key="item.id">
@@ -35,7 +53,20 @@
                   </button>
                   <ul v-show="openGroups.includes(item.id)" :id="'category-' + item.id" class="gallery-component-nav">
                     <li v-for="entry in componentGuide.composites[item.id]" :key="entry.id">
-                      <a :href="entry.preview" :aria-current="tab === item.id && asset === entry.id ? 'page' : undefined"
+                      <template v-if="entry.id === 'card-block'">
+                        <button type="button" class="gallery-category-toggle gallery-card-nav-toggle" :aria-expanded="openGroups.includes(entry.id)"
+                          aria-controls="category-card-block" @click="toggleGroup(entry.id)">
+                          <span><span lang="en">{{ entry.english }}</span> · {{ entry.name }}</span><Icon name="chevron-right" size="0.75rem" />
+                        </button>
+                        <ul v-show="openGroups.includes(entry.id)" id="category-card-block" class="gallery-component-nav">
+                          <li v-for="variant in cardVariants" :key="variant.id">
+                            <a :href="entry.preview + '/' + variant.id"
+                              :aria-current="tab === item.id && asset === entry.id && cardVariant?.id === variant.id ? 'page' : undefined"
+                              @click.prevent="navigate(item.id + '/' + entry.id + '/' + variant.id)">{{ variant.label }}</a>
+                          </li>
+                        </ul>
+                      </template>
+                      <a v-else :href="entry.preview" :aria-current="tab === item.id && asset === entry.id ? 'page' : undefined"
                         @click.prevent="navigate(item.id + '/' + entry.id)"><span lang="en">{{ entry.english }}</span> · {{ entry.name }}</a>
                     </li>
                   </ul>
@@ -43,6 +74,7 @@
                 <a v-else :href="'#' + item.id" :aria-current="tab === item.id ? 'page' : undefined" @click.prevent="navigate(item.id)">{{ item.label }}</a>
               </div>
             </div>
+            </template>
           </nav>
           <div class="gallery-sidebar-resizer" :class="{ 'is-dragging': resizingSidebar }"
             role="separator" tabindex="0" aria-label="调整左侧导航宽度" aria-orientation="vertical"
@@ -53,16 +85,16 @@
             @lostpointercapture="stopSidebarResize" @keydown="resizeSidebarWithKeys"></div>
         </aside>
         <main id="gallery-main" class="gallery-main">
-          <p class="gallery-path">HOTA / {{ activeGroup }}<span v-if="tab === 'controls'"> / {{ activeCategory.label }}</span><span v-else-if="activeAsset"> / {{ current.label }}</span></p>
+          <p class="gallery-path">HOTA / {{ activeGroup }}<span v-if="tab === 'controls'"> / {{ activeCategory.label }}</span><span v-else-if="activeAsset"> / {{ current.label }}</span><span v-if="cardVariant"> / {{ activeAsset.name }} / {{ cardVariant.label }}</span></p>
           <h1>{{ tab === 'controls' ? activeComponent.label : activeAsset?.name || current.label }}<span v-if="tab === 'controls' || activeAsset" class="gallery-title-english" lang="en"> · {{ activeAsset?.english || activeComponent.english }}</span></h1>
           <p v-if="tab === 'controls' && activeComponent.api" class="gallery-intro"><code>{{ activeComponent.api }}</code></p>
           <p v-else-if="activeAsset" class="gallery-intro">{{ activeAsset.when }}</p>
           <p v-else-if="current.description" class="gallery-intro">{{ current.description }}</p>
-          <Foundations v-if="['type','spacing','tokens'].includes(tab)" :section="tab" :dark="app.isDark" />
+          <Foundations v-if="['type','spacing','tokens'].includes(tab)" :section="tab" />
           <div v-if="activeSample && tab === 'controls'" class="gallery-controls gallery-stack">
             <component :is="activeSample" :key="component" />
           </div>
-          <component v-else-if="activeSample" :is="activeSample" :key="asset" />
+          <component v-else-if="activeSample" :is="activeSample" :key="asset" v-bind="cardVariant ? { variant: cardVariant.id } : {}" />
           <ComponentGuide v-if="tab === 'controls' && componentGuide.components[component]" :key="component" :info="componentGuide.components[component]" />
           <ComponentGuide v-if="activeAsset" :key="asset" :info="activeAsset" />
           <section v-if="extraAssets.length" class="gallery-box gallery-extra"><h2>已登记资产</h2><ul class="gallery-stack"><li v-for="item in extraAssets" :key="item.id"><code>{{ item.id }}</code> · {{ item.version }}<p class="gallery-note">{{ item.description }} · 暂无交互示例</p></li></ul></section>
@@ -75,7 +107,6 @@
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import zhCn from "./assets/shared/element-zh.js";
 import { Icon } from "./assets/shared/icon.js";
-import { useApp, toggleDark } from "./src/context.ts";
 import Foundations from "./src/views/foundations/index.vue";
 import { componentGroups } from "./src/views/controls/catalog.ts";
 import ComponentGuide from "./src/views/controls/guide.vue";
@@ -86,7 +117,6 @@ import "./app.css";
 export default {
   components: { Icon, Foundations, ComponentGuide },
   setup() {
-    const app = useApp();
     const minSidebarWidth = 200;
     const defaultSidebarWidth = 352;
     const preferredSidebarWidth = ref(defaultSidebarWidth);
@@ -143,7 +173,7 @@ export default {
       { title:"设计基础", items:[
         { id:"type",label:"字体与排版",description:"15 个文字角色，查看实际字形、字号、字重与行高。" },
         { id:"spacing",label:"间距与圆角",description:"查看 15 档间距、6 档圆角，以及边框和焦点的尺寸。" },
-        { id:"tokens",label:"Token 总表",description:"按基础、主题或页面层查找 Token。切换主题可对照浅色和深色。" },
+        { id:"tokens",label:"Token 总表",description:"按基础、尺寸、语义或页面层查找 Token。" },
       ] },
       { title:"组件库", items:[
         { id:"controls",label:"所有组件" },
@@ -157,7 +187,12 @@ export default {
     const tab = ref("type");
     const component = ref("button");
     const asset = ref("");
-    const defaultAssets = { blocks: "header-block", patterns: "query-table" };
+    const cardVariants = [
+      { id: "titled", label: "有标题" },
+      { id: "untitled", label: "无标题" },
+    ];
+    const cardVariant = ref<(typeof cardVariants)[number]>();
+    const defaultAssets = { blocks: "header-block", patterns: "first-level-page" };
     const activeAsset = computed(() => componentGuide.composites[tab.value]?.find(entry => entry.id === asset.value));
     const activeSample = computed(() => {
       const id = tab.value === "controls" ? component.value : activeAsset.value?.id;
@@ -166,6 +201,57 @@ export default {
     const controlsOpen = ref(false);
     const openGroups = ref(["basic"]);
     const components = componentGroups.flatMap(category => category.items);
+    const assetQuery = ref("");
+    const searchTerms = computed(() => assetQuery.value.trim().toLowerCase().split(/\s+/).filter(Boolean));
+    const searchingAssets = computed(() => searchTerms.value.length > 0);
+    const searchableAssets = [
+      {
+        label: "组件",
+        items: components.map(entry => ({
+          label: entry.label, english: entry.english, route: "controls/" + entry.id, keywords: entry.api,
+        })),
+      },
+      {
+        label: "Block",
+        items: componentGuide.composites.blocks.flatMap(entry => {
+          const route = "blocks/" + entry.id;
+          const block = { label: entry.name, english: entry.english, route, keywords: "" };
+          if (entry.id !== "card-block") return [block];
+          return [block, ...cardVariants.map(variant => ({
+            ...block, label: entry.name + " / " + variant.label, route: route + "/" + variant.id,
+          }))];
+        }),
+      },
+      {
+        label: "Pattern",
+        items: componentGuide.composites.patterns.map(entry => ({
+          label: entry.name, english: entry.english, route: "patterns/" + entry.id, keywords: "",
+        })),
+      },
+    ];
+    const assetSearchResults = computed(() => searchableAssets.map(group => ({
+      label: group.label,
+      items: group.items.filter(entry => {
+        const text = [group.label, entry.label, entry.english, entry.route, entry.keywords].join(" ").toLowerCase();
+        return searchTerms.value.every(term => text.includes(term));
+      }),
+    })).filter(group => group.items.length > 0));
+    const activeRoute = computed(() => {
+      if (tab.value === "controls") return "controls/" + component.value;
+      if (activeAsset.value) return [tab.value, asset.value, cardVariant.value?.id].filter(Boolean).join("/");
+      return tab.value;
+    });
+    function openFirstSearchResult(event: KeyboardEvent) {
+      if (event.isComposing || !searchingAssets.value) return;
+      const entry = assetSearchResults.value[0]?.items[0];
+      if (entry) {
+        event.preventDefault();
+        navigate(entry.route);
+      }
+    }
+    function clearAssetSearch(event: KeyboardEvent) {
+      if (!event.isComposing) assetQuery.value = "";
+    }
     const activeComponent = computed(() => components.find(entry => entry.id === component.value) || components[0]);
     const activeCategory = computed(() => componentGroups.find(category => category.items.includes(activeComponent.value)));
     const current = computed(() => tabs.find(item => item.id === tab.value) || tabs[0]);
@@ -183,11 +269,12 @@ export default {
       else openGroup(id);
     }
     function applyRoute(route: string) {
-      const [routeSection, routeChild] = route.split("/");
+      const [routeSection, routeChild, routeVariant] = route.split("/");
       const section = routeSection === "assets" ? "controls" : routeSection;
       const child = routeSection === "assets" ? "section-card" : routeChild;
       if (!tabs.some(item => item.id === section)) return;
       tab.value = section;
+      cardVariant.value = undefined;
       if (section === "controls") {
         component.value = components.some(entry => entry.id === child) ? child : "button";
         controlsOpen.value = true;
@@ -197,6 +284,10 @@ export default {
       if (entries) {
         asset.value = entries.some(entry => entry.id === child) ? child : defaultAssets[section];
         openGroup(section);
+        if (section === "blocks" && asset.value === "card-block") {
+          cardVariant.value = cardVariants.find(variant => variant.id === routeVariant);
+          openGroup("card-block");
+        }
       }
     }
     function toggleComposite(section: string) {
@@ -207,6 +298,12 @@ export default {
     function syncLocation() {
       if (window.location.hash === "#controls/progress") {
         history.replaceState(null, "", "#controls/chart");
+      } else if (window.location.hash === "#controls/card") {
+        history.replaceState(null, "", "#controls/section-card");
+      } else if (window.location.hash === "#blocks/card-block/plain") {
+        history.replaceState(null, "", "#blocks/card-block/untitled");
+      } else if (window.location.hash === "#patterns/query-table") {
+        history.replaceState(null, "", "#patterns/first-level-page");
       }
       applyRoute(window.location.hash.slice(1));
     }
@@ -237,7 +334,7 @@ export default {
       window.removeEventListener("hashchange",syncLocation);
       window.removeEventListener("popstate",syncLocation);
     });
-    return { componentGuide, activeSample, activeAsset, asset, toggleComposite, minSidebarWidth, maxSidebarWidth, sidebarWidth, layoutColumns, resizingSidebar, startSidebarResize, moveSidebarResize, stopSidebarResize, resizeSidebarWithKeys, zhCn, groups, tab, current, activeGroup, componentGroups, component, activeComponent, activeCategory, controlsOpen, openGroups, toggleControls, toggleGroup, extraAssets, navigate, app, toggleDark };
+    return { componentGuide, activeSample, activeAsset, asset, cardVariants, cardVariant, assetQuery, searchingAssets, assetSearchResults, activeRoute, openFirstSearchResult, clearAssetSearch, toggleComposite, minSidebarWidth, maxSidebarWidth, sidebarWidth, layoutColumns, resizingSidebar, startSidebarResize, moveSidebarResize, stopSidebarResize, resizeSidebarWithKeys, zhCn, groups, tab, current, activeGroup, componentGroups, component, activeComponent, activeCategory, controlsOpen, openGroups, toggleControls, toggleGroup, extraAssets, navigate };
   }
 };
 </script>

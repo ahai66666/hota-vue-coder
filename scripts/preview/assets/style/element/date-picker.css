@@ -109,36 +109,64 @@
 .el-picker__popper.el-popper {
   box-shadow: var(--shadow-base);
 }
-.dark .el-date-editor .el-input__wrapper {
-  background-color: var(--gray-100);
+
+.el-date-editor.el-input.hota-date-picker--borderless,
+.el-date-editor.el-range-editor.hota-date-picker--borderless {
+  width: max-content;
+  max-inline-size: 100%;
 }
-.dark .el-date-editor .el-input__icon {
-  color: var(--gray-30);
+
+.el-date-editor.el-input.hota-date-picker--borderless > .el-input__wrapper,
+.el-date-editor.el-range-editor.el-input__wrapper.hota-date-picker--borderless {
+  gap: var(--spacing-1);
+  padding-inline: var(--spacing-1);
+  border: 0;
+  box-shadow: none;
+  background-color: transparent;
+  font: var(--font-body-2);
+  cursor: pointer;
 }
-.dark .el-date-editor.is-focus .el-input__wrapper {
-  box-shadow: inset 0 0 0 1px var(--color-brand-hover), 0 0 0 1px var(--color-border-active);
+
+.el-date-editor.el-input.hota-date-picker--borderless:is(.is-focus, :has(input:focus-visible)) > .el-input__wrapper,
+.el-date-editor.el-range-editor.el-input__wrapper.hota-date-picker--borderless:is(.is-active, :has(input:focus-visible)) {
+  background-color: var(--gray-05);
 }
-.dark .el-date-editor.is-focus .el-input__icon {
-  color: var(--gray-10);
+
+.el-date-editor.hota-date-picker--borderless :is(.el-input__inner, .el-range-input) {
+  width: auto;
+  min-inline-size: 0;
+  field-sizing: content;
+  cursor: inherit;
 }
-.dark .el-range-editor.is-active,
-.dark .el-range-editor.is-active:hover {
-  box-shadow: inset 0 0 0 1px var(--color-brand-hover), 0 0 0 1px var(--color-border-active);
+
+.el-date-editor.el-input.hota-date-picker--borderless .el-input__prefix {
+  position: static;
+  order: 1;
 }
-.dark .el-range-editor.is-active .el-input__icon,
-.dark .el-range-editor.is-active:hover .el-input__icon {
-  color: var(--gray-10);
+
+.el-date-editor.el-input.hota-date-picker--borderless .el-input__prefix-inner .el-input__icon {
+  margin: 0;
+  transition: transform var(--el-transition-duration);
 }
-.dark .el-picker-panel {
-  --el-datepicker-icon-color: var(--gray-10);
-  --el-datepicker-hover-text-color: var(--color-text-primary);
-  --el-datepicker-inrange-bg-color: var(--color-select);
-  --el-datepicker-inrange-hover-bg-color: rgb(from var(--color-action) r g b / 0.6);
+
+.el-date-editor.el-input.hota-date-picker--borderless.is-focus .el-input__prefix-inner .el-input__icon {
+  transform: rotate(180deg);
 }
-.dark .el-date-table td.available:hover .el-date-table-cell .el-date-table-cell__text {
-  background-color: rgb(from var(--gray-05) r g b / 0.2);
+
+.el-range-editor.hota-date-picker--borderless .el-range-input {
+  font: inherit;
 }
-.dark .el-year-table td:hover .el-date-table-cell__text,
-.dark .el-month-table td:hover .el-date-table-cell__text {
-  background-color: rgb(from var(--gray-05) r g b / 0.2);
+
+.el-range-editor.hota-date-picker--borderless .el-range-separator {
+  padding: 0;
+}
+
+.el-range-editor.hota-date-picker--borderless > .el-range__icon {
+  position: static;
+  order: 1;
+  transition: transform var(--el-transition-duration);
+}
+
+.el-range-editor.hota-date-picker--borderless.is-active > .el-range__icon {
+  transform: rotate(180deg);
 }

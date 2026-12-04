@@ -43,9 +43,3 @@
 .el-radio-button:last-child .el-radio-button__inner {
   border-radius: var(--radius-base);
 }
-.dark .el-radio-button {
-  background: rgb(from var(--gray-05) r g b / 0.2);
-}
-.dark .el-radio-button.is-active .el-radio-button__original-radio:not(:disabled) + .el-radio-button__inner:hover {
-  background: var(--color-brand-hover);
-}

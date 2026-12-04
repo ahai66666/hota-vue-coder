@@ -48,7 +48,7 @@
   --el-button-active-bg-color: var(--red-60);
   --el-button-active-border-color: var(--red-60);
   --el-button-disabled-text-color: var(--el-color-white);
-  --el-button-disabled-bg-color: var(--red-10);
+  --el-button-disabled-bg-color: var(--red-05);
   --el-button-disabled-border-color: var(--red-10);
 }
 .el-button--success {
@@ -86,16 +86,35 @@
 }
 .el-button--small {
   --el-button-size: var(--button-height-small);
+  min-width: 0;
 }
 .el-button--large {
   --el-button-size: var(--button-height-large);
-  padding: var(--spacing-0) var(--spacing-5);
-  min-width: 96px;
+  min-width: 88px;
   font-size: var(--el-font-size-base);
+}
+.el-button.el-button--large:not(.hota-icon-button):not(.icon-only-circle):not(.is-link),
+.el-button.el-button--default:not(.hota-icon-button):not(.icon-only-circle):not(.is-link) {
+  min-width: 88px;
+}
+.el-button:not(.hota-icon-button):not(.icon-only-circle):not(.is-link) {
+  padding-inline: var(--spacing-3);
+}
+.el-button.el-button:not(.el-button--large):not(.el-button--small):not(.hota-icon-button):not(.icon-only-circle):not(.is-text):not(.is-link):not(.is-circle) {
+  padding-inline: var(--spacing-3);
+}
+.el-button.el-button--small:not(.hota-icon-button):not(.icon-only-circle):not(.is-link):not(.is-circle) {
+  padding-inline: var(--spacing-2);
+}
+.el-button.el-button--small.hota-icon-text-button {
+  padding-inline: var(--spacing-2);
 }
 .el-button:is(.hota-icon-button.is-text, .hota-icon-text-button) {
   background-color: transparent;
   border-color: transparent;
+}
+.el-button.hota-icon-text-button {
+  padding-inline: var(--spacing-3);
 }
 
 .el-button:is(.hota-icon-button.is-text, .hota-icon-text-button):not(:disabled):hover {
@@ -115,6 +134,10 @@
   inline-size: var(--el-button-size, var(--el-component-size));
   min-inline-size: 0;
   padding: var(--spacing-0);
+}
+
+.el-button.hota-icon-button--xl.hota-icon-button.is-text {
+  --el-button-size: var(--size_level20);
 }
 
 .el-button.hota-icon-text-button > span {
@@ -158,100 +181,6 @@
 .el-button.is-link:not(.is-disabled):active {
   color: var(--color-brand-active);
 }
-.dark .el-button {
-  --el-button-border-color: var(--gray-50);
-  --el-button-bg-color: rgb(from var(--gray-100) r g b / 0);
-  --el-button-disabled-bg-color: rgb(from var(--gray-05) r g b / 0.2);
-  --el-button-disabled-border-color: var(--gray-60);
-  --el-button-hover-bg-color: rgb(from var(--gray-100) r g b / 0);
-  --el-button-hover-border-color: var(--gray-05);
-  --el-button-active-text-color: var(--el-text-color-primary);
-  --el-button-active-border-color: var(--color-brand-hover);
-  --el-button-active-bg-color: rgb(from var(--gray-100) r g b / 0);
-}
-.dark .el-button.icon-only-circle {
-  color: var(--gray-10);
-}
-.dark .el-button.icon-only-circle:hover svg {
-  stroke: var(--color-brand-disabled) !important;
-}
-.dark .el-button.icon-only-circle:active svg {
-  stroke: var(--color-brand-hover) !important;
-}
-.dark .el-button--primary:not(:where(.el-transfer__button:not(.is-with-texts))) {
-  --el-button-active-text-color: var(--color-on-action);
-  --el-button-text-color: var(--color-on-action);
-  --el-button-bg-color: var(--el-color-primary);
-  --el-button-border-color: var(--el-color-primary);
-  --el-button-active-color: var(--color-on-action);
-  --el-button-hover-text-color: var(--color-on-action);
-  --el-button-hover-link-text-color: var(--color-brand-disabled);
-  --el-button-hover-bg-color: var(--color-brand-hover);
-  --el-button-hover-border-color: var(--color-brand-hover);
-  --el-button-active-bg-color: var(--color-brand-active);
-  --el-button-active-border-color: var(--color-brand-active);
-  --el-button-disabled-text-color: rgb(from var(--gray-05) r g b / 0.3);
-  --el-button-disabled-bg-color: var(--color-brand-disabled);
-  --el-button-disabled-border-color: var(--color-brand-disabled);
-}
-.dark .el-button--danger {
-  --el-button-active-text-color: var(--el-color-white);
-  --el-button-text-color: var(--el-color-white);
-  --el-button-bg-color: var(--red-40);
-  --el-button-border-color: var(--red-40);
-  --el-button-active-color: var(--el-color-danger-dark-2);
-  --el-button-hover-text-color: var(--el-color-white);
-  --el-button-hover-link-text-color: var(--el-color-danger-light-5);
-  --el-button-hover-bg-color: var(--red-30);
-  --el-button-hover-border-color: var(--red-30);
-  --el-button-active-bg-color: var(--red-50);
-  --el-button-active-border-color: var(--red-50);
-  --el-button-disabled-text-color: var(--el-color-white);
-  --el-button-disabled-bg-color: var(--red-80);
-  --el-button-disabled-border-color: var(--red-80);
-}
-.dark .el-button--success {
-  --el-button-active-text-color: var(--el-color-white);
-  --el-button-text-color: var(--el-color-white);
-  --el-button-bg-color: var(--el-color-success);
-  --el-button-border-color: var(--el-color-success);
-  --el-button-active-color: var(--el-color-success-dark-2);
-  --el-button-hover-text-color: var(--el-color-white);
-  --el-button-hover-link-text-color: var(--el-color-success-light-5);
-  --el-button-hover-bg-color: var(--el-color-success-light-3);
-  --el-button-hover-border-color: var(--el-color-success-light-3);
-  --el-button-active-bg-color: var(--el-color-success-dark-2);
-  --el-button-active-border-color: var(--el-color-success-dark-2);
-  --el-button-disabled-text-color: var(--el-color-white);
-  --el-button-disabled-bg-color: var(--el-color-success-light-5);
-  --el-button-disabled-border-color: var(--el-color-success-light-5);
-}
-.dark .el-button--warning {
-  --el-button-active-text-color: var(--el-color-white);
-  --el-button-text-color: var(--el-color-white);
-  --el-button-bg-color: var(--el-color-warning);
-  --el-button-border-color: var(--el-color-warning);
-  --el-button-outline-color: var(--el-color-warning-light-5);
-  --el-button-active-color: var(--el-color-warning-dark-2);
-  --el-button-hover-text-color: var(--el-color-white);
-  --el-button-hover-link-text-color: var(--el-color-warning-light-5);
-  --el-button-hover-bg-color: var(--el-color-warning-light-3);
-  --el-button-hover-border-color: var(--el-color-warning-light-3);
-  --el-button-active-bg-color: var(--el-color-warning-dark-2);
-  --el-button-active-border-color: var(--el-color-warning-dark-2);
-  --el-button-disabled-text-color: var(--el-color-white);
-  --el-button-disabled-bg-color: var(--el-color-warning-light-5);
-  --el-button-disabled-border-color: var(--el-color-warning-light-5);
-}
-.dark .el-button.is-link {
-  color: var(--gray-10);
-}
-.dark .el-button.is-link:not(.is-disabled):hover {
-  color: var(--color-brand-disabled);
-}
-.dark .el-button.is-link:not(.is-disabled):active {
-  color: var(--color-brand-hover);
-}
 
 /* Light surfaces for secondary and outlined actions. */
 .el-button:not(.is-text, .is-link, .icon-only-circle, .hota-icon-text-button) {
@@ -262,6 +191,13 @@
   --el-button-text-color: var(--hota-button-on-light);
   --el-button-hover-text-color: var(--hota-button-on-light);
   --el-button-active-text-color: var(--hota-button-on-light);
+}
+
+.el-button.is-disabled:not(:where(
+  .el-button--primary, .el-button--success, .el-button--warning, .el-button--danger, .el-button--info, .el-button--text,
+  .is-text, .is-link, .icon-only-circle, .hota-icon-text-button
+)) {
+  --el-button-disabled-bg-color: var(--gray-05);
 }
 
 .el-button.el-button--primary:not(:where(.is-plain, .is-text, .is-link, .icon-only-circle, .hota-icon-text-button, .el-transfer__button:not(.is-with-texts))) {
@@ -278,6 +214,10 @@
 
 .el-button.el-button--danger {
   --hota-button-on-light: var(--red-60);
+}
+
+.el-button.el-button--danger.is-plain.is-disabled {
+  background-color: var(--el-button-disabled-bg-color);
 }
 
 .el-button.el-button--success {

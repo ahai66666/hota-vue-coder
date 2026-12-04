@@ -4,9 +4,13 @@
 
 | 资产 | 适用场景 |
 | --- | --- |
-| [Button Actions · 按钮组](button-actions.json) | 适用于弹窗、表单等需要 2 至 4 个操作的区域。 |
-| [Header · 页头](header-block.json) | 左侧品牌标识与右侧快捷操作。 |
+| [Button Actions · 按钮组](button-actions.json) | 适用于弹窗、表单等需要 1 至 4 个操作的区域。 |
+| [Header · 页头](header-block.json) | 左侧品牌标识与右侧账号管理。 |
 | [Aside · 侧栏](aside-block.json) | 带底部收起与展开按钮的侧栏导航。 |
+| [Card · 卡片](card-block.json) | 复用设备信息、设备说明、表格、图表和步骤条卡片，设备表格可带页签。 |
+| [Card Group · 卡片组合](card-group.json) | 用统计卡片切换设备表格，或组合分组树、设备说明与组内设备列表。 |
+| [Form Block · 表单组合](form-block.json) | 适用于 2、3、4 或更多字段的可编辑与只读表单。 |
+| [Device Detail Drawer · 抽屉场景 · 设备详情](device-detail-drawer.json) | 从设备名称链接打开抽屉，查看只读的设备信息。 |
 
 ## 卡片组合
 

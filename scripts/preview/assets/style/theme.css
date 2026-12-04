@@ -121,8 +121,9 @@
   --font-headline-5: var(--font-weight-medium) var(--font-size-2xl)/var(--line-height-base) var(--font-family);
   --font-headline-4: var(--font-weight-medium) var(--font-size-xl)/var(--line-height-base) var(--font-family);
   --font-headline-3: var(--font-weight-medium) var(--font-size-lg)/var(--line-height-base) var(--font-family);
-  --font-headline-2: var(--font-weight-medium) var(--font-size-md)/var(--line-height-base) var(--font-family);
-  --font-headline-1: var(--font-weight-medium) var(--font-size-base)/var(--line-height-relaxed) var(--font-family);
+  --font-weight-headline-2: 500;
+  --font-headline-2: var(--font-weight-headline-2) var(--font-size-md)/var(--line-height-base) var(--font-family);
+  --font-headline-1: 500 var(--font-size-base)/var(--line-height-relaxed) var(--font-family);
   --font-body-3: var(--font-weight-normal) var(--font-size-lg)/var(--line-height-base) var(--font-family);
   --font-body-2: var(--font-weight-normal) var(--font-size-md)/var(--line-height-base) var(--font-family);
   --font-body-1: var(--font-weight-normal) var(--font-size-base)/var(--line-height-relaxed) var(--font-family);

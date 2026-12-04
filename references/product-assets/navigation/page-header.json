@@ -2,27 +2,48 @@
   "id": "page-header",
   "name": "标题栏",
   "english": "Page Header",
-  "when": "一级页面仅显示标题，二级页面在标题左侧提供返回入口。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "一级页面直接使用 Text 的页面级标题。二级页面使用 Page Header，#content 放置标题，#icon 放置返回图标，@back 处理返回。",
+  "when": "用于各层级页面的标题栏和页面级操作。",
+  "use": "按资产 ID page-header 复制，从 src/components/page-header/index.vue 导入并注册。",
+  "api": "一级页面通过 title 设置标题，title-tag 默认 h1。一级页面的 #description 和 #actions 可独立配置。二级及以上页面通过 #breadcrumb 传入 Breadcrumb。title-id 可关联内容区域。",
   "language": "vue",
-  "example": "<!-- 一级页面 -->\n<el-text tag=\"h1\" class=\"hota-text-page-title\">设备管理</el-text>\n\n<!-- 二级页面 -->\n<el-page-header class=\"hota-page-header-icon-only\" title=\"返回\" @back=\"goBack\">\n  <template #icon>\n    <Icon name=\"arrow-left\" size=\"var(--size_level10)\" :stroke-width=\"1.5\" />\n  </template>\n  <template #content>\n    <el-text tag=\"h1\" class=\"hota-text-page-title\">设备详情</el-text>\n  </template>\n</el-page-header>",
+  "example": "<PageHeader title=\"设备概览\">\n  <template #description>最近更新 10:30</template>\n  <template #actions>\n    <el-button size=\"large\" @click=\"refreshCards\">刷新</el-button>\n  </template>\n</PageHeader>\n\n<PageHeader>\n  <template #breadcrumb>\n    <el-breadcrumb separator=\"/\">\n      <el-breadcrumb-item>设备管理</el-breadcrumb-item>\n      <el-breadcrumb-item>设备列表</el-breadcrumb-item>\n      <el-breadcrumb-item>设备详情</el-breadcrumb-item>\n    </el-breadcrumb>\n  </template>\n</PageHeader>",
   "source": "scripts/gallery/template/src/views/controls/page-header/index.vue",
   "preview": "#controls/page-header",
-  "elementPlus": "2.13.5",
-  "setup": "从项目 assets/shared/icon.js 导入 Icon 并注册。使用 hota-page-header-icon-only 隐藏可见的返回文字，保留按钮的无障碍名称。按页面层级选择标题标签。",
   "tokens": [
     [
       "--font-headline-5",
       "Text 组件的页面级标题"
     ],
     [
-      "--size_level10",
-      "返回图标，20 × 20px"
+      "--button-height-large",
+      "一级标题栏与大尺寸次要按钮的高度，32px"
+    ],
+    [
+      "--spacing-2",
+      "左侧标题或面包屑与右侧区域的间距，8px"
+    ],
+    [
+      "--spacing-4",
+      "描述文案与右侧按钮的间距，16px"
+    ],
+    [
+      "--font-body-1",
+      "描述文案字体"
+    ],
+    [
+      "--color-text-secondary",
+      "描述文案使用二级文本色"
     ]
   ],
   "implementation": {
-    "runtime": "ElPageHeader",
-    "style": "scripts/preview/assets/style/element/page-header.css"
-  }
+    "source": "assets/reusable/page-header/index.vue"
+  },
+  "parts": [
+    "一级页面左侧复用 Text 的页面级标题。二级及以上页面在同一位置复用 Breadcrumb · 面包屑，最后一项表示当前页。",
+    "一级页面标题栏高 32px，右侧可配置描述和大尺寸次要按钮。二级及以上页面只显示面包屑，标题栏高度随面包屑。"
+  ],
+  "assetId": "page-header",
+  "assetSources": [
+    "assets/reusable/page-header/index.vue"
+  ]
 }

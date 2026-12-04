@@ -49,9 +49,6 @@
 .el-step__line {
   background-color: var(--step-line-color, var(--gray-10));
 }
-.dark .el-step {
-  --step-line-color: rgb(from var(--gray-05) r g b / 0.15);
-}
 .el-step__head:is(.is-finish, .is-success) {
   --step-line-color: var(--gray-100);
 }
@@ -110,24 +107,6 @@
 }
 .el-step__head.is-wait {
   color: var(--gray-20);
-}
-.dark .el-step__icon.is-text {
-  border: 1px solid var(--gray-50);
-  color: var(--gray-40);
-}
-.dark .el-step__description.is-process {
-  color: var(--gray-10);
-}
-.dark .el-step__head.is-finish {
-  color: var(--color-brand-hover);
-}
-.dark .el-step__head.is-finish .el-step__icon.is-text {
-  color: var(--gray-10);
-  border-color: var(--color-brand-hover);
-  background-color: var(--primary-container);
-}
-.dark .el-step__head.is-process .el-step__icon.is-text {
-  border: none;
 }
 
 /* The step marker uses the task timeline palette with room for its number or check. */

@@ -21,9 +21,6 @@
 :root {
   --collapse-header-bg: rgb(from var(--gray-90) r g b / 0.05);
 }
-.dark {
-  --collapse-header-bg: rgb(from var(--gray-05) r g b / 0.08);
-}
 .el-collapse-item__title {
   font-weight: var(--font-weight-medium);
 }

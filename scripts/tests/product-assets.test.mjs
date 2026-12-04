@@ -28,7 +28,20 @@ test("every gallery component and reusable asset is reachable from the three-lay
   assert.deepEqual(new Set(guides.keys()), expected);
   assert.equal(records.length, expected.size);
   assert.deepEqual(new Set(records.map(file => path.basename(file, ".json"))), expected);
-  for (const file of records) assert.ok(existsSync(file), file);
+  for (const index of indexes) {
+    const category = path.basename(path.dirname(index));
+    const routeSection = category === "blocks" || category === "patterns" ? category : "controls";
+    for (const file of localLinks(index, ".json")) {
+      assert.ok(existsSync(file), file);
+      assert.equal(path.dirname(file), path.dirname(index), file);
+      const id = path.basename(file, ".json");
+      const guide = guides.get(id);
+      assert.equal(guide.preview, "#" + routeSection + "/" + id, id);
+      for (const field of ["when", "use", "api", "source", "example"]) {
+        assert.ok(guide[field]?.trim(), id + " " + field);
+      }
+    }
+  }
 
   for (const category of componentGroups) {
     const index = path.join(directory, category.id, "index.md");
@@ -38,10 +51,8 @@ test("every gallery component and reusable asset is reachable from the three-lay
   }
   for (const item of galleryEntries) {
     const guide = guides.get(item.id);
-    assert.equal(guide.preview, "#controls/" + item.id);
     assert.equal(guide.name, item.label);
     assert.equal(guide.english, item.english);
-    for (const field of ["when", "use", "api", "source", "example"]) assert.ok(guide[field], item.id + " " + field);
   }
   for (const [id, guide] of guides) {
     const expectedSource = "scripts/gallery/template/src/views/controls/" + id + "/index.vue";
@@ -56,5 +67,8 @@ test("every gallery component and reusable asset is reachable from the three-lay
     const guide = guides.get(item.id);
     assert.equal(guide.assetId, item.id);
     for (const source of guide.assetSources || []) assert.ok(existsSync(path.join(skill, source)), source);
+    for (const file of item.files || []) {
+      assert.ok(guide.assetSources?.includes(file.source), item.id + " " + file.source);
+    }
   }
 });

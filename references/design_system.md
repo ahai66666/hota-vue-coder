@@ -4,31 +4,30 @@
 
 | Layer | File | Scope | Role |
 |---|---|---|---|
-| Primitive | `assets/style/base.css` | `:root` + `.dark` | Brand, neutral and functional palettes, typography, radii and spacing |
-| Semantic (light) | `assets/style/light.css` | `:root` | `--color-*` role tokens mapped to primitives (default theme) |
+| Primitive | `assets/style/base.css` | `:root` | Brand, neutral and functional palettes, typography, radii and spacing |
+| Semantic (light) | `assets/style/light.css` | `:root` | `--color-*` role tokens mapped to primitives |
 | **Theme (AI-facing)** | `assets/style/theme.css` | `:root` | **The layer custom CSS writes against first** — semantic aliases |
-| Semantic (dark) | `assets/style/dark.css` | `.dark` | Dark-mode values for the full semantic set — overrides light via cascade order |
-| EP base | `assets/style/element/base.css` | `:root` + `.dark` | Element Plus official base styles + ICT 3.1 `--el-*` variable bridge (light & dark) |
-| EP skin | `assets/style/element/{component}.css` | global + `.dark` | ICT 3.1 per-component skin files — one css per EP component, auto-loaded alphabetically after `base.css` |
+| EP base | `assets/style/element/base.css` | `:root` | Element Plus official base styles + ICT 3.1 `--el-*` variable bridge |
+| EP skin | `assets/style/element/{component}.css` | global | ICT 3.1 per-component skin files — one css per EP component, auto-loaded alphabetically after `base.css` |
 
-Custom CSS uses the THEME layer first. Dark mode is free: any token reference auto-flips under `.dark`. Element Plus components flip via the `element/base.css` bridge + `element/{component}.css` skin files (same single-track `.dark` class).
+Custom CSS uses the THEME layer first. Element Plus components use the shared variable bridge and component styles in `element/`.
 
 ## Tokens
 
 ### Primary / Brand
 
-The action brand token is \`--brand: #000000\`. Semantic action colors use black in light mode and neutral white in dark mode for contrast. Hover, active, disabled and selection colors use the neutral palette. The chart palette also uses `--brand-20` (#8ABEF3).
+The action brand token is \`--brand: #000000\`. Semantic action colors use black. Hover, active, disabled and selection colors use the neutral palette. The chart palette also uses `--brand-20` (#8ABEF3).
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--primary` | #000000 / #FFFFFF | Primary buttons, links, selected tabs |
-| `--on-primary` | #FFFFFF / #000000 | Text/icons on primary action fills |
-| `--primary-hover` | #2a2a2a / #F3f3f3 | Primary button hover |
-| `--primary-active` | #191919 / #dfdfdf | Primary button pressed |
-| `--primary-disabled` | #aeaeae / #595959 | Primary button disabled |
-| `--primary-container` | #F3f3f3 / translucent white | Light brand bg: selected rows, brand chips |
+| `--primary` | #000000 | Primary buttons, links, selected tabs |
+| `--on-primary` | #FFFFFF | Text/icons on primary action fills |
+| `--primary-hover` | #2a2a2a | Primary button hover |
+| `--primary-active` | #191919 | Primary button pressed |
+| `--primary-disabled` | #aeaeae | Primary button disabled |
+| `--primary-container` | #F3f3f3 | Light brand bg: selected rows, brand chips |
 | `--on-primary-container` | #191919 | Text on primary-container |
-| `--primary-fixed` | #000000 | Fixed brand color (all-mode) |
+| `--primary-fixed` | #000000 | Fixed brand color |
 | `--primary-fixed-dim` | #000000 | Fixed block pressed/hover |
 | `--on-primary-fixed` | #FFFFFF | Fixed block primary text |
 | `--on-primary-fixed-variant` | #FFFFFF | Fixed block secondary text |
@@ -69,7 +68,7 @@ The action brand token is \`--brand: #000000\`. Semantic action colors use black
 | Warning | `--warning` #FCC800 | `--on-warning` #FFFFFF | `--warning-container` #FEFCE0 | `--on-warning-container` #191919 |
 | Info | `--info` #2070F3 | `--on-info` #FFFFFF | `--info-container` #EEF3FE | `--on-info-container` #191919 |
 
-Usage: solid state chip → bg `--error` + text `--on-error`; soft badge → text `--error` on bg `--error-container`. Dark mode flips automatically.
+Usage: solid state chip → bg `--error` + text `--on-error`; soft badge → text `--error` on bg `--error-container`.
 
 ### Content, Links & Scrim
 
@@ -84,13 +83,13 @@ A text link with a trailing arrow uses `--on-surface` at rest, `--blue-50` on ho
 | `--interactive-link-hover` | `--blue-60` (#1F55B5) | Link hover |
 | `--interactive-link-active` | `--blue-70` (#1B3F86) | Link pressed |
 | `--interactive-link-visited` | #715AFB | Visited link |
-| `--interactive-link-disabled` | #aeaeae / #c9c9c9 | Disabled link |
+| `--interactive-link-disabled` | #aeaeae | Disabled link |
 | `--scrim` | rgba(22,30,38,0.3) | Modal & drawer mask |
 | `--outline` | #c9c9c9 | Default stroke (inputs, cards) |
 | `--outline-variant` | #dfdfdf | Weak stroke |
-| `--divider` | `--gray-10` (#DFDFDF), both themes | Separator lines, including table rows and splitter bars |
-| `--focus-ring` | #000000 / #F3f3f3 | Keyboard-focus outline color |
-| `--selected` | #000000 / #F3f3f3 | Selected item border/indicator |
+| `--divider` | `--gray-10` (#DFDFDF) | Separator lines, including table rows and splitter bars |
+| `--focus-ring` | #000000 | Keyboard-focus outline color |
+| `--selected` | #000000 | Selected item border/indicator |
 
 ### Spacing
 
@@ -125,7 +124,7 @@ The root font size is 16px. The design scale's 0.5 step uses the CSS name `--spa
 
 ### Shadows
 
-Scale (`--shadow-*` defined in light/dark layers, auto-deepens in dark):
+Scale (`--shadow-*` defined in the semantic layer):
 
 | Token | Value | Usage |
 |-------|-------|-------|
@@ -207,21 +206,21 @@ The cascader, autocomplete, and select option lists use `--spacing-1` on all sid
 Use numbered role tokens with the CSS `font` shorthand. Each token sets weight, size, line height and family.
 
 ```css
-font: var(--font-headline-3); /* 16px, Medium 600, line height 1.5 */
+font: var(--font-headline-3); /* 16px, Bold 600, line height 1.5 */
 ```
 
 | Token | Size | Weight | Line height | Usage |
 |---|---:|---|---:|---|
-| `--font-display-5` | 60px | Medium 600 | 1.25 | Hero title |
-| `--font-display-4` | 48px | Medium 600 | 1.375 | Hero subtitle |
-| `--font-display-3` | 36px | Medium 600 | 1.375 | Dashboard metrics |
-| `--font-display-2` | 30px | Medium 600 | 1.375 | Prominent metrics and section titles |
-| `--font-display-1` | 24px | Medium 600 | 1.5 | Compact metrics |
-| `--font-headline-5` | 20px | Medium 600 | 1.5 | Page title |
-| `--font-headline-4` | 18px | Medium 600 | 1.5 | Card title |
-| `--font-headline-3` | 16px | Medium 600 | 1.5 | Form or small card title |
-| `--font-headline-2` | 14px | Medium 600 | 1.5 | Small group heading |
-| `--font-headline-1` | 12px | Medium 600 | 1.666667 (20px) | Compact group heading |
+| `--font-display-5` | 60px | Bold 600 | 1.25 | Hero title |
+| `--font-display-4` | 48px | Bold 600 | 1.375 | Hero subtitle |
+| `--font-display-3` | 36px | Bold 600 | 1.375 | Dashboard metrics |
+| `--font-display-2` | 30px | Bold 600 | 1.375 | Prominent metrics and section titles |
+| `--font-display-1` | 24px | Bold 600 | 1.5 | Compact metrics |
+| `--font-headline-5` | 20px | Bold 600 | 1.5 | Page title |
+| `--font-headline-4` | 18px | Bold 600 | 1.5 | Card title |
+| `--font-headline-3` | 16px | Bold 600 | 1.5 | Form or small card title |
+| `--font-headline-2` | 14px | Medium 500 | 1.5 | Small group heading |
+| `--font-headline-1` | 12px | Medium 500 | 1.666667 (20px) | Compact group heading |
 | `--font-body-3` | 16px | Regular 400 | 1.5 | Large body text |
 | `--font-body-2` | 14px | Regular 400 | 1.5 | Default body, table data and form labels |
 | `--font-body-1` | 12px | Regular 400 | 1.666667 (20px) | Helper text and secondary information |
@@ -230,7 +229,7 @@ font: var(--font-headline-3); /* 16px, Medium 600, line height 1.5 */
 
 The old lettered role names are compatibility aliases. Use numbered tokens in new pages.
 
-Weights: `--font-weight-light` 300 · `--font-weight-normal` 400 · `--font-weight-medium` 600 (aliases `--font-weight-semibold`) · `--font-weight-semibold` 600 · `--font-weight-bold` 700.
+Weights: Light 300 · Regular 400 · Medium 500 · Bold 600. The existing CSS tokens `--font-weight-medium` and `--font-weight-semibold` resolve to 600. The CSS token `--font-weight-bold` resolves to 700.
 Line heights: `--line-height-xs` 1.25 · `--line-height-sm` 1.375 · `--line-height-base` 1.5 · `--line-height-md` 1.625 · `--line-height-relaxed` 1.666667 · `--line-height-lg` 1.8.
 Font family: `var(--font-family)` (already on `body` — do not re-declare).
 
@@ -238,9 +237,9 @@ Raw scale: `--font-size-sm(10) / base(12) / md(14) / lg(16) / xl(18) / 2xl(20) /
 
 ### Chart colors
 
-Chart palette is token-driven (`--color-chart-1` … `--color-chart-25`, defined in light/dark layers) — the built-in `<Chart>` reads them at runtime, keep consistent per-category mapping across charts. Set `option.color` only when the user explicitly requests custom colors.
+Chart palette is token-driven (`--color-chart-1` … `--color-chart-25`, defined in the semantic layer) — the built-in `<Chart>` reads them at runtime, keep consistent per-category mapping across charts. Set `option.color` only when the user explicitly requests custom colors.
 
-The first twelve colors follow this order in both themes: `--blue-50` → `--cyan-40` → `--indigo-50` → `--brand-20` → `--pink-30` → `--green-40` → `--yellow-60` → `--mint-40` → `--purple-30` → `--rose-40` → `--orange-30` → `--red-40`.
+The first twelve colors follow this order: `--blue-50` → `--cyan-40` → `--indigo-50` → `--brand-20` → `--pink-30` → `--green-40` → `--yellow-60` → `--mint-40` → `--purple-30` → `--rose-40` → `--orange-30` → `--red-40`.
 
 ## Design Rules
 
@@ -249,12 +248,11 @@ The first twelve colors follow this order in both themes: `--blue-50` → `--cya
 3. **Semantic wins over decorative:** never change state meaning or text readability for visual richness.
 4. **Chart colors:** follow the built-in `<Chart>` token palette, keep consistent per-category mapping.
 5. **Text & icons by function:** use semantic color tokens; `inverse-*` only on dark backgrounds.
-6. **Default light:** pages default to light theme — do NOT auto-generate dark sidebars.
+6. **Light theme:** use the shared surface and text roles across the page.
 7. **No shadow + border combo:** never use `box-shadow` and `border` on the same element — see Layout & Elevation / Content Card.
 8. **No accent strips:** no left-border colored accent strips on cards or alerts — see Layout & Elevation / Content Card.
 9. **Token first:** prefer tokens over raw values; use raw hex/px only when the requirement specifies an exact value.
-10. **Machine-enforced:** build.mjs CSS lint FAILs on unknown `var(--*)` names and `:root`/`.dark` blocks; hardcoded hex triggers a WARN.
-11. **Custom per-mode values:** for values tokens can't express (custom colors, images, gradients): base rule = light value, dark value via `.dark .yourComponentRoot { ... }` descendant override.
+10. **Machine-enforced:** build.mjs CSS lint FAILs on unknown `var(--*)` names and `:root` blocks; hardcoded hex triggers a WARN.
 
 ## Layout & Elevation
 

@@ -8,6 +8,7 @@
 | [Breadcrumb · 面包屑](breadcrumb.json) | 用于表示当前页面在层级导航中的位置。 |
 | [Dropdown · 下拉菜单](dropdown.json) | 用于把多条操作放到一个菜单中。 |
 | [Menu · 菜单](menu.json) | 用于在模块或页面间导航。 |
-| [Page Header · 标题栏](page-header.json) | 一级页面仅显示标题，二级页面在标题左侧提供返回入口。 |
+| [Collapsible Menu · 折叠菜单](collapsible-menu.json) | 点击文字原位展开链接或补充内容。 |
+| [Page Header · 标题栏](page-header.json) | 一级页面显示标题，二级及以上页面显示面包屑，右侧可放页面操作。 |
 | [Steps · 步骤条](steps.json) | 用于标示流程阶段。 |
 | [Tabs · 标签页](tabs.json) | 用于在同层级内容面板间切换。 |

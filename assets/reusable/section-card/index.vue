@@ -23,14 +23,11 @@ export default { name: "SectionCard", props: { title: { type: String, default: "
   box-shadow: var(--shadow-card);
 }
 
-.dark .hota-section {
-  --on-surface: var(--gray-90);
-  --on-surface-variant: var(--gray-50);
-}
+.hota-section.hota-section--flat { box-shadow: none; }
 
 .hota-section__header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--spacing-gutter);

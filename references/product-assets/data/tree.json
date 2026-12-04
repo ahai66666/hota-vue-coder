@@ -13,7 +13,15 @@
   "tokens": [
     [
       "--font-body-2",
-      "各级节点文字"
+      "各级节点的文字字号和行高"
+    ],
+    [
+      "--font-weight-headline-2",
+      "直接点击单选时选中文字的字重，与 --font-headline-2 一致，为 Medium 500"
+    ],
+    [
+      "--radius-base",
+      "节点选中背景的圆角，4px"
     ],
     [
       "--size_level8",

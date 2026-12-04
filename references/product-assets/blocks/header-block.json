@@ -2,17 +2,17 @@
   "id": "header-block",
   "name": "页头",
   "english": "Header",
-  "when": "用于页面顶部的品牌与快捷操作区。",
+  "when": "用于页面顶部的品牌展示与账号管理。",
   "use": "按资产 ID header-block 复制，并从项目 src/components/header-block/index.vue 导入。",
-  "api": "默认品牌区显示 Logo 图片与 HOTA Server，可用 logo 插槽自定义，actions 插槽放置 size=\"large\" 的无底图标按钮，使用 text 与 hota-icon-button，每个按钮提供可访问名称。",
+  "api": "左侧默认显示 Logo 图片与 HOTA Server，可用 logo 插槽自定义。右侧账号入口复用 Button 的超大尺寸无描边图标按钮。点击头像打开 Dropdown，显示「密码管理」和「退出登录」。account-name 设置悬停提示和无障碍名称中的账号名。选择菜单项时触发 account-command，值为 password-management 或 logout，由应用接入对应操作。点击头像时触发 account-click。actions 插槽可覆盖默认内容。",
   "tokens": [
     [
       "--size_level22",
       "页头固定高度 44px"
     ],
     [
-      "--spacing-6",
-      "左右内边距 24px"
+      "--spacing-6 / --spacing-4",
+      "左侧内边距 24px，右侧内边距 16px"
     ],
     [
       "--size_level14",
@@ -20,19 +20,23 @@
     ],
     [
       "--spacing-2",
-      "Logo 与产品名称之间的间距为 8px"
+      "Logo 与产品名称间距为 8px"
     ],
     [
-      "--button-height-large",
-      "右侧无底图标按钮为 32 × 32px"
+      "--size_level10",
+      "默认头像图标 20 × 20px"
     ],
     [
-      "--spacing-1",
-      "右侧图标按钮之间的间距为 4px"
+      "--size_level20",
+      "账号图标按钮的点击热区为 40 × 40px"
+    ],
+    [
+      "--divider",
+      "底部分割线为 0.5px，颜色遵循分割线规范"
     ]
   ],
   "language": "vue",
-  "example": "<HeaderBlock>\n  <template #actions>\n    <el-button size=\"large\" text class=\"hota-icon-button\" aria-label=\"设置\" @click=\"openSettings\">\n      <Icon name=\"settings\" size=\"var(--size_level8)\" :stroke-width=\"1.5\" />\n    </el-button>\n  </template>\n</HeaderBlock>",
+  "example": "<HeaderBlock :account-name=\"accountName\" @account-command=\"handleAccountCommand\" />",
   "source": "scripts/gallery/template/src/views/controls/header-block/index.vue",
   "preview": "#blocks/header-block",
   "assetId": "header-block",

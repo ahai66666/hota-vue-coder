@@ -3,10 +3,10 @@
   "name": "抽屉",
   "english": "Drawer",
   "when": "用于从页面边缘展开详情或表单。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "v-model：显示状态；direction：弹出方向；size：展开尺寸。",
+  "use": "按资产 ID drawer 复制，从项目 src/components/drawer/index.vue 导入 HotaDrawer。",
+  "api": "v-model 控制显示状态，title 设置标题。抽屉默认从右侧打开，宽度为 640px，窄屏时以视口宽度为上限。",
   "language": "vue",
-  "example": "<el-drawer v-model=\"drawer\" title=\"通知详情\" size=\"min(360px, 90vw)\">\n  <p>设备已完成状态同步。</p>\n  <template #footer>\n    <ButtonActions\n      :primary-action=\"{ id: 'confirm', label: '确认' }\"\n      :secondary-actions=\"[{ id: 'cancel', label: '取消' }]\"\n      @action=\"drawer = false\"\n    />\n  </template>\n</el-drawer>",
+  "example": "<HotaDrawer v-model=\"drawer\" title=\"通知详情\">\n  <p>设备已完成状态同步。</p>\n  <template #footer>\n    <ButtonActions\n      :primary-action=\"{ id: 'confirm', label: '确认' }\"\n      :secondary-actions=\"[{ id: 'cancel', label: '取消' }]\"\n      @action=\"drawer = false\"\n    />\n  </template>\n</HotaDrawer>",
   "source": "scripts/gallery/template/src/views/controls/drawer/index.vue",
   "parts": [
     "#header 自定义页头，标题行与正文之间留 24px。",
@@ -43,9 +43,12 @@
     ]
   ],
   "preview": "#controls/drawer",
+  "assetId": "drawer",
+  "assetSources": ["assets/reusable/drawer/index.vue"],
   "elementPlus": "2.13.5",
   "setup": "按资产 ID button-actions 装配 ButtonActions，在 setup() 中准备 drawer 控制显示。",
   "implementation": {
-    "runtime": "ElDrawer"
+    "runtime": "ElDrawer",
+    "source": "assets/reusable/drawer/index.vue"
   }
 }

@@ -25,6 +25,3 @@
 .el-badge__content--info {
   background-color: var(--el-color-info);
 }
-.dark .el-badge__content {
-  box-shadow: 0 0 0 var(--border-width-thin) transparent;
-}

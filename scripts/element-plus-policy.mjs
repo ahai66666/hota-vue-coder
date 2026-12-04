@@ -1,1 +1,1 @@
-export const excludedElementPlusComponents = new Set(["ElColorPicker", "ElColorPickerPanel", "ElRate", "ElTimeSelect", "ElCalendar", "ElInfiniteScroll", "ElDescriptions", "ElDescriptionsItem", "ElResult", "ElMessageBox", "ElPopconfirm"]);
+export const excludedElementPlusComponents = new Set(["ElColorPicker", "ElColorPickerPanel", "ElRate", "ElTimeSelect", "ElCalendar", "ElInfiniteScroll", "ElDescriptions", "ElDescriptionsItem", "ElResult", "ElMessageBox", "ElPopconfirm", "ElCard", "ElCountdown"]);

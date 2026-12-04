@@ -4,9 +4,9 @@
   "english": "Date Picker",
   "when": "用于选择日期或日期范围。",
   "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "v-model：选择结果；type：如 date / daterange；value-format：设置绑定值的格式。 placement 设为 bottom-start，与输入框左侧对齐。下方空间不足时用 top-start。",
+  "api": "v-model：选择结果；type：如 date / daterange；value-format：设置绑定值的格式。 placement 设为 bottom-start，与输入框左侧对齐。下方空间不足时用 top-start。 单日和区间选择均可用 hota-date-picker--borderless 搭配 editable=false、clearable=false 和右侧 chevron-down 图标，点击触发区打开对应的日期面板。区间选择依次选择开始日期和结束日期。 有边框和无边框的日期区间均使用 range-separator=\"~\"。",
   "language": "vue",
-  "example": "<el-date-picker v-model=\"date\" type=\"date\" value-format=\"YYYY-MM-DD\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\" placeholder=\"选择日期\" />",
+  "example": "<el-date-picker v-model=\"date\" type=\"date\" value-format=\"YYYY-MM-DD\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\" placeholder=\"选择日期\" />\n\n<el-date-picker v-model=\"dates\" type=\"daterange\" range-separator=\"~\"\n  value-format=\"YYYY-MM-DD\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\"\n  start-placeholder=\"开始日期\" end-placeholder=\"结束日期\" />\n\n<el-date-picker v-model=\"borderlessDate\" class=\"hota-date-picker--borderless\" type=\"date\"\n  value-format=\"YYYY-MM-DD\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\"\n  :editable=\"false\" :clearable=\"false\" :prefix-icon=\"DateChevron\"\n  aria-label=\"日期\" placeholder=\"选择日期\" />\n\n<el-date-picker v-model=\"borderlessRange\" class=\"hota-date-picker--borderless\" type=\"daterange\" range-separator=\"~\"\n  value-format=\"YYYY-MM-DD\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\"\n  :editable=\"false\" :clearable=\"false\" :prefix-icon=\"DateChevron\" aria-label=\"日期区间\"\n  start-placeholder=\"开始日期\" end-placeholder=\"结束日期\" />",
   "source": "scripts/gallery/template/src/views/controls/date-picker/index.vue",
   "preview": "#controls/date-picker",
   "elementPlus": "2.13.5",
@@ -14,10 +14,23 @@
     [
       "--input-height-default",
       "默认单行控件高度，引用 --size_level16（32px）"
+    ],
+    [
+      "--font-body-2",
+      "无边框触发区的文字字体"
+    ],
+    [
+      "--spacing-1",
+      "无边框触发区文字与箭头之间相隔 4px，左右内边距各 4px"
+    ],
+    [
+      "--gray-05",
+      "无边框触发区在聚焦或展开时的背景色"
     ]
   ],
   "implementation": {
     "runtime": "ElDatePicker",
     "style": "scripts/preview/assets/style/element/date-picker.css"
-  }
+  },
+  "setup": "在 setup 中引入 Vue 的 h 和项目 assets/shared/icon.js 中的 Icon，用 () => h(Icon, { name: \"chevron-down\", size: \"14px\" }) 定义 DateChevron。"
 }

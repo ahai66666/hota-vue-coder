@@ -1,0 +1,25 @@
+{
+  "id": "search-input",
+  "name": "搜索",
+  "english": "Search",
+  "when": "用于提交关键词搜索，或先指定搜索范围再提交关键词。",
+  "use": "按资产 ID search-input 装配，从 src/components/search-input/index.vue 导入 SearchInput。",
+  "api": "v-model 绑定关键词，label 和 placeholder 设置可访问名称与占位提示。普通搜索框直接使用。复合搜索框传入 scopes（{ label, value } 数组）并用 v-model:scope 绑定当前范围。search 依次返回关键词和范围，clear 通知关键词已清空。",
+  "parts": [
+    "按 Enter 或点击右侧搜索图标提交，输入内容后可一键清空。",
+    "复合搜索框的左侧范围选择器使用 Select，宽度随当前选项文案变化。Select 和 Input 共用中间的 1px 描边，聚焦侧优先显示描边。"
+  ],
+  "tokens": [
+    ["--font-body-2", "搜索输入和范围选项的文字"],
+    ["--color-text-secondary", "右侧搜索图标颜色"],
+    ["--spacing-3", "搜索图标距右边缘 12px"],
+    ["--border-width-thin", "复合搜索框中间的共用描边，1px"]
+  ],
+  "language": "vue",
+  "example": "<SearchInput v-model=\"keyword\" label=\"搜索设备\" @search=\"searchDevices\" />\n<SearchInput v-model=\"keyword\" v-model:scope=\"scope\" :scopes=\"scopes\"\n  label=\"按范围搜索设备\" @search=\"searchDevices\" />",
+  "source": "scripts/gallery/template/src/views/controls/search-input/index.vue",
+  "preview": "#controls/search-input",
+  "assetId": "search-input",
+  "assetSources": ["assets/reusable/search-input/index.vue"],
+  "implementation": { "source": "assets/reusable/search-input/index.vue", "style": "scripts/preview/assets/style/element/input.css" }
+}

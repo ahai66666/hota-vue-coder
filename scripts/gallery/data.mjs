@@ -5,7 +5,7 @@ import { excludedElementPlusComponents } from "../element-plus-policy.mjs";
 import { listFiles } from "../project.mjs";
 
 const colorName = /^--(?:color-|brand(?:-|$)|primary(?:-|$)|on-|surface(?:-|$)|inverse-|interactive-|text-|scrim$|divider$|selected$|focus-ring$|outline$|outline-variant$|(?:gray|red|rose|orange|yellow|green|mint|cyan|blue|indigo|purple|pink|border|icon)-)/;
-const layers = ["base","light","dark","theme"];
+const layers = ["base","light","theme"];
 function tokenRows(root, layer) {
   const css = readFileSync(path.join(root,"assets/style",layer+".css"),"utf8");
   const declarations = [...css.matchAll(/^\s*(--[\w-]+):\s*([^;]+);/gm)];
@@ -69,9 +69,10 @@ export function writeGalleryData(root,catalog,samples,productAssets) {
     return value;
   }
   const typeSamples = tokenLayers.theme.filter(row => /^--font-(display|headline|body|caption)-\d+$/.test(row.name)).map(({name,value}) => {
-    const [weight,size,line] = [...value.matchAll(/var\((--[\w-]+)\)/g)].slice(0,3).map(match => resolve(values.get(match[1])));
+    const parts = /^(\S+)\s+([^\s/]+)\s*\/\s*(\S+)\s+/.exec(value);
+    const [weight,size,line] = parts ? parts.slice(1).map(resolve) : [];
     const px = size?.endsWith("rem") ? parseFloat(size)*16+"px" : size;
-    return {name,details:weight && size && line ? px+" · "+({600:"Medium ",400:"Regular "}[weight] || "")+weight+" · 行高 "+line : value};
+    return {name,details:weight && size && line ? px+" · "+({600:"Bold ",500:"Medium ",400:"Regular "}[weight] || "")+weight+" · 行高 "+line : ""};
   });
   const entries = catalog.map(({id,kind,version,description}) => ({id,kind,version,description,hasDemo:samples.has(id)}));
   const out = path.join(root,"src/views/foundations/data.ts");

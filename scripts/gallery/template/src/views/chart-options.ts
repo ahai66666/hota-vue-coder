@@ -56,7 +56,7 @@ const deviceTypes = [
   { name: "防火墙", value: 14 },
 ];
 
-type ChartSlice = { name: string; value: number };
+type ChartSlice = { name: string; value: number; color?: string };
 
 const circularDeviceTypes = [
   ...deviceTypes,
@@ -71,8 +71,8 @@ const deviceSummary = {
 };
 
 const jobResults = [
-  { name: "成功", value: 184 },
-  { name: "失败", value: 16 },
+  { name: "成功", value: 184, color: "var(--color-success)" },
+  { name: "失败", value: 16, color: "var(--color-error)" },
 ];
 const successfulJobs = jobResults[0].value;
 const totalJobs = jobResults.reduce((sum, item) => sum + item.value, 0);
@@ -82,7 +82,6 @@ const percentFormatter = new Intl.NumberFormat("zh-CN", {
   maximumFractionDigits: 2,
 });
 const formatJobShare = (count: number) => percentFormatter.format(count / totalJobs);
-const deviceShareOuterRadius = 84;
 
 function createDeviceShareOption(doughnut: boolean, center: string[], data: ChartSlice[]) {
   const ringWidth = 8;
@@ -90,7 +89,7 @@ function createDeviceShareOption(doughnut: boolean, center: string[], data: Char
     type: "pie",
     radius: doughnut ? [deviceShareOuterRadius - ringWidth, deviceShareOuterRadius] : deviceShareOuterRadius,
     center,
-    data,
+    data: data.map(({ color, ...slice }) => color ? { ...slice, itemStyle: { color } } : slice),
     label: { show: false },
     stillShowZeroSum: false,
     showEmptyCircle: false,
@@ -151,6 +150,7 @@ const deviceTrends = [
 ];
 
 const chartStyle = getComputedStyle(document.documentElement);
+const deviceShareOuterRadius = Number.parseFloat(chartStyle.getPropertyValue("--size_level35")) || 70;
 const chartSeparator = "var(--color-border-separator)";
 const chartAxisLabel = { color: "var(--color-text-placeholder)" };
 const chartGrid = { left: 1, right: 1, top: 16, bottom: 1, containLabel: true };
@@ -244,72 +244,26 @@ export function createCircularChartExample(kind: "pie" | "doughnut", {
   showLegendValues?: boolean;
   selectableLegend?: boolean;
   data?: ChartSlice[];
-  summary?: { value: number; label: string; unit?: string };
+  summary?: { value: number | string; label: string; unit?: string };
   formatTooltipValue?: (value: number) => string;
 } = {}) {
-  const alignLegendValues = legendPlacement === "right" && showLegendValues;
   const legendBelowChart = legendPlacement === "bottom";
-  const center = legendBelowChart ? ["50%", "50%"] : ["34%", "50%"];
+  const center = ["50%", "50%"];
   const isDoughnut = kind === "doughnut";
   const option = createDeviceShareOption(isDoughnut, center, data);
-  const values = new Map(data.map(({ name, value }) => [name, value]));
-  const rightLegendNameWidth = alignLegendValues ? 48 : 80;
-  const rootStyle = legendPlacement === "right" ? getComputedStyle(document.documentElement) : undefined;
-  const legendFont = rootStyle?.getPropertyValue("--font-body-1").trim() ?? "";
-  const legendSpacing = rootStyle?.getPropertyValue("--spacing-2").trim() || "8px";
-  const legendSpacingPx = Number.parseFloat(legendSpacing) *
-    (legendSpacing.endsWith("rem") ? Number.parseFloat(rootStyle?.fontSize || "16px") : 1);
-  const legendValueWidth = alignLegendValues
-    ? Math.max(24, ...data.map(({ value }) => Math.ceil(echarts.format.getTextRect(String(value), legendFont).width)))
-    : 0;
-  const truncateLegendName = (name: string) =>
-    echarts.format.truncateText(name, rightLegendNameWidth, legendFont, "…");
+  const legend = { items: data, selectable: selectableLegend, showValues: showLegendValues };
+  const legendRows = data.length > 5 ? Math.ceil(data.length / 2) : data.length;
+  const legendColumns = data.length > 5 ? [data.slice(0, legendRows), data.slice(legendRows)] : [data];
 
   return {
     id: kind,
     title: isDoughnut ? "环形图" : "饼图",
-    bottomLegend: legendBelowChart ? {
-      items: data,
-      selectable: selectableLegend,
-      showValues: showLegendValues,
-      plotHeight: 2 * deviceShareOuterRadius,
-    } : undefined,
+    plotHeight: `${2 * deviceShareOuterRadius}px`,
+    bottomLegend: legendBelowChart ? legend : undefined,
+    rightLegend: legendBelowChart ? undefined : { ...legend, columns: legendColumns },
     option: {
       ...option,
-      legend: {
-        ...(legendPlacement === "right" ? {
-          orient: "vertical",
-          itemGap: legendSpacingPx,
-          left: "66%",
-          top: "middle",
-          formatter: truncateLegendName,
-          tooltip: { show: true },
-        } : option.legend),
-        show: !legendBelowChart,
-        ...(alignLegendValues ? {
-          formatter: (name: string) => "{legendName|" + truncateLegendName(name) + "}{legendValue|" + values.get(name) + "}",
-          textStyle: {
-            rich: {
-              legendName: { width: rightLegendNameWidth, align: "left" },
-              legendValue: {
-                width: legendValueWidth,
-                padding: [0, 0, 0, legendSpacingPx],
-                align: "right",
-              },
-            },
-          },
-        } : {}),
-        selectedMode: selectableLegend,
-      },
-      ...(legendPlacement === "right" ? {
-        media: [
-          {
-            query: { maxWidth: 305 },
-            option: { legend: { left: "58%" }, series: [{ radius: isDoughnut ? [48, 56] : 56 }] },
-          },
-          { option: { legend: { left: "66%" }, series: [{ radius: option.series[0].radius }] } },
-        ],
-      } : {}),
+      legend: { ...option.legend, show: false, selectedMode: selectableLegend },
       ...(formatTooltipValue ? {
         tooltip: { trigger: "item", formatter: (item: { name: string; value: number }) => item.name + "：" + formatTooltipValue(item.value) },
       } : {}),
@@ -372,12 +326,54 @@ export function addHorizontalBarSpacing(chart: ReturnType<typeof echarts.init>, 
   syncGaps();
 }
 
+export function addVerticalStackSpacing(chart: ReturnType<typeof echarts.init>) {
+  const halfGap = barSpacing / 2;
+
+  function syncGaps() {
+    const model = chart.getModel();
+    const series = model.getSeries()
+      .filter(item => !model.isSeriesFiltered(item))
+      .map(item => item.getData());
+
+    for (let index = 0; index < (series[0]?.count() ?? 0); index++) {
+      const segments = series.map(data => data.getItemGraphicEl(index))
+        .filter(segment => segment?.shape.height < 0);
+
+      for (const [position, segment] of segments.entries()) {
+        const { x, y, width, height } = segment.shape;
+        const inset = Math.min(halfGap, -height / 2);
+        const isTop = position === segments.length - 1;
+        const topInset = isTop ? 0 : inset;
+        const bottomInset = position === 0 ? 0 : inset;
+        const radius = isTop ? barRadius : 0;
+        const shape = {
+          x, y: y + height + topInset, width,
+          height: -height - topInset - bottomInset,
+          r: [radius, radius, 0, 0],
+        };
+        const clip = segment.getClipPath();
+
+        if (!clip) {
+          segment.setClipPath(new echarts.graphic.Rect({ shape }));
+        } else if (clip.shape.x !== shape.x || clip.shape.y !== shape.y ||
+          clip.shape.width !== shape.width || clip.shape.height !== shape.height ||
+          clip.shape.r[0] !== radius) {
+          clip.setShape(shape);
+        }
+      }
+    }
+  }
+
+  chart.on("rendered", syncGaps);
+  syncGaps();
+}
+
 type BarChartSeries = {
   name: string;
   data: number[];
   barWidth?: number;
   stack?: string;
-  itemStyle?: { borderRadius: number | number[] };
+  itemStyle?: { borderRadius?: number | number[]; color?: string };
 };
 
 function createBarChartExample(id: string, title: string, categories: string[], series: BarChartSeries[], horizontal = false) {
@@ -385,6 +381,7 @@ function createBarChartExample(id: string, title: string, categories: string[], 
   return {
     id,
     title,
+    axisUnit: horizontal ? undefined : "台",
     option: {
       aria: { enabled: true },
       tooltip: { trigger: "axis", ...(horizontal ? { axisPointer: { type: "shadow" } } : {}) },
@@ -432,20 +429,105 @@ function createBarChartExample(id: string, title: string, categories: string[], 
 
 const deviceCategories = deviceTypes.map(device => device.name);
 
+const deviceStatusSeries = [
+  { name: "在线", data: [42, 26, 18, 10] },
+  { name: "维护中", data: [8, 5, 4, 3] },
+  { name: "离线", data: [6, 3, 2, 1] },
+].map(item => ({ ...item, stack: "设备状态" }));
+
+function createStackedAreaExample() {
+  const trends = [
+    deviceTrends[0],
+    { name: "维护中设备", values: [13, 18, 12, 20, 16, 11, 15] },
+    deviceTrends[1],
+  ];
+  return {
+    id: "stacked-area",
+    title: "堆叠面积图",
+    axisUnit: "台",
+    option: {
+      aria: { enabled: true },
+      tooltip: { trigger: "axis" },
+      legend: { show: false },
+      grid: chartGrid,
+      xAxis: {
+        ...horizontalChartAxis,
+        type: "category",
+        boundaryGap: false,
+        data: ["周一", "周二", "周三", "周四", "周五", "周六", "周日"],
+        axisLabel: { ...chartAxisLabel, hideOverlap: true },
+      },
+      yAxis: { ...verticalChartAxis, type: "value" },
+      series: trends.map(({ name, values }, index) => {
+        const color = chartStyle.getPropertyValue(`--color-chart-${index + 1}`).trim();
+        return {
+          name,
+          type: "line",
+          stack: "设备状态",
+          showSymbol: false,
+          itemStyle: { color },
+          lineStyle: { color },
+          areaStyle: {
+            opacity: 1,
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: echarts.color.modifyAlpha(color, 0.3) },
+              { offset: 1, color: echarts.color.modifyAlpha(color, 0) },
+            ]),
+          },
+          emphasis: { focus: "series", lineStyle: { color } },
+          data: values,
+        };
+      }),
+    },
+    bottomLegend: {
+      items: trends.map(({ name }) => ({ name })),
+      selectable: true,
+      showValues: false,
+    },
+  };
+}
+
+export function createWeeklyTaskBarExample(dates: string[]) {
+  const statuses = [
+    { name: "已完成", color: "var(--color-success)", data: [24, 28, 27, 31, 35, 39, 42] },
+    { name: "运行中", color: "var(--blue-50)", data: [12, 15, 10, 14, 13, 17, 16] },
+    { name: "待启动", color: "var(--gray-30)", data: [9, 11, 8, 10, 7, 6, 10] },
+    { name: "暂停中", color: "var(--color-warning)", data: [4, 2, 5, 3, 4, 5, 3] },
+    { name: "异常", color: "var(--color-error)", data: [2, 3, 1, 4, 2, 3, 1] },
+  ];
+  const example = createBarChartExample("stacked-bar", "堆叠柱状图", dates, statuses.map(({ name, color, data }) => ({
+    name,
+    data,
+    stack: "任务状态",
+    barWidth: barThickness,
+    itemStyle: { color },
+  })));
+  return {
+    ...example,
+    axisUnit: "个",
+    option: {
+      ...example.option,
+      tooltip: { ...example.option.tooltip, valueFormatter: (value: number) => `${value} 个` },
+    },
+    bottomLegend: { ...example.bottomLegend, items: statuses.map(({ name, color }) => ({ name, color })) },
+  };
+}
+
 export const chartExamples = [
+  createStackedAreaExample(),
   createBarChartExample("bar", "柱状图", ["一", "二", "三", "四", "五"], [{
     name: "设备",
     barWidth: barThickness,
     itemStyle: { borderRadius: [barRadius, barRadius, 0, 0] },
     data: [12, 18, 15, 24, 21],
   }]),
+  createBarChartExample("stacked-bar", "堆叠柱状图", deviceCategories, deviceStatusSeries.map(item => ({
+    ...item,
+    barWidth: barThickness,
+  }))),
   createBarChartExample("horizontal-bar", "横向分组条形图", deviceCategories, [
     { name: "上周", data: [48, 30, 19, 12] },
     { name: "本周", data: deviceTypes.map(device => device.value) },
   ], true),
-  createBarChartExample("stacked-horizontal-bar", "横向堆叠条形图", deviceCategories, [
-    { name: "在线", data: [42, 26, 18, 10] },
-    { name: "维护中", data: [8, 5, 4, 3] },
-    { name: "离线", data: [6, 3, 2, 1] },
-  ].map(item => ({ ...item, stack: "设备状态" })), true),
+  createBarChartExample("stacked-horizontal-bar", "横向堆叠条形图", deviceCategories, deviceStatusSeries, true),
 ];

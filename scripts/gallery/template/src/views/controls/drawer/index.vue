@@ -1,7 +1,7 @@
 <template>
   <section class="gallery-box gallery-stack" data-component="drawer">
     <el-button @click="drawer = true">打开抽屉</el-button>
-    <el-drawer v-model="drawer" title="通知详情" size="min(360px, 90vw)">
+    <HotaDrawer v-model="drawer" title="通知详情">
       <p>设备已完成状态同步。</p>
       <template #footer>
         <ButtonActions
@@ -10,17 +10,18 @@
           @action="drawer = false"
         />
       </template>
-    </el-drawer>
+    </HotaDrawer>
   </section>
 </template>
 
 <script lang="ts">
 import { ref } from "vue";
 import ButtonActions from "../../../components/button-actions/index.vue";
+import HotaDrawer from "../../../components/drawer/index.vue";
 
 export default {
   name: "GalleryDrawerSample",
-  components: { ButtonActions },
+  components: { ButtonActions, HotaDrawer },
   setup() {
     const drawer = ref(false);
     return { drawer };

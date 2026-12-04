@@ -1,25 +1,25 @@
 {
   "id": "statistic",
-  "name": "统计与倒计时",
-  "english": "Statistic / Countdown",
-  "when": "用于展示关键数值，也可用 ElCountdown 展示倒计时。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "Statistic 的 title / value 用于设置标题和值。Countdown 的 title / value 用于设置标题和倒计时目标时间。",
+  "name": "统计数据",
+  "english": "Statistic",
+  "when": "用于展示关键数值。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。 装饰图标从 assets/shared/icon.js 导入 DecorativeIcon。",
+  "api": "Statistic 的 title / value 用于设置标题和值，suffix 用于设置单位。",
   "language": "vue",
-  "example": "<el-statistic title=\"在线设备\" :value=\"onlineCount\" suffix=\"台\" />\n<el-statistic title=\"在线设备\" :value=\"onlineCount\" suffix=\"台\">\n  <template #prefix>\n    <span class=\"hota-statistic-icon\" aria-hidden=\"true\">\n      <Icon name=\"server\" size=\"var(--size_level12)\" />\n    </span>\n  </template>\n</el-statistic>\n<el-statistic class=\"hota-statistic-inline\" title=\"在线设备\" :value=\"onlineCount\" />\n<el-countdown title=\"下一次刷新\" :value=\"refreshAt\" />",
+  "example": "<el-statistic title=\"在线设备\" :value=\"onlineCount\" suffix=\"台\" />\n<el-statistic title=\"在线设备\" :value=\"onlineCount\" suffix=\"台\">\n  <template #prefix>\n    <DecorativeIcon class=\"hota-statistic-icon\" size=\"large\" tone=\"blue\">\n      <svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" fill=\"currentColor\">\n        <path fill-rule=\"evenodd\" d=\"M5 3a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5Zm1 3h2v2H6V6Zm-1 7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5Zm1 3h2v2H6v-2Z\" />\n      </svg>\n    </DecorativeIcon>\n  </template>\n</el-statistic>\n<el-statistic class=\"hota-statistic-inline\" title=\"在线设备\" :value=\"onlineCount\" />",
   "source": "scripts/gallery/template/src/views/controls/statistic/index.vue",
   "preview": "#controls/statistic",
   "elementPlus": "2.13.5",
   "parts": [
     "默认数据在上，标题在下。",
-    "上下排版可在 #prefix 槽位放入 hota-statistic-icon 图标容器，图标与右侧内容垂直居中。省略槽位即可使用无图标布局。",
+    "上下排版可在 #prefix 插槽放入大尺寸 DecorativeIcon，并加上 hota-statistic-icon 类定位到左侧。图标与右侧内容垂直居中，省略插槽可使用无图标布局。",
     "横排统计使用 hota-statistic-inline，数值在左，标题在右，文字底部视觉对齐。",
     "统计数值右侧可通过 suffix 填写单位或名称，如“台”。需要自定义内容时使用 #suffix 插槽。"
   ],
   "tokens": [
     [
       "--font-headline-5",
-      "统计数值和倒计时"
+      "统计数值"
     ],
     [
       "--font-display-2",
@@ -58,12 +58,12 @@
       "图标底框圆角，8px"
     ],
     [
-      "--surface-accent-subtle",
-      "图标底框背景"
+      "--blue-05 / --blue-50",
+      "蓝色装饰图标的底框 / 图形颜色"
     ]
   ],
   "implementation": {
-    "runtime": "ElStatistic / ElCountdown",
+    "runtime": "ElStatistic",
     "style": "scripts/preview/assets/style/element/statistic.css"
   }
 }

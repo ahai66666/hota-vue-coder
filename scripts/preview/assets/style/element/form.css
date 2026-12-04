@@ -4,12 +4,25 @@
   position: relative;
 }
 
-:is(.el-form-item--label-top, .el-form-item--label-left).is-required:not(.is-no-asterisk).asterisk-left > .el-form-item__label::before,
-:is(.el-form-item--label-top, .el-form-item--label-left).is-required:not(.is-no-asterisk).asterisk-left > .el-form-item__label-wrap > .el-form-item__label::before,
+.el-form-item--label-top.is-required:not(.is-no-asterisk).asterisk-left > .el-form-item__label::before,
+.el-form-item--label-top.is-required:not(.is-no-asterisk).asterisk-left > .el-form-item__label-wrap > .el-form-item__label::before,
 .hota-field__required {
   position: absolute;
   inset-block-start: 0;
   inset-inline-end: calc(100% + var(--spacing-1));
+  margin: 0;
+}
+
+.el-form-item--label-left > .el-form-item__label,
+.el-form-item--label-left > .el-form-item__label-wrap > .el-form-item__label {
+  padding-inline-start: calc(var(--spacing-2) + var(--spacing-1));
+}
+
+.el-form-item--label-left.is-required:not(.is-no-asterisk).asterisk-left > .el-form-item__label::before,
+.el-form-item--label-left.is-required:not(.is-no-asterisk).asterisk-left > .el-form-item__label-wrap > .el-form-item__label::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   margin: 0;
 }
 

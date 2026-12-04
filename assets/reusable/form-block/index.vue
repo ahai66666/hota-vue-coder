@@ -1,0 +1,80 @@
+<template>
+  <div class="hota-form-block"
+    :style="{ '--form-block-columns': readonly ? 4 : labelPosition === 'left' ? 1 : Math.max(1, Math.min(fields.length, 4)) }">
+    <ReadOnlyForm v-if="readonly" class="hota-form-block__fields"
+      :fields="fields" :label-position="labelPosition" />
+    <el-form v-else class="hota-form-block__fields" :model="modelValue" :label-position="labelPosition"
+      :label-width="labelPosition === 'left' ? 'var(--size_level40)' : undefined" @submit.prevent>
+      <el-form-item v-for="field in fields" :key="field.id" :label="field.label" :prop="field.id">
+        <slot name="field" :field="field" :value="modelValue[field.id]"
+          :update="value => updateField(field.id, value)">
+          <el-input :model-value="modelValue[field.id] ?? ''" @update:model-value="updateField(field.id, $event)" />
+        </slot>
+      </el-form-item>
+    </el-form>
+  </div>
+</template>
+
+<script lang="ts">
+import type { PropType } from "vue";
+import ReadOnlyForm from "../read-only-form/index.vue";
+
+type FieldValue = string | number | null;
+type Field = { id: string; label: string; value?: FieldValue };
+type FormValues = Record<string, FieldValue>;
+
+export default {
+  name: "FormBlock",
+  components: { ReadOnlyForm },
+  props: {
+    fields: { type: Array as PropType<readonly Field[]>, required: true },
+    modelValue: { type: Object as PropType<FormValues>, default: () => ({}) },
+    readonly: Boolean,
+    labelPosition: { type: String as PropType<"top" | "left">, default: "top" },
+  },
+  emits: ["update:modelValue"],
+  setup(props: { modelValue: FormValues }, { emit }) {
+    function updateField(id: string, value: FieldValue) {
+      emit("update:modelValue", { ...props.modelValue, [id]: value });
+    }
+    return { updateField };
+  },
+};
+</script>
+
+<style>
+.hota-form-block {
+  --form-block-columns: 4;
+  container: hota-form-block / inline-size;
+  min-inline-size: 0;
+}
+
+.hota-form-block .hota-form-block__fields {
+  --form-block-max-columns: 4;
+  display: grid;
+  grid-template-columns: repeat(min(var(--form-block-columns), var(--form-block-max-columns)), minmax(0, 1fr));
+  align-items: start;
+  gap: var(--spacing-gutter) var(--spacing-4);
+}
+
+.hota-form-block__fields > .el-form-item {
+  min-inline-size: 0;
+  margin-block-end: 0;
+}
+
+.hota-form-block__fields > .el-form-item--label-left > .el-form-item__content {
+  flex: 0 1 14rem;
+}
+
+@container hota-form-block (width < 48rem) {
+  .hota-form-block .hota-form-block__fields { --form-block-max-columns: 3; }
+}
+
+@container hota-form-block (width < 36rem) {
+  .hota-form-block .hota-form-block__fields { --form-block-max-columns: 2; }
+}
+
+@container hota-form-block (width < 24rem) {
+  .hota-form-block .hota-form-block__fields { --form-block-max-columns: 1; }
+}
+</style>

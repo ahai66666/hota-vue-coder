@@ -31,11 +31,3 @@
   font-weight: var(--font-weight-normal);
   text-align: center;
 }
-.dark .el-breadcrumb__separator {
-  color: var(--gray-40);
-}
-.dark .el-breadcrumb__inner.is-link:hover,
-.dark .el-breadcrumb__inner:hover,
-.dark .el-breadcrumb__inner a:hover {
-  color: var(--gray-10);
-}

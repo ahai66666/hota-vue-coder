@@ -1,23 +1,34 @@
 <template>
-  <section class="gallery-box gallery-stack" data-component="button">
+  <section class="gallery-box gallery-stack gallery-button-preview" data-component="button">
+    <section aria-labelledby="button-size-xl">
+      <h2 id="button-size-xl">超大尺寸 · 40px</h2>
+      <div class="gallery-row">
+        <span class="gallery-button-preview__state gallery-button-preview__state--empty" aria-hidden="true">禁用状态</span>
+        <el-button text class="hota-icon-button hota-icon-button--xl" aria-label="搜索（超大尺寸无描边图标按钮）">
+          <Icon name="search" size="var(--size_level10)" aria-hidden="true" />
+        </el-button>
+      </div>
+    </section>
     <section v-for="example in buttonSizes" :key="example.size" :aria-labelledby="'button-size-' + example.size">
       <h2 :id="'button-size-' + example.size">{{ example.label }}</h2>
-      <div class="gallery-row">
-        <el-button :size="example.size" type="primary">主要按钮</el-button>
-        <el-button :size="example.size">次要按钮</el-button>
-        <el-button :size="example.size" class="hota-icon-button" text aria-label="搜索（无底图标按钮）">
+      <div v-for="disabled in [false, true]" :key="String(disabled)" class="gallery-row"
+        role="group" :aria-label="disabled ? '禁用状态' : '按钮示例'">
+        <span class="gallery-button-preview__state" :class="{ 'gallery-button-preview__state--empty': !disabled }"
+          :aria-hidden="!disabled">禁用状态</span>
+        <el-button :size="example.size" :disabled="disabled" type="primary">主要按钮</el-button>
+        <el-button :size="example.size" :disabled="disabled">次要按钮</el-button>
+        <el-button :size="example.size" :disabled="disabled" class="hota-icon-button" text aria-label="搜索（无底图标按钮）">
           <Icon name="search" size="1rem" />
         </el-button>
-        <el-button :size="example.size" class="hota-icon-button" aria-label="搜索（有边框图标按钮）">
+        <el-button :size="example.size" :disabled="disabled" class="hota-icon-button" aria-label="搜索（有边框图标按钮）">
           <Icon name="search" size="1rem" />
         </el-button>
-        <el-button :size="example.size" class="hota-icon-text-button" text>
+        <el-button :size="example.size" :disabled="disabled" class="hota-icon-text-button" text>
           <Icon name="image" size="1rem" aria-hidden="true" />
           <span>查看图片</span>
         </el-button>
-        <el-button :size="example.size" type="danger" plain>危险</el-button>
-        <el-button :size="example.size" disabled>禁用</el-button>
-        <el-button :size="example.size" loading>加载中</el-button>
+        <el-button :size="example.size" :disabled="disabled" type="danger" plain>危险</el-button>
+        <el-button v-if="!disabled" :size="example.size" loading>加载中</el-button>
       </div>
     </section>
   </section>
@@ -39,3 +50,17 @@ export default {
   },
 };
 </script>
+
+<style>
+.gallery-button-preview__state {
+  flex: none;
+}
+
+.gallery-button-preview__state--empty {
+  visibility: hidden;
+}
+
+.gallery-button-preview .gallery-row + .gallery-row {
+  margin-block-start: var(--spacing-2);
+}
+</style>

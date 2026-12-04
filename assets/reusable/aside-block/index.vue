@@ -36,7 +36,8 @@ export default {
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  background: var(--surface-container);
+  background: linear-gradient(var(--divider), var(--divider)) right / 0.5px 100% no-repeat
+    var(--surface-container);
 }
 
 .hota-aside-block__content {

@@ -1,6 +1,9 @@
 <template>
   <section class="gallery-box gallery-stack" data-component="steps">
-    <el-steps :active="step" finish-status="success"><el-step title="创建" /><el-step title="审核" /><el-step title="完成" /></el-steps><el-button @click="step = (step + 1) % 4">更新步骤</el-button>
+    <el-steps align-center :active="step" finish-status="success">
+      <el-step v-for="title in steps" :key="title" :title="title" />
+    </el-steps>
+    <el-button @click="step = (step + 1) % (steps.length + 1)">更新步骤</el-button>
   </section>
 </template>
 
@@ -10,8 +13,9 @@ import { ref } from "vue";
 export default {
   name: "GalleryStepsSample",
   setup() {
+    const steps = ["创建", "审核", "执行", "验证", "完成"];
     const step = ref(1);
-    return { step };
+    return { steps, step };
   },
 };
 </script>

@@ -10,8 +10,25 @@
 | [导航](product-assets/navigation/index.md) | 菜单、页签、面包屑、步骤 |
 | [反馈与引导](product-assets/feedback/index.md) | 弹窗、提示、加载、引导 |
 | [其他](product-assets/other/index.md) | 分割线、过渡、水印 |
-| [Block 区块](product-assets/blocks/index.md) | 按钮组、页头、侧栏 |
-| [Pattern 模式](product-assets/patterns/index.md) | 查询表格 |
+| [Block 区块](product-assets/blocks/index.md) | 按钮组、页头、侧栏、卡片 |
+| [Pattern 模式](product-assets/patterns/index.md) | 一级、二级、三级页面和分步式任务 |
+
+## 按任务选资产
+
+先判断是否需要完整页面骨架或流程（Pattern），再选择可复用的业务组合（Block），最后补齐单个控件。已有页面只改相关区域时，直接从对应 Block 或组件查起。
+
+| 场景 | 使用 |
+| --- | --- |
+| 侧栏直达的业务首页；从列表进入详情或配置；再进入更深一层详情 | 依次查阅 [一级页面](product-assets/patterns/first-level-page.json)、[二级页面](product-assets/patterns/second-level-page.json)、[三级页面](product-assets/patterns/third-level-page.json)。三级详情可用独立页面或抽屉。 |
+| 按顺序填写、校验并最终确认；仅展示当前进度 | 前者用 [分步式任务](product-assets/patterns/step-task.json)，后者用 [步骤条](product-assets/navigation/steps.json)。 |
+| 关键词或指定搜索范围；按多个字段筛选 | 前者用 [Search](product-assets/forms/search-input.json)，后者用 [Advanced Filter](product-assets/forms/advanced-filter.json)。 |
+| 表单校验与提交；按字段配置一组输入或只读展示；仅查看键值 | 分别用 [Form](product-assets/forms/form.json)、[Form Block](product-assets/blocks/form-block.json)、[Read-only Form](product-assets/forms/read-only-form.json)。 |
+| 通用卡片容器；复用设备表格或图表卡；组合统计页签、分组树与设备卡片 | 分别用 [Section Card](product-assets/basic/section-card.json)、[Card Block](product-assets/blocks/card-block.json)、[Card Group](product-assets/blocks/card-group.json)。 |
+| 单张表格顶部切换数据；用多张统计卡片作页签 | 分别用 [Card Block 的带页签设备表格](product-assets/blocks/card-block.json)和 [Card Group 的统计页签](product-assets/blocks/card-group.json)。 |
+| 在同一层切换内容；弹出操作列表；原位展开补充内容 | 分别用 [Tabs](product-assets/navigation/tabs.json)、[Dropdown](product-assets/navigation/dropdown.json)、[Collapsible Menu](product-assets/navigation/collapsible-menu.json)。 |
+| 一个独立操作；多项操作需要统一尺寸、顺序和对齐 | 分别用 [Button](product-assets/basic/button.json)和 [Button Actions](product-assets/blocks/button-actions.json)。 |
+
+打开单项说明后，先读 `when`（适用场景）和 `use`（接入方式），再查看 `api` 与 `example`。复杂资产的 `parts` 和 `setup` 记录交互规则、必填数据、可选槽位以及调用方负责的行为。
 
 ## 装配
 
@@ -19,14 +36,14 @@
 - HOTA 内置图标、图表、IP 地址输入直接从项目的 `assets/shared/` 引入。其他 HOTA 资产按单项文件里的 `assetId` 复制并接线。
 
 ```sh
-node "<skillDir>/scripts/copy-assets.mjs" --dir "<project>" --assets query-table,status-tag --check
-node "<skillDir>/scripts/copy-assets.mjs" --dir "<project>" --assets query-table,status-tag
+node "<skillDir>/scripts/copy-assets.mjs" --dir "<project>" --assets first-level-page,status-tag --check
+node "<skillDir>/scripts/copy-assets.mjs" --dir "<project>" --assets first-level-page,status-tag
 ```
 
-查询表格会同时复制 `content-state`。复制工具检查已有文件和版本，遇到改造冲突保留现有文件。项目使用复制的资产快照，升级时比较差异。运行契约见 [项目支持范围](runtime-contract.md)。
+一级页面会同时复制 `content-state`。复制工具检查已有文件和版本，遇到改造冲突保留现有文件。项目使用复制的资产快照，升级时比较差异。运行契约见 [项目支持范围](runtime-contract.md)。
 
 ## 维护
 
 为每个新增资产添加单项说明、分类链接和独立预览，预览按资产 ID 放在 `scripts/gallery/template/src/views/controls/<id>/index.vue`。版本、依赖、源码及复制目标登记于 [机器资产清单](asset-catalog.json)，安装和装配时由脚本读取。展台从单项说明生成详情路由和使用说明。
 
-单项说明中的 `source` 定位预览示例。`implementation.runtime` 指出可直接使用的 Element Plus 组件，`implementation.source` 指向 HOTA 自有实现，`implementation.style` 在有独立样式入口时定位对应文件。业务页面先读 API 和最小示例，按需打开相应源码。
+单项说明中的 `source` 定位预览示例。`implementation.runtime` 指出可直接使用的 Element Plus 组件，`implementation.source` 指向 HOTA 自有实现，`implementation.style` 在有独立样式入口时定位对应文件。业务示例引用项目内可导入的组件。单项说明如引用只在展台使用的辅助组件，应明确位置，并提供可用于业务页面的写法。

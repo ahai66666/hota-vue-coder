@@ -1,5 +1,5 @@
 /* HOTA visual roles for Element Plus components. */
-:root, .dark {
+:root{
   --el-color-primary-light-7: var(--color-hover);
   --el-border-width: var(--border-width-thin);
   --el-disabled-bg-color: var(--surface-container-lowest);
@@ -17,19 +17,6 @@
 
 .el-main {
   --el-main-padding: var(--spacing-inset);
-}
-
-.el-card {
-  --el-card-bg-color: var(--surface-container-highest);
-  --el-card-border-color: var(--outline-variant);
-  --el-card-border-radius: var(--radius-container);
-  --el-card-padding: var(--spacing-inset);
-}
-
-.el-card.is-always-shadow,
-.el-card.is-hover-shadow:hover {
-  border-color: transparent;
-  box-shadow: var(--shadow-card);
 }
 
 .el-drawer {
@@ -130,12 +117,6 @@
 .el-message .el-message__content {
   font: var(--font-body-2);
   color: var(--el-message-text-color);
-}
-
-.dark .el-message {
-  /* The message surface stays white in both themes. */
-  --el-message-text-color: var(--gray-90);
-  box-shadow: 0 8px 24px 0 rgb(from var(--gray-100) r g b / 0.16);
 }
 
 .el-message .el-message-icon--success {

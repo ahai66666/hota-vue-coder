@@ -61,21 +61,6 @@
   --el-tag-bg-color: var(--color-select);
   --el-tag-border-color: var(--color-action);
 }
-.dark .el-tag.el-tag--default {
-  --el-tag-border-color: transparent;
-}
-.dark .el-tag.el-tag--default .el-tag__content svg {
-  stroke: var(--gray-40);
-}
-.dark .el-tag.el-tag--default:hover {
-  --el-tag-bg-color: var(--gray-60);
-}
-.dark .el-tag.el-tag--default:not(.is-closable):active,
-.dark .el-tag.el-tag--default:not(.is-closable):focus {
-  --el-tag-text-color: var(--gray-0);
-  --el-tag-bg-color: var(--color-select);
-  --el-tag-border-color: var(--color-brand-hover);
-}
 
 /* HOTA palette tags */
 .el-tag.hota-tag {

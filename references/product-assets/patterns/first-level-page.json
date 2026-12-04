@@ -1,0 +1,34 @@
+{
+  "id": "first-level-page",
+  "name": "一级页面",
+  "english": "First-level Page",
+  "when": "适合从应用侧栏进入的一级业务页面，例如设备概览或运维报表。",
+  "use": "按资产 ID first-level-page 复制，从 src/views/first-level-page/index.vue 导入并注册。",
+  "api": "title 为页面标题，title-tag 默认 h1。v-model:collapsed 控制侧栏折叠。",
+  "parts": [
+    "顶部复用 Header Block，应用通过 account-name 设置账号名称，通过 account-command 处理密码管理和退出登录。应用可用 #logo 和 #header-actions 自定义页头。",
+    "左侧复用 Aside Block，#navigation 提供 collapsed 状态供 Menu 使用。右侧复用 Page Header · 标题栏组件。",
+    "通过 #title-description 和 #title-actions 分别配置标题栏描述和大尺寸次要按钮。两个槽位均可独立省略，按钮可用于刷新下方卡片数据或新建内容。默认插槽按场景装配 Block 卡片。长内容滚动到底部时保留 24px 底部留白。"
+  ],
+  "language": "vue",
+  "example": "<FirstLevelPage title=\"设备概览\" v-model:collapsed=\"collapsed\">\n  <template #navigation=\"{ collapsed }\">\n    <el-menu :collapse=\"collapsed\">\n      <el-menu-item index=\"overview\">设备概览</el-menu-item>\n    </el-menu>\n  </template>\n  <template #title-description>演示数据</template>\n  <template #title-actions>\n    <el-button size=\"large\" @click=\"refreshCards\">刷新</el-button>\n  </template>\n  <SectionCard title=\"设备信息\"><FormBlock :fields=\"fields\" readonly /></SectionCard>\n</FirstLevelPage>",
+  "source": "scripts/gallery/template/src/views/controls/first-level-page/index.vue",
+  "preview": "#patterns/first-level-page",
+  "assetId": "first-level-page",
+  "assetSources": [
+    "assets/patterns/first-level-page/index.vue"
+  ],
+  "implementation": {
+    "source": "assets/patterns/first-level-page/index.vue"
+  },
+  "tokens": [
+    [
+      "--spacing-6",
+      "右侧滚动区域四周内边距为 24px"
+    ],
+    [
+      "--spacing-gutter",
+      "标题到内容区、相邻卡片之间的间距，16px"
+    ]
+  ]
+}

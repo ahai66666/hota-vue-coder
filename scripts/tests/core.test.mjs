@@ -51,15 +51,15 @@ test("project allocation preserves existing files and copies resources independe
 
 test("asset dry run is read-only; copies dependencies and preserves modified files",t=>{
   const root=project(t),manifest=fs.readFileSync(path.join(root,"hota-project.json"),"utf8");
-  pass("copy-assets.mjs",["--dir",root,"--assets","query-table","--check"]);
-  assert.equal(fs.existsSync(path.join(root,"src/views/query-table")),false);
+  pass("copy-assets.mjs",["--dir",root,"--assets","first-level-page","--check"]);
+  assert.equal(fs.existsSync(path.join(root,"src/views/first-level-page")),false);
   assert.equal(fs.readFileSync(path.join(root,"hota-project.json"),"utf8"),manifest);
-  pass("copy-assets.mjs",["--dir",root,"--assets","query-table"]);
-  assert.equal(fs.existsSync(path.join(root,"src/components/content-state/index.vue")),true);
-  const modified="<!-- user adaptation -->\n"+fs.readFileSync(path.join(root,"src/views/query-table/index.vue"),"utf8");
-  write(root,"src/views/query-table/index.vue",modified);
-  const result=run("copy-assets.mjs",["--dir",root,"--assets","query-table"]);
-  assert.notEqual(result.status,0);assert.match(result.stderr,/ASSET_CONFLICT/);assert.equal(fs.readFileSync(path.join(root,"src/views/query-table/index.vue"),"utf8"),modified);
+  pass("copy-assets.mjs",["--dir",root,"--assets","first-level-page"]);
+  assert.equal(fs.existsSync(path.join(root,"src/components/aside-block/index.vue")),true);
+  const modified="<!-- user adaptation -->\n"+fs.readFileSync(path.join(root,"src/views/first-level-page/index.vue"),"utf8");
+  write(root,"src/views/first-level-page/index.vue",modified);
+  const result=run("copy-assets.mjs",["--dir",root,"--assets","first-level-page"]);
+  assert.notEqual(result.status,0);assert.match(result.stderr,/ASSET_CONFLICT/);assert.equal(fs.readFileSync(path.join(root,"src/views/first-level-page/index.vue"),"utf8"),modified);
 });
 
 test("verify detects modified source and modified runtime assets",t=>{
@@ -87,7 +87,7 @@ test("size tokens with underscores are available in project CSS",t=>{
 
 test("unsupported Element Plus components are excluded from HOTA project builds",t=>{
   const root=project(t);
-  for (const tag of ["el-color-picker", "el-color-picker-panel", "el-rate", "el-time-select", "el-calendar", "el-descriptions", "el-descriptions-item", "el-result", "el-popconfirm"]) {
+  for (const tag of ["el-color-picker", "el-color-picker-panel", "el-rate", "el-time-select", "el-calendar", "el-descriptions", "el-descriptions-item", "el-result", "el-popconfirm", "el-card"]) {
     app(root,"export default {};", "<"+tag+" />");
     const result=run("build.mjs",["--dir",root]);
     assert.notEqual(result.status,0);
@@ -97,7 +97,7 @@ test("unsupported Element Plus components are excluded from HOTA project builds"
   const directive = run("build.mjs", ["--dir",root]);
   assert.notEqual(directive.status,0);
   assert.ok(directive.stderr.includes("excluded from HOTA component library: v-infinite-scroll"),directive.stderr);
-  for (const name of ["ElColorPicker","ElColorPickerPanel","ElRate","ElTimeSelect","ElCalendar","ElInfiniteScroll","ElDescriptions","ElDescriptionsItem","ElResult","ElPopconfirm"]) {
+  for (const name of ["ElColorPicker","ElColorPickerPanel","ElRate","ElTimeSelect","ElCalendar","ElInfiniteScroll","ElDescriptions","ElDescriptionsItem","ElResult","ElPopconfirm","ElCard"]) {
     app(root,'import { '+name+' } from "element-plus";\nexport default { components: { '+name+' } };',"<div />");
     const result=run("build.mjs",["--dir",root]);
     assert.notEqual(result.status,0);

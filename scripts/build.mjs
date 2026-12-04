@@ -19,9 +19,9 @@
 //   5. 提取使用到的 Lucide 图标(扫描 <Icon name="x" /> / :name="{...}" / icon: "x"),
 //      在 lucide-icon-nodes.json(1777 icons)中校验,非 Lucide 名 → WARN,
 //      将图标 nodes 注入 shared/icon.js 模块(const LUCIDE = {...})
-//   6. 内联全部产物 — base/light/theme/dark 四层 token + element/ 换肤文件夹 CSS 进 <style>
+//   6. 内联全部产物 — base/light/theme 三层 token + element/ 换肤文件夹 CSS 进 <style>
 //      进 <style>(font url() 重写为 HTML 根相对路径)
-//   7. CSS lint: 组件 CSS 禁止 :root/.dark 块、禁止未知 token、hex 硬编码 → WARN
+//   7. CSS lint: 组件 CSS 禁止 :root 块、禁止未知 token、hex 硬编码 → WARN
 //   8. 产出可直接双击打开(file://)的 index.page.html(inline 脚本为普通 classic
 //      script,浏览器端由 Vue 编译器编译各组件 template)
 //
@@ -56,11 +56,8 @@ const project = readProject(ROOT);
 const ENTRY = resolve(ROOT, "app.vue");
 const OUT = resolve(ROOT, "index.page.html");
 const STYLE_DIR = resolve(ROOT, "assets/style");
-// 样式加载序: 四层 token(base 基础色阶 → light :root 语义 → theme 终极语义别名
-// → dark .dark 覆盖)+ element/ 换肤文件夹(base.css = EP 官方样式 + ICT 变量桥接
-// 亮/暗,最先加载;其余组件 css 按文件名字母序随后,.dark 规则随暗色生效 —
-// 新增/删除组件 css 文件自动纳入,无需改脚本)
-const TOKEN_FILES = ["base.css", "light.css", "theme.css", "dark.css"].map((f) => resolve(STYLE_DIR, f));
+// 样式加载顺序：基础 Token、浅色语义 Token、页面语义别名，再加载 Element Plus 基础样式和组件样式。
+const TOKEN_FILES = ["base.css", "light.css", "theme.css"].map((f) => resolve(STYLE_DIR, f));
 const ELEMENT_DIR = resolve(STYLE_DIR, "element");
 function listElementCss() {
   if (!existsSync(ELEMENT_DIR)) {
@@ -591,7 +588,7 @@ const lucidePrelude = iconTableEntries.length
 const iconsMod = modules.find((m) => m.label === ICONS_MODULE);
 if (iconsMod) iconsMod.prelude = lucidePrelude;
 
-// --- CSS collection: token vars (base/light/theme/dark) + EP base/skin + component css ---
+// --- CSS collection: token vars (base/light/theme) + EP base/skin + component css ---
 function rewriteCssUrls(css) {
   // 样式文件位于 assets/style/,字体位于 assets/font/ — 内联后 url 相对于
   // 脚手架根部的 HTML 解析。剥掉 "../" 但保留引号。
@@ -624,8 +621,8 @@ for (const e of cssEntries) {
   e.text.split("\n").forEach((line, idx) => {
     const at = `${e.label}:${idx + 1}`;
     const bare = line.replace(/\/\*.*?\*\//g, "");
-    if (/^\s*(:root|\.dark)\s*\{/.test(bare)) {
-      cssLintErrors.push(`${at}: component CSS must NOT define :root or .dark blocks`);
+    if (/^\s*:root\s*\{/.test(bare)) {
+      cssLintErrors.push(`${at}: component CSS must NOT define :root blocks`);
     }
     let vm;
     const varRe = /var\(\s*(--[\w-]+)/g;
@@ -640,7 +637,7 @@ for (const e of cssEntries) {
 if (cssLintErrors.length) {
   console.error("FAIL  CSS lint errors:");
   for (const e of cssLintErrors) console.error(`  ${e}`);
-  console.error("Fix :root/.dark blocks or unknown tokens — see references/design_system.md.");
+  console.error("Fix :root blocks or unknown tokens — see references/design_system.md.");
   process.exit(1);
 }
 if (cssLintWarnings.length) {
@@ -687,6 +684,7 @@ const html = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HOTA 页面</title>
 <!-- 1. Core Libraries (local; Vue full build 自带浏览器端模板编译器,无需 Babel) -->
@@ -700,7 +698,7 @@ const html = `<!DOCTYPE html>
 <script src="./assets/library/echarts.min.js"></script>
 <!-- 5. vue-i18n (offline, exposes VueI18n; 多语言页面按需使用) -->
 <script src="./assets/library/vue-i18n.global.prod.js"></script>
-<!-- 6. CSS 内联:四层 token(base → light → theme → dark)+ element/ 换肤文件夹(base 桥接 → 组件级) -->
+<!-- 6. CSS 内联:三层 token(base → light → theme)+ element/ 换肤文件夹(base 桥接 → 组件级) -->
 <style>
 ${cssParts.join("\n\n")}
 </style>
@@ -753,6 +751,6 @@ await writeFile(OUT, html, "utf8");
 await writeFile(resolve(ROOT, "build-info.json"), JSON.stringify({ schemaVersion:1, skill:"hota-vue-coder", skillVersion:SKILL_VERSION, builtAt:new Date().toISOString(), typecheck:"not-run", runtime:"not-run", sources:sourceSnapshot(ROOT), htmlSha256:hash(html) }, null, 2) + "\n", "utf8");
 console.log(`OK  ${OUT}`);
 console.log(`    modules (${modules.length}): ${modules.map((m) => m.label).join(", ")}`);
-console.log(`    css     (${cssEntries.length + STYLE_FILES.length}): style/(base,light,theme,dark) + element/(${STYLE_FILES.slice(4).map((f) => basename(f)).join(",")}) + ${cssEntries.map((c) => c.label).join(", ")}`);
+console.log(`    css     (${cssEntries.length + STYLE_FILES.length}): style/(base,light,theme) + element/(${STYLE_FILES.slice(TOKEN_FILES.length).map((f) => basename(f)).join(",")}) + ${cssEntries.map((c) => c.label).join(", ")}`);
 console.log(`    icons   (${iconTableEntries.length}): ${[...iconRefs.keys()].sort().join(", ") || "none"}`);
 console.log(`    entry   : __modules[${JSON.stringify(entryKey)}]`);
