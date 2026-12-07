@@ -35,6 +35,7 @@ import { excludedElementPlusComponents } from "./element-plus-policy.mjs";
 import { ensureEnvironment } from "./environment.mjs";
 import { readProject, assertNoLinks, sourceSnapshot, hash, SKILL_VERSION, validateLocalResources } from "./project.mjs";
 import { readIconLibrary } from "./icon-library.mjs";
+import { checkAssetPlan } from "./asset-plan.mjs";
 const stripTypeScriptTypes = ensureEnvironment();
 
 // 静默 stripTypeScriptTypes 的实验性警告(功能在 Node 22.13+ 稳定可用,警告噪音会干扰输出协议)
@@ -527,6 +528,8 @@ for (const i18nName of ["i18n.ts", "i18n.js"]) {
 if (!entryKey) {
   throw new Error("app.vue must exist and default-export the root component (export default { ... })");
 }
+
+checkAssetPlan(ROOT, project, modules, project.requireAssetPlan === true || args.includes("--require-asset-plan"));
 
 // --- Icon size format check: must be rem string, not number ---
 const iconSizeWarnings = [];

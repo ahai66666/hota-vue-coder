@@ -167,6 +167,61 @@ test("unresponsive online icon requests reach the bounded local fallback",async(
   const start=Date.now();assert.equal(await runtime.ensurePlus(),false);assert.ok(Date.now()-start<1000);
 });
 
+test("strict asset plan rejects missing plan, wrong variant, raw control and unused import",t=>{
+  const dir=temp(t),root=path.join(dir,"strict");
+  pass("init.mjs",["--project-dir",root,"--require-asset-plan"]);
+  const build=()=>run("build.mjs",["--dir",root]);
+  const expectFail=(pattern)=>{const r=build();assert.notEqual(r.status,0);assert.match(r.stderr,pattern);};
+  const plan=(guide)=>write(root,"hota-asset-plan.json",JSON.stringify({schemaVersion:1,items:[{role:"结果区",guide,in:"app.vue"}]}));
+  expectFail(/缺少 hota-asset-plan/);
+  plan("button");
+  app(root,"export default {}","<button>创建</button>");
+  expectFail(/未找到 button/);
+  app(root,"export default {}","<el-button>创建</el-button>");
+  pass("build.mjs",["--dir",root]);
+  pass("verify-build.mjs",["--dir",root]);
+  pass("copy-assets.mjs",["--dir",root,"--assets","card-block"]);
+  plan("tabbed-device-table-card");
+  app(root,'import Card from "./src/components/card-block/device-table-card.vue";\nexport default { components: { Card } };',"<Card />");
+  expectFail(/未找到 tabbed-device-table-card/);
+  const script='import Card from "./src/components/card-block/tabbed-device-table-card.vue";\nexport default { components: { Card } };';
+  app(root,script,"<main><!-- <Card /> -->设备</main>");
+  expectFail(/未找到 tabbed-device-table-card/);
+  app(root,script,"<Card />");
+  pass("build.mjs",["--dir",root]);
+  const out=path.join(dir,"delivery");
+  pass("package.mjs",["--dir",root,"--out",out]);
+  assert.ok(fs.existsSync(path.join(out,"hota-asset-plan.json")));
+  pass("verify-build.mjs",["--dir",out]);
+  fs.appendFileSync(path.join(root,"hota-asset-plan.json"),"\n");
+  assert.match(run("verify-build.mjs",["--dir",root]).stderr,/STALE_BUILD/);
+});
+
+test("a copied page pattern and card block build and mount together",t=>{
+  const root=project(t);
+  pass("copy-assets.mjs",["--dir",root,"--assets","first-level-page,card-group"]);
+  write(root,"hota-asset-plan.json",JSON.stringify({schemaVersion:1,items:[
+    {role:"page shell",guide:"first-level-page",in:"app.vue"},
+    {role:"content tabs",guide:"card-content-tabs",in:"app.vue"},
+  ]}));
+  const script = `
+import FirstLevelPage from "./src/views/first-level-page/index.vue";
+import CardGroup from "./src/components/card-group/index.vue";
+export default { components:{FirstLevelPage,CardGroup}, setup(){
+  return { activeTab:"overview", tabs:[{id:"overview",label:"设备概览"}] };
+} };`;
+  app(root,script,`<FirstLevelPage title="设备总览">
+    <CardGroup :model-value="activeTab" :tabs="tabs">
+      <template #default="{ tab }"><p>{{ tab.label }}</p></template>
+    </CardGroup>
+  </FirstLevelPage>`);
+  const build = ["--dir",root,"--require-asset-plan"];
+  assert.match(pass("build.mjs",build),/static references 2/);
+  pass("verify-build.mjs",["--dir",root]);
+  app(root,script,'<FirstLevelPage title="设备总览"><p>普通内容</p></FirstLevelPage>');
+  assert.match(run("build.mjs",build).stderr,/未找到 card-content-tabs/);
+});
+
 test("curated icon builds include registered glyphs and assets, reject missing registrations and require dynamic IDs",t=>{
   const root=project(t);
   const catalog="assets/icons/catalog.json";

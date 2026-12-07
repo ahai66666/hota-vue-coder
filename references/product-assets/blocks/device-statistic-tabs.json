@@ -4,10 +4,11 @@
   "english": "Device Statistic Tabs",
   "when": "适用于用多张统计卡片作为页签，按设备状态切换表格。",
   "use": "按资产 ID card-group 装配，从项目 src/components/card-group/index.vue 导入 CardGroup。",
-  "api": "tabs 提供 id 和 label，v-model 绑定当前页签 ID。#tab 接收 tab，用于渲染统计卡片，默认插槽接收 tab，用于展示该组表格。",
+  "api": "tabs 的每项至少提供 id 和 label，v-model 初值为某个已登记的 id。#tab 用 SectionCard 包装 DeviceStatistic 展示分类和数量，默认插槽将该分类的 records 交给 DeviceTableCard。status-change 返回 { ids, status }。",
   "parts": [
-    "默认示例显示四个等宽统计页签，分别为在线设备、维护中设备、离线设备和全部设备。每个页签复用「统计数据 · Statistic」中的带装饰图标统计样式，由 DeviceStatistic 显示对应设备组的数量。同排统计卡片通过 icon-tone 选用不同的装饰图标颜色，示例依次为绿、橙、红、蓝。下方表格卡片包含复合搜索、批量操作、表格和分页。",
-    "切换页签时显示对应设备组，搜索和分页分别保留在各组。勾选表格行后可执行批量操作。通过 status-change 更新共享数据，统计和表格会随状态变化同步更新。需要打开详情抽屉时，可为 DeviceTableCard 开启 link-names，并通过 name-click 接收设备行。 调用方维护共享设备数据，并按当前页签传入对应记录。"
+    "从同一份记录按状态或其他业务维度计算 tabs，统一驱动顶部计数和底部记录。下方各页签使用同一表格结构，直接复用 DeviceTableCard 的搜索、分页和批量操作。",
+    "批量操作成功后，用 status-change 返回的 ids 更新共享记录。只取当前页的服务端列表时，统计卡使用接口返回的分类总数。",
+    "当前实现为每个页签分别保留表格状态；切换到另一分类不会带过去原分类的搜索词或当前页。名称详情可通过 link-names 和 name-click 接入。"
   ],
   "tokens": [
     [
@@ -19,11 +20,11 @@
       "页签描边，1px"
     ]
   ],
-  "example": "<CardGroup v-model=\"activeTab\" :tabs=\"tabs\">\n  <template #tab=\"{ tab }\">\n    <SectionCard class=\"hota-section--flat hota-card-tabs__label\">\n      <DeviceStatistic :title=\"tab.label\" :value=\"tab.records.length\" :icon-tone=\"tab.iconTone\" />\n    </SectionCard>\n  </template>\n  <template #default=\"{ tab }\">\n    <DeviceTableCard :records=\"tab.records\" @status-change=\"updateStatus\" />\n  </template>\n</CardGroup>",
+  "example": "<template>\n  <CardGroup v-model=\"activeTab\" :tabs=\"tabs\">\n    <template #tab=\"{ tab }\">\n      <SectionCard class=\"hota-section--flat hota-card-tabs__label\">\n        <DeviceStatistic :title=\"tab.label\" :value=\"tab.records.length\" :icon-tone=\"tab.iconTone\" />\n      </SectionCard>\n    </template>\n    <template #default=\"{ tab }\">\n      <DeviceTableCard :records=\"tab.records\" @status-change=\"updateStatus\" />\n    </template>\n  </CardGroup>\n</template>\n\n<script lang=\"ts\">\nimport { computed, ref } from \"vue\";\nimport CardGroup from \"./src/components/card-group/index.vue\";\nimport SectionCard from \"./src/components/section-card/index.vue\";\nimport DeviceStatistic from \"./src/components/card-block/device-statistic.vue\";\nimport DeviceTableCard from \"./src/components/card-block/device-table-card.vue\";\n\nexport default {\n  components: { CardGroup, SectionCard, DeviceStatistic, DeviceTableCard },\n  setup() {\n    const activeTab = ref(\"online\");\n    const records = ref([\n      { id: 1, name: \"网关 01\", location: \"台北机房\", status: \"在线\" },\n      { id: 2, name: \"交换机 02\", location: \"台北机房\", status: \"维护中\" },\n    ]);\n    const tabs = computed(() => [\n      { id: \"online\", label: \"在线设备\", iconTone: \"green\", records: records.value.filter(row => row.status === \"在线\") },\n      { id: \"all\", label: \"全部设备\", iconTone: \"blue\", records: records.value },\n    ]);\n    function updateStatus({ ids, status }: { ids: (number | string)[]; status: string }) {\n      records.value = records.value.map(row => ids.includes(row.id) ? { ...row, status } : row);\n    }\n    return { activeTab, tabs, updateStatus };\n  },\n};\n</script>",
   "implementation": {
     "source": "assets/reusable/card-group/index.vue"
   },
-  "setup": "调用方为 tabs 每项提供 id、label、records 与 iconTone，并将 activeTab 初始化为其中一个 id。DeviceStatistic 与 DeviceTableCard 从项目 src/components/card-block/ 导入。",
+  "setup": "示例使用本地记录展示「在线设备」和「全部设备」。增加「维护中」「离线」等分类时，在 tabs 的计算中沿用同一个 records 数据源。全部设备的数量来自所有记录。",
   "parent": "card-group",
   "language": "vue",
   "source": "scripts/gallery/template/src/views/controls/card-group/index.vue",

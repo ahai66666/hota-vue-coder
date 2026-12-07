@@ -35,7 +35,7 @@ with sync_playwright() as p:
     page.locator(".el-pagination .btn-next").click()
     expect(page.locator(".el-table__row").first).to_contain_text("边缘网关-11")
     page.get_by_placeholder("搜索设备名称或 IP").fill("边缘网关-02")
-    page.get_by_role("button", name="查询", exact=True).click()
+    page.get_by_role("button", name="搜索", exact=True).click()
     expect(page.locator(".el-table__row")).to_have_count(1)
     expect(page.locator(".el-table__row").first).to_contain_text("边缘网关-02")
     expect(page.locator(".el-pager .is-active")).to_have_text("1")

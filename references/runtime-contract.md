@@ -33,8 +33,8 @@ import IpInput from "./assets/shared/ip-input.js";
 HOTA 自有资产与 Element Plus 可以组合使用。基础变量桥接与已提供的组件皮肤由技能统一加载，尚无独立皮肤的控件使用官方样式与共享变量。上传示例默认不自动上传，正式页面按业务需求接入服务。
 
 ## 图标与图表
-Icon 的 name 必须在本地 Lucide 目录中，size 用 rem 字符串。默认继承文字颜色，显式在线色值用六位 hex。
-构建提取字面量 name、icon 配置和条件表达式中的图标名；无法静态提取的动态名称放项目配置 icons.include 数组。未知图标构建失败；用户自带资源用 src。
+Icon 的 name 必须在项目 [HOTA 图标库](icon-library.md) 中，size 优先用设计 Token 或 rem 字符串。线性图标默认继承文字颜色，显式在线色值用六位 hex。
+构建核对字面量、icon 数据和字面量分支。通过数据或表达式计算的名称必须列入项目配置 icons.include。未知或未登记 ID 构建失败；Icon src 留给经确认的非库素材，不绕过通用操作图标。
 默认 icons.online=false，无需联网。本地立即渲染；显式开启在线替换时有超时和回退，在线结果只缓存于当前页面内存，不会自动固化到文件。
 Chart 的 option 是标准 ECharts option，父容器明确高度。缩放、选中等需要长期保留的状态由调用方管理。实例通过 getEchartsInstance() 取回。
 IpInput 支持 IPv4、完整八段 IPv6 / :: 压缩展开和 MAC 冒号/连字符输入；不支持带 zone 的 IPv6 或嵌入 IPv4，不能代替网络业务合法性校验。实例 isValid 为当前完整字符串检查结果。

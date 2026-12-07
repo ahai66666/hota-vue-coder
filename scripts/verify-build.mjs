@@ -33,15 +33,16 @@ const LIB = (name) => resolve(ROOT, "assets/library", name);
 let stubDocument; // 先声明(stubElement 在其初始化期间即被调用,此时为 undefined)
 
 function stubElement(tagName) {
+  const attributes = new Map();
   const el = {
     nodeType: 1,
     namespaceURI: "http://www.w3.org/1999/xhtml",
     style: { setProperty() {}, getPropertyValue() { return ""; }, removeProperty() {} },
     sheet: { insertRule() {}, cssRules: [] },
-    setAttribute() {},
-    getAttribute() { return null; },
-    removeAttribute() {},
-    hasAttribute() { return false; },
+    setAttribute(name, value) { attributes.set(name, String(value)); },
+    getAttribute(name) { return attributes.get(name) ?? null; },
+    removeAttribute(name) { attributes.delete(name); },
+    hasAttribute(name) { return attributes.has(name); },
     setAttributeNS() {},
     getAttributeNS() { return null; },
     removeAttributeNS() {},
@@ -81,6 +82,7 @@ function stubElement(tagName) {
     offsetHeight: 0,
     clientWidth: 0,
     clientHeight: 0,
+    get nodeName() { return this.tagName; },
     tagName: (tagName || "DIV").toUpperCase(),
     ownerDocument: null,
   };
@@ -218,8 +220,21 @@ stubDocument = {
   createTextNode: (value = "") => { const node = stubElement("TEXT"); node.nodeType = 3; node.textContent = value; return node; },
   createDocumentFragment: () => { const node = stubElement("FRAGMENT"); node.nodeType = 11; return node; },
   createComment: (value = "") => { const node = stubElement("COMMENT"); node.nodeType = 8; node.textContent = value; return node; },
-  getElementById: () => stubRoot,
-  querySelector: (sel) => (sel === "#root" ? stubRoot : null),
+  getElementById(id) {
+    const find = node => {
+      if (node.id === id || node.getAttribute("id") === id) return node;
+      for (const child of node.children) {
+        const match = find(child);
+        if (match) return match;
+      }
+      return null;
+    };
+    return find(this.documentElement);
+  },
+  querySelector(selector) {
+    if (selector.startsWith("#")) return this.getElementById(selector.slice(1));
+    return { body: this.body, head: this.head, html: this.documentElement }[selector] ?? null;
+  },
   querySelectorAll: () => [],
   getElementsByTagName: () => [],
   getElementsByClassName: () => [],
@@ -241,7 +256,10 @@ stubDocument = {
   fonts: { check: () => true },
 };
 const stubRoot = stubElement("ROOT");
-stubRoot.nodeType = 1;
+for (const node of [stubDocument.documentElement, stubDocument.head, stubDocument.body]) node.ownerDocument = stubDocument;
+stubRoot.id = "root";
+stubDocument.documentElement.append(stubDocument.head, stubDocument.body);
+stubDocument.body.appendChild(stubRoot);
 
 const raf = (cb) => setTimeout(() => cb(Date.now()), 0);
 const stubWindow = {
@@ -315,6 +333,7 @@ for (const name of [
   "HTMLButtonElement", "HTMLImageElement", "HTMLCanvasElement", "HTMLFormElement",
 ]) {
   if (!globalThis[name]) globalThis[name] = class {};
+  stubWindow[name] = globalThis[name];
 }
 if (!globalThis.Image) globalThis.Image = class {};
 

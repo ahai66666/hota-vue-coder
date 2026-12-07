@@ -14,7 +14,11 @@ function option(name) {
 }
 try {
   ensureEnvironment();
-  for (let i=0; i<args.length; i+=2) if (!["--artifact-folder","--name","--project-dir"].includes(args[i])) throw new Error("Unknown option: " + args[i]);
+  for (let i=0; i<args.length; i++) {
+    if (args[i] === "--require-asset-plan") continue;
+    if (!["--artifact-folder","--name","--project-dir"].includes(args[i])) throw new Error("Unknown option: " + args[i]);
+    i++;
+  }
   const exact = option("--project-dir");
   if (exact && option("--artifact-folder")) throw new Error("Use --project-dir or --artifact-folder, not both");
   const base = path.resolve(option("--artifact-folder") || process.cwd());
@@ -39,7 +43,7 @@ try {
   fs.writeFileSync(path.join(dest,"app.vue"), app, { flag:"wx" });
   fs.writeFileSync(path.join(dest,"app.css"), ".hota-page { min-height: 100vh; padding: var(--spacing-inset); box-sizing: border-box; background: var(--surface-container-lowest); color: var(--on-surface); font: var(--font-body-2); }\n.hota-page *, .hota-page *::before, .hota-page *::after { box-sizing: border-box; }\n.hota-page { min-width: 0; }\n", { flag:"wx" });
   const assetFiles = listFiles(path.join(dest,"assets")).map(file => ({ path:slash(path.relative(dest,file)), sha256:hash(fs.readFileSync(file)) }));
-  const project = { schemaVersion:1, skill:"hota-vue-coder", skillVersion:SKILL_VERSION, name:path.basename(dest), createdAt:new Date().toISOString(), icons:{ online:false, baseUrl:"https://octo.hdesign.huawei.com", timeoutMs:2500 }, assets:{ mode:"copied", files:assetFiles }, installedAssets:[] };
+  const project = { schemaVersion:1, skill:"hota-vue-coder", skillVersion:SKILL_VERSION, name:path.basename(dest), createdAt:new Date().toISOString(), icons:{ online:false, baseUrl:"https://octo.hdesign.huawei.com", timeoutMs:2500 }, assets:{ mode:"copied", files:assetFiles }, installedAssets:[], ...(args.includes("--require-asset-plan") ? {requireAssetPlan:true} : {}) };
   fs.writeFileSync(path.join(dest,"hota-project.json"),JSON.stringify(project,null,2)+"\n",{flag:"wx"});
   fs.copyFileSync(path.join(here,"preview/HANDOFF.md"),path.join(dest,"HANDOFF.md"));
   console.log("RESULT: OK\nSCAFFOLD_DIR: " + dest + "\nHTML_PATH: " + path.join(dest,"index.page.html") + "\nASSETS: copied (project-local snapshot)");

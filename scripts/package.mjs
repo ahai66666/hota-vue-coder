@@ -24,7 +24,7 @@ try {
   if(!relative.startsWith(".."+path.sep)&&relative!=="..")throw new Error("Delivery directory must be outside the source project");
   listFiles(root);
   fs.mkdirSync(out);
-  for(const name of ["app.vue","app.css","src","assets","hota-project.json","build-info.json","index.page.html","HANDOFF.md"]){
+  for(const name of ["app.vue","app.css","src","assets","hota-project.json","hota-asset-plan.json","build-info.json","index.page.html","HANDOFF.md"]){
     const source=path.join(root,name);if(fs.existsSync(source))fs.cpSync(source,path.join(out,name),{recursive:true,errorOnExist:true,force:false});
   }
   const shipped=listFiles(out).map(file=>({path:slash(path.relative(out,file)),sha256:hash(fs.readFileSync(file))}));

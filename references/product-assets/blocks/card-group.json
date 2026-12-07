@@ -2,11 +2,17 @@
   "id": "card-group",
   "name": "卡片组合",
   "english": "Card Group",
-  "when": "卡片页签用于按设备状态切换表格。「设备分组」适用于查看设备分组、设备说明和组内设备列表。",
-  "use": "按资产 ID card-group 装配，设备卡片由 card-block 依赖提供。按场景选择设备统计页签或设备分组。",
-  "api": "CardGroup 用 tabs 和 v-model 切换统计页签。CardGroupColumns 用三个插槽组合分组树、设备说明和表格。",
+  "when": "卡片页签有两种用法：按主题切换下方内容卡片，或按关键指标分类切换同一结构的表格数据。「设备分组」适用于查看设备分组、设备说明和组内设备列表。",
+  "use": "先执行 copy-assets.mjs --dir <项目> --assets card-group --check，确认后去掉 --check 装配。三个场景共用同一个资产 ID，其具体接线见对应的单项说明。",
+  "api": "CardGroup 接收 tabs、v-model，提供 #tab 和默认插槽。CardGroupColumns 提供 #left、#right-top、#right-bottom 三个布局插槽。两个组件分别从 src/components/card-group/index.vue 和 columns.vue 导入。",
+  "parts": [
+    "按主题切换卡片正文或卡片结构时，选内容卡片页签（card-content-tabs）。",
+    "上方是可点击的关键指标，下方沿用相同的列、搜索和分页结构时，选设备统计页签（device-statistic-tabs）。",
+    "左侧是分组树，选中后需要同时更新右侧说明和设备表格时，选设备分组（device-group-columns）。",
+    "页签只放在一张现有表格卡片内部时，选 Card Block 的带页签设备表格（tabbed-device-table-card）。"
+  ],
   "language": "vue",
-  "example": "<CardGroupColumns>\n  <template #left><!-- 分组树 --></template>\n  <template #right-top><!-- 设备说明 --></template>\n  <template #right-bottom><!-- 设备表格 --></template>\n</CardGroupColumns>",
+  "example": "<CardGroup v-model=\"activeTab\" :tabs=\"tabs\">\n  <template #default=\"{ tab }\">\n    <TitledCard :title=\"tab.label\"><p>{{ tab.content }}</p></TitledCard>\n  </template>\n</CardGroup>",
   "source": "scripts/gallery/template/src/views/controls/card-group/index.vue",
   "preview": "#blocks/card-group",
   "assetId": "card-group",
@@ -21,5 +27,5 @@
   "implementation": {
     "source": "assets/reusable/card-group/index.vue"
   },
-  "setup": "CardGroupColumns 从 src/components/card-group/columns.vue 导入。分组与对应设备数据由调用方维护。设备分组的筛选用分组卡片自带的 funnel，右侧列表的行内详情用 eye，列设置用 settings。"
+  "setup": "以单项说明中的完整 Vue 示例为接线入口。页签选择、分组选择、记录筛选和数据更新由调用页面维护。设备分组的筛选、行内详情和列设置分别使用 funnel、eye、settings。"
 }

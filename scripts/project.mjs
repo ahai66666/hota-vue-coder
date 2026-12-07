@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-export const SKILL_VERSION = "0.1.0";
+export const SKILL_VERSION = "0.3.0";
 export const hash = data => crypto.createHash("sha256").update(data).digest("hex");
 export const slash = value => value.split(path.sep).join("/");
 export function assertInside(root, target) {
@@ -32,7 +32,7 @@ export function listFiles(root) {
   return files;
 }
 export function sourceSnapshot(root) {
-  const targets = ["app.vue", "app.css", "src", "assets", "hota-project.json"];
+  const targets = ["app.vue", "app.css", "src", "assets", "hota-project.json", "hota-asset-plan.json"];
   const files = targets.flatMap(name => {
     const file = path.join(root, name);
     if (!fs.existsSync(file)) return [];

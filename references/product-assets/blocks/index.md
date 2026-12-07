@@ -11,7 +11,8 @@
 | [设备表格](device-table-card.json) | 用于在卡片里展示一组设备，可配置搜索、分页、单选、多选、操作列和高级筛选。需要顶部页签时使用带页签的设备表格。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/device-table-card) |
 | [设备表格 · 带页签](tabbed-device-table-card.json) | 用于在同一张设备表格卡片顶部按设备分组切换数据，默认逐行单选。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/tabbed-device-table-card) |
 | [设备说明](device-description-card.json) | 用于展示设备名称、描述和可选的只读字段组；可提供设备列表、查看详情等操作。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/device-description-card) |
-| [Card Group · 卡片组合](card-group.json) | 用统计卡片切换设备表格，或组合分组树、设备说明与组内设备列表。 | [打开](http://127.0.0.1:4173/#blocks/card-group) |
+| [Card Group · 卡片组合](card-group.json) | 用卡片页签切换内容卡片或表格数据，也可组合设备分组布局。 | [打开](http://127.0.0.1:4173/#blocks/card-group) |
+| [内容卡片页签](card-content-tabs.json) | 点击上方卡片切换下方的内容卡片。 | [打开](http://127.0.0.1:4173/#blocks/card-group/card-content-tabs) |
 | [设备统计页签](device-statistic-tabs.json) | 适用于用多张统计卡片作为页签，按设备状态切换表格。 | [打开](http://127.0.0.1:4173/#blocks/card-group/device-statistic-tabs) |
 | [设备分组](device-group-columns.json) | 适用于左侧选择分组，右侧联动展示组内设备说明和设备表格。 | [打开](http://127.0.0.1:4173/#blocks/card-group/device-group-columns) |
 | [Form Block · 表单组合](form-block.json) | 适用于 2、3、4 或更多字段的可编辑与只读表单。 | [打开](http://127.0.0.1:4173/#blocks/form-block) |
