@@ -41,6 +41,14 @@
   flex-shrink: 0;
 }
 
+/* When nested submenus enter together, let the outer list follow the inner
+   transition. Element Plus measures the outer max-height before the inner
+   list has expanded, which otherwise clips the rows until the outer enter ends. */
+.el-menu--vertical .el-menu--inline.el-collapse-transition-enter-active:has(.el-menu--inline.el-collapse-transition-enter-active) {
+  max-height: none !important;
+  transition: none;
+}
+
 .el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) .el-sub-menu:has(> .el-menu--inline) {
   gap: var(--spacing-0);
 }
