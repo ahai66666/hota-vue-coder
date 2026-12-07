@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ensureEnvironment } from "./environment.mjs";
 import { listFiles } from "./project.mjs";
+import { readIconLibrary } from "./icon-library.mjs";
 import { writeGalleryData } from "./gallery/data.mjs";
 
 ensureEnvironment();
@@ -35,7 +36,7 @@ let timer;
 let stopped = false;
 
 function fingerprint() {
-  const files = [...folders.flatMap(listFiles), catalogFile, ...["init.mjs","build.mjs","copy-assets.mjs","project.mjs"].map(file => path.join(scripts,file))];
+  const files = [...folders.flatMap(listFiles), catalogFile, ...["init.mjs","build.mjs","copy-assets.mjs","project.mjs","icon-library.mjs","preview-icons.mjs"].map(file => path.join(scripts,file))];
   return files.map(file => {
     const stat = statSync(file, { bigint: true });
     return file + ":" + stat.size + ":" + stat.mtimeNs + ":" + stat.ctimeNs;
@@ -66,9 +67,15 @@ async function buildGallery() {
     await run("init.mjs","--project-dir",next);
     if (assets.length) await run("copy-assets.mjs","--dir",next,"--assets",assets.join(","));
     cpSync(template, next, { recursive: true });
+    const projectFile = path.join(next,"hota-project.json");
+    const project = JSON.parse(readFileSync(projectFile,"utf8"));
+    project.icons.include = [...readIconLibrary(path.join(next,"assets")).entries.keys()];
+    writeFileSync(projectFile,JSON.stringify(project,null,2)+"\n");
     writeGalleryData(next, catalog, samples, productAssets);
+    await run("preview-icons.mjs","--module",path.join(next,"src/views/icon-library/data.ts"));
     await run("build.mjs","--dir",next);
     await run("verify-build.mjs","--dir",next);
+    await run("preview-icons.mjs","--out",path.join(next,"icon-library.html"));
     const html = readFileSync(path.join(next,"index.page.html"),"utf8");
     writeFileSync(path.join(next,"live.html"),html.replace("</body>",
       '<script src="/reload.js" data-revision="' + nextRevision + '"></script></body>'
@@ -118,14 +125,16 @@ const server = createServer((req,res) => {
     return;
   }
   const isEntry = route === "/" || route === "/index.page.html";
-  if (!isEntry && !route.startsWith("/assets/")) { res.writeHead(404).end(); return; }
+  const isIconLibrary = route === "/icon-library.html";
+  if (!isEntry && !isIconLibrary && !route.startsWith("/assets/")) { res.writeHead(404).end(); return; }
   if (!current) {
     res.writeHead(503,{"Content-Type":"text/plain; charset=utf-8","Refresh":"2"});
     res.end(buildError || "正在生成 HOTA 组件预览…");
     return;
   }
-  const root = isEntry ? current : path.join(current,"assets");
-  const target = isEntry ? path.join(root,"live.html") : path.resolve(root, route.slice("/assets/".length));
+  const page = isEntry ? "live.html" : isIconLibrary ? "icon-library.html" : null;
+  const root = page ? current : path.join(current,"assets");
+  const target = page ? path.join(root,page) : path.resolve(root, route.slice("/assets/".length));
   if (!target.startsWith(root + path.sep)) { res.writeHead(404).end(); return; }
   let stat;
   try { stat = statSync(target); }

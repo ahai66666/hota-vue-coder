@@ -1,26 +1,19 @@
 import { h } from "vue";
 
-// Icon — Lucide / icon-plus 图标组件(Vue 版)
-// 在线(icon-plus 联通可用)时按 name 拉取官方 SVG;离线回退 Lucide
-// (表格数据 assets/library/lucide-icon-nodes.json,build 时按需注入)。
-// 用法: import { Icon } from "./assets/shared/icon.js" → <Icon name="search" size="0.875rem" />
-// 颜色: 默认继承父元素计算色;显式 color 须为 6 位 hex(icon-plus 按色值匹配)。
-
-// ---- Lucide (offline fallback, table injected at build time) ----
-const ICONS = typeof LUCIDE !== "undefined" ? LUCIDE : {};
+// Project-local catalog definitions are injected by build.mjs.
+const ICONS = typeof HOTA_ICON_DEFINITIONS !== "undefined" ? HOTA_ICON_DEFINITIONS : {};
+const LEGACY_ICONS = typeof LUCIDE !== "undefined" ? LUCIDE : {};
 
 function camelToKebab(s) {
   return s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 }
 
 function lookupIcon(name) {
-  if (!name) return null;
-  return (
-    ICONS[name] ||
-    ICONS[camelToKebab(name)] ||
-    ICONS[name.replace(/-([a-z])/g, (_m, c) => c.toUpperCase())] ||
-    null
-  );
+  if (!name || typeof name !== "string") return null;
+  const id = camelToKebab(name);
+  if (Object.hasOwn(ICONS,id)) return ICONS[id];
+  if (Object.hasOwn(LEGACY_ICONS,id)) return {nodes:LEGACY_ICONS[id]};
+  return null;
 }
 
 // ---- icon-plus (联通) online flow ----
@@ -245,28 +238,33 @@ function resolveSize(size) {
   return size;
 }
 
-// Lucide 离线渲染(表数据由 build 时注入);名称不在表内返回 null
-function lucideSvg(vm) {
-  const nodes = lookupIcon(vm.name);
-  if (!nodes) return null;
-  return h(
-    "svg",
-    {
-      xmlns: "http://www.w3.org/2000/svg",
-      width: vm.resolvedSize,
-      height: vm.resolvedSize,
-      viewBox: "0 0 24 24",
-      fill: "none",
-      "stroke-width": vm.strokeWidth,
-      "stroke-linecap": "round",
-      "stroke-linejoin": "round",
-      "aria-hidden": "true",
-      id: vm.id || undefined,
-      title: vm.title || undefined,
-      style: { stroke: vm.color || "currentColor", ...vm.cursorStyle },
-    },
-    nodes.map(([tag, attrs], i) => h(tag, { key: i, ...attrs }))
-  );
+function localIcon(vm) {
+  const entry = lookupIcon(vm.name);
+  if (!entry) return null;
+  const shared={ id:vm.id || undefined, title:vm.title || undefined, "aria-hidden":"true" };
+  if (entry.file) return h("img", {
+    ...shared, src:"./assets/icons/" + entry.file, alt:"",
+    style:{display:"inline-block",verticalAlign:"middle",width:vm.resolvedSize,height:vm.resolvedSize,...vm.cursorStyle},
+  });
+  return h("svg", {
+    ...shared, xmlns:"http://www.w3.org/2000/svg", width:vm.resolvedSize, height:vm.resolvedSize,
+    viewBox:entry.viewBox || "0 0 24 24", fill:"none", stroke:vm.color || "currentColor",
+    "stroke-width":vm.strokeWidth, "stroke-linecap":"round", "stroke-linejoin":"round",
+    ...entry.attrs, style:entry.attrs ? vm.cursorStyle : { stroke:vm.color || "currentColor", ...vm.cursorStyle },
+  }, entry.nodes.map(([tag,attrs],i) => h(tag,{key:i,...attrs})));
+}
+
+const warnedNames = new Set();
+function missingIcon(vm) {
+  if (!vm.name) return null;
+  if (!warnedNames.has(vm.name)) {
+    warnedNames.add(vm.name);
+    console.warn("[HOTA Icon] Not packaged: " + vm.name + "; check catalog and icons.include");
+  }
+  return h("span",{
+    "data-hota-icon-missing":vm.name, "aria-hidden":"true", title:"图标未打包：" + vm.name,
+    style:{ display:"inline-grid",placeItems:"center",width:vm.resolvedSize,height:vm.resolvedSize },
+  },"?");
 }
 
 export const Icon = {
@@ -333,7 +331,8 @@ export const Icon = {
     async load() {
       const sequence = this._loadSequence = (this._loadSequence || 0) + 1;
       this.svg = "";
-      if (this.src) return;
+      const entry = lookupIcon(this.name);
+      if (this.src || !entry || entry.file || entry.attrs) return;
       const ok = await ensurePlus();
       if (sequence !== this._loadSequence) return;
       this.plus = ok;
@@ -389,34 +388,9 @@ export const Icon = {
       });
     }
 
-    // 探测未完成 → 不渲染
-    if (this.plus === null) return lucideSvg(this);
-
-    // icon-plus 不可用(离线) → Lucide 回退
-    if (this.plus === false) {
-      return lucideSvg(this);
-    }
-
-    // icon-plus 可用但该名称未取到(匹配失败/请求失败)→ Lucide 兜底渲染,
-    // 避免在线模式下低命中名(如 boxes/bot 等工程名)渲染为空白
-    if (!this.svg) {
-      const lucideFallback = lucideSvg(this);
-      if (lucideFallback) return lucideFallback;
-      return h("span", {
-        id: this.id || undefined,
-        "aria-hidden": "true",
-        title: this.title || undefined,
-        style: {
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          verticalAlign: "middle",
-          lineHeight: 0,
-          width: this.resolvedSize,
-          height: this.resolvedSize,
-          ...this.cursorStyle,
-        },
-      });
+    const entry = lookupIcon(this.name);
+    if (entry?.file || entry?.attrs || this.plus !== true || !this.svg) {
+      return localIcon(this) || missingIcon(this);
     }
 
     // icon-plus 可用 → 注入拉取的 SVG 文本(宽高只在包装 span 上)
@@ -481,9 +455,7 @@ export const DecorativeIcon = {
       h("span", {
         style: { display: "grid", width: glyphSize, height: glyphSize },
       }, this.$slots.default?.() ?? [
-        h("svg", { viewBox: "0 0 24 24", width: "100%", height: "100%", fill: "currentColor" }, [
-          h("path", { d: "M4 4h5.17a2 2 0 0 1 1.42.59L13 7h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" }),
-        ]),
+        h(Icon,{ name:"folder-filled",size:"100%" }),
       ]),
     ]);
   },

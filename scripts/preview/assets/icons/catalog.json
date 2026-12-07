@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 1,
+  "icons": [
+    {
+      "id": "bell",
+      "label": "通知",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "消息通知",
+        "通知中心"
+      ],
+      "usage": "用于页头的通知入口。"
+    },
+    {
+      "id": "check",
+      "label": "确认或选中",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "勾选",
+        "选中",
+        "确认"
+      ],
+      "usage": "用于表示已勾选或确认。对话框成功反馈使用 dialog-success。"
+    },
+    {
+      "id": "ellipsis",
+      "label": "更多操作",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "更多",
+        "溢出菜单",
+        "行操作"
+      ],
+      "usage": "用于打开更多操作菜单，如表格操作列收起的行操作。"
+    },
+    {
+      "id": "eye",
+      "label": "查看详情",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "查看",
+        "详情",
+        "预览",
+        "view"
+      ],
+      "usage": "用于设备表格行内的查看详情操作。编辑操作使用 pencil。"
+    },
+    {
+      "id": "file-up",
+      "label": "上传文件",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "上传",
+        "导入文件"
+      ],
+      "usage": "用于选择并上传文件。"
+    },
+    {
+      "id": "funnel",
+      "label": "筛选",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "过滤",
+        "筛选条件",
+        "filter"
+      ],
+      "usage": "用于打开独立筛选入口，例如所有分组的区域筛选按钮。表头筛选沿用 Table 自带图标。"
+    },
+    {
+      "id": "grip-vertical",
+      "label": "拖动排序",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "拖拽",
+        "六点手柄",
+        "列排序"
+      ],
+      "usage": "用于拖动调整项目位置，如表格列设置中的列顺序。点击表头按值排序沿用 Table 的排序图标。"
+    },
+    {
+      "id": "pencil",
+      "label": "编辑",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "修改",
+        "编辑设备",
+        "edit"
+      ],
+      "usage": "用于进入编辑。查看详情使用 eye。"
+    },
+    {
+      "id": "plus",
+      "label": "新增",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "添加",
+        "新建",
+        "create"
+      ],
+      "usage": "用于新增项目或新建分组。展开已有分组使用组件自带的展开箭头。"
+    },
+    {
+      "id": "search",
+      "label": "搜索关键词",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "查询",
+        "查找",
+        "关键词搜索"
+      ],
+      "usage": "用于 Search 搜索输入框或触发关键词查询。打开独立条件筛选入口使用 funnel。"
+    },
+    {
+      "id": "settings",
+      "label": "设置",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "齿轮",
+        "列设置",
+        "系统设置"
+      ],
+      "usage": "用于配置入口，如表格列显示设置或系统设置导航。"
+    },
+    {
+      "id": "x",
+      "label": "关闭或移除",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "关闭",
+        "移除",
+        "清除"
+      ],
+      "usage": "用于关闭面板或移除筛选标签。关闭标签和弹窗时优先用组件自带的关闭按钮。"
+    },
+    {
+      "id": "chevron-down",
+      "label": "向下展开",
+      "category": "导航",
+      "kind": "lucide",
+      "aliases": [
+        "展开",
+        "下拉",
+        "折叠",
+        "disclosure"
+      ],
+      "usage": "用于在当前位置展开内容。Select 和 Advanced Filter 沿用组件自带箭头。"
+    },
+    {
+      "id": "chevron-right",
+      "label": "进入下一级",
+      "category": "导航",
+      "kind": "lucide",
+      "aliases": [
+        "下一级",
+        "进入",
+        "右箭头"
+      ],
+      "usage": "用于明确指向下一级页面或条目。原地展开使用组件自带箭头。"
+    },
+    {
+      "id": "folder",
+      "label": "文件夹或分类节点",
+      "category": "导航",
+      "kind": "lucide",
+      "aliases": [
+        "目录",
+        "静态分组",
+        "分组树"
+      ],
+      "usage": "用于树形导航的文件夹或分组节点。说明卡片的面型装饰使用 folder-filled。"
+    },
+    {
+      "id": "panel-left-close",
+      "label": "收起侧栏",
+      "category": "导航",
+      "kind": "lucide",
+      "aliases": [
+        "折叠菜单",
+        "收起导航"
+      ],
+      "usage": "用于 Aside 侧栏收起操作。"
+    },
+    {
+      "id": "panel-left-open",
+      "label": "展开侧栏",
+      "category": "导航",
+      "kind": "lucide",
+      "aliases": [
+        "展开菜单",
+        "展开导航"
+      ],
+      "usage": "用于 Aside 侧栏展开操作。"
+    },
+    {
+      "id": "activity",
+      "label": "运行活动",
+      "category": "内容",
+      "kind": "lucide",
+      "aliases": [
+        "运行活动",
+        "监控"
+      ],
+      "usage": "用于查看设备的运行活动。"
+    },
+    {
+      "id": "circle-user-round",
+      "label": "账号管理",
+      "category": "内容",
+      "kind": "lucide",
+      "aliases": [
+        "个人中心",
+        "用户",
+        "账户"
+      ],
+      "usage": "用于页头账号入口。"
+    },
+    {
+      "id": "file-chart-column",
+      "label": "报表",
+      "category": "内容",
+      "kind": "lucide",
+      "aliases": [
+        "运维报表",
+        "报告"
+      ],
+      "usage": "用于报表模块或报表导航。"
+    },
+    {
+      "id": "hash",
+      "label": "编号",
+      "category": "内容",
+      "kind": "lucide",
+      "aliases": [
+        "编号",
+        "序号"
+      ],
+      "usage": "用于表示编号概念。表格自动序号使用 Table 的序号列。"
+    },
+    {
+      "id": "image",
+      "label": "图片",
+      "category": "内容",
+      "kind": "lucide",
+      "aliases": [
+        "图片",
+        "图像"
+      ],
+      "usage": "用于表示图片类型或入口。"
+    },
+    {
+      "id": "map-pin",
+      "label": "位置",
+      "category": "内容",
+      "kind": "lucide",
+      "aliases": [
+        "定位",
+        "位置",
+        "机房位置"
+      ],
+      "usage": "用于打开位置或定位操作。"
+    },
+    {
+      "id": "server",
+      "label": "服务器",
+      "category": "内容",
+      "kind": "lucide",
+      "aliases": [
+        "服务器",
+        "设备管理"
+      ],
+      "usage": "用于设备管理导航。统计卡的面型装饰使用 server-filled。"
+    },
+    {
+      "id": "circle-check",
+      "label": "完成或成功",
+      "category": "反馈",
+      "kind": "lucide",
+      "aliases": [
+        "任务完成",
+        "成功"
+      ],
+      "usage": "用于一般的完成或成功提示。状态对话框使用 dialog-success。"
+    },
+    {
+      "id": "dialog-error",
+      "label": "对话框·错误",
+      "category": "反馈",
+      "kind": "glyph",
+      "attrs": {
+        "fill": "none",
+        "stroke": "none"
+      },
+      "nodes": [
+        [
+          "circle",
+          {
+            "class": "hota-dialog-status__fill",
+            "cx": 12,
+            "cy": 12,
+            "r": 11,
+            "fill": "var(--dialog-status-fill, currentColor)"
+          }
+        ],
+        [
+          "path",
+          {
+            "class": "hota-dialog-status__symbol",
+            "d": "m9 9 6 6m0-6-6 6",
+            "fill": "none",
+            "stroke": "var(--color-text-inverse, #fff)",
+            "stroke-width": 1.5,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        ]
+      ],
+      "aliases": [
+        "失败",
+        "错误反馈"
+      ],
+      "usage": "用于错误状态对话框标题。"
+    },
+    {
+      "id": "dialog-info",
+      "label": "对话框·消息",
+      "category": "反馈",
+      "kind": "glyph",
+      "attrs": {
+        "fill": "none",
+        "stroke": "none"
+      },
+      "nodes": [
+        [
+          "circle",
+          {
+            "class": "hota-dialog-status__fill",
+            "cx": 12,
+            "cy": 12,
+            "r": 11,
+            "fill": "var(--dialog-status-fill, currentColor)"
+          }
+        ],
+        [
+          "path",
+          {
+            "class": "hota-dialog-status__symbol",
+            "d": "M12 11v5m0-8h.01",
+            "fill": "none",
+            "stroke": "var(--color-text-inverse, #fff)",
+            "stroke-width": 1.5,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        ]
+      ],
+      "aliases": [
+        "提示",
+        "消息反馈"
+      ],
+      "usage": "用于消息状态对话框标题。"
+    },
+    {
+      "id": "dialog-success",
+      "label": "对话框·成功",
+      "category": "反馈",
+      "kind": "glyph",
+      "attrs": {
+        "fill": "none",
+        "stroke": "none"
+      },
+      "nodes": [
+        [
+          "circle",
+          {
+            "class": "hota-dialog-status__fill",
+            "cx": 12,
+            "cy": 12,
+            "r": 11,
+            "fill": "var(--dialog-status-fill, currentColor)"
+          }
+        ],
+        [
+          "path",
+          {
+            "class": "hota-dialog-status__symbol",
+            "d": "m8 12 2.5 2.5L16 9",
+            "fill": "none",
+            "stroke": "var(--color-text-inverse, #fff)",
+            "stroke-width": 1.5,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        ]
+      ],
+      "aliases": [
+        "操作成功",
+        "成功反馈"
+      ],
+      "usage": "用于成功状态对话框标题。"
+    },
+    {
+      "id": "dialog-warning",
+      "label": "对话框·告警",
+      "category": "反馈",
+      "kind": "glyph",
+      "attrs": {
+        "fill": "none",
+        "stroke": "none"
+      },
+      "nodes": [
+        [
+          "path",
+          {
+            "class": "hota-dialog-status__fill",
+            "d": "M10.3 3.1a2 2 0 0 1 3.4 0l9 15.4a2 2 0 0 1-1.7 3H3a2 2 0 0 1-1.7-3z",
+            "fill": "var(--dialog-status-fill, currentColor)"
+          }
+        ],
+        [
+          "path",
+          {
+            "class": "hota-dialog-status__symbol",
+            "d": "M12 9v5m0 3h.01",
+            "fill": "none",
+            "stroke": "var(--color-text-inverse, #fff)",
+            "stroke-width": 1.5,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        ]
+      ],
+      "aliases": [
+        "警告",
+        "风险提示"
+      ],
+      "usage": "用于告警状态对话框标题。"
+    },
+    {
+      "id": "brand-hota-server",
+      "label": "HOTA Server 品牌标识",
+      "category": "品牌",
+      "kind": "file",
+      "file": "hota-server-logo.png",
+      "usage": "仅用于 HOTA 品牌位。",
+      "aliases": [
+        "品牌",
+        "标志",
+        "logo"
+      ]
+    },
+    {
+      "id": "folder-filled",
+      "label": "文件夹（面型装饰）",
+      "category": "装饰",
+      "kind": "glyph",
+      "attrs": {
+        "fill": "currentColor",
+        "stroke": "none"
+      },
+      "nodes": [
+        [
+          "path",
+          {
+            "d": "M4 4h5.17a2 2 0 0 1 1.42.59L13 7h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
+          }
+        ]
+      ],
+      "aliases": [
+        "分组说明",
+        "面型文件夹"
+      ],
+      "usage": "用于设备说明等卡片的装饰图标。树节点使用 folder。"
+    },
+    {
+      "id": "server-filled",
+      "label": "设备统计（面型服务器）",
+      "category": "装饰",
+      "kind": "glyph",
+      "attrs": {
+        "fill": "currentColor",
+        "stroke": "none"
+      },
+      "nodes": [
+        [
+          "path",
+          {
+            "fill-rule": "evenodd",
+            "d": "M5 3a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5Zm1 3h2v2H6V6Zm-1 7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5Zm1 3h2v2H6v-2Z"
+          }
+        ]
+      ],
+      "aliases": [
+        "设备统计",
+        "面型服务器"
+      ],
+      "usage": "用于设备统计卡片的装饰图标。设备管理导航使用 server。"
+    },
+    {
+      "id": "table-filter-active",
+      "label": "表格筛选·已激活",
+      "category": "组件内置",
+      "kind": "file",
+      "file": "table-filter-active.svg",
+      "usage": "由表格皮肤自动引用，不需要在页面里手动插入。",
+      "aliases": [
+        "表头筛选"
+      ]
+    },
+    {
+      "id": "table-filter-default",
+      "label": "表格筛选·默认",
+      "category": "组件内置",
+      "kind": "file",
+      "file": "table-filter-default.svg",
+      "usage": "由表格皮肤自动引用，不需要在页面里手动插入。",
+      "aliases": [
+        "表头筛选"
+      ]
+    },
+    {
+      "id": "table-filter-hover",
+      "label": "表格筛选·悬停",
+      "category": "组件内置",
+      "kind": "file",
+      "file": "table-filter-hover.svg",
+      "usage": "由表格皮肤自动引用，不需要在页面里手动插入。",
+      "aliases": [
+        "表头筛选"
+      ]
+    },
+    {
+      "id": "table-sort-asc",
+      "label": "表格升序",
+      "category": "组件内置",
+      "kind": "file",
+      "file": "table-sort-asc.svg",
+      "usage": "由表格皮肤自动引用，不需要在页面里手动插入。",
+      "aliases": [
+        "表头排序"
+      ]
+    },
+    {
+      "id": "table-sort-asc-hover",
+      "label": "表格升序·悬停",
+      "category": "组件内置",
+      "kind": "file",
+      "file": "table-sort-asc-hover.svg",
+      "usage": "由表格皮肤自动引用，不需要在页面里手动插入。",
+      "aliases": [
+        "表头排序"
+      ]
+    },
+    {
+      "id": "table-sort-default",
+      "label": "表格排序·默认",
+      "category": "组件内置",
+      "kind": "file",
+      "file": "table-sort-default.svg",
+      "usage": "由表格皮肤自动引用，不需要在页面里手动插入。",
+      "aliases": [
+        "表头排序"
+      ]
+    },
+    {
+      "id": "table-sort-desc",
+      "label": "表格降序",
+      "category": "组件内置",
+      "kind": "file",
+      "file": "table-sort-desc.svg",
+      "usage": "由表格皮肤自动引用，不需要在页面里手动插入。",
+      "aliases": [
+        "表头排序"
+      ]
+    },
+    {
+      "id": "table-sort-desc-hover",
+      "label": "表格降序·悬停",
+      "category": "组件内置",
+      "kind": "file",
+      "file": "table-sort-desc-hover.svg",
+      "usage": "由表格皮肤自动引用，不需要在页面里手动插入。",
+      "aliases": [
+        "表头排序"
+      ]
+    },
+    {
+      "id": "table-sort-hover",
+      "label": "表格排序·悬停",
+      "category": "组件内置",
+      "kind": "file",
+      "file": "table-sort-hover.svg",
+      "usage": "由表格皮肤自动引用，不需要在页面里手动插入。",
+      "aliases": [
+        "表头排序"
+      ]
+    }
+  ]
+}

@@ -28,7 +28,7 @@ try {
     while (fs.existsSync(dest)) dest = path.join(base, name + "-" + suffix++);
   }
   const assets = path.join(here, "preview", "assets");
-  for (const file of ["library/vue.global.prod.js","library/element-plus.full.min.js","library/echarts.min.js","library/lucide-icon-nodes.json","style/base.css","style/light.css","style/theme.css","shared/icon.js","shared/chart.js","shared/ip-input.js"]) {
+  for (const file of ["library/vue.global.prod.js","library/element-plus.full.min.js","library/echarts.min.js","library/lucide-icon-nodes.json","icons/catalog.json","style/base.css","style/light.css","style/theme.css","shared/icon.js","shared/chart.js","shared/ip-input.js"]) {
     if (!fs.existsSync(path.join(assets,file))) throw new Error("Skill resource missing: " + file);
   }
   listFiles(assets);

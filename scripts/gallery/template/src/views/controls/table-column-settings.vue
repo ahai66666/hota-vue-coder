@@ -1,7 +1,7 @@
 <template>
   <div class="hota-table-settings" @click.stop>
     <span>操作</span>
-    <el-popover placement="bottom-end" trigger="click" :width="208" :show-arrow="false" :popper-options="popperOptions" @hide="dragging = null">
+    <el-popover v-if="showWhenFits || hasHorizontalOverflow || hidden.size > 0" placement="bottom-end" trigger="click" :width="208" :show-arrow="false" :popper-options="popperOptions" @hide="dragging = null">
       <template #reference>
         <el-button size="small" class="hota-icon-button" text aria-label="列设置" title="列设置">
           <Icon name="settings" size="1rem" style="color: var(--color-text-secondary)" />
@@ -33,12 +33,30 @@ export default {
   props: {
     columns: { type: Array, required: true },
     hidden: { type: Set, required: true },
+    showWhenFits: { type: Boolean, default: true },
   },
   emits: ["toggle", "move"],
   data: () => ({
     dragging: null as string | null,
+    hasHorizontalOverflow: false,
+    overflowObserver: null as MutationObserver | null,
     popperOptions: { modifiers: [{ name: "offset", options: { offset: [8, 8] } }] },
   }),
+  mounted() {
+    const table = this.$el.closest(".el-table");
+    if (!table) return;
+    const syncOverflow = () => {
+      this.hasHorizontalOverflow = table.classList.contains("el-table--scrollable-x");
+    };
+    syncOverflow();
+    if (typeof MutationObserver !== "undefined") {
+      this.overflowObserver = new MutationObserver(syncOverflow);
+      this.overflowObserver.observe(table, { attributes: true, attributeFilter: ["class"] });
+    }
+  },
+  beforeUnmount() {
+    this.overflowObserver?.disconnect();
+  },
   methods: {
     startDrag(key: string, event: DragEvent) {
       this.dragging = key;

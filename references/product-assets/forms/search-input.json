@@ -6,6 +6,7 @@
   "use": "按资产 ID search-input 装配，从 src/components/search-input/index.vue 导入 SearchInput。",
   "api": "v-model 绑定关键词，label 和 placeholder 设置可访问名称与占位提示。普通搜索框直接使用。复合搜索框传入 scopes（{ label, value } 数组）并用 v-model:scope 绑定当前范围。search 依次返回关键词和范围，clear 通知关键词已清空。",
   "parts": [
+    "关键词查询使用 Search 自带的 search。需要提供多条件筛选时，在搜索框旁使用 Advanced Filter；单独打开筛选菜单的图标按钮用 funnel。",
     "按 Enter 或点击右侧搜索图标提交，输入内容后可一键清空。",
     "复合搜索框的左侧范围选择器使用 Select，宽度随当前选项文案变化。Select 和 Input 共用中间的 1px 描边，聚焦侧优先显示描边。"
   ],

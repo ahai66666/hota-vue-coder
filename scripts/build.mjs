@@ -34,6 +34,7 @@ import vm from "node:vm";
 import { excludedElementPlusComponents } from "./element-plus-policy.mjs";
 import { ensureEnvironment } from "./environment.mjs";
 import { readProject, assertNoLinks, sourceSnapshot, hash, SKILL_VERSION, validateLocalResources } from "./project.mjs";
+import { readIconLibrary } from "./icon-library.mjs";
 const stripTypeScriptTypes = ensureEnvironment();
 
 // 静默 stripTypeScriptTypes 的实验性警告(功能在 Node 22.13+ 稳定可用,警告噪音会干扰输出协议)
@@ -67,7 +68,8 @@ function listElementCss() {
   return [resolve(ELEMENT_DIR, "base.css"), ...others.map((f) => resolve(ELEMENT_DIR, f))];
 }
 const STYLE_FILES = [...TOKEN_FILES, ...listElementCss()];
-const LUCIDE_JSON = resolve(ROOT, "assets/library/lucide-icon-nodes.json");
+const iconLibrary = readIconLibrary(resolve(ROOT, "assets"));
+const dynamicIconUses = new Set();
 const ICONS_MODULE = "assets/shared/icon.js";
 
 // Matches: import [Def,] [Def2] [{ named, names }] from "source";
@@ -79,8 +81,9 @@ const SIDE_EFFECT_RE = /^[ \t]*import\s*["']([^"']+)["'];?[ \t]*$/gm;
 // 只匹配 <Icon ...> 标签自身的 name 属性 — el-form 表单字段等组件的 name="field"
 // 是表单字段名,不能当图标名扫描。
 const ICON_SCAN_PATTERNS = [
-  /<[Ii]con\b[^>]*?\bname=["']([a-z0-9-]+)["']/gs,  // <Icon name="chevron-down" (属性任意顺序)
-  /\bicon[a-z]*\s*:\s*["']([a-z0-9-]+)["']/g,    // icon: "grid" data fields; official component icon props have their own API
+  /<[Ii]con\b[^>]*?\sname=["']([a-z0-9-]+)["']/gs,  // <Icon name="chevron-down" (属性任意顺序)
+  /\bicon[a-z]*\s*:\s*["']([a-z0-9-]+)["']/g,
+  /\bh\(Icon,\s*\{[^}]*?\bname\s*:\s*["']([a-z0-9-]+)["']/g,    // icon: "grid" data fields; official component icon props have their own API
 ];
 // Dynamic name expressions — extract every string literal inside: <Icon :name="a ? 'x' : 'y'">
 // 属性值由同种引号定界(双引号内可含单引号,反之亦然),故用双分支匹配
@@ -235,7 +238,8 @@ function recordIconRef(rawName, label) {
   iconRefs.get(kebab).add(`${label} ("${rawName}")`);
 }
 
-function scanIconUsage(code, label) {
+function scanIconUsage(raw, label) {
+  const code = raw.replace(/<!--[\s\S]*?-->/g, "");
   for (const re of ICON_SCAN_PATTERNS) {
     re.lastIndex = 0;
     let m;
@@ -244,10 +248,19 @@ function scanIconUsage(code, label) {
   NAME_EXPR_RE.lastIndex = 0;
   let em;
   while ((em = NAME_EXPR_RE.exec(code)) !== null) {
-    const expr = em[1] ?? em[2] ?? "";
-    STRING_LIT_RE.lastIndex = 0;
-    let lm;
-    while ((lm = STRING_LIT_RE.exec(expr)) !== null) recordIconRef(lm[1], label);
+    const expr = (em[1] ?? em[2] ?? "").trim();
+    const literal = /^(["'])([a-z0-9-]+)\1$/i.exec(expr);
+    const conditional = /\?\s*(["'])([a-z0-9-]+)\1\s*:\s*(["'])([a-z0-9-]+)\3$/i.exec(expr);
+    if (literal) recordIconRef(literal[2], label);
+    else if (conditional) {
+      recordIconRef(conditional[2], label);
+      recordIconRef(conditional[4], label);
+    } else {
+      dynamicIconUses.add(label);
+      STRING_LIT_RE.lastIndex = 0;
+      let lm;
+      while ((lm = STRING_LIT_RE.exec(expr)) !== null) recordIconRef(lm[1], label);
+    }
   }
 }
 
@@ -443,7 +456,7 @@ async function loadModule(filePath) {
     );
   }
 
-  scanIconUsage(raw, label);
+  if (!label.startsWith("assets/shared/")) scanIconUsage(raw, label);
 
   const mod = {
     label,
@@ -564,29 +577,32 @@ if (iconColorWarnings.length) {
   console.log(iconColorWarnings.join("\n"));
 }
 
-// --- Lucide icon extraction & validation ---
-for (const name of project.icons?.include || []) recordIconRef(name, "hota-project.json");
-const lucideRaw = JSON.parse(await readFile(LUCIDE_JSON, "utf8"));
-const iconTableEntries = [];
-const nonLucideNames = [];
-for (const [kebab, usages] of [...iconRefs.entries()].sort()) {
-  const nodes = lucideRaw[kebab];
-  if (!nodes) {
-    nonLucideNames.push(`  ${kebab}  <- used in ${[...usages].join(", ")}`);
-    continue;
-  }
-  iconTableEntries.push(`${JSON.stringify(kebab)}: ${JSON.stringify(nodes)}`);
-}
-if (nonLucideNames.length) {
-  console.error("FAIL  Icon names not found in Lucide:");
-  console.log(nonLucideNames.join("\n"));
-  throw new Error("Choose valid Lucide names or use Icon src for user-provided images");
-}
-const lucidePrelude = iconTableEntries.length
-  ? `  const LUCIDE = {\n    ${iconTableEntries.join(",\n    ")},\n  };`
-  : "  const LUCIDE = {};";
+// --- HOTA icon library: validate and bundle only selected glyphs ---
 const iconsMod = modules.find((m) => m.label === ICONS_MODULE);
-if (iconsMod) iconsMod.prelude = lucidePrelude;
+const allow = project.icons?.include || [];
+if (!Array.isArray(allow) || allow.some(id => typeof id !== "string")) throw new Error("icons.include must be an array of HOTA icon IDs");
+if (iconLibrary.entries && dynamicIconUses.size && !allow.length) {
+  throw new Error("HOTA dynamic icons require explicit project.icons.include: " + [...dynamicIconUses].join(", "));
+}
+for (const name of allow) recordIconRef(name, "hota-project.json");
+if (iconsMod && iconLibrary.entries) recordIconRef("folder-filled", ICONS_MODULE);
+const iconTableEntries = [];
+const unknownIcons = [];
+for (const [kebab, usages] of [...iconRefs.entries()].sort()) {
+  const entry = iconLibrary.entries?.get(kebab);
+  let icon;
+  if (entry?.kind === "glyph") icon = { nodes: entry.nodes, attrs: entry.attrs, viewBox:entry.viewBox };
+  else if (entry?.kind === "file") icon = { file: entry.file };
+  else if (entry?.kind === "lucide" || !iconLibrary.entries) {
+    if (Object.hasOwn(iconLibrary.raw,kebab)) icon = iconLibrary.entries ? { nodes: iconLibrary.raw[kebab] } : iconLibrary.raw[kebab];
+  }
+  if (icon) iconTableEntries.push(JSON.stringify(kebab) + ": " + JSON.stringify(icon).replaceAll("<","\\u003c"));
+  else unknownIcons.push(kebab + " <- " + [...usages].join(", "));
+}
+if (unknownIcons.length) {
+  throw new Error("Icon names not found in HOTA icon library (not found in Lucide on legacy projects): " + unknownIcons.join("; "));
+}
+if (iconsMod) iconsMod.prelude = "  const " + (iconLibrary.entries ? "HOTA_ICON_DEFINITIONS" : "LUCIDE") + " = {\n    " + iconTableEntries.join(",\n    ") + "\n  };";
 
 // --- CSS collection: token vars (base/light/theme) + EP base/skin + component css ---
 function rewriteCssUrls(css) {

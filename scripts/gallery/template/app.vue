@@ -90,6 +90,7 @@
           <p v-if="tab === 'controls' && activeComponent.api" class="gallery-intro"><code>{{ activeComponent.api }}</code></p>
           <p v-else-if="activeGuide" class="gallery-intro">{{ activeGuide.when }}</p>
           <p v-else-if="current.description" class="gallery-intro">{{ current.description }}</p>
+          <IconLibrary v-if="tab === 'icon-library'" />
           <Foundations v-if="['type','spacing','tokens'].includes(tab)" :section="tab" />
           <div v-if="activeSample && tab === 'controls'" class="gallery-controls gallery-stack">
             <component :is="activeSample" :key="component" />
@@ -108,6 +109,7 @@
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import zhCn from "./assets/shared/element-zh.js";
 import { Icon } from "./assets/shared/icon.js";
+import IconLibrary from "./src/views/icon-library/index.vue";
 import Foundations from "./src/views/foundations/index.vue";
 import { componentGroups } from "./src/views/controls/catalog.ts";
 import ComponentGuide from "./src/views/controls/guide.vue";
@@ -116,7 +118,7 @@ import { componentGuide } from "./src/views/controls/guide-data.ts";
 import { galleryCatalog } from "./src/views/foundations/data.ts";
 import "./app.css";
 export default {
-  components: { Icon, Foundations, ComponentGuide },
+  components: { Icon, IconLibrary, Foundations, ComponentGuide },
   setup() {
     const minSidebarWidth = 200;
     const defaultSidebarWidth = 352;
@@ -174,6 +176,7 @@ export default {
       { title:"设计基础", items:[
         { id:"type",label:"字体与排版",description:"15 个文字角色，查看实际字形、字号、字重与行高。" },
         { id:"spacing",label:"间距与圆角",description:"查看 15 档间距、6 档圆角，以及边框和焦点的尺寸。" },
+        { id:"icon-library",label:"图标库" },
         { id:"tokens",label:"Token 总表",description:"按基础、尺寸、语义或页面层查找 Token。" },
       ] },
       { title:"组件库", items:[

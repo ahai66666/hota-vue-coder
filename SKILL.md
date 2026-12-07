@@ -65,6 +65,7 @@ metadata:
 - 保留 ICT 的显式 setup TypeScript + 普通 CSS 路线，禁止 script setup、scoped、Less；细节按运行契约执行。
 - 使用浅色主题，默认中文。多语言按需求增加。
 - 离线图标默认无需网络；用户需要公司在线图标时，在项目配置把 icons.online 设为 true。本地图标先显示，在线请求有超时及回退。
+- **图标先查 [HOTA 图标库](references/icon-library.md)，再用 `Icon name="已登记ID"`。** 先读所选组件的默认图标规则。自定义操作再到项目 `assets/icons/catalog.json` 按用途和别名查 ID。不猜图标名，不复制 SVG、外链或用 Emoji 代替。动态 ID 列入 `hota-project.json` 的 `icons.include`。默认全离线；只有显式要求时才启用可选在线替换。
 - 字号默认基准 16px，窗口变窄时重排内容，不整体缩放文字与控件。
 
 ## 组件预览

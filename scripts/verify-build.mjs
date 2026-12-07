@@ -112,6 +112,7 @@ function stubElement(tagName) {
     child.parentNode = null;
     return child;
   };
+  el.before = (...nodes) => { if (el.parentNode) for (const node of nodes) el.parentNode.insertBefore(node, el); };
   el.remove = () => {
     if (el.parentNode) el.parentNode.removeChild(el);
   };
@@ -232,6 +233,7 @@ stubDocument = {
   importNode(node) { return node; },
   adoptNode(node) { return node; },
   implementation: { hasFeature() { return true; }, createHTMLDocument() { return stubDocument; } },
+  hasFocus() { return true; },
   visibilityState: "visible",
   hidden: false,
   currentScript: null,

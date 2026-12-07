@@ -21,5 +21,5 @@
   "implementation": {
     "source": "assets/reusable/card-group/index.vue"
   },
-  "setup": "CardGroupColumns 从 src/components/card-group/columns.vue 导入。分组与对应设备数据由调用方维护。"
+  "setup": "CardGroupColumns 从 src/components/card-group/columns.vue 导入。分组与对应设备数据由调用方维护。设备分组的筛选用分组卡片自带的 funnel，右侧列表的行内详情用 eye，列设置用 settings。"
 }

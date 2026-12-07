@@ -19,6 +19,7 @@
         <el-table-column label="操作" width="112" fixed="right">
           <template #header>
             <TableColumnSettings :columns="example.columns" :hidden="example.hidden"
+              :show-when-fits="example.showColumnSettingsWhenFits"
               @toggle="(key, visible) => setColumnVisibility(example.hidden, key, visible)"
               @move="(key, index) => moveTableColumn(example.columns, key, index)" />
           </template>
@@ -73,9 +74,9 @@ export default {
       { key: "assetCode", title: "资产编号", minWidth: 136 },
     ];
     const tableExamples = [
-      { id: "plain", label: "无辅助列", actionCount: 1 },
-      { id: "index", label: "序号", actionCount: 3 },
-      { id: "selection", label: "复选框多选", actionCount: 4 },
+      { id: "plain", label: "无辅助列", actionCount: 1, showColumnSettingsWhenFits: false },
+      { id: "index", label: "序号", actionCount: 3, showColumnSettingsWhenFits: false },
+      { id: "selection", label: "复选框多选", actionCount: 4, showColumnSettingsWhenFits: true },
     ].map(example => reactive({
       ...example,
       auxWidth: undefined as number | undefined,

@@ -166,3 +166,29 @@ test("unresponsive online icon requests reach the bounded local fallback",async(
   const runtime=iconRuntime({online:true,timeoutMs:50},()=>new Promise(()=>{}));
   const start=Date.now();assert.equal(await runtime.ensurePlus(),false);assert.ok(Date.now()-start<1000);
 });
+
+test("curated icon builds include registered glyphs and assets, reject missing registrations and require dynamic IDs",t=>{
+  const root=project(t);
+  const catalog="assets/icons/catalog.json";
+  const src='import { Icon } from "./assets/shared/icon.js";\nexport default { components:{Icon}, setup(){return {chosen:"search"};} };';
+  app(root,src,'<main><Icon name="server-filled" /><Icon name="brand-hota-server" /></main>');
+  assert.match(pass("build.mjs",["--dir",root]),/brand-hota-server.*server-filled/);
+  const bundle=fs.readFileSync(path.join(root,"index.page.html"),"utf8");
+  assert.match(bundle,/HOTA_ICON_DEFINITIONS/);
+  pass("verify-build.mjs",["--dir",root]);
+  app(root,src,'<Icon name="arrow-left" />');
+  assert.match(run("build.mjs",["--dir",root]).stderr,/not found in HOTA icon library/);
+  app(root,src,'<Icon :name="chosen" />');
+  assert.match(run("build.mjs",["--dir",root]).stderr,/dynamic icons require explicit/);
+  const config=JSON.parse(fs.readFileSync(path.join(root,"hota-project.json"),"utf8"));
+  config.icons.include=["search"];write(root,"hota-project.json",JSON.stringify(config));
+  pass("build.mjs",["--dir",root]);pass("verify-build.mjs",["--dir",root]);
+  fs.rmSync(path.join(root,"assets/icons/hota-server-logo.png"));
+  assert.match(run("build.mjs",["--dir",root]).stderr,/Missing registered icon file/);
+  // Legacy projects keep their old embedded icon table and uncurated list.
+  fs.copyFileSync(path.join(scripts,"preview/assets/icons/hota-server-logo.png"),path.join(root,"assets/icons/hota-server-logo.png"));
+  fs.rmSync(path.join(root,catalog));
+  app(root,src,'<Icon name="arrow-left" />');
+  pass("build.mjs",["--dir",root]);
+  assert.match(fs.readFileSync(path.join(root,"index.page.html"),"utf8"),/const LUCIDE =/);
+});

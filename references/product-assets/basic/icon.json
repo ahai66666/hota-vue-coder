@@ -4,7 +4,7 @@
   "english": "Icon",
   "when": "操作图标以线性图标为主，用于搜索、设置等操作。装饰图标以面型图标为主，用于内容和视觉识别。",
   "use": "从项目 assets/shared/icon.js 导入并注册 Icon 和 DecorativeIcon。",
-  "api": "Icon 使用 name 指定本地图标，size 和 stroke-width 控制尺寸和描边。DecorativeIcon 使用 size 选择 small 或 large，tone 选择色阶，默认插槽可传入使用 currentColor 的面型图形。",
+  "api": "Icon 使用 name 指定 HOTA 图标库登记的 ID，size 和 stroke-width 控制尺寸和描边。DecorativeIcon 使用 size 选择 small 或 large，tone 选择色阶，默认是库内 folder-filled；需要其他面型图形时在插槽引用已登记的 Icon。",
   "language": "vue",
   "example": "<Icon name=\"search\" size=\"var(--size_level8)\" :stroke-width=\"1.5\" />\n<DecorativeIcon size=\"small\" tone=\"yellow\" />\n<DecorativeIcon size=\"large\" tone=\"red\" />",
   "source": "scripts/gallery/template/src/views/controls/icon/index.vue",
