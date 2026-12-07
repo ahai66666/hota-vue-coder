@@ -8,7 +8,7 @@
         <aside id="gallery-sidebar" class="gallery-sidebar">
           <nav aria-label="资产分类">
             <div class="gallery-nav-search" role="search" aria-label="搜索设计资产">
-              <el-input v-model="assetQuery" clearable placeholder="搜索组件、Block、Pattern" aria-label="搜索组件、Block、Pattern"
+              <el-input v-model="assetQuery" clearable placeholder="搜索组件、图标库、Block、Pattern" aria-label="搜索组件、图标库、Block、Pattern"
                 @keydown.enter="openFirstSearchResult" @keydown.esc="clearAssetSearch">
                 <template #prefix><Icon name="search" size="1rem" aria-hidden="true" /></template>
               </el-input>
@@ -218,6 +218,10 @@ export default {
     const searchTerms = computed(() => assetQuery.value.trim().toLowerCase().split(/\s+/).filter(Boolean));
     const searchingAssets = computed(() => searchTerms.value.length > 0);
     const searchableAssets = [
+      {
+        label: "设计基础",
+        items: [{ label: "图标库", english: "Icon Library", route: "icon-library", keywords: "图标 icons" }],
+      },
       {
         label: "组件",
         items: components.map(entry => ({

@@ -62,7 +62,9 @@ hota-vue-coder/
 node scripts/preview-components.mjs
 ```
 
-打开 [HOTA 组件预览](http://127.0.0.1:4173/)。左侧可以浏览组件、Block、Pattern 和图标库，各分类索引也提供单项预览链接。
+打开 [HOTA 组件预览](http://127.0.0.1:4173/)。在左侧「设计基础」下打开 [图标库](http://127.0.0.1:4173/#icon-library)。组件、Block 和 Pattern 的分类索引也提供单项预览链接。
+
+在其他 AI 工具中安装时，请用新安装的完整目录运行以上脚本，并打开终端打印的地址。预览由该进程启动时所在的 Skill 版本构建。如果旧预览仍占用 4173，可以用 `node scripts/preview-components.mjs --port 4187` 单独启动，再打开 `http://127.0.0.1:4187/#icon-library`。
 
 ## 装配后的项目目录
 
