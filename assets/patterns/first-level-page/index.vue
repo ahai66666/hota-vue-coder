@@ -49,6 +49,10 @@ export default {
 </script>
 
 <style>
+:where(.hota-first-level-page) {
+  block-size: 100dvh;
+}
+
 .hota-first-level-page {
   display: flex;
   flex-direction: column;
@@ -60,7 +64,8 @@ export default {
 .hota-first-level-page__body {
   display: grid;
   grid-template-columns: min(15rem, 35%) minmax(0, 1fr);
-  flex: 1 1 auto;
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1 1 0;
   min-block-size: 0;
 }
 
@@ -83,6 +88,7 @@ export default {
 
 .hota-first-level-page__main {
   min-inline-size: 0;
+  min-block-size: 0;
   overflow: auto;
   padding-block: var(--spacing-6);
   padding-inline: var(--spacing-6);

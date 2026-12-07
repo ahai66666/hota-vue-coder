@@ -3,7 +3,7 @@
     <div class="hota-header-block__logo">
       <slot name="logo">
         <div class="hota-header-block__brand">
-          <img src="./assets/images/hota-server-logo.png" alt="" width="28" height="28" />
+          <Icon name="brand-hota-server" size="1.75rem" />
           <span>HOTA Server</span>
         </div>
       </slot>

@@ -4,11 +4,12 @@
   "english": "Device Group",
   "when": "适用于左侧选择分组，右侧联动展示组内设备说明和设备表格。",
   "use": "按资产 ID card-group 装配，从项目 src/components/card-group/columns.vue 导入 CardGroupColumns。使用状态标签时另装配 status-tag。",
-  "api": "#left 放 DeviceGroupCard，#right-top 放组内说明，#right-bottom 放 DeviceTableCard。树根节点提供 id、label、region；子节点提供 id、label 和可选 children。树卡的 select 事件返回所选节点。",
+  "api": "#left 放 DeviceGroupCard，#right-top 放组内说明，#right-bottom 放 DeviceTableCard。树根节点提供 id、label、region；子节点提供 id、label 和可选 children。树卡的 select 事件返回所选节点。 fill-height 用于填充有明确高度的父容器。",
   "parts": [
     "调用方保存选中的分组 ID，由同一个 ID 获取右上说明和右下记录。展台用组内首台设备作为说明对象；有单独的分组详情接口时，也可以在 #right-top 展示分组资料。",
     "空分组时，右上展示空状态，右下接收空数组。给表格绑定分组 ID 作为 key，可在切换分组时重置表格局部状态。生产环境异步取数时，两个右侧区域都以当前分组为准，避免较早请求返回后覆盖新选择。",
-    "左右并排时左栏固定 300px 并填满组合高度，右栏填充剩余空间；空间不足时按左侧、右上、右下顺序换行。",
+    "左右并排时左栏固定 300px；关闭固定高度后，左侧分组卡片随右侧内容上下伸缩，并与右侧最后一张卡片底边对齐。空间不足时按左侧、右上、右下顺序换行。",
+    "默认随内容增高，与页面正文一起滚动。嵌入固定高度容器时，给父容器设置明确的 block-size，并在 CardGroupColumns 上开启 fill-height。空间足够时左右两栏各自使用 Scrollbar，空间不足时上下排列，由整个组合滚动。垂直滚动条沿各自区域右边缘内缩 2px，滚动时出现，停止滚动后自动隐藏。左右卡片间距保持 16px。展台可切换「固定高度」比较两种行为。",
     "可按需要用 #actions 增加按钮组，用 #columns 增加状态列。使用 Status Tag 时另装配 status-tag。展台的列设置来自演示辅助组件，项目可按自身需求接入。"
   ],
   "tokens": [
@@ -21,7 +22,7 @@
   "implementation": {
     "source": "assets/reusable/card-group/columns.vue"
   },
-  "setup": "示例按分组 ID 映射设备所属区域，以组内首台设备展示说明，表格只读。需要批量修改时，开启复选与工具栏，并接收 status-change 来保存新状态。",
+  "setup": "示例按分组 ID 映射设备所属区域，以组内首台设备展示说明，表格只读。需要批量修改时，开启复选与工具栏，并接收 status-change 来保存新状态。 嵌入示例可在外层使用 style=\"block-size: 360px\"，并将 <CardGroupColumns> 改为 <CardGroupColumns fill-height>。",
   "parent": "card-group",
   "language": "vue",
   "source": "scripts/gallery/template/src/views/controls/card-group/index.vue",

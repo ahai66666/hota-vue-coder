@@ -6,6 +6,7 @@
   "use": "按资产 ID first-level-page 复制，从 src/views/first-level-page/index.vue 导入并注册。",
   "api": "title 为页面标题，title-tag 默认 h1。v-model:collapsed 控制侧栏折叠。",
   "parts": [
+    "作为独立页面时，骨架默认占当前可视窗口的高度。页头下方的侧栏和右侧内容区填充剩余高度，右侧长内容在区域内部滚动。有底部操作栏时，操作栏留在右侧内容区下方。内嵌到有明确高度的容器时，可在 FirstLevelPage 上用样式类或 style 设置 block-size: 100%，也可以指定固定高度。",
     "顶部复用 Header Block，应用通过 account-name 设置账号名称，通过 account-command 处理密码管理和退出登录。应用可用 #logo 和 #header-actions 自定义页头。",
     "左侧复用 Aside Block，#navigation 提供 collapsed 状态供 Menu 使用。右侧复用 Page Header · 标题栏组件。",
     "通过 #title-description 和 #title-actions 分别配置标题栏描述和大尺寸次要按钮。两个槽位均可独立省略，按钮可用于刷新下方卡片数据或新建内容。默认插槽按场景装配 Block 卡片。长内容滚动到底部时保留 24px 底部留白。"

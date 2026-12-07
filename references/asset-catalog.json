@@ -22,7 +22,7 @@
         "fallback"
       ],
       "dependencies": [],
-      "version": "0.1.0",
+      "version": "0.3.0",
       "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
     },
     {
@@ -221,8 +221,19 @@
       "id": "search-input",
       "kind": "component",
       "description": "普通和复合搜索框，支持关键词、可选搜索范围、清空和提交。",
-      "props": ["modelValue", "label", "placeholder", "scope", "scopes"],
-      "events": ["update:modelValue", "update:scope", "search", "clear"],
+      "props": [
+        "modelValue",
+        "label",
+        "placeholder",
+        "scope",
+        "scopes"
+      ],
+      "events": [
+        "update:modelValue",
+        "update:scope",
+        "search",
+        "clear"
+      ],
       "slots": [],
       "states": [],
       "dependencies": [],
@@ -282,7 +293,9 @@
         "labelWidth",
         "emptyText"
       ],
-      "events": ["edit"],
+      "events": [
+        "edit"
+      ],
       "slots": [],
       "states": [
         "populated",
@@ -303,10 +316,21 @@
       "id": "collapsible-menu",
       "kind": "component",
       "description": "蓝色文字与箭头触发的可折叠内容区域",
-      "props": ["label", "modelValue", "controls"],
-      "events": ["update:modelValue"],
-      "slots": ["default"],
-      "states": ["collapsed", "expanded"],
+      "props": [
+        "label",
+        "modelValue",
+        "controls"
+      ],
+      "events": [
+        "update:modelValue"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [
+        "collapsed",
+        "expanded"
+      ],
       "dependencies": [],
       "files": [
         {
@@ -321,11 +345,35 @@
       "id": "step-task",
       "kind": "pattern",
       "description": "带步骤条、分步内容和底部操作的任务流程。",
-      "props": ["steps", "active", "nextDisabled", "submitLabel"],
-      "events": ["update:active", "submit"],
-      "slots": ["logo", "header-actions", "navigation(collapsed)", "breadcrumb", "default(step,index)", "completed"],
-      "states": ["in-progress", "completed"],
-      "dependencies": ["second-level-page", "card-block", "section-card", "button-actions", "read-only-form"],
+      "props": [
+        "steps",
+        "active",
+        "nextDisabled",
+        "submitLabel"
+      ],
+      "events": [
+        "update:active",
+        "submit"
+      ],
+      "slots": [
+        "logo",
+        "header-actions",
+        "navigation(collapsed)",
+        "breadcrumb",
+        "default(step,index)",
+        "completed"
+      ],
+      "states": [
+        "in-progress",
+        "completed"
+      ],
+      "dependencies": [
+        "second-level-page",
+        "card-block",
+        "section-card",
+        "button-actions",
+        "read-only-form"
+      ],
       "files": [
         {
           "source": "assets/patterns/step-task/index.vue",
@@ -518,10 +566,22 @@
       "id": "drawer",
       "kind": "component",
       "description": "提供 640px 的 HOTA 抽屉框架。",
-      "props": ["modelValue", "title"],
-      "events": ["update:modelValue"],
-      "slots": ["default", "header", "footer"],
-      "states": ["closed", "open"],
+      "props": [
+        "modelValue",
+        "title"
+      ],
+      "events": [
+        "update:modelValue"
+      ],
+      "slots": [
+        "default",
+        "header",
+        "footer"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
       "dependencies": [],
       "files": [
         {
@@ -536,11 +596,32 @@
       "id": "device-detail-drawer",
       "kind": "block",
       "description": "在右侧抽屉中展示单台设备的只读详情。",
-      "props": ["modelValue", "deviceName", "serialNumber", "systemVersion", "statusFields", "fields", "groups", "upgradeLogs", "userLogs", "remark"],
-      "events": ["update:modelValue", "action"],
+      "props": [
+        "modelValue",
+        "deviceName",
+        "serialNumber",
+        "systemVersion",
+        "statusFields",
+        "fields",
+        "groups",
+        "upgradeLogs",
+        "userLogs",
+        "remark"
+      ],
+      "events": [
+        "update:modelValue",
+        "action"
+      ],
       "slots": [],
-      "states": ["closed", "open"],
-      "dependencies": ["drawer", "read-only-form", "button-actions"],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "dependencies": [
+        "drawer",
+        "read-only-form",
+        "button-actions"
+      ],
       "files": [
         {
           "source": "assets/reusable/device-detail-drawer/index.vue",
@@ -571,13 +652,9 @@
         {
           "source": "assets/reusable/header-block/index.vue",
           "target": "src/components/header-block/index.vue"
-        },
-        {
-          "source": "assets/reusable/header-block/hota-server-logo.png",
-          "target": "assets/images/hota-server-logo.png"
         }
       ],
-      "version": "0.1.0",
+      "version": "0.3.0",
       "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
     },
     {
@@ -608,6 +685,28 @@
       "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
     },
     {
+      "id": "table",
+      "kind": "component",
+      "description": "为表格最后一列提供可复用的行操作图标按钮。",
+      "props": [
+        "actions"
+      ],
+      "events": [
+        "action"
+      ],
+      "slots": [],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/table/actions.vue",
+          "target": "src/components/table/actions.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.3; Vue 3.5 / Element Plus 2.13.5"
+    },
+    {
       "id": "card-block",
       "kind": "block",
       "description": "提供有标题和无标题两类卡片组合。",
@@ -620,7 +719,8 @@
         "button-actions",
         "form-block",
         "collapsible-menu",
-        "search-input"
+        "search-input",
+        "table"
       ],
       "files": [
         {
@@ -652,7 +752,7 @@
           "target": "src/components/card-block/steps-card.vue"
         }
       ],
-      "version": "0.1.0",
+      "version": "0.3.0",
       "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
     },
     {

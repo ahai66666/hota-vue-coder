@@ -19,6 +19,9 @@ try {
     const selected=new Map();
     function select(id) { if(selected.has(id))return; const asset=catalog.assets.find(item=>item.id===id); if(!asset)throw new Error("Unknown asset: "+id); if(asset.kind==="builtin")throw new Error(id+" is already included in project assets; import its shared module");selected.set(id,asset);for(const dep of asset.dependencies)select(dep); }
     ids.forEach(select);
+    if ((selected.has("header-block") || selected.has("card-block")) && !fs.existsSync(path.join(root,"assets/icons/catalog.json"))) {
+      throw new Error("HOTA_ICON_SNAPSHOT_REQUIRED: initialize a HOTA 0.3+ project or deliberately migrate its icon runtime before updating these assets.");
+    }
     const plans=[];
     for(const asset of selected.values())for(const file of asset.files){
       const source=path.resolve(skill,file.source),target=path.resolve(root,file.target);

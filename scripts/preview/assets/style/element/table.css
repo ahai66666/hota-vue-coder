@@ -118,6 +118,19 @@
   overflow: hidden;
   padding: 0 var(--spacing-2);
 }
+.el-table .el-table__row > .el-table__cell > .cell:not(:has(> *)) {
+  display: block;
+  align-content: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.el-table .cell .hota-table-cell-text {
+  display: block;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .el-table-v2 .el-table-v2__header-cell {
   padding-block-start: 2px;
 }

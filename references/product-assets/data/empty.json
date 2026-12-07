@@ -11,6 +11,16 @@
   "preview": "#controls/empty",
   "elementPlus": "2.13.5",
   "implementation": {
-    "runtime": "ElEmpty"
-  }
+    "runtime": "ElEmpty",
+    "style": "scripts/preview/assets/style/element/empty.css"
+  },
+  "parts": [
+    "插画区域固定为 64 × 64px。"
+  ],
+  "tokens": [
+    [
+      "--size_level32",
+      "插画区域的宽度和高度，均为 64px"
+    ]
+  ]
 }

@@ -1,0 +1,6 @@
+.el-empty > .el-empty__image {
+  flex: none;
+  min-inline-size: var(--size_level32);
+  max-inline-size: var(--size_level32);
+  block-size: var(--size_level32);
+}

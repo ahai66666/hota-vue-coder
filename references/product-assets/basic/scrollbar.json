@@ -11,6 +11,16 @@
   "preview": "#controls/scrollbar",
   "elementPlus": "2.13.5",
   "implementation": {
-    "runtime": "ElScrollbar"
-  }
+    "runtime": "ElScrollbar",
+    "style": "scripts/preview/assets/style/element/scrollbar.css"
+  },
+  "parts": [
+    "垂直滚动条显示时，轨道与滚动容器右边缘之间留出 2px。"
+  ],
+  "tokens": [
+    [
+      "--spacing-0-5",
+      "垂直滚动条距右边缘的留白，2px"
+    ]
+  ]
 }

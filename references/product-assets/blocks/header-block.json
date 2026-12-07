@@ -42,7 +42,7 @@
   "assetId": "header-block",
   "assetSources": [
     "assets/reusable/header-block/index.vue",
-    "assets/reusable/header-block/hota-server-logo.png"
+    "scripts/preview/assets/icons/hota-server-logo.png"
   ],
   "implementation": {
     "source": "assets/reusable/header-block/index.vue"

@@ -23,9 +23,13 @@
         </template>
       </CardGroup>
     </div>
-    <h2 v-if="!example || example === 'device-group-columns'" id="card-group-columns-title">设备分组</h2>
-    <div v-if="!example || example === 'device-group-columns'" class="gallery-card-tabs-stage">
-      <CardGroupColumns aria-labelledby="card-group-columns-title">
+    <div v-if="!example || example === 'device-group-columns'" class="gallery-row">
+      <h2 id="card-group-columns-title">设备分组</h2>
+      <el-switch v-model="fillGroupHeight" active-text="固定高度" aria-label="固定高度" />
+    </div>
+    <div v-if="!example || example === 'device-group-columns'" class="gallery-card-tabs-stage"
+      :style="fillGroupHeight ? { blockSize: '26rem' } : undefined">
+      <CardGroupColumns :fill-height="fillGroupHeight" aria-labelledby="card-group-columns-title">
         <template #left>
           <DeviceGroupExample :selected-id="selectedGroup.id" @select="selectedGroup = $event" />
         </template>
@@ -91,7 +95,7 @@ import DeviceTableCard from "../../../components/card-block/device-table-card.vu
 import TitledCard from "../../../components/card-block/titled-card.vue";
 
 import StatusTag from "../../../components/status-tag/index.vue";
-import TableActions from "../table-actions.vue";
+import TableActions from "../../../components/table/actions.vue";
 import TableColumnSettings from "../table-column-settings.vue";
 import { tableActions, useTableActionPreview } from "../table-action-preview.ts";
 
@@ -101,6 +105,7 @@ export default {
   components: { ButtonActions, CardGroup, CardGroupColumns, DeviceGroupExample, DeviceInfoCard, SectionCard, DeviceStatistic, DeviceTableCard,
     StatusTag, TableActions, TableColumnSettings, TitledCard },
   setup() {
+    const fillGroupHeight = ref(false);
     const activeContentTab = ref("overview");
     const contentTabs = [
       { id: "overview", label: "设备概览", title: "设备部署", content: "核心交换机部署于台北机房，负责核心网络接入。" },
@@ -213,7 +218,7 @@ export default {
     }
 
     return {
-      activeTab, tabs, activeContentTab, contentTabs, selectedGroup, featured, featuredFields, featuredActions, regionalRecords, updateStatus, handleFeaturedAction,
+      activeTab, tabs, activeContentTab, contentTabs, fillGroupHeight, selectedGroup, featured, featuredFields, featuredActions, regionalRecords, updateStatus, handleFeaturedAction,
       visibleRegionalColumns, regionalColumns, hiddenRegionalColumns, setRegionalColumnVisibility, moveRegionalColumn,
       regionalRowActions, tableActionDialog, showTableAction,
     };

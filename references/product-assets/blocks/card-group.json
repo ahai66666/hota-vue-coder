@@ -4,7 +4,7 @@
   "english": "Card Group",
   "when": "卡片页签有两种用法：按主题切换下方内容卡片，或按关键指标分类切换同一结构的表格数据。「设备分组」适用于查看设备分组、设备说明和组内设备列表。",
   "use": "先执行 copy-assets.mjs --dir <项目> --assets card-group --check，确认后去掉 --check 装配。三个场景共用同一个资产 ID，其具体接线见对应的单项说明。",
-  "api": "CardGroup 接收 tabs、v-model，提供 #tab 和默认插槽。CardGroupColumns 提供 #left、#right-top、#right-bottom 三个布局插槽。两个组件分别从 src/components/card-group/index.vue 和 columns.vue 导入。",
+  "api": "CardGroup 接收 tabs、v-model，提供 #tab 和默认插槽。CardGroupColumns 提供 #left、#right-top、#right-bottom 三个布局插槽，可用 fill-height 填充固定高度的父容器。两个组件分别从 src/components/card-group/index.vue 和 columns.vue 导入。",
   "parts": [
     "按主题切换卡片正文或卡片结构时，选内容卡片页签（card-content-tabs）。",
     "上方是可点击的关键指标，下方沿用相同的列、搜索和分页结构时，选设备统计页签（device-statistic-tabs）。",

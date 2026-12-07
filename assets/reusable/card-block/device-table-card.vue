@@ -164,6 +164,7 @@ export default {
 }
 
 .gallery-card-table-toolbar--with-filter {
+  align-items: flex-start;
   justify-content: flex-start;
   row-gap: 0;
 }

@@ -489,12 +489,16 @@ function createStackedAreaExample() {
 
 export function createWeeklyTaskBarExample(dates: string[]) {
   const statuses = [
-    { name: "已完成", color: "var(--color-success)", data: [24, 28, 27, 31, 35, 39, 42] },
-    { name: "运行中", color: "var(--blue-50)", data: [12, 15, 10, 14, 13, 17, 16] },
-    { name: "待启动", color: "var(--gray-30)", data: [9, 11, 8, 10, 7, 6, 10] },
-    { name: "暂停中", color: "var(--color-warning)", data: [4, 2, 5, 3, 4, 5, 3] },
-    { name: "异常", color: "var(--color-error)", data: [2, 3, 1, 4, 2, 3, 1] },
-  ];
+    { name: "已完成", colorToken: "--color-success", data: [24, 28, 27, 31, 35, 39, 42] },
+    { name: "运行中", colorToken: "--blue-50", data: [12, 15, 10, 14, 13, 17, 16] },
+    { name: "待启动", colorToken: "--gray-30", data: [9, 11, 8, 10, 7, 6, 10] },
+    { name: "暂停中", colorToken: "--color-warning", data: [4, 2, 5, 3, 4, 5, 3] },
+    { name: "异常", colorToken: "--color-error", data: [2, 3, 1, 4, 2, 3, 1] },
+  ].map(({ colorToken, ...status }) => ({
+    ...status,
+    // ECharts derives the hover color in JavaScript, where CSS var() cannot resolve.
+    color: chartStyle.getPropertyValue(colorToken).trim(),
+  }));
   const example = createBarChartExample("stacked-bar", "堆叠柱状图", dates, statuses.map(({ name, color, data }) => ({
     name,
     data,

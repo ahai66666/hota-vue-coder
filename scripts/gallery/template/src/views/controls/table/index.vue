@@ -42,7 +42,7 @@
 <script lang="ts">
 import { reactive } from "vue";
 import TableColumnResize from "../table-column-resize.vue";
-import TableActions from "../table-actions.vue";
+import TableActions from "../../../components/table/actions.vue";
 import TableColumnSettings from "../table-column-settings.vue";
 import { sampleRecords } from "../../../api/preview.ts";
 import { tableActions, useTableActionPreview } from "../table-action-preview.ts";
@@ -52,8 +52,8 @@ export default {
   components: { TableActions, TableColumnResize, TableColumnSettings },
   setup() {
     const { tableActionDialog, showTableAction } = useTableActionPreview();
-    const rows = sampleRecords.slice(0,9);
-    const tableRows = rows.slice(0,5);
+    const tableRows = sampleRecords.slice(0, 5).map((row, index) =>
+      index === 4 ? { ...row, name: "网关 05 · 高雄数据中心机房核心网络接入设备" } : row);
     const wideTableRows = tableRows.map(row => ({
       ...row,
       deviceType: row.id % 2 ? "工业网关" : "核心交换机",
