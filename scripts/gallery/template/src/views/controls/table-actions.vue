@@ -4,7 +4,7 @@
       :aria-label="action.label" :title="action.label" @click.stop="$emit('action', action.id)">
       <Icon :name="action.icon" size="1rem" />
     </el-button>
-    <el-dropdown v-if="overflowActions.length" trigger="click" @command="$emit('action', $event)">
+    <el-dropdown v-if="overflowActions.length" trigger="click" placement="bottom-start" :popper-options="{ modifiers: [{ name: 'flip', options: { fallbackPlacements: ['bottom-end', 'top-start', 'top-end'] } }] }" @command="$emit('action', $event)">
       <el-button size="small" class="hota-icon-button" text aria-label="更多操作" title="更多操作">
         <Icon name="ellipsis" size="1rem" />
       </el-button>

@@ -75,11 +75,11 @@
     </section>
     <section v-if="!variant || variant === 'untitled'" class="gallery-stack" aria-labelledby="card-block-untitled">
       <h2 id="card-block-untitled">无标题</h2>
-      <section class="gallery-card-example" aria-labelledby="untitled-card-one">
+      <section v-if="!example" class="gallery-card-example" aria-labelledby="untitled-card-one">
         <h3 id="untitled-card-one">卡片一 · 设备信息</h3>
         <DeviceInfoCard name="核心交换机 01" title-href="#patterns/third-level-page" :tags="deviceTags" :fields="deviceFields" />
       </section>
-      <section class="gallery-card-example" aria-labelledby="untitled-card-two">
+      <section v-if="!example || example === 'device-description-card'" class="gallery-card-example" aria-labelledby="untitled-card-two">
         <h3 id="untitled-card-two">卡片二 · 设备说明</h3>
         <el-switch v-model="descriptionCollapsible" active-text="显示折叠按钮" aria-label="显示折叠按钮" />
         <DeviceInfoCard name="核心交换机 02" :tags="deviceTags" description="部署于台北机房，负责核心网络接入。" :fields="deviceDescriptionFields"
@@ -92,7 +92,7 @@
           </template>
         </DeviceInfoCard>
       </section>
-      <section class="gallery-card-example" aria-labelledby="untitled-card-three">
+      <section v-if="!example || example === 'device-table-card'" class="gallery-card-example" aria-labelledby="untitled-card-three">
         <h3 id="untitled-card-three">卡片三 · 设备表格</h3>
         <el-radio-group v-model="selectable" aria-label="表格卡片配置">
           <el-radio :value="true">带复选框</el-radio>
@@ -104,11 +104,11 @@
           </template>
         </DeviceTableCard>
       </section>
-      <section class="gallery-card-example" aria-labelledby="tabbed-device-table-example">
+      <section v-if="!example || example === 'tabbed-device-table-card'" class="gallery-card-example" aria-labelledby="tabbed-device-table-example">
         <h3 id="tabbed-device-table-example">设备表格 · 带页签</h3>
         <TabbedDeviceTableCard v-model="activeDeviceTab" :tabs="deviceTableTabs" />
       </section>
-      <section class="gallery-card-example" aria-labelledby="untitled-card-four">
+      <section v-if="!example" class="gallery-card-example" aria-labelledby="untitled-card-four">
         <h3 id="untitled-card-four">卡片四 · 步骤条</h3>
         <StepsCard :steps="cardSteps" :active="1" />
       </section>
@@ -137,7 +137,7 @@ import TitledCard from "../../../components/card-block/titled-card.vue";
 export default {
   name: "GalleryCardBlockSample",
   components: { AdvancedFilter, ButtonActions, Chart, ChartBottomLegend, CircularChartRight, DeviceGroupExample, DeviceInfoCard, DeviceTableCard, Icon, StepsCard, TabbedDeviceTableCard, TitledCard },
-  props: { variant: String },
+  props: { variant: String, example: String },
   setup() {
     const selectable = ref(true);
     const deviceFilters = ref<{ location?: string | null; status?: string | null }>({});
@@ -346,6 +346,11 @@ export default {
 
 .gallery-upgrade-progress-timeline > .el-timeline-item:last-child {
   padding-block-end: 0;
+}
+
+[aria-labelledby="card-block-titled"] > .hota-section,
+[aria-labelledby="card-block-titled"] > .gallery-chart-grid > .hota-section {
+  align-content: start;
 }
 
 [data-block="card"] .gallery-chart-grid > .hota-section {

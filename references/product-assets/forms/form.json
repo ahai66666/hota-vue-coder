@@ -6,7 +6,7 @@
   "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
   "api": "label-position 设为 top 时，标签在上、输入框在下。设为 left 时，标签在左、输入框在右。label-width 设置左侧标签列宽。规则含 required: true 时，组件显示必填星号；选填项省略该规则。可用 #label 自定义标签内容。",
   "language": "vue",
-  "example": "<!-- 上下布局（默认） -->\n<el-form label-position=\"top\" :model=\"topForm\" :rules=\"rules\">\n  <el-form-item label=\"设备名称\" prop=\"name\">\n    <el-input v-model=\"topForm.name\" />\n  </el-form-item>\n  <el-form-item label=\"备注\" prop=\"remark\">\n    <el-input v-model=\"topForm.remark\" placeholder=\"选填\" />\n  </el-form-item>\n</el-form>\n\n<!-- 左右布局 -->\n<el-form label-position=\"left\" label-width=\"var(--size_level40)\"\n  :model=\"leftForm\" :rules=\"rules\">\n  <el-form-item label=\"设备名称\" prop=\"name\">\n    <el-input v-model=\"leftForm.name\" />\n  </el-form-item>\n  <el-form-item label=\"备注\" prop=\"remark\">\n    <el-input v-model=\"leftForm.remark\" placeholder=\"选填\" />\n  </el-form-item>\n</el-form>",
+  "example": "<!-- 上下布局（默认） -->\n<el-form label-position=\"top\" :model=\"topForm\" :rules=\"rules\">\n  <el-form-item label=\"设备名称\" prop=\"name\">\n    <el-input v-model=\"topForm.name\" />\n  </el-form-item>\n  <el-form-item label=\"备注\" prop=\"remark\">\n    <el-input v-model=\"topForm.remark\" placeholder=\"选填\" />\n  </el-form-item>\n</el-form>\n\n<!-- 左右布局 -->\n<el-form label-position=\"left\" label-width=\"auto\" class=\"hota-form--wide-label-gap\"\n  :model=\"leftForm\" :rules=\"rules\">\n  <el-form-item label=\"设备名称\" prop=\"name\">\n    <el-input v-model=\"leftForm.name\" />\n  </el-form-item>\n  <el-form-item label=\"备注\" prop=\"remark\">\n    <el-input v-model=\"leftForm.remark\" placeholder=\"选填\" />\n  </el-form-item>\n</el-form>",
   "source": "scripts/gallery/template/src/views/controls/form/index.vue",
   "methods": [
     "validate()：校验全部字段。",
@@ -25,8 +25,8 @@
       "左右布局预留的星号宽度，8px，另加 4px 间距"
     ],
     [
-      "--size_level40",
-      "左右布局示例的标签列宽，80px"
+      "--spacing-11",
+      "左右布局示例的标签列与输入区之间间距，64px"
     ]
   ],
   "scenarios": [

@@ -1,7 +1,7 @@
 <template>
   <section class="gallery-stack" data-block="card-group">
-    <h2>卡片页签</h2>
-    <div class="gallery-card-tabs-stage">
+    <h2 v-if="!example || example === 'device-statistic-tabs'">卡片页签</h2>
+    <div v-if="!example || example === 'device-statistic-tabs'" class="gallery-card-tabs-stage">
       <CardGroup v-model="activeTab" :tabs="tabs">
         <template #tab="{ tab }">
           <SectionCard class="hota-section--flat hota-card-tabs__label">
@@ -13,8 +13,8 @@
         </template>
       </CardGroup>
     </div>
-    <h2 id="card-group-columns-title">设备分组</h2>
-    <div class="gallery-card-tabs-stage">
+    <h2 v-if="!example || example === 'device-group-columns'" id="card-group-columns-title">设备分组</h2>
+    <div v-if="!example || example === 'device-group-columns'" class="gallery-card-tabs-stage">
       <CardGroupColumns aria-labelledby="card-group-columns-title">
         <template #left>
           <DeviceGroupExample :selected-id="selectedGroup.id" @select="selectedGroup = $event" />
@@ -86,6 +86,7 @@ import { tableActions, useTableActionPreview } from "../table-action-preview.ts"
 
 export default {
   name: "GalleryCardGroupSample",
+  props: { example: String },
   components: { ButtonActions, CardGroup, CardGroupColumns, DeviceGroupExample, DeviceInfoCard, SectionCard, DeviceStatistic, DeviceTableCard,
     StatusTag, TableActions, TableColumnSettings },
   setup() {

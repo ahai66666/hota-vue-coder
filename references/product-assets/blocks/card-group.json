@@ -3,26 +3,10 @@
   "name": "卡片组合",
   "english": "Card Group",
   "when": "卡片页签用于按设备状态切换表格。「设备分组」适用于查看设备分组、设备说明和组内设备列表。",
-  "use": "按资产 ID card-group 复制。页签组合从 src/components/card-group/index.vue 导入 CardGroup，设备分组示例从 src/components/card-group/columns.vue 导入 CardGroupColumns。设备卡片由 card-block 提供。",
-  "api": "tabs 提供 id 与 label。v-model 绑定当前页签。#tab 接收 tab，用无标题设备统计卡片渲染页签，默认插槽接收 tab，用带复选框的无标题表格卡片展示该组数据。 设备分组示例使用 #left、#right-top 和 #right-bottom 三个插槽放置卡片。",
-  "parts": [
-    "默认示例显示四个等宽统计页签，分别为在线设备、维护中设备、离线设备和全部设备。每个页签复用「统计数据 · Statistic」中的带装饰图标统计样式，由 DeviceStatistic 显示对应设备组的数量。同排统计卡片通过 icon-tone 选用不同的装饰图标颜色，示例依次为绿、橙、红、蓝。下方表格卡片包含复合搜索、批量操作、表格和分页。",
-    "切换页签时显示对应设备组，搜索和分页分别保留在各组。勾选表格行后可执行批量操作。通过 status-change 更新共享数据，统计和表格会随状态变化同步更新。需要打开详情抽屉时，可为 DeviceTableCard 开启 link-names，并通过 name-click 接收设备行。 调用方维护共享设备数据，并按当前页签传入对应记录。",
-    "设备分组示例左侧复用有标题卡片「所有分组」（DeviceGroupCard），右侧上方复用卡片二 · 设备说明，下方复用卡片三 · 设备表格。左侧宽 300px，左右并排时填满组合高度，右侧占用剩余宽度。右上的设备说明直接展示 7 个只读字段，通过 #actions 放置含三个次要按钮的 ButtonActions。右下的设备表格复合搜索框宽 280px，空间不足时随容器收窄。空间不足时按左侧、右上、右下的顺序纵向排列。",
-    "选择左侧静态或动态分组的节点后，右上展示组内首台设备的说明，右下展示该组设备列表。机房节点展示该机房全部设备，无设备的分组显示空状态。右下表格在设备名称后展示升级状态和在线状态，两列均使用 Status Tag。固定操作列表头的列设置可即时显示、隐藏或排序业务列。 分组选择、组内记录映射与详情数据由调用方管理。"
-  ],
-  "tokens": [
-    [
-      "--spacing-gutter",
-      "页签、页签到表格以及设备分组卡片之间的间距，16px"
-    ],
-    [
-      "--border-width-thin",
-      "页签描边，1px"
-    ]
-  ],
+  "use": "按资产 ID card-group 装配，设备卡片由 card-block 依赖提供。按场景选择设备统计页签或设备分组。",
+  "api": "CardGroup 用 tabs 和 v-model 切换统计页签。CardGroupColumns 用三个插槽组合分组树、设备说明和表格。",
   "language": "vue",
-  "example": "<CardGroup v-model=\"activeTab\" :tabs=\"tabs\">\n  <template #tab=\"{ tab }\">\n    <SectionCard class=\"hota-section--flat hota-card-tabs__label\">\n      <DeviceStatistic :title=\"tab.label\" :value=\"tab.records.length\" :icon-tone=\"tab.iconTone\" />\n    </SectionCard>\n  </template>\n  <template #default=\"{ tab }\">\n    <DeviceTableCard :records=\"tab.records\" @status-change=\"updateStatus\" />\n  </template>\n</CardGroup>\n\n<CardGroupColumns>\n  <template #left>\n    <DeviceGroupCard :static-groups=\"staticGroups\" :dynamic-groups=\"dynamicGroups\"\n      :selected-id=\"selectedGroup.id\" @select=\"selectedGroup = $event\" />\n  </template>\n  <template #right-top>\n    <DeviceInfoCard :name=\"device.name\" :description=\"device.description\" :fields=\"deviceFields\" :collapsible=\"false\">\n      <template #actions>\n        <ButtonActions size=\"large\" role=\"group\" aria-label=\"设备操作\"\n          :secondary-actions=\"deviceActions\" @action=\"handleDeviceAction\" />\n      </template>\n    </DeviceInfoCard>\n  </template>\n  <template #right-bottom>\n    <DeviceTableCard :records=\"regionalRecords\" class=\"gallery-card-table--compact-search\">\n      <template #row-actions=\"{ row }\">\n        <el-button link @click=\"showDetails(row)\">查看详情</el-button>\n      </template>\n    </DeviceTableCard>\n  </template>\n</CardGroupColumns>",
+  "example": "<CardGroupColumns>\n  <template #left><!-- 分组树 --></template>\n  <template #right-top><!-- 设备说明 --></template>\n  <template #right-bottom><!-- 设备表格 --></template>\n</CardGroupColumns>",
   "source": "scripts/gallery/template/src/views/controls/card-group/index.vue",
   "preview": "#blocks/card-group",
   "assetId": "card-group",
@@ -37,5 +21,5 @@
   "implementation": {
     "source": "assets/reusable/card-group/index.vue"
   },
-  "setup": "统计页签示例的 tabs 每项提供 id、label、records 和用于统计图标的 iconTone，activeTab 与其中一个 id 一致。设备分组示例由 selectedGroup 推导 regionalRecords、device 和 deviceFields。完整预览中的状态标签、列设置和空分组处理见 source。"
+  "setup": "CardGroupColumns 从 src/components/card-group/columns.vue 导入。分组与对应设备数据由调用方维护。"
 }

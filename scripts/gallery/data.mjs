@@ -31,7 +31,8 @@ function officialInventory(root) {
   ));
   const interactive = new Map([["ElLoading","v-loading"],["ElMessage","ElMessage"],["ElNotification","ElNotification"],["ElPopoverDirective","v-popover"]]);
   const internal = new Set(["ElPopper"]);
-  const components = Object.keys(context.ElementPlus).filter(name => /^El[A-Z]/.test(name) && !excludedElementPlusComponents.has(name) && typeof context.ElementPlus[name]?.install === "function").sort();
+  const hidden = new Set(["ElCollapseTransition", "ElWatermark"]);
+  const components = Object.keys(context.ElementPlus).filter(name => /^El[A-Z]/.test(name) && !excludedElementPlusComponents.has(name) && !hidden.has(name) && typeof context.ElementPlus[name]?.install === "function").sort();
   const inventory = components.map(name => {
     const call = interactive.get(name);
     const demo = seen.has(name) || (call && tags.includes(call));
@@ -40,13 +41,16 @@ function officialInventory(root) {
   return {vue:context.Vue.version,elementPlus:context.ElementPlus.version,inventory};
 }
 
-export function readProductAssetGuides(directory) {
+export function readProductAssetGuides(directory, { includeExamples = false } = {}) {
   const guides = new Map();
   for (const file of listFiles(directory).filter(file => file.endsWith(".json"))) {
     const guide = JSON.parse(readFileSync(file, "utf8"));
     const id = path.basename(file, ".json");
     if (guide.id !== id || guides.has(id)) {
       throw new Error("Invalid or duplicate product asset ID: " + file);
+    }
+    if (includeExamples && guide.exampleFile) {
+      guide.fullExample = readFileSync(path.resolve(path.dirname(file), guide.exampleFile), "utf8").trimEnd();
     }
     guides.set(id, guide);
   }
@@ -77,10 +81,12 @@ export function writeGalleryData(root,catalog,samples,productAssets) {
   const entries = catalog.map(({id,kind,version,description}) => ({id,kind,version,description,hasDemo:samples.has(id)}));
   const out = path.join(root,"src/views/foundations/data.ts");
   const literal = value => JSON.stringify(value,null,2).replaceAll("<","\\u003c");
-  const guides = [...readProductAssetGuides(productAssets)];
+  const guides = [...readProductAssetGuides(productAssets, { includeExamples: true })];
   const sampleDirectory = path.join(root, "src/views/controls");
   const samplePrefix = "scripts/gallery/template/src/views/controls/";
-  const routes = [...guides.map(([id, guide]) => [id, guide.source]), ["index", samplePrefix + "index/index.vue"]];
+  const primaryGuides = guides.filter(([, guide]) => !guide.parent);
+  const variants = Object.fromEntries(guides.filter(([, guide]) => guide.parent).map(([, guide]) => [guide.preview, guide]));
+  const routes = [...primaryGuides.map(([id, guide]) => [id, guide.source]), ["index", samplePrefix + "index/index.vue"]];
   const imports = routes.map(([id, source], index) => {
     if (source !== samplePrefix + id + "/index.vue" || !existsSync(path.join(sampleDirectory, id, "index.vue"))) {
       throw new Error("Missing independent gallery source for " + id + ": " + source);
@@ -96,10 +102,10 @@ export function writeGalleryData(root,catalog,samples,productAssets) {
   );
   const composites = Object.fromEntries(["blocks", "patterns"].map(section => [
     section,
-    guides.filter(([id, guide]) => guide.preview === "#" + section + "/" + id).map(([, guide]) => guide),
+    primaryGuides.filter(([id, guide]) => guide.preview === "#" + section + "/" + id).map(([, guide]) => guide),
   ]));
   const guideFile = path.join(root,"src/views/controls/guide-data.ts");
-  writeFileSync(guideFile, "export const componentGuide = " + literal({components, composites}) + ";\n");
+  writeFileSync(guideFile, "export const componentGuide = " + literal({components, composites, variants}) + ";\n");
   const exports = Object.entries({tokenLayers,typeSamples,galleryCatalog:entries,officialCatalog:officialInventory(root)});
   writeFileSync(out,exports.map(([name,value]) => "export const "+name+" = "+literal(value)+";\n").join(""));
 }

@@ -124,3 +124,14 @@
 .hota-input-with-unit.el-input-group--append .el-input-group__append .el-select .el-select__wrapper.is-focused {
   box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-action);
 }
+
+/* Input Tag keeps the native slot wrapper around the shared ClosableTag. */
+.el-input-tag__inner > .el-tag:has(.hota-closable-tag) {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.el-input-tag__inner > .el-tag:has(.hota-closable-tag) > .el-tag__close {
+  display: none;
+}

@@ -4,6 +4,9 @@
   --el-table-border-color: var(--el-border-color-light);
   --el-table-header-text-color: var(--color-text-primary);
   --el-table-text-color: var(--color-text-primary);
+  --el-table-bg-color: var(--gray-0);
+  --el-table-tr-bg-color: var(--gray-0);
+  --el-table-current-row-bg-color: var(--gray-0);
   --el-table-row-hover-bg-color: var(--gray-05);
   --el-table-header-bg-color: var(--surface-accent-subtle);
   --table-expand-row-container-bg: rgb(from var(--gray-05) r g b / 0.5);
@@ -157,7 +160,7 @@
 }
 
 .el-table .el-table__body .el-table__row:is(.current-row, :has(.el-table-column--selection .el-checkbox.is-checked)) > .el-table__cell {
-  background-color: var(--blue-05);
+  background-color: var(--el-table-current-row-bg-color);
 }
 .el-table__inner-wrapper:before {
   height: 0px;

@@ -1,0 +1,36 @@
+{
+  "id": "device-description-card",
+  "parent": "card-block",
+  "name": "设备说明",
+  "english": "Device Description Card",
+  "when": "用于展示设备名称、描述和可选的只读字段组；可提供设备列表、查看详情等操作。",
+  "use": "按资产 ID card-block 装配，从项目 src/components/card-block/device-info-card.vue 导入。",
+  "api": "使用 DeviceInfoCard，传入 name 和 description。tags 配置可选标签，fields 配置只读字段，#actions 放右上角操作。collapsible 默认开启。",
+  "parts": [
+    "无标题设备说明卡片复用设备信息卡片。传入 description 后，下方显示单行描述，超出时显示省略号。标题使用一级文本色，描述使用 --font-body-2 和二级文本色。传入 fields 时，默认显示折叠菜单且字段组初始收起。将 collapsible 设为 false 时，底部只读字段组直接显示。字段组与上方内容相隔 16px。示例一排显示 7 个字段，标签在上、值在下，空间不足时换行。",
+    "设备说明卡片通过 actions 插槽在右上方放置大尺寸 Button Actions，与上方内容顶对齐。示例使用一个主要按钮和一个次要按钮，也可只传入一个操作。"
+  ],
+  "language": "vue",
+  "example": "<DeviceInfoCard name=\"核心交换机 02\" description=\"部署于台北机房。\" :fields=\"deviceFields\" :collapsible=\"false\" />",
+  "source": "scripts/gallery/template/src/views/controls/card-block/index.vue",
+  "preview": "#blocks/card-block/untitled/device-description-card",
+  "assetId": "card-block",
+  "implementation": {
+    "source": "assets/reusable/card-block/device-info-card.vue"
+  },
+  "setup": "不传 fields 时没有折叠入口。传入字段并将 collapsible 设为 false 后，字段直接展示。按钮组可按场景使用多个次要操作。",
+  "tokens": [
+    [
+      "--font-headline-5",
+      "设备信息卡片正文标题字体"
+    ],
+    [
+      "--font-body-2 / --color-text-secondary",
+      "设备说明卡片的描述字体和颜色"
+    ],
+    [
+      "--color-text-primary",
+      "设备说明卡片的标题颜色"
+    ]
+  ]
+}

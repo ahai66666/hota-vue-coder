@@ -4,7 +4,8 @@
       <h2 :id="'form-' + example.position">{{ example.title }}</h2>
       <el-form :ref="instance => setFormRef(example.position, instance)" :model="example.values"
         :rules="rules" :label-position="example.position"
-        :label-width="example.position === 'left' ? 'var(--size_level40)' : undefined"
+        :label-width="example.position === 'left' ? 'auto' : undefined"
+        :class="{ 'hota-form--wide-label-gap': example.position === 'left' }"
         @submit.prevent="submitForm(example)">
         <el-form-item label="设备名称" prop="name">
           <el-input v-model="example.values.name" placeholder="输入设备名称" clearable />
@@ -12,7 +13,7 @@
         <el-form-item label="备注" prop="remark">
           <el-input v-model="example.values.remark" placeholder="选填" clearable />
         </el-form-item>
-        <el-form-item>
+        <el-form-item :label="example.position === 'left' ? ' ' : undefined">
           <el-button type="primary" native-type="submit">校验表单</el-button>
         </el-form-item>
       </el-form>

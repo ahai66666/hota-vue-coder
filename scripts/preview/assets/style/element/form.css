@@ -42,3 +42,7 @@
 .hota-field.is-error .el-input__wrapper {
   box-shadow: 0 0 0 var(--border-width-thin) var(--el-color-danger) inset;
 }
+
+.hota-form--wide-label-gap .el-form-item--label-left > .el-form-item__label-wrap > .el-form-item__label {
+  padding-inline-end: var(--spacing-11);
+}

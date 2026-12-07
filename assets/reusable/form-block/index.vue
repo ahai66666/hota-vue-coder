@@ -4,7 +4,8 @@
     <ReadOnlyForm v-if="readonly" class="hota-form-block__fields"
       :fields="fields" :label-position="labelPosition" />
     <el-form v-else class="hota-form-block__fields" :model="modelValue" :label-position="labelPosition"
-      :label-width="labelPosition === 'left' ? 'var(--size_level40)' : undefined" @submit.prevent>
+      :class="{ 'hota-form--wide-label-gap': labelPosition === 'left' }"
+      :label-width="labelPosition === 'left' ? 'auto' : undefined" @submit.prevent>
       <el-form-item v-for="field in fields" :key="field.id" :label="field.label" :prop="field.id">
         <slot name="field" :field="field" :value="modelValue[field.id]"
           :update="value => updateField(field.id, value)">

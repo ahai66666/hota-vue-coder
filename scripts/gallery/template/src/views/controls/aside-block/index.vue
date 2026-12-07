@@ -1,5 +1,5 @@
 <template>
-  <section class="gallery-box gallery-stack" data-block="aside">
+  <section class="gallery-box gallery-stack gallery-aside-stage" data-block="aside">
     <AsideBlock v-slot="{ collapsed }" v-model:collapsed="asideCollapsed" class="gallery-layout-block gallery-aside-block"
       :class="{ 'gallery-aside-block--collapsed': asideCollapsed }">
       <el-menu :collapse="collapsed" :collapse-transition="false" aria-label="设备菜单" :default-openeds="['devices', 'inventory']" default-active="设备列表">

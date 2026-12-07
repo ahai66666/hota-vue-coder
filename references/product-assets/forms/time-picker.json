@@ -14,10 +14,21 @@
     [
       "--input-height-default",
       "默认单行控件高度，引用 --size_level16（32px）"
+    ],
+    [
+      "--button-height-small",
+      "面板底部按钮高度，24px"
+    ],
+    [
+      "--spacing-2",
+      "底部按钮间距和上下内边距，各 8px"
     ]
   ],
   "implementation": {
     "runtime": "ElTimePicker",
     "style": "scripts/preview/assets/style/element/time-picker.css"
-  }
+  },
+  "parts": [
+    "面板底部使用小尺寸按钮组。取消为次要按钮，确定为主按钮。"
+  ]
 }

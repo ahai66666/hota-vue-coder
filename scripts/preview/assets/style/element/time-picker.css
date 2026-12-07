@@ -55,3 +55,47 @@
 .el-date-editor--timerange.el-input__wrapper {
   flex-grow: unset;
 }
+
+.el-time-panel__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-2);
+  height: auto;
+  padding: var(--spacing-2) 0;
+}
+
+.el-time-panel__footer > .el-time-panel__btn {
+  height: var(--button-height-small);
+  margin: 0;
+  padding: 0 var(--spacing-2);
+  border: var(--border-width-thin) solid var(--el-border-color);
+  border-radius: var(--radius-base);
+  font: var(--font-body-3);
+  color: var(--color-text-primary);
+  background: var(--gray-0);
+}
+.el-time-panel__footer > .el-time-panel__btn:not(.confirm):enabled:hover {
+  border-color: var(--gray-90);
+}
+.el-time-panel__footer > .el-time-panel__btn.confirm {
+  color: var(--gray-0);
+  background: var(--gray-90);
+  border-color: var(--gray-90);
+}
+.el-time-panel__footer > .el-time-panel__btn.confirm:enabled:hover {
+  background: var(--gray-80);
+  border-color: var(--gray-80);
+}
+.el-time-panel__footer > .el-time-panel__btn.confirm:enabled:active {
+  background: var(--gray-100);
+  border-color: var(--gray-100);
+}
+.el-time-panel__footer > .el-time-panel__btn:disabled {
+  background: var(--gray-10);
+  border-color: var(--gray-10);
+  cursor: not-allowed;
+}
+.el-time-panel__footer > .el-time-panel__btn:focus-visible {
+  outline: var(--outline-width-focus) solid var(--focus-ring);
+  outline-offset: var(--outline-offset-gap);
+}

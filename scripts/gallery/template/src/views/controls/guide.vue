@@ -5,6 +5,10 @@
     <p class="gallery-note">{{ info.use }}</p>
 
     <div class="gallery-guide-fields">
+      <div v-if="variants?.length">
+        <h3>卡片变体</h3>
+        <ul><li v-for="variant in variants" :key="variant.id"><a :href="variant.preview">{{ variant.name }}</a></li></ul>
+      </div>
       <div v-if="info.scenarios">
         <h3>常见场景</h3>
         <ul><li v-for="scenario in info.scenarios" :key="scenario">{{ scenario }}</li></ul>
@@ -35,9 +39,16 @@
       <summary>{{ info.language === 'ts' ? 'TypeScript 用法' : 'Vue 模板用法' }}</summary>
       <div class="gallery-guide-example">
         <pre><code>{{ info.example }}</code></pre>
-        <el-button size="small" @click="copyExample">复制示例</el-button>
+        <el-button size="small" @click="copyExample(info.example)">复制示例</el-button>
         <span class="gallery-note" role="status">{{ copyStatus }}</span>
       </div>
+      <details v-if="info.fullExample">
+        <summary>完整示例</summary>
+        <div class="gallery-guide-example">
+          <pre><code>{{ info.fullExample }}</code></pre>
+          <el-button size="small" @click="copyExample(info.fullExample)">复制完整示例</el-button>
+        </div>
+      </details>
       <p v-if="info.setup" class="gallery-note">{{ info.setup }}</p>
       <p v-else-if="info.language === 'vue'" class="gallery-note">示例中引用的数据和回调由调用方提供，完整接线见下方示例源码。</p>
       <p class="gallery-note">示例源码 <code>{{ info.source }}</code></p>
@@ -54,12 +65,12 @@
 import { ref } from "vue";
 
 export default {
-  props: { info: { type: Object, required: true } },
-  setup(props) {
+  props: { info: { type: Object, required: true }, variants: Array },
+  setup() {
     const copyStatus = ref("");
-    async function copyExample() {
+    async function copyExample(example: string) {
       try {
-        await navigator.clipboard.writeText(props.info.example);
+        await navigator.clipboard.writeText(example);
         copyStatus.value = "已复制示例";
       } catch {
         copyStatus.value = "请选中示例代码后复制";

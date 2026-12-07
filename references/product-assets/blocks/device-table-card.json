@@ -1,0 +1,31 @@
+{
+  "id": "device-table-card",
+  "parent": "card-block",
+  "name": "设备表格",
+  "english": "Device Table Card",
+  "when": "用于在卡片里展示一组设备，可配置搜索、分页、单选、多选、操作列和高级筛选。需要顶部页签时使用带页签的设备表格。",
+  "use": "按资产 ID card-block 装配，从项目 src/components/card-block/device-table-card.vue 导入。",
+  "api": "records 必传，每行包含 id、name、location、status。title 和 #actions 配置标题区。show-toolbar 控制搜索和批量操作区。selectable 默认开启，single-select 开启行单选。#columns 自定义业务列，#row-actions 启用右侧固定操作列，#operation-header 可改表头。",
+  "parts": [
+    "有标题设备表格卡片在右上使用大尺寸次要按钮，正文为表格，下方为 Pagination。",
+    "无标题表格卡片从上到下为操作区、表格与分页区。复合搜索框默认宽 320px，添加 gallery-card-table--compact-search 时宽 280px，空间不足时随容器收窄。分页区与表格间距 8px，左侧显示总条数，右侧使用完整 Pagination。#columns 可自定义业务列，#row-actions 启用固定在最右侧的操作列，#operation-header 可配置其表头。link-names 可将设备名称显示为超链接，并通过 name-click 事件传出被点击的设备行。",
+    "表格带复选框时，操作区右侧使用大尺寸 Button Actions。未勾选时整组禁用，勾选至少一行后启用。无复选框时隐藏批量按钮组，搜索框与可选的高级筛选仍可使用。",
+    "添加高级筛选后，入口与搜索框同排，展开面板及已选标签占工具栏下方整行。卡片三示例可按区域和状态筛选。 通过 #advanced-filter 放置 AdvancedFilter，通过 row-filter 将已应用条件与关键词一起匹配。",
+    "调用方提供设备数据，并通过 status-change 接收 { ids, status } 更新共享记录或提交服务。开启 link-names 后由调用方处理 name-click，决定跳转或打开抽屉。"
+  ],
+  "language": "vue",
+  "example": "<DeviceTableCard title=\"设备列表\" :records=\"records\" :selectable=\"false\" :show-toolbar=\"false\">\n  <template #actions>\n    <el-button size=\"large\" @click=\"openDeviceList\">查看全部</el-button>\n  </template>\n</DeviceTableCard>\n\n<!-- 无标题表格卡片 -->\n<DeviceTableCard :records=\"records\" :row-filter=\"matchesFilters\">\n  <template #advanced-filter>\n    <AdvancedFilter v-model=\"filters\" :fields=\"filterFields\" />\n  </template>\n</DeviceTableCard>\n<DeviceTableCard :records=\"records\" :selectable=\"false\" />",
+  "source": "scripts/gallery/template/src/views/controls/card-block/index.vue",
+  "preview": "#blocks/card-block/untitled/device-table-card",
+  "assetId": "card-block",
+  "implementation": {
+    "source": "assets/reusable/card-block/device-table-card.vue"
+  },
+  "setup": "高级筛选是可选依赖，使用时另装配 advanced-filter。调用方用 v-model 保存应用后的 filters，并用 computed 生成 row-filter：在计算过程中读取筛选快照，返回按条件匹配行的函数，让筛选变化时表格回到第一页。表格将其与关键词搜索一起应用。",
+  "tokens": [
+    [
+      "--spacing-2",
+      "表格与分页器之间的间距，8px"
+    ]
+  ]
+}

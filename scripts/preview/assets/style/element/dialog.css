@@ -1,9 +1,14 @@
 .el-dialog {
+  --el-dialog-width: 380px;
+  max-inline-size: 90vw;
   --el-dialog-bg-color: var(--surface-container-highest);
   --el-dialog-padding-primary: var(--spacing-6);
   --el-dialog-box-shadow: var(--shadow-modal);
   --el-dialog-border-radius: var(--radius-overlay);
 }
+
+.el-dialog.hota-dialog--medium { --el-dialog-width: 540px; }
+.el-dialog.hota-dialog--large { --el-dialog-width: 1200px; }
 
 .el-dialog__header,
 .el-dialog__header.show-close {

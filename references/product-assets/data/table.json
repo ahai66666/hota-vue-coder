@@ -4,9 +4,9 @@
   "english": "Table",
   "when": "用于按列展示和操作结构化数据。",
   "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "data：行列表；el-table-column 的 prop / label：字段和列头；@selection-change：接收多选结果。",
+  "api": "data：行列表；el-table-column 的 prop / label：字段和列头；@selection-change：接收多选结果。 highlight-current-row 开启点击行时的当前行状态，通过 @current-change 获取当前行，选中行使用白色背景。",
   "language": "vue",
-  "example": "<!-- 无辅助列时省略首列配置。有序号或多选需求时设置 leadingColumn。 -->\n<el-table :data=\"rows\" row-key=\"id\">\n  <el-table-column v-if=\"leadingColumn === 'index'\" type=\"index\" label=\"序号\" width=\"64\" align=\"center\" />\n  <el-table-column v-else-if=\"leadingColumn === 'selection'\" type=\"selection\" width=\"56\" align=\"center\" />\n  <el-table-column prop=\"name\" label=\"设备名称\" :class-name=\"!leadingColumn ? 'hota-table-leading-data' : ''\" />\n  <el-table-column label=\"操作\" width=\"112\" fixed=\"right\">\n    <template #default=\"{ row }\">\n      <!-- 在此按操作数量渲染图标按钮或更多菜单。 -->\n    </template>\n  </el-table-column>\n</el-table>",
+  "example": "<!-- 无辅助列时省略首列配置。有序号或多选需求时设置 leadingColumn。 -->\n<el-table :data=\"rows\" :highlight-current-row=\"leadingColumn !== 'selection'\" row-key=\"id\">\n  <el-table-column v-if=\"leadingColumn === 'index'\" type=\"index\" label=\"序号\" width=\"64\" align=\"center\" />\n  <el-table-column v-else-if=\"leadingColumn === 'selection'\" type=\"selection\" width=\"56\" align=\"center\" />\n  <el-table-column prop=\"name\" label=\"设备名称\" :class-name=\"!leadingColumn ? 'hota-table-leading-data' : ''\" />\n  <el-table-column label=\"操作\" width=\"112\" fixed=\"right\">\n    <template #default=\"{ row }\">\n      <!-- 在此按操作数量渲染图标按钮或更多菜单。 -->\n    </template>\n  </el-table-column>\n</el-table>",
   "source": "scripts/gallery/template/src/views/controls/table/index.vue",
   "methods": [
     "clearSelection()：清空多选行。"
@@ -27,16 +27,16 @@
       "无辅助列时首列的起始内边距，12px"
     ],
     [
+      "--gray-0",
+      "普通行和单选、复选选中行的背景，包含固定列"
+    ],
+    [
       "--gray-05",
       "表体悬停背景"
     ],
     [
       "--surface-accent-subtle",
       "表头背景，--blue-60 以 5% 不透明度叠加"
-    ],
-    [
-      "--blue-05",
-      "单选和复选选中行的背景，包含固定列"
     ],
     [
       "--size_level20",

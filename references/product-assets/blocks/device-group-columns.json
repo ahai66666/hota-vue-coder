@@ -1,0 +1,28 @@
+{
+  "id": "device-group-columns",
+  "name": "设备分组",
+  "english": "Device Group",
+  "when": "适用于左侧选择分组，右侧联动展示组内设备说明和设备表格。",
+  "use": "按资产 ID card-group 装配，从项目 src/components/card-group/columns.vue 导入 CardGroupColumns。使用状态标签时另装配 status-tag。",
+  "api": "#left、#right-top、#right-bottom 分别放分组树、设备说明和设备表格。",
+  "parts": [
+    "设备分组示例左侧复用有标题卡片「所有分组」（DeviceGroupCard），右侧上方复用卡片二 · 设备说明，下方复用卡片三 · 设备表格。左侧宽 300px，左右并排时填满组合高度，右侧占用剩余宽度。右上的设备说明直接展示 7 个只读字段，通过 #actions 放置含三个次要按钮的 ButtonActions。右下的设备表格复合搜索框宽 280px，空间不足时随容器收窄。空间不足时按左侧、右上、右下的顺序纵向排列。",
+    "选择左侧静态或动态分组的节点后，右上展示组内首台设备的说明，右下展示该组设备列表。机房节点展示该机房全部设备，无设备的分组显示空状态。右下表格在设备名称后展示升级状态和在线状态，两列均使用 Status Tag。固定操作列表头的列设置可即时显示、隐藏或排序业务列。 分组选择、组内记录映射与详情数据由调用方管理。"
+  ],
+  "tokens": [
+    [
+      "--spacing-gutter",
+      "卡片之间的间距，16px"
+    ]
+  ],
+  "example": "<CardGroupColumns>\n  <template #left>\n    <DeviceGroupCard :static-groups=\"staticGroups\" :dynamic-groups=\"dynamicGroups\"\n      :selected-id=\"selectedGroup.id\" @select=\"selectedGroup = $event\" />\n  </template>\n  <template #right-top>\n    <DeviceInfoCard :name=\"device.name\" :description=\"device.description\" :fields=\"deviceFields\" :collapsible=\"false\">\n      <template #actions>\n        <ButtonActions size=\"large\" role=\"group\" aria-label=\"设备操作\"\n          :secondary-actions=\"deviceActions\" @action=\"handleDeviceAction\" />\n      </template>\n    </DeviceInfoCard>\n  </template>\n  <template #right-bottom>\n    <DeviceTableCard :records=\"regionalRecords\" class=\"gallery-card-table--compact-search\">\n      <template #row-actions=\"{ row }\">\n        <el-button link @click=\"showDetails(row)\">查看详情</el-button>\n      </template>\n    </DeviceTableCard>\n  </template>\n</CardGroupColumns>",
+  "implementation": {
+    "source": "assets/reusable/card-group/columns.vue"
+  },
+  "setup": "调用方从 selectedGroup 推导 regionalRecords、device 和 deviceFields。有设备时渲染 DeviceInfoCard，无设备时用 SectionCard 和 el-empty 显示空状态。完整预览中的列设置为展台辅助示例，业务工程可以接入自己的列配置。",
+  "parent": "card-group",
+  "language": "vue",
+  "source": "scripts/gallery/template/src/views/controls/card-group/index.vue",
+  "preview": "#blocks/card-group/device-group-columns",
+  "assetId": "card-group"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "device-statistic-tabs",
+  "name": "设备统计页签",
+  "english": "Device Statistic Tabs",
+  "when": "适用于用多张统计卡片作为页签，按设备状态切换表格。",
+  "use": "按资产 ID card-group 装配，从项目 src/components/card-group/index.vue 导入 CardGroup。",
+  "api": "tabs 提供 id 和 label，v-model 绑定当前页签 ID。#tab 接收 tab，用于渲染统计卡片，默认插槽接收 tab，用于展示该组表格。",
+  "parts": [
+    "默认示例显示四个等宽统计页签，分别为在线设备、维护中设备、离线设备和全部设备。每个页签复用「统计数据 · Statistic」中的带装饰图标统计样式，由 DeviceStatistic 显示对应设备组的数量。同排统计卡片通过 icon-tone 选用不同的装饰图标颜色，示例依次为绿、橙、红、蓝。下方表格卡片包含复合搜索、批量操作、表格和分页。",
+    "切换页签时显示对应设备组，搜索和分页分别保留在各组。勾选表格行后可执行批量操作。通过 status-change 更新共享数据，统计和表格会随状态变化同步更新。需要打开详情抽屉时，可为 DeviceTableCard 开启 link-names，并通过 name-click 接收设备行。 调用方维护共享设备数据，并按当前页签传入对应记录。"
+  ],
+  "tokens": [
+    [
+      "--spacing-gutter",
+      "页签、页签到表格以及设备分组卡片之间的间距，16px"
+    ],
+    [
+      "--border-width-thin",
+      "页签描边，1px"
+    ]
+  ],
+  "example": "<CardGroup v-model=\"activeTab\" :tabs=\"tabs\">\n  <template #tab=\"{ tab }\">\n    <SectionCard class=\"hota-section--flat hota-card-tabs__label\">\n      <DeviceStatistic :title=\"tab.label\" :value=\"tab.records.length\" :icon-tone=\"tab.iconTone\" />\n    </SectionCard>\n  </template>\n  <template #default=\"{ tab }\">\n    <DeviceTableCard :records=\"tab.records\" @status-change=\"updateStatus\" />\n  </template>\n</CardGroup>",
+  "implementation": {
+    "source": "assets/reusable/card-group/index.vue"
+  },
+  "setup": "调用方为 tabs 每项提供 id、label、records 与 iconTone，并将 activeTab 初始化为其中一个 id。DeviceStatistic 与 DeviceTableCard 从项目 src/components/card-block/ 导入。",
+  "parent": "card-group",
+  "language": "vue",
+  "source": "scripts/gallery/template/src/views/controls/card-group/index.vue",
+  "preview": "#blocks/card-group/device-statistic-tabs",
+  "assetId": "card-group"
+}

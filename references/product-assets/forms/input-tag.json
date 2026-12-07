@@ -3,10 +3,10 @@
   "name": "标签输入框",
   "english": "Input Tag",
   "when": "用于输入和管理一组文本标签。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "v-model：字符串数组；placeholder：空白时的输入提示。",
+  "use": "模板中使用已注册的 ElInputTag。按资产 ID tag 装配可关闭标签，从项目 src/components/tag/closable-tag.vue 导入 ClosableTag。",
+  "api": "v-model：字符串数组；placeholder：空白时的输入提示。 使用 #tag 的 value 和 index 渲染可关闭标签，按 Enter 新增，关闭时按索引移除。",
   "language": "vue",
-  "example": "<el-input-tag v-model=\"tags\" placeholder=\"输入标签后按 Enter\" />",
+  "example": "<el-input-tag v-model=\"inputTags\" aria-label=\"标签输入\" placeholder=\"输入标签后按 Enter\">\n  <template #tag=\"{ value, index }\">\n    <ClosableTag :label=\"value\" @close=\"removeTag(index)\" />\n  </template>\n</el-input-tag>",
   "source": "scripts/gallery/template/src/views/controls/input-tag/index.vue",
   "preview": "#controls/input-tag",
   "elementPlus": "2.13.5",
@@ -18,5 +18,6 @@
   ],
   "implementation": {
     "runtime": "ElInputTag"
-  }
+  },
+  "setup": "inputTags 是绑定到 v-model 的字符串数组。removeTag(index) 更新数组，移除该索引的标签。禁用整个输入框时，也向 ClosableTag 传入 disabled。"
 }

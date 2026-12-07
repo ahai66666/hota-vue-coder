@@ -2,7 +2,8 @@
   <section class="gallery-box gallery-stack" data-component="table">
     <section v-for="example in tableExamples" :key="example.id" class="gallery-stack" :aria-labelledby="'table-' + example.id">
       <h2 :id="'table-' + example.id">{{ example.label }}</h2>
-      <el-table :data="example.id === 'index' ? wideTableRows : tableRows" row-key="id" style="width:100%">
+      <el-table :data="example.id === 'index' ? wideTableRows : tableRows"
+        :highlight-current-row="example.id !== 'selection'" row-key="id" style="width:100%">
         <el-table-column v-if="example.id === 'index'" type="index" label="序号" :width="example.auxWidth ?? 64" align="center" />
         <el-table-column v-else-if="example.id === 'selection'" type="selection" :width="example.auxWidth ?? 56" align="center" />
         <el-table-column v-for="(column, index) in visibleDataColumns(example)" :key="column.key + '-' + index"

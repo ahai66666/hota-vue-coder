@@ -3,31 +3,14 @@
   "name": "卡片",
   "english": "Card",
   "when": "用于复用既有的设备信息、设备说明、表格、图表或步骤条卡片。通用容器用 Section Card，跨卡片联动用 Card Group。",
-  "use": "复用 Section Card · 内容卡片。按资产 ID card-block 装配，表格变体同时复用 Button Actions · 按钮组。 无标题设备信息卡片复用 DecorativeIcon、Mini Tag 和 Form Block。",
-  "api": "表格使用 DeviceTableCard，必传 records，行数据含 id、name、location、status。可选 title、#actions、show-toolbar、#columns、#row-actions、#operation-header 和 link-names。带页签时用 TabbedDeviceTableCard，必传 tabs（每项含 id、label、records）并用 v-model 绑定当前页签。TitledCard 接收 title，正文放默认插槽。设备信息和说明复用 DeviceInfoCard，传 description 时进入说明样式，collapsible 控制是否折叠。分组树用 DeviceGroupCard，传入 static-groups 和 dynamic-groups，根节点包含 region，节点包含 id、label 和可选 children。",
+  "use": "按资产 ID card-block 装配，从项目 src/components/card-block/ 导入对应卡片。设备表格和设备说明的具体接入见各变体说明。",
+  "api": "TitledCard 接收 title，默认插槽放正文，#actions 配置标题栏右侧操作。DeviceGroupCard 接收 static-groups、dynamic-groups；StepsCard 接收 steps 和 active。",
   "parts": [
-    "设备说明卡片通过 actions 插槽在右上方放置大尺寸 Button Actions，与上方内容顶对齐。示例使用一个主要按钮和一个次要按钮，也可只传入一个操作。",
-    "有标题设备表格卡片在右上使用大尺寸次要按钮，正文为表格，下方为 Pagination。",
-    "无标题设备表格可在同一张卡片顶部加入 Tabs，搜索、表格和分页继续复用卡片三。展台按全部、在线、维护中和离线切换设备。点击一行会高亮当前设备，批量按钮组只在多选模式显示。 TabbedDeviceTableCard 默认行单选。启用 selectable 时可使用复选框和批量操作。current-change 返回页签 ID 和当前行。",
-    "添加高级筛选后，入口与搜索框同排，展开面板及已选标签占工具栏下方整行。卡片三示例可按区域和状态筛选。 通过 #advanced-filter 放置 AdvancedFilter，通过 row-filter 将已应用条件与关键词一起匹配。",
-    "调用方提供设备数据，并通过 status-change 接收 { ids, status } 更新共享记录或提交服务。开启 link-names 后由调用方处理 name-click，决定跳转或打开抽屉。",
     "有标题的卡片直接使用 Section Card 的标题区与正文区。TitledCard 的默认插槽装配正文，actions 插槽放置标题栏右侧操作。",
-    "所有分组卡片使用 DeviceGroupCard。右上角使用 Button 的大尺寸无边框加号按钮，点击热区为 32 × 32px，用于新建分组。搜索框右侧使用大尺寸有边框漏斗图标按钮，点击打开区域筛选菜单。选择区域立即筛选，选择「全部区域」清除区域筛选。下方复用 Tabs 的基础页签与 Tree 的单选树。回车或点击搜索图标提交，匹配子节点时保留其父级。 create 事件返回当前分组类型，select 事件返回所选节点。",
-    "有标题图表卡片在正文区复用 Chart。预览在空间充足时将图表卡片并排，窄屏时自动换行。采用左图右图例的环形图和饼图使用 140 × 140px 图形，图形与右侧图例区间距为卡片整体宽度的 10%。右侧图例为 5 项及以下时单列、超过 5 项时双列并将圆形图左移，两列之间留 16px。极窄时图例移到图形下方。图例名称左对齐、数值右对齐。环形图中心可展示统计总数、单位和说明。",
-    "版本分布卡片复用 TitledCard、Link 和 Chart。右上角的「查看全部」使用带右箭头的 Link，点击后打开版本列表，正文使用上图下图例布局，底部图例两列按内容定宽，列间距固定为 32px，整组在卡片正文中居中。每列按最长名称对齐，数值栏与名称栏相隔 8px。六组模拟数据的版本名称采用 7.0.0.42 SP27 格式，图形按各版本的设备数量绘制，环心显示「版本数量」。",
-    "堆叠面积图与堆叠柱状图各使用一张 TitledCard，复用 Chart 对应图表的坐标轴、单位与图例。可点击图例独立显示或隐藏各系列。 堆叠面积图通过 #actions 复用两个无边框 Select，可按系统版本和最近 7、14 或 30 天筛选模拟数据。堆叠柱状图在右上角显示「近一周数据」，横轴按日期展示最近 7 天（含当天）的模拟任务数量，单位为「个」。图例依次为已完成、运行中、待启动、暂停中和异常。",
-    "升级成功率卡片复用环形图。成功用绿色、失败用红色、待升级的环形色段与图例圆点使用 --gray-10，图例显示实际数量。环形色段按三类的数量绘制，环心成功率按成功数除以已执行数（成功数加失败数）计算。",
-    "升级总进度卡片左侧复用环形图，蓝色（--blue-50）表示已完成，灰色（--gray-10）表示未执行。环心显示已完成数占设备总数的百分比，下方仅显示一行「总进度」说明。右侧通过 side 插槽放置小尺寸 Timeline，已完成节点显示成功数和失败数，未开始节点显示设备总数。",
-    "无标题的卡片使用 Section Card 的正文区。",
-    "卡片四 · 步骤条使用 StepsCard，在无标题 Section Card 中复用 Steps。左右内边距各为卡片宽度的 9%。steps 接收 { id, title } 列表，active 指定当前阶段。",
-    "有标题和无标题两种卡片均使用 hota-section--flat 去除阴影。",
-    "无标题表格卡片从上到下为操作区、表格与分页区。复合搜索框默认宽 320px，添加 gallery-card-table--compact-search 时宽 280px，空间不足时随容器收窄。分页区与表格间距 8px，左侧显示总条数，右侧使用完整 Pagination。#columns 可自定义业务列，#row-actions 启用固定在最右侧的操作列，#operation-header 可配置其表头。link-names 可将设备名称显示为超链接，并通过 name-click 事件传出被点击的设备行。",
-    "表格带复选框时，操作区右侧使用大尺寸 Button Actions。未勾选时整组禁用，勾选至少一行后启用。无复选框时隐藏批量按钮组，搜索框与可选的高级筛选仍可使用。",
-    "无标题设备信息卡片的正文左侧放大尺寸装饰图标，图标与右侧内容垂直居中。右侧上下排列标题、0 至 3 个 Mini 标签与四个只读字段。图标到右侧内容间距为 16px，标题使用 --font-headline-5 和 --blue-50。标签颜色和文案按项配置，传空列表时只显示标题。标题区与只读表单相隔 4px，字段采用标签居左、值居右布局。",
-    "无标题设备说明卡片复用设备信息卡片。传入 description 后，下方显示单行描述，超出时显示省略号。标题使用一级文本色，描述使用 --font-body-2 和二级文本色。传入 fields 时，默认显示折叠菜单且字段组初始收起。将 collapsible 设为 false 时，底部只读字段组直接显示。字段组与上方内容相隔 16px。示例一排显示 7 个字段，标签在上、值在下，空间不足时换行。"
+    "有标题和无标题两种卡片均使用 hota-section--flat 去除阴影。"
   ],
   "language": "vue",
-  "example": "<!-- 有标题图表卡片，option 由业务提供 -->\n<TitledCard title=\"版本分布\">\n  <Chart :option=\"chartOption\" style=\"height: 240px\" />\n</TitledCard>\n\n<!-- 有标题设备表格卡片 -->\n<DeviceTableCard title=\"设备列表\" :records=\"records\" :selectable=\"false\" :show-toolbar=\"false\">\n  <template #actions>\n    <el-button size=\"large\" @click=\"openDeviceList\">查看全部</el-button>\n  </template>\n</DeviceTableCard>\n\n<!-- 无标题表格卡片 -->\n<DeviceTableCard :records=\"records\" :row-filter=\"matchesFilters\">\n  <template #advanced-filter>\n    <AdvancedFilter v-model=\"filters\" :fields=\"filterFields\" />\n  </template>\n</DeviceTableCard>\n<DeviceTableCard :records=\"records\" :selectable=\"false\" />\n\n<!-- 无标题设备信息卡片 -->\n<DeviceInfoCard name=\"核心交换机 01\" :tags=\"deviceTags\" :fields=\"deviceFields\" />\n\n<!-- 设备说明直接显示只读字段 -->\n<DeviceInfoCard name=\"核心交换机 02\" description=\"部署于台北机房。\" :fields=\"deviceFields\" :collapsible=\"false\" />\n\n<!-- 无标题设备表格的页签变体 -->\n<TabbedDeviceTableCard v-model=\"activeDeviceTab\" :tabs=\"deviceTableTabs\" @current-change=\"selectDevice\" />",
+  "example": "<!-- 有标题图表卡片，option 由业务提供 -->\n<TitledCard title=\"版本分布\">\n  <Chart :option=\"chartOption\" style=\"height: 240px\" />\n</TitledCard>",
   "source": "scripts/gallery/template/src/views/controls/card-block/index.vue",
   "preview": "#blocks/card-block",
   "assetId": "card-block",
@@ -48,37 +31,7 @@
     "assets/reusable/card-block/device-statistic.vue"
   ],
   "implementation": {
-    "source": "assets/reusable/section-card/index.vue"
+    "source": "assets/reusable/card-block/titled-card.vue"
   },
-  "setup": "TitledCard、DeviceInfoCard、DeviceTableCard、DeviceGroupCard、DeviceStatistic、StepsCard 和 TabbedDeviceTableCard 从 src/components/card-block/ 下对应文件导入。Chart 从 assets/shared/chart.js 默认导入，chartOption 使用 ECharts option，图表容器需明确高度。高级筛选需另复制 advanced-filter。示例中 matchesFilters 使用已应用的 filters 判断设备行，openDeviceList 和 selectDevice 由调用方实现。带图例的完整组合见展台源码，展台专用的 CircularChartRight 等辅助组件可作为实现参考。",
-  "tokens": [
-    [
-      "--spacing-2",
-      "表格与分页器之间的间距，8px"
-    ],
-    [
-      "--spacing-4",
-      "大尺寸装饰图标与右侧内容的间距，以及设备名称与标签之间的间距，均为 16px"
-    ],
-    [
-      "--font-headline-5",
-      "设备信息卡片正文标题字体"
-    ],
-    [
-      "--blue-50",
-      "设备信息卡片正文标题颜色"
-    ],
-    [
-      "--spacing-1",
-      "设备卡片正文标题区与只读表单或描述的间距，4px"
-    ],
-    [
-      "--font-body-2 / --color-text-secondary",
-      "设备说明卡片的描述字体和颜色"
-    ],
-    [
-      "--color-text-primary",
-      "设备说明卡片的标题颜色"
-    ]
-  ]
+  "setup": "TitledCard 从 src/components/card-block/titled-card.vue 导入。图表使用项目 assets/shared/chart.js，图表容器需指定高度。"
 }

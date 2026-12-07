@@ -86,17 +86,18 @@
         </aside>
         <main id="gallery-main" class="gallery-main">
           <p class="gallery-path">HOTA / {{ activeGroup }}<span v-if="tab === 'controls'"> / {{ activeCategory.label }}</span><span v-else-if="activeAsset"> / {{ current.label }}</span><span v-if="cardVariant"> / {{ activeAsset.name }} / {{ cardVariant.label }}</span></p>
-          <h1>{{ tab === 'controls' ? activeComponent.label : activeAsset?.name || current.label }}<span v-if="tab === 'controls' || activeAsset" class="gallery-title-english" lang="en"> · {{ activeAsset?.english || activeComponent.english }}</span></h1>
+          <h1>{{ tab === 'controls' ? activeComponent.label : activeGuide?.name || current.label }}<span v-if="tab === 'controls' || activeGuide" class="gallery-title-english" lang="en"> · {{ activeGuide?.english || activeComponent.english }}</span></h1>
           <p v-if="tab === 'controls' && activeComponent.api" class="gallery-intro"><code>{{ activeComponent.api }}</code></p>
-          <p v-else-if="activeAsset" class="gallery-intro">{{ activeAsset.when }}</p>
+          <p v-else-if="activeGuide" class="gallery-intro">{{ activeGuide.when }}</p>
           <p v-else-if="current.description" class="gallery-intro">{{ current.description }}</p>
           <Foundations v-if="['type','spacing','tokens'].includes(tab)" :section="tab" />
           <div v-if="activeSample && tab === 'controls'" class="gallery-controls gallery-stack">
             <component :is="activeSample" :key="component" />
           </div>
-          <component v-else-if="activeSample" :is="activeSample" :key="asset" v-bind="cardVariant ? { variant: cardVariant.id } : {}" />
+          <component v-else-if="activeSample" :is="activeSample" :key="asset"
+            v-bind="activeExampleProps" />
           <ComponentGuide v-if="tab === 'controls' && componentGuide.components[component]" :key="component" :info="componentGuide.components[component]" />
-          <ComponentGuide v-if="activeAsset" :key="asset" :info="activeAsset" />
+          <ComponentGuide v-if="activeGuide" :key="activeGuide.id" :info="activeGuide" :variants="relatedVariants" />
           <section v-if="extraAssets.length" class="gallery-box gallery-extra"><h2>已登记资产</h2><ul class="gallery-stack"><li v-for="item in extraAssets" :key="item.id"><code>{{ item.id }}</code> · {{ item.version }}<p class="gallery-note">{{ item.description }} · 暂无交互示例</p></li></ul></section>
         </main>
       </div>
@@ -194,6 +195,15 @@ export default {
     const cardVariant = ref<(typeof cardVariants)[number]>();
     const defaultAssets = { blocks: "header-block", patterns: "first-level-page" };
     const activeAsset = computed(() => componentGuide.composites[tab.value]?.find(entry => entry.id === asset.value));
+    const variantGuides = Object.values(componentGuide.variants);
+    const exampleRoute = ref("");
+    const activeVariant = computed(() => componentGuide.variants[exampleRoute.value]);
+    const activeGuide = computed(() => activeVariant.value || activeAsset.value);
+    const activeExampleProps = computed(() => ({
+      ...(cardVariant.value ? { variant: cardVariant.value.id } : {}),
+      ...(activeVariant.value ? { example: activeVariant.value.id } : {}),
+    }));
+    const relatedVariants = computed(() => variantGuides.filter(guide => guide.parent === activeAsset.value?.id && guide.id !== activeGuide.value?.id));
     const activeSample = computed(() => {
       const id = tab.value === "controls" ? component.value : activeAsset.value?.id;
       return id ? gallerySamples[id] : undefined;
@@ -216,10 +226,13 @@ export default {
         items: componentGuide.composites.blocks.flatMap(entry => {
           const route = "blocks/" + entry.id;
           const block = { label: entry.name, english: entry.english, route, keywords: "" };
-          if (entry.id !== "card-block") return [block];
-          return [block, ...cardVariants.map(variant => ({
+          const sections = entry.id === "card-block" ? cardVariants.map(variant => ({
             ...block, label: entry.name + " / " + variant.label, route: route + "/" + variant.id,
-          }))];
+          })) : [];
+          const examples = variantGuides.filter(guide => guide.parent === entry.id).map(guide => ({
+            label: guide.name, english: guide.english, route: guide.preview.slice(1), keywords: guide.when,
+          }));
+          return [block, ...sections, ...examples];
         }),
       },
       {
@@ -238,7 +251,7 @@ export default {
     })).filter(group => group.items.length > 0));
     const activeRoute = computed(() => {
       if (tab.value === "controls") return "controls/" + component.value;
-      if (activeAsset.value) return [tab.value, asset.value, cardVariant.value?.id].filter(Boolean).join("/");
+      if (activeAsset.value) return activeVariant.value?.preview.slice(1) || [tab.value, asset.value, cardVariant.value?.id].filter(Boolean).join("/");
       return tab.value;
     });
     function openFirstSearchResult(event: KeyboardEvent) {
@@ -275,6 +288,7 @@ export default {
       if (!tabs.some(item => item.id === section)) return;
       tab.value = section;
       cardVariant.value = undefined;
+      exampleRoute.value = "";
       if (section === "controls") {
         component.value = components.some(entry => entry.id === child) ? child : "button";
         controlsOpen.value = true;
@@ -284,6 +298,7 @@ export default {
       if (entries) {
         asset.value = entries.some(entry => entry.id === child) ? child : defaultAssets[section];
         openGroup(section);
+        if (componentGuide.variants["#" + route]) exampleRoute.value = "#" + route;
         if (section === "blocks" && asset.value === "card-block") {
           cardVariant.value = cardVariants.find(variant => variant.id === routeVariant);
           openGroup("card-block");
@@ -334,7 +349,7 @@ export default {
       window.removeEventListener("hashchange",syncLocation);
       window.removeEventListener("popstate",syncLocation);
     });
-    return { componentGuide, activeSample, activeAsset, asset, cardVariants, cardVariant, assetQuery, searchingAssets, assetSearchResults, activeRoute, openFirstSearchResult, clearAssetSearch, toggleComposite, minSidebarWidth, maxSidebarWidth, sidebarWidth, layoutColumns, resizingSidebar, startSidebarResize, moveSidebarResize, stopSidebarResize, resizeSidebarWithKeys, zhCn, groups, tab, current, activeGroup, componentGroups, component, activeComponent, activeCategory, controlsOpen, openGroups, toggleControls, toggleGroup, extraAssets, navigate };
+    return { componentGuide, activeSample, activeAsset, activeGuide, activeExampleProps, relatedVariants, asset, cardVariants, cardVariant, assetQuery, searchingAssets, assetSearchResults, activeRoute, openFirstSearchResult, clearAssetSearch, toggleComposite, minSidebarWidth, maxSidebarWidth, sidebarWidth, layoutColumns, resizingSidebar, startSidebarResize, moveSidebarResize, stopSidebarResize, resizeSidebarWithKeys, zhCn, groups, tab, current, activeGroup, componentGroups, component, activeComponent, activeCategory, controlsOpen, openGroups, toggleControls, toggleGroup, extraAssets, navigate };
   }
 };
 </script>

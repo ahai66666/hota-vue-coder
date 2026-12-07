@@ -486,18 +486,6 @@ export const componentGroups = [
         "api": "ElDivider"
       },
       {
-        "id": "transition",
-        "label": "折叠过渡",
-        "english": "Collapse Transition",
-        "api": "ElCollapseTransition"
-      },
-      {
-        "id": "watermark",
-        "label": "水印",
-        "english": "Watermark",
-        "api": "ElWatermark"
-      },
-      {
         "id": "index",
         "label": "官方组件索引",
         "english": "Component Index",

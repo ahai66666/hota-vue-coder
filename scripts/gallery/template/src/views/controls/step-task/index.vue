@@ -19,7 +19,7 @@
       </template>
       <template #default="{ step }">
         <TitledCard :title="step.title">
-          <el-form v-if="step.id === 'device'" label-position="left" label-width="var(--size_level40)" @submit.prevent>
+          <el-form v-if="step.id === 'device'" label-position="left" label-width="auto" class="hota-form--wide-label-gap" @submit.prevent>
             <el-form-item label="设备名称" required>
               <el-input v-model="deviceName" class="gallery-field-control" placeholder="请输入设备名称" />
             </el-form-item>
@@ -30,7 +30,7 @@
               </el-select>
             </el-form-item>
           </el-form>
-          <el-form v-else-if="step.id === 'network'" label-position="left" label-width="var(--size_level40)" @submit.prevent>
+          <el-form v-else-if="step.id === 'network'" label-position="left" label-width="auto" class="hota-form--wide-label-gap" @submit.prevent>
             <el-form-item label="网络模式" required>
               <el-select v-model="networkMode" class="gallery-field-control" placeholder="请选择网络模式">
                 <el-option label="自动分配" value="自动分配" />

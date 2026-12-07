@@ -1,0 +1,22 @@
+{
+  "id": "tabbed-device-table-card",
+  "parent": "card-block",
+  "name": "设备表格 · 带页签",
+  "english": "Tabbed Device Table Card",
+  "when": "用于在同一张设备表格卡片顶部按设备分组切换数据，默认逐行单选。",
+  "use": "按资产 ID card-block 装配，从项目 src/components/card-block/tabbed-device-table-card.vue 导入。",
+  "api": "tabs 必传，每项包含 id、label、records；记录含 id、name、location、status。v-model 绑定当前页签 ID。current-change 接收页签 ID 和当前行。可选 selectable 启用复选框与批量操作。",
+  "parts": [
+    "页签放在同一张卡片顶部。搜索、表格和分页沿用设备表格。",
+    "默认没有复选框和批量按钮，点击行高亮当前设备。启用 selectable 后显示复选框及批量操作。"
+  ],
+  "language": "vue",
+  "example": "<TabbedDeviceTableCard v-model=\"activeDeviceTab\" :tabs=\"deviceTableTabs\" @current-change=\"selectDevice\" />",
+  "source": "scripts/gallery/template/src/views/controls/card-block/index.vue",
+  "preview": "#blocks/card-block/untitled/tabbed-device-table-card",
+  "assetId": "card-block",
+  "implementation": {
+    "source": "assets/reusable/card-block/tabbed-device-table-card.vue"
+  },
+  "setup": "调用方提供各页签的数据，并将 activeDeviceTab 初始化为其中一个页签 ID。使用批量操作时，通过 status-change 接收 { ids, status } 并同步源数据。需要高级筛选插槽时使用 DeviceTableCard 装配。"
+}

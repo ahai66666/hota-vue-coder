@@ -25,9 +25,9 @@ test("every gallery component and reusable asset is reachable from the three-lay
   const galleryEntries = componentGroups.flatMap(category => category.items).filter(item => item.id !== "index");
   const expected = new Set([...galleryEntries.map(item => item.id), ...manifest.assets.map(item => item.id)]);
 
-  assert.deepEqual(new Set(guides.keys()), expected);
-  assert.equal(records.length, expected.size);
-  assert.deepEqual(new Set(records.map(file => path.basename(file, ".json"))), expected);
+  assert.deepEqual(new Set([...guides.values()].filter(guide => !guide.parent).map(guide => guide.id)), expected);
+  assert.equal(records.length, guides.size);
+  assert.deepEqual(new Set(records.map(file => path.basename(file, ".json"))), new Set(guides.keys()));
   for (const index of indexes) {
     const category = path.basename(path.dirname(index));
     const routeSection = category === "blocks" || category === "patterns" ? category : "controls";
@@ -36,7 +36,24 @@ test("every gallery component and reusable asset is reachable from the three-lay
       assert.equal(path.dirname(file), path.dirname(index), file);
       const id = path.basename(file, ".json");
       const guide = guides.get(id);
-      assert.equal(guide.preview, "#" + routeSection + "/" + id, id);
+      if (guide.parent) {
+        const parent = guides.get(guide.parent);
+        assert.ok(parent && !parent.parent, id);
+        assert.equal(guide.assetId, parent.assetId, id);
+        assert.equal(guide.source, parent.source, id);
+        assert.ok(guide.preview.startsWith(parent.preview + "/") && guide.preview.endsWith("/" + id), id);
+        const bundle = manifest.assets.find(asset => asset.id === guide.assetId);
+        assert.ok(bundle?.files.some(entry => entry.source === guide.implementation.source), id);
+      } else {
+        assert.equal(guide.preview, "#" + routeSection + "/" + id, id);
+      }
+      const row = readFileSync(index, "utf8").split("\n").find(line => line.includes("](" + id + ".json)"));
+      assert.ok(row?.includes("(http://127.0.0.1:4173/" + guide.preview + ")"), id);
+      if (guide.exampleFile) {
+        const example = path.resolve(path.dirname(file), guide.exampleFile);
+        assert.ok(example.startsWith(path.dirname(file) + path.sep), id);
+        assert.ok(readFileSync(example, "utf8").trim(), id);
+      }
       for (const field of ["when", "use", "api", "source", "example"]) {
         assert.ok(guide[field]?.trim(), id + " " + field);
       }
@@ -54,8 +71,9 @@ test("every gallery component and reusable asset is reachable from the three-lay
     assert.equal(guide.name, item.label);
     assert.equal(guide.english, item.english);
   }
+  assert.equal(new Set([...guides.values()].map(guide => guide.preview)).size, guides.size);
   for (const [id, guide] of guides) {
-    const expectedSource = "scripts/gallery/template/src/views/controls/" + id + "/index.vue";
+    const expectedSource = "scripts/gallery/template/src/views/controls/" + (guide.parent || id) + "/index.vue";
     assert.equal(guide.source, expectedSource);
     assert.ok(existsSync(path.join(skill, expectedSource)), expectedSource);
     assert.ok(guide.implementation?.source || guide.implementation?.runtime, id);

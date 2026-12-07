@@ -11,10 +11,12 @@
     <section class="gallery-stack" aria-labelledby="dialog-custom">
       <h2 id="dialog-custom">自定义内容对话框</h2>
       <div class="gallery-row">
-        <el-button @click="openCustomDialog">打开自定义内容对话框</el-button>
+        <el-button v-for="size in customSizes" :key="size.id" @click="openCustomDialog(size.id)">
+          {{ size.label }}
+        </el-button>
       </div>
     </section>
-    <el-dialog v-model="dialog" width="min(400px, 90vw)">
+    <el-dialog v-model="dialog">
       <template #header="{ titleId, titleClass }">
         <span :id="titleId" :class="[titleClass, 'hota-dialog-title']" role="heading" aria-level="2">
           <svg
@@ -38,7 +40,8 @@
         />
       </template>
     </el-dialog>
-    <el-dialog v-model="customDialog" class="hota-dialog-custom-content" title="编辑设备" width="min(480px, 90vw)">
+    <el-dialog v-model="customDialog" class="hota-dialog-custom-content" title="编辑设备"
+      :class="'hota-dialog--' + customSize">
       <el-form label-position="top" @submit.prevent="handleCustomDialogAction('save')">
         <el-form-item label="设备名称" style="margin-bottom: 0">
           <el-input v-model="draftDeviceName" />
@@ -77,9 +80,16 @@ export default {
       dialog.value = true;
     }
     const customDialog = ref(false);
+    const customSizes = [
+      { id: "small", label: "小 · 380px" },
+      { id: "medium", label: "中 · 540px" },
+      { id: "large", label: "大 · 1200px" },
+    ] as const;
+    const customSize = ref<(typeof customSizes)[number]["id"]>("small");
     const savedDeviceName = ref("网关 01");
     const draftDeviceName = ref("");
-    function openCustomDialog() {
+    function openCustomDialog(size: (typeof customSizes)[number]["id"]) {
+      customSize.value = size;
       draftDeviceName.value = savedDeviceName.value;
       customDialog.value = true;
     }
@@ -91,7 +101,7 @@ export default {
       }
       customDialog.value = false;
     }
-    return { dialog, dialogExamples, dialogExample, openDialog, customDialog, draftDeviceName, openCustomDialog, handleCustomDialogAction };
+    return { dialog, dialogExamples, dialogExample, openDialog, customDialog, customSizes, customSize, draftDeviceName, openCustomDialog, handleCustomDialogAction };
   },
 };
 </script>

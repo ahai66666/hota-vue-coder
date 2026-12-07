@@ -9,10 +9,10 @@
     "沿用 SecondLevelPage 的页头、侧栏、二级面包屑与右侧滚动内容区。通过同名插槽提供导航和面包屑。",
     "右侧正文第一张固定复用 Card Block 的「卡片四 · 步骤条」（StepsCard），横向两侧各保留 9% 空白。",
     "步骤条下方放一张按任务场景配置的卡片，可复用有标题或无标题卡片。右侧内容区底部是固定 60px 高的通栏，使用白色背景，仅上侧有 0.5px 描边，正文独立滚动。通栏右侧用大尺寸 Button Actions，次按钮为上一步，首步禁用。主按钮为下一步，末步改为提交。",
-    "填写资料的步骤使用左右布局表单，标签在左，字段在右。切换步骤时由调用方保留已填资料，确认步骤用只读表单汇总已填内容。"
+    "填写资料的步骤使用左右布局表单，标签在左，字段在右，两者沿用 Form 的 64px 标签间距。切换步骤时由调用方保留已填资料，确认步骤用只读表单汇总已填内容。"
   ],
   "language": "vue",
-  "example": "<StepTask v-model:active=\"active\" :steps=\"steps\" :next-disabled=\"invalid\"\n  submit-label=\"提交配置\" @submit=\"saveConfiguration\">\n  <template #default=\"{ step }\">\n    <TitledCard :title=\"step.title\">\n      <FormBlock v-if=\"step.id === 'review'\" :fields=\"reviewFields\" readonly label-position=\"left\" />\n      <FormBlock v-else v-model=\"valuesByStep[step.id]\" :fields=\"fieldsByStep[step.id]\" label-position=\"left\" />\n    </TitledCard>\n  </template>\n  <template #completed>配置已提交</template>\n</StepTask>",
+  "example": "<StepTask v-model:active=\"active\" :steps=\"steps\" :next-disabled=\"invalid\"\n  submit-label=\"提交配置\" @submit=\"saveConfiguration\">\n  <template #default=\"{ step }\">\n    <TitledCard :title=\"step.title\">\n      <ReadOnlyForm v-if=\"step.id === 'review'\" :fields=\"reviewFields\" label-position=\"left\" />\n      <FormBlock v-else v-model=\"valuesByStep[step.id]\" :fields=\"fieldsByStep[step.id]\" label-position=\"left\" />\n    </TitledCard>\n  </template>\n  <template #completed>配置已提交</template>\n</StepTask>",
   "source": "scripts/gallery/template/src/views/controls/step-task/index.vue",
   "preview": "#patterns/step-task",
   "assetId": "step-task",
@@ -24,5 +24,5 @@
   "implementation": {
     "source": "assets/patterns/step-task/index.vue"
   },
-  "setup": "TitledCard 由 card-block 提供，FormBlock 从 src/components/form-block/index.vue 导入。调用方按步骤 ID 提供 fieldsByStep 和 valuesByStep，校验当前字段后更新 next-disabled。示例用 review 作为确认步骤的 ID，由已填内容生成只读的 reviewFields。示例中的 saveConfiguration 在数据保存成功后将 active 设为 steps.length，失败时保留当前步骤和输入。"
+  "setup": "TitledCard 从 src/components/card-block/titled-card.vue 导入，由 step-task 的依赖一并装配。填写步骤可使用由 card-block 一并装配的 FormBlock，或传入已有业务表单。确认步骤可使用随 step-task 装配的 ReadOnlyForm，从 src/components/read-only-form/index.vue 导入。调用方按步骤 ID 保存 fieldsByStep 和 valuesByStep，校验当前字段后更新 next-disabled。提交成功后将 active 设为 steps.length，失败时保留当前步骤和输入。"
 }
