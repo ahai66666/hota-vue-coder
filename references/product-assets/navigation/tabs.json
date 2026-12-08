@@ -3,10 +3,10 @@
   "name": "标签页",
   "english": "Tabs",
   "when": "用于在同层级内容面板间切换。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签。按资产 ID card-block 复制。页签使用 SectionCard，内容面板使用 src/components/card-block/titled-card.vue 中的 TitledCard。",
+  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
   "api": "v-model：当前页签；el-tab-pane 的 name / label：标识和显示名称。",
   "language": "vue",
-  "example": "<el-tabs v-model=\"tab\">\n<el-tab-pane name=\"overview\" label=\"概览\">设备概况</el-tab-pane></el-tabs>\n\n<!-- 卡片页签，items 含 id、label、title、content -->\n<el-tabs v-model=\"cardTab\" class=\"hota-card-tabs\" stretch>\n  <el-tab-pane v-for=\"item in items\" :key=\"item.id\" :name=\"item.id\" :label=\"item.label\" lazy>\n    <template #label>\n      <SectionCard class=\"hota-section--flat hota-card-tabs__label\">{{ item.label }}</SectionCard>\n    </template>\n    <TitledCard :title=\"item.title\">\n      <p>{{ item.content }}</p>\n    </TitledCard>\n  </el-tab-pane>\n</el-tabs>",
+  "example": "<el-tabs v-model=\"tab\">\n  <el-tab-pane name=\"overview\" label=\"概览\">设备运行概况</el-tab-pane>\n  <el-tab-pane name=\"detail\" label=\"详情\">查看设备连接状态和设置。</el-tab-pane>\n</el-tabs>",
   "source": "scripts/gallery/template/src/views/controls/tabs/index.vue",
   "preview": "#controls/tabs",
   "elementPlus": "2.13.5",
@@ -30,26 +30,6 @@
     [
       "--color-text-placeholder",
       "禁用标签的三级文本色"
-    ],
-    [
-      "--spacing-gutter",
-      "卡片页签横向间距及页签行到内容卡片的纵向间距，均为 16px"
-    ],
-    [
-      "--spacing-4",
-      "卡片页签四边内边距，16px"
-    ],
-    [
-      "--border-width-thin",
-      "卡片页签描边，1px"
-    ],
-    [
-      "--color-brand",
-      "卡片页签选中描边"
-    ],
-    [
-      "--gray-30",
-      "未选中卡片页签的悬停描边"
     ]
   ],
   "implementation": {
@@ -57,8 +37,7 @@
     "style": "scripts/preview/assets/style/element/tabs.css"
   },
   "parts": [
-    "卡片页签使用 ElTabs 的 stretch 和 el-tab-pane 的 #label。标签内容放在无标题 Section Card 的正文槽位中，统一左对齐，页签宽度随可用空间均分。",
-    "每个 el-tab-pane 复用 Card Block 的有标题卡片。点击或用键盘切换页签时，下方显示对应卡片。",
-    "卡片页签选中时使用 1px 品牌色描边，未选中项悬停时使用 1px --gray-30 描边。"
+    "基础标签页用于在同层级内容面板间切换。",
+    "顶部统计卡片切换同一张表格的数据时，使用 Card Group 的设备统计页签（device-statistic-tabs）。"
   ]
 }

@@ -376,10 +376,11 @@
   cursor: grabbing;
 }
 
-[data-component="table"] thead th:has(.hota-column-resize) {
+.el-table thead th:has(.hota-column-resize) {
   position: relative;
 }
 [data-component="table"] thead .el-table__cell .cell::before,
+.gallery-card-table .el-table thead th:has(> .cell .hota-column-resize) + th > .cell::before,
 [data-component="table-v2"] .el-table-v2__header-cell::before {
   display: none;
 }
@@ -409,6 +410,15 @@
   inset-inline-start: 0;
   inset-inline-end: auto;
 }
-.hota-column-resize:is(:hover, :focus-visible, :active)::after {
+/* The fixed operation column is adjacent to the last business column at the right edge. */
+[data-component="table"] .el-table--scrollable-x:not(.is-scrolling-right) .gallery-table-resize-before-operation,
+[data-component="table"] .el-table:is(:not(.el-table--scrollable-x), .is-scrolling-right) .gallery-table-resize-at-end {
+  display: none;
+}
+.hota-column-resize:is(:hover, :focus-visible, .hota-column-resize--dragging)::after {
   background: var(--color-text-secondary);
+}
+[data-component="table"] th:has(.hota-column-resize:not(.hota-column-resize--start):is(:hover, :focus-visible, .hota-column-resize--dragging)),
+[data-component="table"] th:has(+ th .hota-column-resize--start:is(:hover, :focus-visible, .hota-column-resize--dragging)) {
+  box-shadow: inset 0 -2px var(--color-text-secondary);
 }

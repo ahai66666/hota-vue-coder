@@ -40,7 +40,6 @@ node scripts/preview-components.mjs
 | 关键词或指定搜索范围；按多个字段筛选 | 前者用 [Search](product-assets/forms/search-input.json)，后者用 [Advanced Filter](product-assets/forms/advanced-filter.json)。 |
 | 表单校验与提交；按字段配置一组输入或只读展示；仅查看键值 | 分别用 [Form](product-assets/forms/form.json)、[Form Block](product-assets/blocks/form-block.json)、[Read-only Form](product-assets/forms/read-only-form.json)。 |
 | 通用卡片容器；复用设备表格或图表卡；组合卡片页签、分组树与设备卡片 | 分别用 [Section Card](product-assets/basic/section-card.json)、[Card Block](product-assets/blocks/card-block.json)、[Card Group](product-assets/blocks/card-group.json)。 |
-| 用卡片页签切换下方内容卡片 | 用 [Card Group 的内容卡片页签](product-assets/blocks/card-content-tabs.json)。 |
 | 单张表格顶部切换数据；用多张统计卡片作页签 | 分别用 [Card Block 的带页签设备表格](product-assets/blocks/tabbed-device-table-card.json)和 [Card Group 的统计页签](product-assets/blocks/device-statistic-tabs.json)。 |
 | 在同一层切换内容；弹出操作列表；原位展开补充内容 | 分别用 [Tabs](product-assets/navigation/tabs.json)、[Dropdown](product-assets/navigation/dropdown.json)、[Collapsible Menu](product-assets/navigation/collapsible-menu.json)。 |
 | 一个独立操作；多项操作需要统一尺寸、顺序和对齐 | 分别用 [Button](product-assets/basic/button.json)和 [Button Actions](product-assets/blocks/button-actions.json)。 |
@@ -49,7 +48,7 @@ node scripts/preview-components.mjs
 
 ## 装配
 
-如果任务同时需要页面骨架和业务区块，可参考 [一级页面加内容卡片页签](asset-selection.md#组合示例) 的两项装配示例。跨工具使用时，为 AI 提供完整技能目录及读取权限，入口文件、单项说明、脚本和 Vue 资产均位于其中。
+如果任务同时需要页面骨架和业务区块，可参考 [一级页面加设备统计页签](asset-selection.md#组合示例) 的两项装配示例。跨工具使用时，为 AI 提供完整技能目录及读取权限，入口文件、单项说明、脚本和 Vue 资产均位于其中。
 
 - Element Plus 组件使用项目已注册的标签、服务和指令。公共外观使用当前 HOTA Token 和组件样式。
 - HOTA 内置图标、图表、IP 地址输入直接从项目的 `assets/shared/` 引入。其他 HOTA 资产按单项文件里的 `assetId` 复制并接线。

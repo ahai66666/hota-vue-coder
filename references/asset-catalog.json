@@ -687,7 +687,7 @@
     {
       "id": "table",
       "kind": "component",
-      "description": "为表格最后一列提供可复用的行操作图标按钮。",
+      "description": "提供表格行操作图标按钮与可拖动的列宽手柄。",
       "props": [
         "actions"
       ],
@@ -701,6 +701,10 @@
         {
           "source": "assets/reusable/table/actions.vue",
           "target": "src/components/table/actions.vue"
+        },
+        {
+          "source": "assets/reusable/table/column-resize.vue",
+          "target": "src/components/table/column-resize.vue"
         }
       ],
       "version": "0.1.0",
@@ -758,7 +762,7 @@
     {
       "id": "card-group",
       "kind": "block",
-      "description": "提供切换内容卡片、切换表格数据两种卡片页签，以及组合分组列表、设备说明和设备表格的「设备分组」示例。",
+      "description": "提供按分类切换表格数据的统计卡片页签，以及组合分组列表、设备说明和设备表格的「设备分组」布局。",
       "props": [
         "modelValue",
         "tabs"

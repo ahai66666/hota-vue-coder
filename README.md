@@ -52,7 +52,7 @@ hota-vue-coder/
 | 图标名称、使用场景和可引用 ID | [图标使用规则](references/icon-library.md) | [图标登记表](scripts/preview/assets/icons/catalog.json)、同目录素材和[共享 Icon 源码](scripts/preview/assets/shared/icon.js) |
 | 预览站里的交互示例 | 单项 JSON 的 `preview` 是预览路由，`source` 指向示例文件 | [scripts/gallery/template/src/views/controls/](scripts/gallery/template/src/views/controls/) |
 
-以「一级页面 + 内容卡片页签」为例，分别查阅 [一级页面说明](references/product-assets/patterns/first-level-page.json)和[内容卡片页签说明](references/product-assets/blocks/card-content-tabs.json)。装配时使用 `first-level-page,card-group`。其中 `card-content-tabs` 是变体的说明 ID，`card-group` 是它的装配 ID。完整接线见 [组合示例](references/asset-selection.md#组合示例)。
+以「一级页面 + 设备统计页签」为例，分别查阅 [一级页面说明](references/product-assets/patterns/first-level-page.json)和[设备统计页签说明](references/product-assets/blocks/device-statistic-tabs.json)。装配时使用 `first-level-page,card-group`。其中 `device-statistic-tabs` 是变体的说明 ID，`card-group` 是它的装配 ID。完整接线见 [组合示例](references/asset-selection.md#组合示例)。
 
 ## 打开预览
 

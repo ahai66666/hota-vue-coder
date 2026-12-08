@@ -13,16 +13,6 @@
         </template>
       </CardGroup>
     </div>
-    <h2 v-if="!example || example === 'card-content-tabs'">卡片页签 · 切换内容卡片</h2>
-    <div v-if="!example || example === 'card-content-tabs'" class="gallery-card-tabs-stage">
-      <CardGroup v-model="activeContentTab" :tabs="contentTabs">
-        <template #default="{ tab }">
-          <TitledCard :title="tab.title">
-            <p>{{ tab.content }}</p>
-          </TitledCard>
-        </template>
-      </CardGroup>
-    </div>
     <div v-if="!example || example === 'device-group-columns'" class="gallery-row">
       <h2 id="card-group-columns-title">设备分组</h2>
       <el-switch v-model="fillGroupHeight" active-text="固定高度" aria-label="固定高度" />
@@ -92,8 +82,6 @@ import DeviceInfoCard from "../../../components/card-block/device-info-card.vue"
 import SectionCard from "../../../components/section-card/index.vue";
 import DeviceStatistic from "../../../components/card-block/device-statistic.vue";
 import DeviceTableCard from "../../../components/card-block/device-table-card.vue";
-import TitledCard from "../../../components/card-block/titled-card.vue";
-
 import StatusTag from "../../../components/status-tag/index.vue";
 import TableActions from "../../../components/table/actions.vue";
 import TableColumnSettings from "../table-column-settings.vue";
@@ -103,15 +91,9 @@ export default {
   name: "GalleryCardGroupSample",
   props: { example: String },
   components: { ButtonActions, CardGroup, CardGroupColumns, DeviceGroupExample, DeviceInfoCard, SectionCard, DeviceStatistic, DeviceTableCard,
-    StatusTag, TableActions, TableColumnSettings, TitledCard },
+    StatusTag, TableActions, TableColumnSettings },
   setup() {
     const fillGroupHeight = ref(false);
-    const activeContentTab = ref("overview");
-    const contentTabs = [
-      { id: "overview", label: "设备概览", title: "设备部署", content: "核心交换机部署于台北机房，负责核心网络接入。" },
-      { id: "schedule", label: "维护计划", title: "下次维护", content: "周五 22:00 开始固件升级，预计维护 30 分钟。" },
-      { id: "contact", label: "运维联系", title: "设备负责人", content: "网络运维组负责设备巡检、告警处理和故障排查。" },
-    ];
     const activeTab = ref("online");
     const groups = [
       { id: "online", label: "在线设备", iconTone: "green", status: "在线" },
@@ -218,7 +200,7 @@ export default {
     }
 
     return {
-      activeTab, tabs, activeContentTab, contentTabs, fillGroupHeight, selectedGroup, featured, featuredFields, featuredActions, regionalRecords, updateStatus, handleFeaturedAction,
+      activeTab, tabs, fillGroupHeight, selectedGroup, featured, featuredFields, featuredActions, regionalRecords, updateStatus, handleFeaturedAction,
       visibleRegionalColumns, regionalColumns, hiddenRegionalColumns, setRegionalColumnVisibility, moveRegionalColumn,
       regionalRowActions, tableActionDialog, showTableAction,
     };

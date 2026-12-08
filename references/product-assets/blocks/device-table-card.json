@@ -12,7 +12,9 @@
     "表格带复选框时，操作区右侧使用大尺寸 Button Actions。未勾选时整组禁用，勾选至少一行后启用。无复选框时隐藏批量按钮组，搜索框与可选的高级筛选仍可使用。",
     "添加高级筛选后，搜索框、筛选入口和批量按钮组在同一行时顶对齐，展开和收起均保持对齐。展开面板及已选标签占工具栏下方整行。卡片三示例可按区域和状态筛选。 通过 #advanced-filter 放置 AdvancedFilter，通过 row-filter 将已应用条件与关键词一起匹配。",
     "调用方提供设备数据，并通过 status-change 接收 { ids, status } 更新共享记录或提交服务。开启 link-names 后由调用方处理 name-click，决定跳转或打开抽屉。",
-    "右侧操作列的 #row-actions 插槽使用 TableActions 图标按钮组，从 src/components/table/actions.vue 导入。图标 ID 写入 hota-project.json 的 icons.include；工具栏的批量操作继续使用 ButtonActions。"
+    "右侧操作列的 #row-actions 插槽使用 TableActions 图标按钮组，从 src/components/table/actions.vue 导入。图标 ID 写入 hota-project.json 的 icons.include；工具栏的批量操作继续使用 ButtonActions。",
+    "默认业务列可拖动表头右侧分隔线调整宽度，也可聚焦分隔线后按方向键。自定义 #columns 的列可从 src/components/table/column-resize.vue 引入 TableColumnResize，在 #header 传入 title 和 min-width，并将 resize 事件传出的像素值绑定给该列的 width。",
+    "拖动设备名称或区域时，另一列保持原宽，末列「状态」自动填满剩余空间。拖动状态列时设置其最小宽度。各列合计宽度超出表格区域时可横向滚动。"
   ],
   "language": "vue",
   "example": "<DeviceTableCard title=\"设备列表\" :records=\"records\" :selectable=\"false\" :show-toolbar=\"false\">\n  <template #actions>\n    <el-button size=\"large\" @click=\"openDeviceList\">查看全部</el-button>\n  </template>\n</DeviceTableCard>\n\n<!-- 无标题表格卡片 -->\n<DeviceTableCard :records=\"records\" :row-filter=\"matchesFilters\">\n  <template #advanced-filter>\n    <AdvancedFilter v-model=\"filters\" :fields=\"filterFields\" />\n  </template>\n</DeviceTableCard>\n<DeviceTableCard :records=\"records\" :selectable=\"false\" />",

@@ -23,15 +23,20 @@
       @selection-change="selectedRows = $event">
       <el-table-column v-if="multipleSelection" type="selection" :width="56" align="center" />
       <slot name="columns">
-        <el-table-column prop="name" label="设备名称" min-width="100">
-          <template #default="{ row }">
+        <el-table-column v-for="column in deviceColumns" :key="column.key" :prop="column.key"
+          :label="column.label" :min-width="column.key === 'status' ? (columnWidths.status ?? column.minWidth) : column.minWidth"
+          :width="column.key === 'status' ? undefined : columnWidths[column.key]" :resizable="false">
+          <template #header>
+            {{ column.label }}
+            <TableColumnResize :title="column.label" :min-width="column.minWidth"
+              @resize="resizeColumn(column.key, $event)" />
+          </template>
+          <template v-if="column.key === 'name'" #default="{ row }">
             <el-link v-if="linkNames" href="#device-details" :aria-label="`查看${row.name}详情`"
               @click.prevent="$emit('name-click', row)">{{ row.name }}</el-link>
             <span v-else>{{ row.name }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="location" label="区域" min-width="100" />
-        <el-table-column prop="status" label="状态" min-width="80" />
       </slot>
       <el-table-column v-if="$slots['row-actions']" label="操作" width="96" fixed="right">
         <template #header>
@@ -51,17 +56,18 @@
 </template>
 
 <script lang="ts">
-import { computed, ref, watch } from "vue";
+import { computed, reactive, ref, watch } from "vue";
 import type { PropType } from "vue";
 import ButtonActions from "../button-actions/index.vue";
 import SearchInput from "../search-input/index.vue";
 import SectionCard from "../section-card/index.vue";
+import TableColumnResize from "../table/column-resize.vue";
 
 type DeviceRow = { id: string | number; name: string; location: string; status: string };
 
 export default {
   name: "DeviceTableCard",
-  components: { ButtonActions, SearchInput, SectionCard },
+  components: { ButtonActions, SearchInput, SectionCard, TableColumnResize },
   props: {
     records: { type: Array as PropType<readonly DeviceRow[]>, required: true },
     title: String,
@@ -74,9 +80,19 @@ export default {
   emits: ["status-change", "name-click", "current-change"],
   setup(props, { emit }) {
     const multipleSelection = computed(() => props.selectable && !props.singleSelect);
+    const deviceColumns = [
+      { key: "name", label: "设备名称", minWidth: 100 },
+      { key: "location", label: "区域", minWidth: 100 },
+      { key: "status", label: "状态", minWidth: 80 },
+    ] as const;
+    type DeviceColumnKey = (typeof deviceColumns)[number]["key"];
+    const columnWidths = reactive<Partial<Record<DeviceColumnKey, number>>>({});
     const rows = ref(props.records.map(row => ({ ...row })));
     const selectedRows = ref<DeviceRow[]>([]);
-    const table = ref<{ clearSelection: () => void } | null>(null);
+    const table = ref<{
+      clearSelection: () => void;
+      columns: readonly { property?: string; realWidth?: number | null }[];
+    } | null>(null);
     const page = ref(1);
     const pageSize = ref(10);
     const keyword = ref("");
@@ -130,6 +146,17 @@ export default {
       table.value?.clearSelection();
     });
 
+    function resizeColumn(key: DeviceColumnKey, width: number) {
+      // Pin the other business columns at their rendered widths. Status fills the remaining space.
+      for (const { property, realWidth } of table.value?.columns ?? []) {
+        const column = deviceColumns.find(item => item.key === property);
+        if (column && column.key !== "status" && columnWidths[column.key] === undefined && realWidth != null && realWidth > 0) {
+          columnWidths[column.key] = realWidth;
+        }
+      }
+      columnWidths[key] = width;
+    }
+
     function applySearch() {
       search.value = { keyword: keyword.value.trim().toLowerCase(), scope: searchScope.value };
       page.value = 1;
@@ -147,7 +174,7 @@ export default {
 
     return {
       table, selectedRows, page, pageSize, keyword, searchScopes, searchScope, filteredRows, pageRows,
-      multipleSelection, primaryAction, secondaryActions, applySearch, applyBatchAction,
+      multipleSelection, deviceColumns, columnWidths, resizeColumn, primaryAction, secondaryActions, applySearch, applyBatchAction,
     };
   },
 };

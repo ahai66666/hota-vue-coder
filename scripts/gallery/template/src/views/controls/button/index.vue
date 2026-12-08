@@ -27,7 +27,7 @@
           <Icon name="image" size="1rem" aria-hidden="true" />
           <span>查看图片</span>
         </el-button>
-        <el-button :size="example.size" :disabled="disabled" type="danger" plain>危险</el-button>
+        <el-button :size="example.size" :disabled="disabled" type="danger" plain>删除</el-button>
         <el-button v-if="!disabled" :size="example.size" loading>加载中</el-button>
       </div>
     </section>

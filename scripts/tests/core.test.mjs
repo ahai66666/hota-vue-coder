@@ -202,24 +202,25 @@ test("a copied page pattern and card block build and mount together",t=>{
   pass("copy-assets.mjs",["--dir",root,"--assets","first-level-page,card-group"]);
   write(root,"hota-asset-plan.json",JSON.stringify({schemaVersion:1,items:[
     {role:"page shell",guide:"first-level-page",in:"app.vue"},
-    {role:"content tabs",guide:"card-content-tabs",in:"app.vue"},
+    {role:"statistics tabs",guide:"device-statistic-tabs",in:"app.vue"},
   ]}));
   const script = `
 import FirstLevelPage from "./src/views/first-level-page/index.vue";
 import CardGroup from "./src/components/card-group/index.vue";
-export default { components:{FirstLevelPage,CardGroup}, setup(){
-  return { activeTab:"overview", tabs:[{id:"overview",label:"设备概览"}] };
+import DeviceTableCard from "./src/components/card-block/device-table-card.vue";
+export default { components:{FirstLevelPage,CardGroup,DeviceTableCard}, setup(){
+  return { activeTab:"online", tabs:[{id:"online",label:"在线设备",records:[{id:1,name:"网关 01",location:"台北机房",status:"在线"}]}] };
 } };`;
   app(root,script,`<FirstLevelPage title="设备总览">
     <CardGroup :model-value="activeTab" :tabs="tabs">
-      <template #default="{ tab }"><p>{{ tab.label }}</p></template>
+      <template #default="{ tab }"><DeviceTableCard :records="tab.records" /></template>
     </CardGroup>
   </FirstLevelPage>`);
   const build = ["--dir",root,"--require-asset-plan"];
   assert.match(pass("build.mjs",build),/static references 2/);
   pass("verify-build.mjs",["--dir",root]);
   app(root,script,'<FirstLevelPage title="设备总览"><p>普通内容</p></FirstLevelPage>');
-  assert.match(run("build.mjs",build).stderr,/未找到 card-content-tabs/);
+  assert.match(run("build.mjs",build).stderr,/未找到 device-statistic-tabs/);
 });
 
 test("curated icon builds include registered glyphs and assets, reject missing registrations and require dynamic IDs",t=>{

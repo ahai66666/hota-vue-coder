@@ -48,6 +48,18 @@
 .gallery-scroll { overflow:auto; }
 .gallery-table { width:100%; border-collapse:collapse; text-align:left; }
 .gallery-table th,.gallery-table td { border-bottom:var(--border-width-thin) solid var(--divider); padding:var(--spacing-2) var(--spacing-3); vertical-align:middle; }
+/* Keep the current horizontal offset when narrowing a column at the scroll boundary. */
+.gallery-table--resize-scrolled {
+  --table-resize-scroll-left: 0px;
+}
+.gallery-table--resize-scrolled .el-table__header-wrapper::after {
+  content: "";
+  display: block;
+  inline-size: calc(100% + var(--table-resize-scroll-left));
+}
+.gallery-table--resize-scrolled .el-table__body-wrapper .el-scrollbar__view {
+  min-inline-size: calc(100% + var(--table-resize-scroll-left));
+}
 .gallery-table th { font:var(--font-headline-1); color:var(--on-surface-variant); white-space:nowrap; }
 .gallery-table tbody tr:last-child td { border-bottom:0; }
 .gallery-table code { overflow-wrap:anywhere; font-size:.75rem; }

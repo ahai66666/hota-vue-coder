@@ -24,7 +24,7 @@
 <script lang="ts">
 import { h, reactive } from "vue";
 import { ElCheckbox } from "element-plus";
-import TableColumnResize from "../table-column-resize.vue";
+import TableColumnResize from "../../../components/table/column-resize.vue";
 import TableActions from "../../../components/table/actions.vue";
 import TableColumnSettings from "../table-column-settings.vue";
 import { tableActions, useTableActionPreview } from "../table-action-preview.ts";
