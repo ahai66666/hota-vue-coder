@@ -321,6 +321,11 @@
   background-color: var(--color-select);
 }
 
+.el-table .el-table__row > .el-table__cell > .cell:has(> .hota-table-actions) {
+  justify-content: flex-start;
+  padding-inline-end: var(--spacing-4);
+}
+
 .hota-table-actions {
   display: flex;
   align-items: center;

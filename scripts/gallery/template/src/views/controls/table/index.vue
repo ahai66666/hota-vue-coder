@@ -1,5 +1,6 @@
 <template>
   <section class="gallery-box gallery-stack" data-component="table">
+    <p class="gallery-note">点击带排序图标的列头，按升序、降序、取消排序依次切换。点击另一列会切换排序字段。</p>
     <section v-for="example in tableExamples" :key="example.id" class="gallery-stack" :aria-labelledby="'table-' + example.id">
       <h2 :id="'table-' + example.id">{{ example.label }}</h2>
       <el-table :data="example.id === 'index' ? wideTableRows : tableRows"
@@ -8,7 +9,9 @@
         <el-table-column v-else-if="example.id === 'selection'" type="selection" :width="example.auxWidth ?? 56" align="center" />
         <el-table-column v-for="(column, index) in visibleDataColumns(example)" :key="column.key + '-' + index"
           :prop="column.key" :label="column.title" :min-width="column.minWidth" :width="column.width"
-          :sortable="column.key === 'name'" :class-name="example.id === 'plain' && index === 0 ? 'hota-table-leading-data' : ''">
+          :sortable="column.key === 'name' || column.key === 'location'"
+          :sort-orders="['ascending', 'descending', null]"
+          :class-name="example.id === 'plain' && index === 0 ? 'hota-table-leading-data' : ''">
           <template #header>
             {{ column.title }}
             <TableColumnResize v-if="index === 0 && example.id !== 'plain'" previous :min-width="48"

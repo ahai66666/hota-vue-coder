@@ -4,21 +4,25 @@
   "english": "Table",
   "when": "用于按列展示和操作结构化数据。",
   "use": "Table 使用项目全局注册的 Element Plus 标签。有行操作时，按资产 ID table 装配 TableActions，并从 src/components/table/actions.vue 导入。",
-  "api": "data：行列表；el-table-column 的 prop / label：字段和列头；@selection-change：接收多选结果。 highlight-current-row 开启点击行时的当前行状态，通过 @current-change 获取当前行，选中行使用白色背景。",
+  "api": "data：行列表；el-table-column 的 prop / label：字段和列头；@selection-change：接收多选结果。 highlight-current-row 开启点击行时的当前行状态，通过 @current-change 获取当前行，选中行使用白色背景。 sortable 按列启用排序，sort-orders 配置点击顺序，default-sort 可设置初始排序。@sort-change 返回 prop 和 order。",
   "language": "vue",
-  "example": "<!-- 无辅助列时省略首列配置。有序号或多选需求时设置 leadingColumn。 -->\n<el-table :data=\"rows\" :highlight-current-row=\"leadingColumn !== 'selection'\" row-key=\"id\">\n  <el-table-column v-if=\"leadingColumn === 'index'\" type=\"index\" label=\"序号\" width=\"64\" align=\"center\" />\n  <el-table-column v-else-if=\"leadingColumn === 'selection'\" type=\"selection\" width=\"56\" align=\"center\" />\n  <el-table-column prop=\"name\" label=\"设备名称\" :class-name=\"!leadingColumn ? 'hota-table-leading-data' : ''\" />\n  <el-table-column label=\"操作\" width=\"112\" fixed=\"right\">\n    <template #default=\"{ row }\">\n      <TableActions :actions=\"rowActions\" @action=\"id => handleRowAction(row, id)\" />\n    </template>\n  </el-table-column>\n</el-table>",
+  "example": "<!-- 无辅助列时省略首列配置。有序号或多选需求时设置 leadingColumn。 -->\n<el-table :data=\"rows\" :highlight-current-row=\"leadingColumn !== 'selection'\" row-key=\"id\">\n  <el-table-column v-if=\"leadingColumn === 'index'\" type=\"index\" label=\"序号\" width=\"64\" align=\"center\" />\n  <el-table-column v-else-if=\"leadingColumn === 'selection'\" type=\"selection\" width=\"56\" align=\"center\" />\n  <el-table-column prop=\"name\" label=\"设备名称\" sortable :sort-orders=\"['ascending', 'descending', null]\" :class-name=\"!leadingColumn ? 'hota-table-leading-data' : ''\" />\n  <el-table-column label=\"操作\" width=\"112\" fixed=\"right\">\n    <template #default=\"{ row }\">\n      <TableActions :actions=\"rowActions\" @action=\"id => handleRowAction(row, id)\" />\n    </template>\n  </el-table-column>\n</el-table>",
   "source": "scripts/gallery/template/src/views/controls/table/index.vue",
   "methods": [
-    "clearSelection()：清空多选行。"
+    "clearSelection()：清空多选行。",
+    "clearSort()：通过表格 ref 清除排序并恢复原始数据顺序。"
   ],
   "parts": [
     "关键词查询用 Search 组件自带的 search。行内查看详情用 eye，更多操作用 ellipsis，列设置用 settings。表头排序和筛选图标由 Table 皮肤管理。需要展开多条件表单时使用 Advanced Filter。",
-    "表头：使用 #header 插槽定制。",
+    "表头可通过 #header 插槽定制。只有开启 sortable 的列显示排序图标，点击列名或排序图标触发同一排序循环。",
+    "默认排序顺序为 ['ascending', 'descending', null]。初始显示双向图标，第一次点击升序，第二次点击降序，第三次点击取消排序、恢复原始数据顺序及双向图标。排序状态以当前列头图标为准。",
+    "默认每次只按一列排序。点击另一可排序列，从该列配置的第一种排序开始，并清除上一列的排序状态。需要先看最新或最大值时，可将该列的 sort-orders 调整为降序、升序、取消。保留 null 可让用户从列头取消排序。",
+    "服务端排序使用 sortable=\"custom\"。调用方处理 sort-change，升降序时提交字段与方向，order 为 null 时用业务默认顺序重新请求数据。若由外部操作清除排序，同时重置服务端排序参数。",
     "正文的普通文本单元格保持单行，超出列宽时尾部显示省略号。自定义单元格可用 hota-table-cell-text 标记需要截断的文字，操作按钮和复选框沿用原布局。使用列的默认插槽可读取 row。",
     "无辅助列：直接从业务字段开始。用 hota-table-leading-data 标记首个业务列，表头与表体的起始内边距均为 12px。",
     "序号列：首列使用 type=\"index\"，按当前显示顺序自动编号。",
     "多选列：首列使用 type=\"selection\"，支持逐行勾选和表头全选，通过 selection-change 获取选中行。",
-    "有行操作的表格默认将「操作」作为最右一列，使用 fixed=\"right\" 固定。单元格使用 TableActions 渲染无底图标按钮。1–3 项直接显示，4 项及以上保留前两项，其他项放到「更多操作」图标菜单。图标之间间距 8px。",
+    "有行操作的表格默认将「操作」作为最右一列，使用 fixed=\"right\" 固定。单元格使用 TableActions 渲染无底图标按钮。1–3 项直接显示，4 项及以上保留前两项，其他项放到「更多操作」图标菜单。图标之间间距 8px。按钮组按行左对齐，按钮较少时空位留在右侧。操作列右侧内边距为 16px。用 112px 列宽显示 3 个按钮（含「更多操作」）时，第三个按钮的点击区域距表格右边缘 16px。",
     "TableActions 接收 actions 数组，每项提供 id、label 和 icon。label 用于悬停提示与无障碍名称，action 事件返回 id，调用方可结合当前 row 执行操作。",
     "列设置位于固定操作列表头右侧，齿轮图标使用二级文本色 --color-text-secondary。表格内容横向溢出时显示列设置，无溢出时由 show-when-fits 决定是否显示。存在已隐藏的列时保留入口，便于恢复。展台的无辅助列和序号示例在宽度足够时隐藏入口，复选框多选示例始终显示。菜单开关即时控制业务列的显示。菜单只列出可显隐和排序的业务列。序号列、复选框列和操作列始终显示，操作列固定在最右侧。",
     "列设置中的业务列可拖动六点手柄排序，表格会即时跟随。业务列表头右侧的分隔线可水平拖动调整列宽。序号、复选框与操作列保留各自位置。"
@@ -63,6 +67,10 @@
     [
       "--spacing-2",
       "操作图标按钮间距，8px"
+    ],
+    [
+      "--spacing-4",
+      "操作列右侧内边距，16px"
     ]
   ],
   "preview": "#controls/table",

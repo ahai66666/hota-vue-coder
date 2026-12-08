@@ -109,6 +109,15 @@
   gap: var(--spacing-2);
 }
 
+.el-pagination.hota-pagination > .el-pagination__total.is-first {
+  margin-inline-start: 0;
+  padding-inline-start: var(--spacing-4);
+}
+
+.el-pagination.hota-pagination .btn-next + .el-pagination__jump {
+  margin-inline-start: var(--spacing-4);
+}
+
 .hota-pagination .el-pagination__rightwrapper {
   flex: 0 1 auto;
   flex-wrap: wrap;
