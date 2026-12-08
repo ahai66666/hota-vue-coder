@@ -21,7 +21,7 @@
   --color-link-visited: var(--indigo-50);
   --color-link-disabled: var(--gray-30);
   /* 背景色 */
-  --color-bg-1: var(--gray-05);
+  --color-bg-1: #F5F6F8;
   --color-bg-2: var(--gray-0);
   --color-bg-3: var(--gray-0);
   --color-bg-4: var(--gray-0);

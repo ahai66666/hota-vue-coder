@@ -36,14 +36,15 @@ The action brand token is \`--brand: #000000\`. Semantic action colors use black
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--surface` | #F3f3f3 | Page background |
+| `--color-bg-1` | #F5F6F8 | Default page background |
+| `--surface` | #F5F6F8 | Page background alias for `--color-bg-1` |
 | `--surface-dim` | #FFFFFF | Dimmer page section |
 | `--surface-bright` | #FFFFFF | Brightest surface |
 | `--on-surface` | #191919 | Primary text |
 | `--surface-variant` | #F3f3f3 | Secondary container bg (search input) |
 | `--surface-accent-subtle` | `--blue-60` at 5% opacity | Table headers and segmented control tracks |
 | `--on-surface-variant` | #777777 | Secondary text, placeholder, date, subtitle |
-| `--surface-container-lowest` | #F3f3f3 | Bottom layer — page body |
+| `--surface-container-lowest` | #F5F6F8 | Page canvas alias for `--color-bg-1` |
 | `--surface-container-low` | #FFFFFF | Sub-bottom — frosted glass containers |
 | `--surface-container` | #FFFFFF | Mid-level — cards |
 | `--surface-container-high` | #FFFFFF | Upper — floating menu panels |
@@ -262,7 +263,7 @@ Use `--layout-header-height`, `--layout-side-nav-width` and `--layout-side-nav-c
 
 - **Header:** height `48px`, `var(--surface-container-highest)` — carries global nav only; Brand identity, primary nav, global tools and user area stay stable.
 - **Side nav:** default light `var(--surface-container-highest)`; expanded `248px`, collapsed `48px`. Collapsed state keeps icons, Tooltip and selected state. Multi-level nav only when the information architecture truly needs it.
-- **Page background:** `var(--surface-container-lowest)`.
+- **Page background:** `#F5F6F8`. Use `var(--color-bg-1)` or the page canvas alias `var(--surface-container-lowest)`.
 
 - **Content grid:** When a page has fixed-width left navigation, reserve its width first and apply the 24-column grid inside the available main content area. Without navigation, use the available content width. Set the inline margin to `--layout-grid-margin` (`--spacing-6`) and the column gutter to `--layout-grid-gutter` (`--spacing-4`).
 

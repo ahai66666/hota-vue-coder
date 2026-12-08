@@ -15,7 +15,7 @@
   --surface-dim: var(--color-bg-2);
   --surface-bright: var(--color-bg-2);
   --on-surface: var(--color-text-primary);
-  --surface-variant: var(--color-bg-1);
+  --surface-variant: var(--gray-05);
   --surface-accent-subtle: rgb(from var(--blue-60) r g b / 5%);
   --on-surface-variant: var(--color-text-secondary);
   --surface-container-lowest: var(--color-bg-1);

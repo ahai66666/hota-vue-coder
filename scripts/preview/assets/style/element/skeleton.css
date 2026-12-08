@@ -2,7 +2,7 @@
 :root{
   --el-color-primary-light-7: var(--color-hover);
   --el-border-width: var(--border-width-thin);
-  --el-disabled-bg-color: var(--surface-container-lowest);
+  --el-disabled-bg-color: var(--surface-variant);
 }
 
 .el-header {
