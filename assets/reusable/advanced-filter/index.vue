@@ -2,7 +2,7 @@
   <div class="hota-advanced-filter">
     <button ref="trigger" type="button" class="hota-advanced-filter__trigger"
       :aria-expanded="expanded" :aria-controls="panelId" @click="toggle" @keydown.esc="close">
-      {{ label }}
+      <span class="hota-advanced-filter__trigger-label">{{ label }}</span>
       <Icon class="hota-advanced-filter__arrow" name="chevron-down" size="1rem" aria-hidden="true" />
     </button>
     <div v-if="!expanded && selectedFields.length" class="hota-advanced-filter__summary"
@@ -159,6 +159,11 @@ export default {
   color: var(--color-text-primary);
   font: var(--font-body-2);
   cursor: pointer;
+}
+
+/* Center the visible Body-2 glyphs within the trigger. */
+.hota-advanced-filter__trigger-label {
+  transform: translateY(0.5px);
 }
 
 .hota-advanced-filter__trigger:focus-visible {

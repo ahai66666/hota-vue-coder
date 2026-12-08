@@ -61,10 +61,8 @@
         </TitledCard>
       </div>
       <el-dialog v-model="versionListOpen" title="全部版本" width="min(480px, 90vw)">
-        <el-table :data="versions">
-          <el-table-column prop="name" label="版本" />
-          <el-table-column prop="value" label="设备数量（台）" />
-        </el-table>
+        <HotaDataTable :data="versions"
+          :columns="[{ key: 'name', title: '版本' }, { key: 'value', title: '设备数量（台）' }]" />
       </el-dialog>
       <DeviceGroupExample />
       <DeviceTableCard title="设备列表" :records="sampleRecords" :selectable="false" :show-toolbar="false">
@@ -132,11 +130,12 @@ import TabbedDeviceTableCard from "../../../components/card-block/tabbed-device-
 import { addPieSeparators, addVerticalStackSpacing, chartExamples, createCircularChartExample, createWeeklyTaskBarExample } from "../../chart-options.ts";
 import ChartBottomLegend from "../chart/chart-bottom-legend.vue";
 import CircularChartRight from "../chart/circular-chart-right.vue";
+import HotaDataTable from "../../../components/table/index.vue";
 import TitledCard from "../../../components/card-block/titled-card.vue";
 
 export default {
   name: "GalleryCardBlockSample",
-  components: { AdvancedFilter, ButtonActions, Chart, ChartBottomLegend, CircularChartRight, DeviceGroupExample, DeviceInfoCard, DeviceTableCard, Icon, StepsCard, TabbedDeviceTableCard, TitledCard },
+  components: { AdvancedFilter, ButtonActions, Chart, ChartBottomLegend, CircularChartRight, DeviceGroupExample, DeviceInfoCard, DeviceTableCard, HotaDataTable, Icon, StepsCard, TabbedDeviceTableCard, TitledCard },
   props: { variant: String, example: String },
   setup() {
     const selectable = ref(true);

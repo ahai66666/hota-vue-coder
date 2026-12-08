@@ -10,13 +10,21 @@
     "概览左侧使用大尺寸装饰图标，与右侧内容顶对齐。右侧使用 20px 标题、设备序列号和系统版本。标题与两行描述依次相隔 4px，概览与页签相隔 24px。",
     "页签包括基础信息、升级日志、用户日志。基础信息依次展示设备状态、设备信息、归属分组信息和备注，四个分区标题使用 --font-headline-3。前两组各放四个上下布局的只读字段，按 2×2 排列。",
     "分组表格依次显示归属分类、分组类型、分组等级和入组时间。groups 每项传入 name、type（static 或 dynamic）、level 和 joinedAt。静态组用蓝色 Mini 标签，动态组用紫色 Mini 标签。",
-    "抽屉底部右侧复用大尺寸 Button Actions，左侧为「删除」，右侧为主要按钮「加入分组」。预览中的操作只作用于示例数据。"
+    "抽屉底部右侧复用大尺寸 Button Actions，左侧为「删除」，右侧为主要按钮「加入分组」。预览中的操作只作用于示例数据。",
+    "归属分组、升级日志与用户日志复用 HotaDataTable。分隔线支持拖动调宽，横向溢出时右上角显示列设置。"
   ],
   "language": "vue",
   "example": "<DeviceDetailDrawer v-model=\"drawerOpen\" device-name=\"核心交换机 01\"\n  serial-number=\"HOTA-SW-00241\" system-version=\"V2.1.0\"\n  :status-fields=\"statusFields\" :fields=\"deviceFields\" :groups=\"groups\"\n  :upgrade-logs=\"upgradeLogs\" :user-logs=\"userLogs\" :remark=\"remark\" @action=\"handleAction\" />",
   "source": "scripts/gallery/template/src/views/controls/device-detail-drawer/index.vue",
   "preview": "#blocks/device-detail-drawer",
   "assetId": "device-detail-drawer",
-  "assetSources": ["assets/reusable/device-detail-drawer/index.vue", "assets/reusable/drawer/index.vue", "assets/reusable/read-only-form/index.vue", "assets/reusable/button-actions/index.vue"],
-  "implementation": { "source": "assets/reusable/device-detail-drawer/index.vue" }
+  "assetSources": [
+    "assets/reusable/device-detail-drawer/index.vue",
+    "assets/reusable/drawer/index.vue",
+    "assets/reusable/read-only-form/index.vue",
+    "assets/reusable/button-actions/index.vue"
+  ],
+  "implementation": {
+    "source": "assets/reusable/device-detail-drawer/index.vue"
+  }
 }

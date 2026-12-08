@@ -38,21 +38,12 @@
         </template>
         <template #right-bottom>
           <DeviceTableCard :key="selectedGroup.id" :aria-label="`${selectedGroup.label}设备表格`" class="gallery-card-table--compact-search"
-            :records="regionalRecords" @status-change="updateStatus">
-            <template #columns>
-              <el-table-column v-for="(column, index) in visibleRegionalColumns" :key="column.key + '-' + index"
-                :prop="column.key" :label="column.title" :min-width="column.minWidth">
-                <template #default="{ row }">
-                  <StatusTag v-if="column.key === 'upgradeStatus'" :text="row.upgradeStatus.label" :tone="row.upgradeStatus.tone" />
-                  <StatusTag v-else-if="column.key === 'onlineStatus'" :text="row.status === '离线' ? '离线' : '在线'"
-                    :tone="row.status === '离线' ? 'neutral' : 'success'" />
-                  <template v-else>{{ row[column.key] }}</template>
-                </template>
-              </el-table-column>
-            </template>
-            <template #operation-header>
-              <TableColumnSettings :columns="regionalColumns" :hidden="hiddenRegionalColumns"
-                @toggle="setRegionalColumnVisibility" @move="moveRegionalColumn" />
+            :records="regionalRecords" :columns="regionalColumns" @status-change="updateStatus">
+            <template #cell="{ row, field }">
+              <StatusTag v-if="field.key === 'upgradeStatus'" :text="row.upgradeStatus.label" :tone="row.upgradeStatus.tone" />
+              <StatusTag v-else-if="field.key === 'onlineStatus'" :text="row.status === '离线' ? '离线' : '在线'"
+                :tone="row.status === '离线' ? 'neutral' : 'success'" />
+              <span v-else class="hota-table-cell-text">{{ row[field.key] }}</span>
             </template>
             <template #row-actions="{ row }">
               <TableActions :actions="regionalRowActions" @action="showTableAction(row, $event)" />
@@ -71,7 +62,7 @@
 </template>
 
 <script lang="ts">
-import { computed, reactive, ref } from "vue";
+import { computed, ref } from "vue";
 import { ElMessage } from "element-plus";
 import ButtonActions from "../../../components/button-actions/index.vue";
 import { sampleRecords } from "../../../api/preview.ts";
@@ -84,14 +75,13 @@ import DeviceStatistic from "../../../components/card-block/device-statistic.vue
 import DeviceTableCard from "../../../components/card-block/device-table-card.vue";
 import StatusTag from "../../../components/status-tag/index.vue";
 import TableActions from "../../../components/table/actions.vue";
-import TableColumnSettings from "../table-column-settings.vue";
 import { tableActions, useTableActionPreview } from "../table-action-preview.ts";
 
 export default {
   name: "GalleryCardGroupSample",
   props: { example: String },
   components: { ButtonActions, CardGroup, CardGroupColumns, DeviceGroupExample, DeviceInfoCard, SectionCard, DeviceStatistic, DeviceTableCard,
-    StatusTag, TableActions, TableColumnSettings },
+    StatusTag, TableActions },
   setup() {
     const fillGroupHeight = ref(false);
     const activeTab = ref("online");
@@ -154,22 +144,9 @@ export default {
       { key: "location", title: "区域", minWidth: 100 },
       { key: "status", title: "状态", minWidth: 80 },
     ]);
-    const hiddenRegionalColumns = reactive(new Set<string>());
-    const visibleRegionalColumns = computed(() =>
-      regionalColumns.value.filter(column => !hiddenRegionalColumns.has(column.key)));
     const regionalRowActions = tableActions.slice(0, 1);
     const { tableActionDialog, showTableAction } = useTableActionPreview();
 
-    function setRegionalColumnVisibility(key: string, visible: boolean) {
-      if (visible) hiddenRegionalColumns.delete(key);
-      else hiddenRegionalColumns.add(key);
-    }
-
-    function moveRegionalColumn(key: string, index: number) {
-      const columns = regionalColumns.value;
-      const from = columns.findIndex(column => column.key === key);
-      if (from !== index) columns.splice(index, 0, ...columns.splice(from, 1));
-    }
     const tabs = computed(() => groups.map(group => ({
       id: group.id,
       label: group.label,
@@ -201,7 +178,7 @@ export default {
 
     return {
       activeTab, tabs, fillGroupHeight, selectedGroup, featured, featuredFields, featuredActions, regionalRecords, updateStatus, handleFeaturedAction,
-      visibleRegionalColumns, regionalColumns, hiddenRegionalColumns, setRegionalColumnVisibility, moveRegionalColumn,
+      regionalColumns,
       regionalRowActions, tableActionDialog, showTableAction,
     };
   },

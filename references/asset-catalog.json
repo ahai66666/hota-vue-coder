@@ -620,7 +620,8 @@
       "dependencies": [
         "drawer",
         "read-only-form",
-        "button-actions"
+        "button-actions",
+        "table"
       ],
       "files": [
         {
@@ -687,7 +688,7 @@
     {
       "id": "table",
       "kind": "component",
-      "description": "提供表格行操作图标按钮与可拖动的列宽手柄。",
+      "description": "提供普通表格和虚拟化表格的列宽拖动、列设置及行操作按钮。",
       "props": [
         "actions"
       ],
@@ -705,6 +706,18 @@
         {
           "source": "assets/reusable/table/column-resize.vue",
           "target": "src/components/table/column-resize.vue"
+        },
+        {
+          "source": "assets/reusable/table/index.vue",
+          "target": "src/components/table/index.vue"
+        },
+        {
+          "source": "assets/reusable/table/column-settings.vue",
+          "target": "src/components/table/column-settings.vue"
+        },
+        {
+          "source": "assets/reusable/table/virtual-table.vue",
+          "target": "src/components/table/virtual-table.vue"
         }
       ],
       "version": "0.1.0",

@@ -1,7 +1,7 @@
 <template>
   <div class="hota-table-settings" @click.stop>
-    <span>操作</span>
-    <el-popover v-if="showWhenFits || hasHorizontalOverflow || hidden.size > 0" placement="bottom-end" trigger="click" :width="208" :show-arrow="false" :popper-options="popperOptions" @hide="dragging = null">
+    <span v-if="label">{{ label }}</span>
+    <el-popover v-if="showWhenFits || (overflow ?? hasHorizontalOverflow) || hidden.size > 0" placement="bottom-end" trigger="click" :width="208" :show-arrow="false" :popper-options="popperOptions" @hide="dragging = null">
       <template #reference>
         <el-button size="small" class="hota-icon-button" text aria-label="列设置" title="列设置">
           <Icon name="settings" size="1rem" style="color: var(--color-text-secondary)" />
@@ -33,7 +33,10 @@ export default {
   props: {
     columns: { type: Array, required: true },
     hidden: { type: Set, required: true },
-    showWhenFits: { type: Boolean, default: true },
+    label: { type: String, default: "操作" },
+    showWhenFits: Boolean,
+    overflow: { type: Boolean, default: undefined },
+    tableElement: { type: Object, default: undefined },
   },
   emits: ["toggle", "move"],
   data: () => ({
@@ -42,22 +45,29 @@ export default {
     overflowObserver: null as MutationObserver | null,
     popperOptions: { modifiers: [{ name: "offset", options: { offset: [8, 8] } }] },
   }),
+  watch: {
+    tableElement() { this.observeOverflow(); },
+  },
   mounted() {
-    const table = this.$el.closest(".el-table");
-    if (!table) return;
-    const syncOverflow = () => {
-      this.hasHorizontalOverflow = table.classList.contains("el-table--scrollable-x");
-    };
-    syncOverflow();
-    if (typeof MutationObserver !== "undefined") {
-      this.overflowObserver = new MutationObserver(syncOverflow);
-      this.overflowObserver.observe(table, { attributes: true, attributeFilter: ["class"] });
-    }
+    this.observeOverflow();
   },
   beforeUnmount() {
     this.overflowObserver?.disconnect();
   },
   methods: {
+    observeOverflow() {
+      this.overflowObserver?.disconnect();
+      const table = this.tableElement ?? this.$el.closest(".el-table");
+      if (!table) return;
+      const syncOverflow = () => {
+        this.hasHorizontalOverflow = table.classList.contains("el-table--scrollable-x");
+      };
+      syncOverflow();
+      if (typeof MutationObserver !== "undefined") {
+        this.overflowObserver = new MutationObserver(syncOverflow);
+        this.overflowObserver.observe(table, { attributes: true, attributeFilter: ["class"] });
+      }
+    },
     startDrag(key: string, event: DragEvent) {
       this.dragging = key;
       event.dataTransfer.setData("text/plain", key);

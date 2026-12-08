@@ -25,19 +25,15 @@
           </section>
           <section>
             <h3>归属分组信息</h3>
-            <el-table :data="groups" empty-text="尚未加入分组">
-              <el-table-column prop="name" label="归属分类" min-width="100" />
-              <el-table-column label="分组类型" min-width="88">
-                <template #default="{ row }">
-                  <el-tag class="hota-tag" data-hota-tag-size="mini"
-                    :data-hota-tag-color="row.type === 'static' ? 'blue' : 'purple'">
-                    {{ row.type === "static" ? "静态组" : "动态组" }}
-                  </el-tag>
-                </template>
-              </el-table-column>
-              <el-table-column prop="level" label="分组等级" min-width="88" />
-              <el-table-column prop="joinedAt" label="入组时间" min-width="152" />
-            </el-table>
+            <HotaDataTable :data="groups" :columns="groupColumns" empty-text="尚未加入分组">
+              <template #cell="{ row, field }">
+                <el-tag v-if="field.key === 'type'" class="hota-tag" data-hota-tag-size="mini"
+                  :data-hota-tag-color="row.type === 'static' ? 'blue' : 'purple'">
+                  {{ row.type === "static" ? "静态组" : "动态组" }}
+                </el-tag>
+                <span v-else class="hota-table-cell-text">{{ row[field.key] }}</span>
+              </template>
+            </HotaDataTable>
           </section>
           <section>
             <h3>备注</h3>
@@ -46,19 +42,10 @@
         </div>
       </el-tab-pane>
       <el-tab-pane label="升级日志" name="upgrade" lazy>
-        <el-table :data="upgradeLogs" empty-text="暂无升级日志">
-          <el-table-column prop="time" label="时间" min-width="152" />
-          <el-table-column prop="action" label="版本" min-width="104" />
-          <el-table-column prop="result" label="结果" min-width="84" />
-        </el-table>
+        <HotaDataTable :data="upgradeLogs" :columns="upgradeColumns" empty-text="暂无升级日志" />
       </el-tab-pane>
       <el-tab-pane label="用户日志" name="user" lazy>
-        <el-table :data="userLogs" empty-text="暂无用户日志">
-          <el-table-column prop="time" label="时间" min-width="152" />
-          <el-table-column prop="user" label="用户" min-width="80" />
-          <el-table-column prop="action" label="操作" min-width="104" />
-          <el-table-column prop="result" label="结果" min-width="68" />
-        </el-table>
+        <HotaDataTable :data="userLogs" :columns="userColumns" empty-text="暂无用户日志" />
       </el-tab-pane>
     </el-tabs>
     <template #footer>
@@ -75,6 +62,7 @@ import { ref } from "vue";
 import type { PropType } from "vue";
 import { DecorativeIcon, Icon } from "../../../assets/shared/icon.js";
 import ButtonActions from "../button-actions/index.vue";
+import HotaDataTable from "../table/index.vue";
 import HotaDrawer from "../drawer/index.vue";
 import ReadOnlyForm from "../read-only-form/index.vue";
 
@@ -84,7 +72,7 @@ type DeviceLog = { time: string; action: string; result: string; user?: string }
 
 export default {
   name: "DeviceDetailDrawer",
-  components: { ButtonActions, DecorativeIcon, HotaDrawer, Icon, ReadOnlyForm },
+  components: { ButtonActions, DecorativeIcon, HotaDataTable, HotaDrawer, Icon, ReadOnlyForm },
   props: {
     modelValue: Boolean,
     deviceName: { type: String, required: true },
@@ -99,7 +87,24 @@ export default {
   },
   emits: ["update:modelValue", "action"],
   setup() {
-    return { activeTab: ref("basic") };
+    const groupColumns = [
+      { key: "name", title: "归属分类", minWidth: 100 },
+      { key: "type", title: "分组类型", minWidth: 88 },
+      { key: "level", title: "分组等级", minWidth: 88 },
+      { key: "joinedAt", title: "入组时间", minWidth: 152 },
+    ];
+    const upgradeColumns = [
+      { key: "time", title: "时间", minWidth: 152 },
+      { key: "action", title: "版本", minWidth: 104 },
+      { key: "result", title: "结果", minWidth: 84 },
+    ];
+    const userColumns = [
+      { key: "time", title: "时间", minWidth: 152 },
+      { key: "user", title: "用户", minWidth: 80 },
+      { key: "action", title: "操作", minWidth: 104 },
+      { key: "result", title: "结果", minWidth: 68 },
+    ];
+    return { activeTab: ref("basic"), groupColumns, upgradeColumns, userColumns };
   },
 };
 </script>
@@ -134,6 +139,7 @@ export default {
 
 .hota-device-detail-drawer__sections {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-6);
 }
 

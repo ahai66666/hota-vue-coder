@@ -8,11 +8,12 @@
 
 <script lang="ts">
 export default {
-  props: { title: { type: String, required: true }, previous: Boolean, minWidth: { type: Number, default: 64 } },
+  props: { title: { type: String, required: true }, previous: Boolean, startWidth: Number, minWidth: { type: Number, default: 64 } },
   emits: ["resize"],
   data: () => ({ start: null as null | { x: number; width: number } }),
   methods: {
     headerWidth(element: HTMLElement) {
+      if (this.startWidth != null) return this.startWidth;
       const cell = element.closest("th, .el-table-v2__header-cell");
       return (this.previous ? cell.previousElementSibling : cell).getBoundingClientRect().width;
     },
