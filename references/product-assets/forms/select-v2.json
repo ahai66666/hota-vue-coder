@@ -9,7 +9,7 @@
   "example": "<el-select-v2 v-model=\"deviceId\" :options=\"devices\" filterable />",
   "source": "scripts/gallery/template/src/views/controls/select-v2/index.vue",
   "preview": "#controls/select-v2",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--input-height-default",

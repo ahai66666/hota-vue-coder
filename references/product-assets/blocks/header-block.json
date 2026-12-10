@@ -2,7 +2,13 @@
   "id": "header-block",
   "name": "页头",
   "english": "Header",
-  "when": "用于页面顶部的品牌展示与账号管理。",
+  "keywords": [
+    "顶部品牌与账号",
+    "应用页头",
+    "应用顶部账号入口",
+    "顶部品牌栏"
+  ],
+  "when": "应用级页头需要统一展示品牌与账号入口，并在页面切换时保留。",
   "use": "按资产 ID header-block 复制，并从项目 src/components/header-block/index.vue 导入。",
   "api": "左侧默认显示 Logo 图片与 HOTA Server，可用 logo 插槽自定义。右侧账号入口复用 Button 的超大尺寸无描边图标按钮。点击头像打开 Dropdown，显示「密码管理」和「退出登录」。account-name 设置悬停提示和无障碍名称中的账号名。选择菜单项时触发 account-command，值为 password-management 或 logout，由应用接入对应操作。点击头像时触发 account-click。actions 插槽可覆盖默认内容。",
   "tokens": [
@@ -46,5 +52,9 @@
   ],
   "implementation": {
     "source": "assets/reusable/header-block/index.vue"
-  }
+  },
+  "parts": [
+    "选型边界。当前页面的标题、面包屑和业务操作放 Page Header；需要页头、侧栏和内容区一起装配时用页面 Pattern。",
+    "交互接线。账号命令由调用方接入账号管理、退出等流程，按实际可用能力呈现。"
+  ]
 }

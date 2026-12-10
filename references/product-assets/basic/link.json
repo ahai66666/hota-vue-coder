@@ -9,7 +9,7 @@
   "example": "<el-link href=\"/help\">查看帮助</el-link>\n\n<el-link class=\"hota-link-with-arrow\" href=\"/devices\">\n  <span>查看详情</span>\n  <Icon name=\"chevron-right\" size=\"1rem\" aria-hidden=\"true\" />\n</el-link>\n\n<el-link class=\"hota-link-title\" href=\"/devices\">设备详情</el-link>",
   "source": "scripts/gallery/template/src/views/controls/link/index.vue",
   "preview": "#controls/link",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--font-headline-5",

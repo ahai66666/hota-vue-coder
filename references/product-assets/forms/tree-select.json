@@ -9,7 +9,7 @@
   "example": "<el-tree-select v-model=\"nodeId\" :data=\"nodes\" node-key=\"id\" />",
   "source": "scripts/gallery/template/src/views/controls/tree-select/index.vue",
   "preview": "#controls/tree-select",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--input-height-default",

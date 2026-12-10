@@ -1,7 +1,7 @@
 # 离线运行契约
 
 ## Vue 与 TypeScript
-- app.vue 为入口，default-export 组件 options；每个业务 SFC script 使用 lang="ts"，写 Options API 或显式 setup() 并返回模板所需成员。
+- 新版项目从 `src/App.vue` 装配页面，标准 Vue 入口为 `src/main.js`。业务 SFC 可用 JavaScript 或 `lang="ts"`，使用 Options API 或显式 setup()。旧工程沿用根目录 app.vue。
 - 一个 template、至多一个 script；支持多个纯 CSS style。禁止 script setup、scoped、Less、CSS modules 与 template/style 其他属性。
 - 原生类型擦除只支持可擦除 TS（interface/type/annotation/generics/as/import type 等），不做类型检查；enum、namespace、参数属性、decorator 等不支持。
 - 模板表达式是 JavaScript，不写 TS 断言。模板组件必须 components 注册；Element Plus el-* 已全局注册，命令式 API 才导入。
@@ -26,10 +26,10 @@ import { Icon } from "./assets/shared/icon.js";
 import Chart from "./assets/shared/chart.js";
 import IpInput from "./assets/shared/ip-input.js";
 ```
-不安装未映射 npm 包，不从源目录外导入模块；图片/字体通过路径字符串引用，不 import 文件。图标不用 @element-plus/icons-vue。
+不安装未映射 npm 包，不从源目录外导入模块；图片/字体通过路径字符串引用，不 import 文件。新版项目的业务图标支持 `@element-plus/icons-vue` 命名导入。构建前运行 `fetch-icons.mjs --dir <项目>` 通过内网 IconPlus 检索鸿蒙图标库 HM Symbol 浅色版。只使用来源可确认的结果，外网、未命中或来源不明确时回退到本地 Element Plus。预览使用本地命中图标或 Element Plus，迁入正式项目时可接入缓存 SVG 或继续使用 Element Plus。
 
 ## 官方组件与兼容版本
-随包运行时为 Vue 3.5 系列与 Element Plus 2.13.5。构建读取本地运行库验证版本、组件标签和导入。可用组件、服务与指令包括布局、表单、上传、穿梭框、引导和虚拟化组件。HOTA 构建对颜色选择器和颜色选择器面板报错。随包使用原版 Element Plus 运行库。使用此版本的实际 API。
+随包运行时为 Vue 3.5 系列与 Element Plus 2.13.1。构建读取本地运行库验证版本、组件标签和导入。可用组件、服务与指令包括布局、表单、上传、穿梭框、引导和虚拟化组件。HOTA 构建对颜色选择器和颜色选择器面板报错。随包使用原版 Element Plus 运行库。使用此版本的实际 API。
 HOTA 自有资产与 Element Plus 可以组合使用。基础变量桥接与已提供的组件皮肤由技能统一加载，尚无独立皮肤的控件使用官方样式与共享变量。上传示例默认不自动上传，正式页面按业务需求接入服务。
 
 ## 图标与图表
@@ -41,7 +41,7 @@ IpInput 支持 IPv4、完整八段 IPv6 / :: 压缩展开和 MAC 冒号/连字�
 
 ## 主题与国际化
 页面使用浅色主题。普通 CSS 引用 theme.css 的语义别名。组件 CSS 禁止定义 :root、覆盖全局 Token 或在业务内重写 --el-*。
-中文默认接好 EP 与 dayjs。仅用户要求多语言时创建 src/i18n.ts，default-export createI18n 实例；构建自动安装。UI 词典分离中文与英文并保持 key 对应，同一语言状态驱动词典、EP locale 与 dayjs locale，不创建两份页面。
+默认中文。要求中英文时，初始化加 `--i18n`，生成 `src/i18n/index.js` 和两份 locale 字典。构建自动安装，词典与 Element Plus locale 共用语言状态。通过 `setLocale` 切换。
 context 仅供应用共享状态使用。
 
 ## 检查范围

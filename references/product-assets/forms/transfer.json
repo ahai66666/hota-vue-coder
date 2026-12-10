@@ -9,7 +9,7 @@
   "example": "<el-transfer v-model=\"selectedIds\" :data=\"items\" />\n\n<el-transfer\n  v-model=\"filterableSelectedIds\"\n  :data=\"devices\"\n  filterable\n  filter-placeholder=\"搜索设备名称\"\n/>",
   "source": "scripts/gallery/template/src/views/controls/transfer/index.vue",
   "preview": "#controls/transfer",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--gray-0",

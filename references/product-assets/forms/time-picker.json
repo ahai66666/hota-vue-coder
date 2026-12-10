@@ -9,7 +9,7 @@
   "example": "<el-time-picker v-model=\"time\" value-format=\"HH:mm:ss\" placeholder=\"选择时间\" />",
   "source": "scripts/gallery/template/src/views/controls/time-picker/index.vue",
   "preview": "#controls/time-picker",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--input-height-default",

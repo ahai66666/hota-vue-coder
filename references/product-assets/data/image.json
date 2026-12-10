@@ -9,7 +9,7 @@
   "example": "<el-image :src=\"imageUrl\" :preview-src-list=\"[imageUrl]\" fit=\"cover\" />",
   "source": "scripts/gallery/template/src/views/controls/image/index.vue",
   "preview": "#controls/image",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "implementation": {
     "runtime": "ElImage / ElImageViewer"
   }

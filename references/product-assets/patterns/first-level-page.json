@@ -2,6 +2,7 @@
   "id": "first-level-page",
   "name": "一级页面",
   "english": "First-level Page",
+  "keywords": ["后台首页骨架", "侧栏主页面", "设备管理首页"],
   "when": "适合从应用侧栏进入的一级业务页面，例如设备概览或运维报表。",
   "use": "按资产 ID first-level-page 复制，从 src/views/first-level-page/index.vue 导入并注册。",
   "api": "title 为页面标题，title-tag 默认 h1。v-model:collapsed 控制侧栏折叠。",

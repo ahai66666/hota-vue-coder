@@ -9,7 +9,7 @@
   "example": "<el-input-tag v-model=\"inputTags\" aria-label=\"标签输入\" placeholder=\"输入标签后按 Enter\">\n  <template #tag=\"{ value, index }\">\n    <ClosableTag :label=\"value\" @close=\"removeTag(index)\" />\n  </template>\n</el-input-tag>",
   "source": "scripts/gallery/template/src/views/controls/input-tag/index.vue",
   "preview": "#controls/input-tag",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--input-height-default",

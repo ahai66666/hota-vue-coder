@@ -9,7 +9,7 @@
   "example": "<el-carousel height=\"12rem\" :autoplay=\"false\" arrow=\"hover\">\n<el-carousel-item v-for=\"item in slides\" :key=\"item.id\">{{ item.title }}</el-carousel-item></el-carousel>",
   "source": "scripts/gallery/template/src/views/controls/carousel/index.vue",
   "preview": "#controls/carousel",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "parts": [
     "左右箭头使用一级文本色，按钮背景透明。"
   ],

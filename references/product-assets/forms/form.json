@@ -14,7 +14,7 @@
   ],
   "setup": "在 setup() 中准备两个独立的数据对象，各含 name 和 remark。rules 可定义为 { name: [{ required: true, message: \"请输入设备名称\", trigger: \"blur\" }] }。",
   "preview": "#controls/form",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--spacing-1",

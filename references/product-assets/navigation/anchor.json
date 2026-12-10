@@ -9,7 +9,7 @@
   "example": "<div style=\"display: grid; grid-template-columns: 8rem minmax(0, 1fr)\">\n  <el-anchor container=\"#detail-scroll\" select-scroll-top @click=\"event => event.preventDefault()\">\n    <el-anchor-link href=\"#overview\" title=\"设备概况\" />\n    <el-anchor-link href=\"#records\" title=\"运行记录\" />\n  </el-anchor>\n  <div id=\"detail-scroll\" style=\"height: 20rem; overflow-y: auto\" tabindex=\"0\">\n    <section id=\"overview\" style=\"min-height: 100%\">设备概况内容</section>\n    <section id=\"records\" style=\"min-height: 100%\">运行记录内容</section>\n  </div>\n</div>",
   "source": "scripts/gallery/template/src/views/controls/anchor/index.vue",
   "preview": "#controls/anchor",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "parts": [
     "左右布局中，左侧目录保持可见，右侧内容区域独立上下滚动。点击锚点滚动到对应段落，手动滚动时目录会更新高亮。",
     "为右侧内容设置明确高度和 overflow-y: auto。在使用哈希路由的页面中，阻止锚点点击的默认导航，保留组件的滚动行为。"

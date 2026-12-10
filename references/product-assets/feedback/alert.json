@@ -9,7 +9,7 @@
   "example": "<el-alert title=\"检查连接状态\" type=\"warning\" show-icon :closable=\"alertClosable\" />",
   "source": "scripts/gallery/template/src/views/controls/alert/index.vue",
   "preview": "#controls/alert",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "parts": [
     "默认浅底样式使用各状态的容器色，图标使用状态色。实色样式使用状态色作背景，并引用对应的前景色。",
     "右侧关闭按钮由 closable 配置显示或隐藏。"

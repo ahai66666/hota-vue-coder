@@ -4,18 +4,18 @@
 
 | 资产 | 适用场景 | 网页预览 |
 | --- | --- | --- |
-| [Button Actions · 按钮组](button-actions.json) | 适用于弹窗、表单等需要 1 至 4 个操作的区域。 | [打开](http://127.0.0.1:4173/#blocks/button-actions) |
-| [Header · 页头](header-block.json) | 左侧品牌标识与右侧账号管理。 | [打开](http://127.0.0.1:4173/#blocks/header-block) |
-| [Aside · 侧栏](aside-block.json) | 带底部收起与展开按钮的侧栏导航。 | [打开](http://127.0.0.1:4173/#blocks/aside-block) |
-| [Card · 卡片](card-block.json) | 复用设备信息、设备说明、表格、图表和步骤条卡片，设备表格可带页签。 | [打开](http://127.0.0.1:4173/#blocks/card-block) · [有标题](http://127.0.0.1:4173/#blocks/card-block/titled) · [无标题](http://127.0.0.1:4173/#blocks/card-block/untitled) |
-| [设备表格](device-table-card.json) | 用于在卡片里展示一组设备，可配置搜索、分页、单选、多选、操作列和高级筛选。需要顶部页签时使用带页签的设备表格。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/device-table-card) |
-| [设备表格 · 带页签](tabbed-device-table-card.json) | 用于在同一张设备表格卡片顶部按设备分组切换数据，默认逐行单选。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/tabbed-device-table-card) |
-| [设备说明](device-description-card.json) | 用于展示设备名称、描述和可选的只读字段组；可提供设备列表、查看详情等操作。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/device-description-card) |
-| [Card Group · 卡片组合](card-group.json) | 用统计卡片页签切换同一张表格的数据，也可组合设备分组布局。 | [打开](http://127.0.0.1:4173/#blocks/card-group) |
-| [设备统计页签](device-statistic-tabs.json) | 适用于用多张统计卡片作为页签，按设备状态切换表格。 | [打开](http://127.0.0.1:4173/#blocks/card-group/device-statistic-tabs) |
-| [设备分组](device-group-columns.json) | 适用于左侧选择分组，右侧联动展示组内设备说明和设备表格。 | [打开](http://127.0.0.1:4173/#blocks/card-group/device-group-columns) |
-| [Form Block · 表单组合](form-block.json) | 适用于 2、3、4 或更多字段的可编辑与只读表单。 | [打开](http://127.0.0.1:4173/#blocks/form-block) |
-| [Device Detail Drawer · 抽屉场景 · 设备详情](device-detail-drawer.json) | 从设备名称链接打开抽屉，查看只读的设备信息。 | [打开](http://127.0.0.1:4173/#blocks/device-detail-drawer) |
+| [Button Actions · 按钮组](button-actions.json) | 一个区域需要排列 1 至 4 个同一任务的操作，例如保存与取消、确认删除，或选中表格行后批量处理。 | [打开](http://127.0.0.1:4173/#blocks/button-actions) |
+| [Header · 页头](header-block.json) | 应用级页头需要统一展示品牌与账号入口，并在页面切换时保留。 | [打开](http://127.0.0.1:4173/#blocks/header-block) |
+| [Aside · 侧栏](aside-block.json) | 应用有常驻侧栏并允许折叠导航，例如在设备管理与运维报表之间往返。 | [打开](http://127.0.0.1:4173/#blocks/aside-block) |
+| [Card · 卡片](card-block.json) | 需要单张设备信息、说明、表格、图表或步骤条卡片，并希望沿用现有字段排列和操作区。 | [打开](http://127.0.0.1:4173/#blocks/card-block) · [有标题](http://127.0.0.1:4173/#blocks/card-block/titled) · [无标题](http://127.0.0.1:4173/#blocks/card-block/untitled) |
+| [设备表格](device-table-card.json) | 页面工作集中在一张设备或同类实体列表，包含关键词、条件筛选、翻页、勾选或批量操作。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/device-table-card) |
+| [设备表格 · 带页签](tabbed-device-table-card.json) | 表格上方需要用文字页签切换互斥的分类视图，例如全部、待处理、已完成。每个分类沿用相同列结构。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/tabbed-device-table-card) |
+| [设备说明](device-description-card.json) | 已知当前设备，需要展示名称、概要及可展开的只读信息，例如在详情页顶部查看设备说明。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/device-description-card) |
+| [Card Group · 卡片组合](card-group.json) | 多个区块要联动同一批业务数据。例如顶部「全部」及各类型的计数卡片筛选下方同一张表格，或左侧分组树联动右侧说明和列表。 | [打开](http://127.0.0.1:4173/#blocks/card-group) |
+| [设备统计页签](device-statistic-tabs.json) | 同一张表格有多种分类，且用户先看数量再钻取。顶部一张「全部」卡片和每类一张数量卡片，下方复用同一张表格。 | [打开](http://127.0.0.1:4173/#blocks/card-group/device-statistic-tabs) |
+| [设备分组](device-group-columns.json) | 用户先从左树选持久分组，再查看组内说明和设备列表，也适用于按规则计算成员的动态分组。 | [打开](http://127.0.0.1:4173/#blocks/card-group/device-group-columns) |
+| [Form Block · 表单组合](form-block.json) | 一组同一对象的字段需要一起编辑或只读展示，例如设备基本信息、一个配置区段。 | [打开](http://127.0.0.1:4173/#blocks/form-block) |
+| [Device Detail Drawer · 抽屉场景 · 设备详情](device-detail-drawer.json) | 用户在列表、分组或页签里临时查看单条设备的基本信息、分组或日志，并需要回到原列表继续操作。 | [打开](http://127.0.0.1:4173/#blocks/device-detail-drawer) |
 
 ## 卡片组合
 

@@ -2,6 +2,7 @@
   "id": "drawer",
   "name": "抽屉",
   "english": "Drawer",
+  "keywords": ["侧边弹出", "保留当前页面上下文"],
   "when": "用于从页面边缘展开详情或表单。",
   "use": "按资产 ID drawer 复制，从项目 src/components/drawer/index.vue 导入 HotaDrawer。",
   "api": "v-model 控制显示状态，title 设置标题。抽屉默认从右侧打开，宽度为 640px，窄屏时以视口宽度为上限。",
@@ -45,7 +46,7 @@
   "preview": "#controls/drawer",
   "assetId": "drawer",
   "assetSources": ["assets/reusable/drawer/index.vue"],
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "setup": "按资产 ID button-actions 装配 ButtonActions，在 setup() 中准备 drawer 控制显示。",
   "implementation": {
     "runtime": "ElDrawer",

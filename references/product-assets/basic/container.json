@@ -23,7 +23,7 @@
     ]
   ],
   "preview": "#controls/container",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "setup": "按页面需要选用其中一种结构。Footer 始终位于 Main 下方。",
   "implementation": {
     "runtime": "ElContainer"

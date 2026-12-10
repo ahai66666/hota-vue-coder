@@ -2,6 +2,7 @@
   "id": "second-level-page",
   "name": "二级页面",
   "english": "Second-level Page",
+  "keywords": ["二级面包屑", "设备管理子页面"],
   "when": "用于从一级页面进入的详情或配置页面。",
   "use": "按资产 ID second-level-page 复制，从 src/views/second-level-page/index.vue 导入并注册。",
   "api": "通过 #breadcrumb 传入 Breadcrumb，第一项链接到一级页面，第二项显示当前页。v-model:collapsed 控制侧栏折叠。需要在当前页面展开更深层内容时，可在默认插槽组合 Drawer。",

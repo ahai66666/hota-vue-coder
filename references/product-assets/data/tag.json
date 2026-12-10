@@ -67,7 +67,7 @@
     ]
   ],
   "preview": "#controls/tag",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "parts": [
     "Small 和 Mini 共用 gray、red、rose、orange、yellow、green、mint、cyan、blue、indigo、purple、pink 这 12 个色系。背景统一引用各色系的 05 阶。灰色标签在浅灰底上使用一级文本色 --gray-90，其余色系的文字引用各自的 50 阶。",
     "可选标签未选中时复用灰色 Tag 的 --gray-05 背景和 --gray-90 文字。Small、Mini 沿用灰色 Tag 的尺寸和字体。选中时以一级文本黑色 --gray-90 作背景，文字为 --gray-0。",

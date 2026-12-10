@@ -79,7 +79,7 @@
     ]
   ],
   "preview": "#controls/button",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "setup": "无底图标按钮与图文按钮默认透明，悬停时显示背景。有边框图标按钮沿用次要按钮的默认、悬停、按下、焦点及禁用样式。两种图标按钮都使用共享 Icon，并通过 aria-label 描述操作。事件及加载状态由调用方接入。",
   "implementation": {
     "runtime": "ElButton",

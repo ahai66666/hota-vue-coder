@@ -6,14 +6,14 @@
     <div v-if="showToolbar" class="gallery-card-table-toolbar"
       :class="{ 'gallery-card-table-toolbar--with-filter': $slots['advanced-filter'] }">
       <SearchInput v-model="keyword" v-model:scope="searchScope" :scopes="searchScopes"
-        label="设备搜索" @search="applySearch" @clear="applySearch" />
+        label="设备搜索" @search="applySearch" @clear="clearSearch" />
 
       <div v-if="$slots['advanced-filter']" class="gallery-card-table-toolbar__filter">
         <slot name="advanced-filter" />
       </div>
 
-      <ButtonActions v-if="multipleSelection" class="gallery-card-table-actions" role="group"
-        aria-label="批量操作" size="large" :primary-action="primaryAction" :secondary-actions="secondaryActions"
+      <ButtonActions v-if="multipleSelection && secondaryActions.length" class="gallery-card-table-actions" role="group"
+        aria-label="批量操作" size="large" :secondary-actions="secondaryActions"
         @action="applyBatchAction" />
     </div>
 
@@ -49,9 +49,11 @@ import SearchInput from "../search-input/index.vue";
 import SectionCard from "../section-card/index.vue";
 import HotaDataTable from "../table/index.vue";
 
+type BatchAction = { id: string; label: string; disabled?: boolean };
+
 type DeviceColumn = { key: string; title: string; minWidth?: number };
 
-type DeviceRow = { id: string | number; name: string; location: string; status: string };
+type DeviceRow = { id: string | number; name: string; location: string; status: string; [key: string]: unknown };
 
 export default {
   name: "DeviceTableCard",
@@ -71,9 +73,10 @@ export default {
     selectable: { type: Boolean, default: true },
     singleSelect: Boolean,
     linkNames: Boolean,
+    batchActions: Array as PropType<readonly BatchAction[]>,
     rowFilter: Function as PropType<(row: DeviceRow) => boolean>,
   },
-  emits: ["status-change", "name-click", "current-change"],
+  emits: ["status-change", "batch-action", "name-click", "current-change"],
   setup(props, { emit }) {
     const multipleSelection = computed(() => props.selectable && !props.singleSelect);
     const rows = ref(props.records.map(row => ({ ...row })));
@@ -82,22 +85,25 @@ export default {
     const page = ref(1);
     const pageSize = ref(10);
     const keyword = ref("");
-    const searchScopes = [
+    const searchScopes = computed(() => [
       { value: "all", label: "全部" },
-      { value: "name", label: "设备名称" },
-      { value: "location", label: "区域" },
-    ] as const;
-    type SearchScope = typeof searchScopes[number]["value"];
-    const searchScope = ref<SearchScope>("all");
-    const search = ref({ keyword: "", scope: searchScope.value });
+      ...props.columns.filter(column => column.key !== "all")
+        .map(column => ({ value: column.key, label: column.title })),
+    ]);
+    const searchScope = ref("all");
+    const search = ref({ keyword: "", scope: "all" });
 
     const filteredRows = computed(() => {
       const { keyword, scope } = search.value;
       const matchingRows = props.rowFilter ? rows.value.filter(props.rowFilter) : rows.value;
       if (!keyword) return matchingRows;
       return matchingRows.filter(row => {
-        const fields = scope === "all" ? [row.name, row.location] : [row[scope]];
-        return fields.some(field => field.toLowerCase().includes(keyword));
+        const fields = scope === "all" ? props.columns.map(column => column.key) : [scope];
+        return fields.some(field => {
+          const value = row[field];
+          return (typeof value === "string" || typeof value === "number") &&
+            String(value).toLowerCase().includes(keyword);
+        });
       });
     });
 
@@ -107,13 +113,13 @@ export default {
     });
 
     const actionStatuses = { online: "在线", maintenance: "维护中" };
-    const actionsDisabled = computed(() => selectedRows.value.length === 0);
-    const primaryAction = computed(() => ({
-      id: "online", label: "设为在线", disabled: actionsDisabled.value,
-    }));
-    const secondaryActions = computed(() => [
-      { id: "maintenance", label: "设为维护中", disabled: actionsDisabled.value },
-    ]);
+    const defaultBatchActions: BatchAction[] = [
+      { id: "maintenance", label: "设为维护中" },
+      { id: "online", label: "设为在线" },
+    ];
+    const secondaryActions = computed(() => (props.batchActions ?? defaultBatchActions).map(action => ({
+      ...action, disabled: action.disabled || selectedRows.value.length === 0,
+    })));
 
     watch(multipleSelection, () => {
       selectedRows.value = [];
@@ -126,20 +132,33 @@ export default {
       table.value?.clearSelection();
     });
 
-    watch(() => props.rowFilter, () => {
+    watch([() => props.rowFilter, pageSize], resetPage);
+
+    function resetPage() {
       page.value = 1;
       selectedRows.value = [];
       table.value?.clearSelection();
-    });
+    }
 
     function applySearch() {
       search.value = { keyword: keyword.value.trim().toLowerCase(), scope: searchScope.value };
-      page.value = 1;
+      resetPage();
     }
 
-    function applyBatchAction(action: keyof typeof actionStatuses) {
-      const status = actionStatuses[action];
+    function clearSearch() {
+      keyword.value = "";
+      applySearch();
+    }
+
+    function applyBatchAction(action: string) {
+      const activeAction = secondaryActions.value.find(item => item.id === action);
+      if (!activeAction || activeAction.disabled) return;
       const ids = selectedRows.value.map(row => row.id);
+      if (props.batchActions) {
+        emit("batch-action", { action, ids });
+        return;
+      }
+      const status = actionStatuses[action as keyof typeof actionStatuses];
       for (const row of selectedRows.value) {
         row.status = status;
       }
@@ -149,7 +168,7 @@ export default {
 
     return {
       table, selectedRows, page, pageSize, keyword, searchScopes, searchScope, filteredRows, pageRows,
-      multipleSelection, primaryAction, secondaryActions, applySearch, applyBatchAction,
+      multipleSelection, secondaryActions, applySearch, clearSearch, applyBatchAction,
     };
   },
 };

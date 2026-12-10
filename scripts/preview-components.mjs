@@ -64,7 +64,7 @@ async function buildGallery() {
   try {
     const catalog = JSON.parse(readFileSync(catalogFile,"utf8")).assets;
     const assets = catalog.filter(item => samples.has(item.id) && item.kind !== "builtin").map(item => item.id);
-    await run("init.mjs","--project-dir",next);
+    await run("init.mjs","--legacy-layout","--project-dir",next);
     if (assets.length) await run("copy-assets.mjs","--dir",next,"--assets",assets.join(","));
     cpSync(template, next, { recursive: true });
     const projectFile = path.join(next,"hota-project.json");

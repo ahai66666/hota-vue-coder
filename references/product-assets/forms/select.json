@@ -2,6 +2,7 @@
   "id": "select",
   "name": "选择器",
   "english": "Select",
+  "keywords": ["下拉多选", "多选选择器", "从固定选项中选择"],
   "when": "用于从一组候选值中选择。",
   "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。 多选可按资产 ID tag 复制并导入 ClosableTag。",
   "api": "v-model 绑定选择值。multiple 启用多选，filterable 启用过滤。使用 #header 在选项前加入「全部」。单选且无需输入筛选时，可用 hota-select--borderless 切换为无边框样式，宽度随当前文字变化。 未选值时显示「请选择」，可用 placeholder 自定义。",
@@ -9,7 +10,7 @@
   "example": "<el-select v-model=\"status\" placeholder=\"请选择\">\n  <el-option label=\"在线\" value=\"online\" />\n</el-select>",
   "source": "scripts/gallery/template/src/views/controls/select/index.vue",
   "preview": "#controls/select",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--input-height-default",

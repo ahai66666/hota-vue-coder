@@ -9,7 +9,7 @@
   "example": "<Icon name=\"search\" size=\"var(--size_level8)\" :stroke-width=\"1.5\" />\n<DecorativeIcon size=\"small\" tone=\"yellow\" />\n<DecorativeIcon size=\"large\" tone=\"red\" />",
   "source": "scripts/gallery/template/src/views/controls/icon/index.vue",
   "preview": "#controls/icon",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "assetId": "icon",
   "runtimeReference": "references/runtime-contract.md",
   "parts": [

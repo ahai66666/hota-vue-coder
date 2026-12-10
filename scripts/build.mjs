@@ -2,7 +2,7 @@
 // build.mjs — ICT Vue 页面的零依赖 "mini bundler"(hota-vue-coder)。
 //
 // What it does:
-//   1. 加载 app.vue(页面入口),递归跟随相对 import(.vue/.ts/.js 模块、.css 文件)
+//   1. 加载 src/App.vue（旧工程为 app.vue）,递归跟随相对 import(.vue/.ts/.js 模块、.css 文件)
 //   2. SFC 拆块: .vue 拆为 template / script / style(顶层块,template 嵌套感知);
 //      script lang="ts" 与 .ts 模块先经 Node 内置 stripTypeScriptTypes 剥离类型
 //      (可擦除语法;enum/namespace 等不支持),再进入剥 import 流水线;
@@ -12,7 +12,7 @@
 //        element-plus→ ElementPlus  (命名导入;ElMessage 等)
 //        vue-i18n    → VueI18n      (命名导入;多语言页面按需)
 //        dayjs / echarts → 全局标识符直接可用(default import 剥离)
-//        @element-plus/icons-vue → FAIL(本 skill 一律使用 Lucide Icon 组件)
+//        @element-plus/icons-vue → ElementPlusIconsVue（新工程支持 IconPlus 构建期覆盖）
 //   4. 剥离 import/export 语句(固定模式),模块包进 IIFE 按文件隔离 __modules 导出;
 //      .vue 的 export default → const __sfc = {...} + template 字符串注入,
 //      以模块相对路径字符串为 key 注册(匿名 default 导出同机制)
@@ -22,18 +22,21 @@
 //   6. 内联全部产物 — base/light/theme 三层 token + element/ 换肤文件夹 CSS 进 <style>
 //      进 <style>(font url() 重写为 HTML 根相对路径)
 //   7. CSS lint: 组件 CSS 禁止 :root 块、禁止未知 token、hex 硬编码 → WARN
-//   8. 产出可直接双击打开(file://)的 index.page.html(inline 脚本为普通 classic
+//   8. 产出可直接双击打开(file://)的 index.hotal.html(inline 脚本为普通 classic
 //      script,浏览器端由 Vue 编译器编译各组件 template)
 //
 // Usage:  node build.mjs --dir "<scaffold path>"
 
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { readFile, writeFile } from "node:fs/promises";
 import { existsSync, readdirSync } from "node:fs";
 import { extname, resolve, dirname, basename } from "node:path";
 import vm from "node:vm";
 import { excludedElementPlusComponents } from "./element-plus-policy.mjs";
 import { ensureEnvironment } from "./environment.mjs";
-import { readProject, assertNoLinks, sourceSnapshot, hash, SKILL_VERSION, validateLocalResources } from "./project.mjs";
+import { readProject, previewName, libraryDir, assertNoLinks, sourceSnapshot, hash, SKILL_VERSION, validateLocalResources } from "./project.mjs";
+import { resolveIconPlus } from "./fetch-icons.mjs";
 import { readIconLibrary } from "./icon-library.mjs";
 import { checkAssetPlan } from "./asset-plan.mjs";
 const stripTypeScriptTypes = ensureEnvironment();
@@ -55,8 +58,10 @@ if (dirIdx === -1 || !args[dirIdx + 1]) {
 const ROOT = resolve(args[dirIdx + 1]);
 const project = readProject(ROOT);
 
-const ENTRY = resolve(ROOT, "app.vue");
-const OUT = resolve(ROOT, "index.page.html");
+const sourceLayout = project.layout === "src";
+const ENTRY = resolve(ROOT, sourceLayout ? "src/App.vue" : "app.vue");
+const OUT = resolve(ROOT, previewName(project));
+const LIB = libraryDir(project);
 const STYLE_DIR = resolve(ROOT, "assets/style");
 // 样式加载顺序：基础 Token、浅色语义 Token、页面语义别名，再加载 Element Plus 基础样式和组件样式。
 const TOKEN_FILES = ["base.css", "light.css", "theme.css"].map((f) => resolve(STYLE_DIR, f));
@@ -291,6 +296,7 @@ async function loadModule(filePath) {
   const vueNames = new Set();
   const epNames = new Set();
   const i18nNames = new Set();
+  const epIconNames = new Set();
   const namedImports = [];
   const runtimeImports = [];
   const defImports = []; // { local, dep } — default import 的本地名与依赖路径
@@ -307,7 +313,7 @@ async function loadModule(filePath) {
     sfcStyles = sfc.styles;
     let script = sfc.script && sfc.script.trim() ? sfc.script : "export default {};";
     if (sfc.scriptLang === "ts") script = stripTs(script, label);
-    if (sfc.script !== null && sfc.scriptLang !== "ts") throw new Error(label + ': page scripts require lang="ts"');
+    if (!sourceLayout && sfc.script !== null && sfc.scriptLang !== "ts") throw new Error(label + ': page scripts require lang="ts"');
     if (!template) throw new Error(label + ": missing template");
     code = script;
   } else if (ext === ".ts") {
@@ -337,8 +343,15 @@ async function loadModule(filePath) {
       if (def && def !== source) runtimeImports.push({ local: def, global: source });
       return "";
     }
-    if (source === "@element-plus/icons-vue") {
-      throw new Error(`${label}: 本 skill 不使用 @element-plus/icons-vue — 页面图标一律使用 <Icon name="lucide-name" />(import { Icon } from "./assets/shared/icon.js")`);
+    if (source === "@element-plus/icons-vue" && sourceLayout) {
+      if (def) throw new Error(label + ": use named Element Plus icon imports");
+      splitNames(named, label).forEach(name => epIconNames.add(name));
+      return "";
+    }
+    const locale = { "element-plus/es/locale/lang/zh-cn": "ElementPlusLocaleZhCn", "element-plus/es/locale/lang/en": "ElementPlusLocaleEn" }[source];
+    if (sourceLayout && locale && def && !named) {
+      runtimeImports.push({ local:def, global:locale });
+      return "";
     }
     if (!source.startsWith(".")) throw new Error(label + ": unmapped package " + source);
     const dep = resolve(dirname(filePath), source);
@@ -467,6 +480,7 @@ async function loadModule(filePath) {
     vueNames: [...vueNames],
     epNames: [...epNames],
     i18nNames: [...i18nNames],
+    epIconNames: [...epIconNames],
     namedImports,
     runtimeImports,
     exportNames: exportAssigns.map(item => item.key),
@@ -497,6 +511,7 @@ function wrapModule(mod) {
   if (mod.vueNames.length) lines.push(`  const { ${mod.vueNames.join(", ")} } = Vue;`);
   if (mod.epNames.length) lines.push(`  const { ${mod.epNames.join(", ")} } = ElementPlus;`);
   if (mod.i18nNames.length) lines.push(`  const { ${mod.i18nNames.join(", ")} } = VueI18n;`);
+  if (mod.epIconNames.length) lines.push(`  const { ${mod.epIconNames.join(", ")} } = __epIcons;`);
   for (const ni of mod.namedImports) lines.push(`  const { ${ni.names.join(", ")} } = __modules[${JSON.stringify(ni.key)}];`);
   for (const ri of mod.runtimeImports) lines.push(`  const ${ri.local} = ${ri.global};`);
   for (const di of mod.defImports) {
@@ -526,7 +541,7 @@ for (const i18nName of ["i18n.ts", "i18n.js"]) {
 }
 
 if (!entryKey) {
-  throw new Error("app.vue must exist and default-export the root component (export default { ... })");
+  throw new Error(relLabel(ENTRY) + " must default-export the root component");
 }
 
 checkAssetPlan(ROOT, project, modules, project.requireAssetPlan === true || args.includes("--require-asset-plan"));
@@ -664,10 +679,26 @@ if (cssLintWarnings.length) {
   for (const w of cssLintWarnings) console.log(`  ${w}`);
 }
 
+const epIconNames = [...new Set(modules.flatMap(mod => mod.epIconNames))].sort();
+const epIcons = epIconNames.length > 0;
+const iconsOnly = args.includes("--icons-only");
+const iconOverrides = epIcons
+  ? await resolveIconPlus(ROOT, project, epIconNames, iconsOnly || args.includes("--fetch-icons"))
+  : {};
+if (epIcons) console.log("HM_SYMBOL: " + Object.keys(iconOverrides).length + " | ELEMENT_PLUS: " + (epIconNames.length - Object.keys(iconOverrides).length));
+if (iconsOnly) {
+  console.log("RESULT: OK");
+  process.exit(0);
+}
 const jsBody = modules.map(wrapModule).join("\n\n");
 const script = [
   "var __modules = Object.create(null);",
   "var __HOTA_ICON_OPTIONS__ = " + JSON.stringify(project.icons || { online: false }) + ";",
+  ...(epIcons ? [
+    "const __epIcons = {...ElementPlusIconsVue};",
+    "const __iconOverrides = " + JSON.stringify(iconOverrides) + ";",
+    "for (const [name, src] of Object.entries(__iconOverrides)) { __epIcons[name] = { name, render() { return Vue.h('img', { src, alt: '', 'aria-hidden': 'true', style: { width: '1em', height: '1em' } }); } }; }",
+  ] : []),
   jsBody,
   "/* ===== create app ===== */",
   `const __app = Vue.createApp(__modules[${JSON.stringify(entryKey)}].default);`,
@@ -690,7 +721,7 @@ const script = [
     }
   }`,
   // i18n 门控安装:src/i18n.ts(.js 兼容)default-export 一个 createI18n 实例时自动 app.use(多语言页面按需创建)
-  'const __i18n = __modules["src/i18n.ts"]?.default || __modules["src/i18n.js"]?.default;',
+  'const __i18n = __modules["src/i18n.ts"]?.default || __modules["src/i18n.js"]?.default || __modules["src/i18n/index.js"]?.default;',
   'if (__i18n && typeof __i18n.install === "function") __app.use(__i18n);',
   '__app.mount("#root");',
 ].join("\n");
@@ -707,16 +738,18 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HOTA 页面</title>
 <!-- 1. Core Libraries (local; Vue full build 自带浏览器端模板编译器,无需 Babel) -->
-<script src="./assets/library/vue.global.prod.js"></script>
-<script src="./assets/library/dayjs.min.js"></script>
+<script src="./${LIB}/vue.global.prod.js"></script>
+<script src="./${LIB}/dayjs.min.js"></script>
 <!-- 2. UI Components (local UMD; Element Plus 内置 dayjs,仅需 Vue 全局) -->
-<script src="./assets/library/element-plus.full.min.js"></script>
+<script src="./${LIB}/element-plus.full.min.js"></script>
 <!-- 3. Element Plus zh-cn locale (global ElementPlusLocaleZhCn) -->
-<script src="./assets/library/element-zh-cn.min.js"></script>
+<script src="./${LIB}/element-zh-cn.min.js"></script>
+${sourceLayout ? `<script src="./${LIB}/element-en.min.js"></script>` : ""}
+${epIcons ? `<script src="./${LIB}/element-plus-icons-vue.iife.min.js"></script>` : ""}
 <!-- 4. Charts (local UMD → 全局 echarts) -->
-<script src="./assets/library/echarts.min.js"></script>
+<script src="./${LIB}/echarts.min.js"></script>
 <!-- 5. vue-i18n (offline, exposes VueI18n; 多语言页面按需使用) -->
-<script src="./assets/library/vue-i18n.global.prod.js"></script>
+<script src="./${LIB}/vue-i18n.global.prod.js"></script>
 <!-- 6. CSS 内联:三层 token(base → light → theme)+ element/ 换肤文件夹(base 桥接 → 组件级) -->
 <style>
 ${cssParts.join("\n\n")}
@@ -739,12 +772,18 @@ ${script}
 new vm.Script(script, { filename: "hota-page.bundle.js" });
 const runtimeContext = vm.createContext({ console: { log(){}, warn(){}, error(){} }, setTimeout, clearTimeout });
 for (const file of ["vue.global.prod.js", "dayjs.min.js", "element-plus.full.min.js", "vue-i18n.global.prod.js"]) {
-  vm.runInContext(await readFile(resolve(ROOT, "assets/library", file), "utf8"), runtimeContext, { timeout: 5000 });
+  vm.runInContext(await readFile(resolve(ROOT, LIB, file), "utf8"), runtimeContext, { timeout: 5000 });
+}
+if (epIcons) {
+  vm.runInContext(await readFile(resolve(ROOT, LIB, "element-plus-icons-vue.iife.min.js"), "utf8"), runtimeContext, { timeout:5000 });
+  for (const name of epIconNames) {
+    if (!Object.hasOwn(runtimeContext.ElementPlusIconsVue, name)) throw new Error("Unknown Element Plus icon: " + name);
+  }
 }
 const vueVersion = runtimeContext.Vue?.version;
 const elementPlusVersion = runtimeContext.ElementPlus?.version;
-if (!/^3\.5\.\d+$/.test(vueVersion) || elementPlusVersion !== "2.13.5") {
-  throw new Error("Runtime version mismatch. Expected Vue 3.5.x + Element Plus 2.13.5, got " + vueVersion + " + " + elementPlusVersion);
+if (!/^3\.5\.\d+$/.test(vueVersion) || (elementPlusVersion !== "2.13.1" && (sourceLayout || elementPlusVersion !== "2.13.5"))) {
+  throw new Error("Runtime version mismatch. Expected Vue 3.5.x + Element Plus 2.13.1, got " + vueVersion + " + " + elementPlusVersion);
 }
 for (const mod of modules) {
   if (mod.template) {
@@ -768,7 +807,14 @@ for (const mod of modules) {
 validateLocalResources(ROOT, html);
 await writeFile(OUT, html, "utf8");
 await writeFile(resolve(ROOT, "build-info.json"), JSON.stringify({ schemaVersion:1, skill:"hota-vue-coder", skillVersion:SKILL_VERSION, builtAt:new Date().toISOString(), typecheck:"not-run", runtime:"not-run", sources:sourceSnapshot(ROOT), htmlSha256:hash(html) }, null, 2) + "\n", "utf8");
-console.log(`OK  ${OUT}`);
+if (sourceLayout) {
+  const verify = spawnSync(process.execPath, [fileURLToPath(new URL("./verify-build.mjs",import.meta.url)), "--dir", ROOT], { stdio:"inherit", timeout:30000 });
+  if (verify.status !== 0) {
+    console.error("RESULT: FAIL | BUILD_VERIFICATION_FAILED: " + (verify.error?.message || "Preview mount failed"));
+    process.exit(1);
+  }
+}
+console.log(`RESULT: OK\nHTML_PATH: ${OUT}`);
 console.log(`    modules (${modules.length}): ${modules.map((m) => m.label).join(", ")}`);
 console.log(`    css     (${cssEntries.length + STYLE_FILES.length}): style/(base,light,theme) + element/(${STYLE_FILES.slice(TOKEN_FILES.length).map((f) => basename(f)).join(",")}) + ${cssEntries.map((c) => c.label).join(", ")}`);
 console.log(`    icons   (${iconTableEntries.length}): ${[...iconRefs.keys()].sort().join(", ") || "none"}`);

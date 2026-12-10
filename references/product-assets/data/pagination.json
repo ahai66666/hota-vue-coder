@@ -9,7 +9,7 @@
   "example": "<el-pagination\n  v-model:current-page=\"page\"\n  v-model:page-size=\"pageSize\"\n  class=\"hota-pagination\"\n  :total=\"total\"\n  :page-sizes=\"[10, 20, 30]\"\n  layout=\"total, ->, prev, pager, next, jumper, sizes\"\n/>",
   "source": "scripts/gallery/template/src/views/controls/pagination/index.vue",
   "preview": "#controls/pagination",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--size_level14",

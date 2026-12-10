@@ -9,7 +9,7 @@
   "example": "<el-text tag=\"h1\" class=\"hota-text-page-title\">页面级标题</el-text>\n<el-text tag=\"h2\" class=\"hota-text-heading\">标题文本</el-text>\n<el-text>普通文本</el-text>\n<el-text type=\"info\" class=\"hota-text-description\">最近更新</el-text>",
   "source": "scripts/gallery/template/src/views/controls/text/index.vue",
   "preview": "#controls/text",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--font-headline-5",

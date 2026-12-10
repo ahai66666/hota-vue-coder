@@ -2,10 +2,12 @@
   "id": "button-actions",
   "name": "按钮组",
   "english": "Button Actions",
-  "when": "用于弹窗、表单或页面操作区展示 1 至 4 个操作。",
+  "when": "一个区域需要排列 1 至 4 个同一任务的操作，例如保存与取消、确认删除，或选中表格行后批量处理。",
   "use": "按资产 ID button-actions 复制，并从项目 src/components/button-actions/index.vue 导入。",
-  "api": "primary-action 为可选的主要操作。提供时，secondary-actions 可省略或传入最多 3 个次要操作。省略 primary-action 时，secondary-actions 传入全部 1 至 4 个操作。操作字段为 id、label 和可选的 disabled。size 统一设置组内按钮尺寸，支持 large（32px）、default（28px）和 small（24px）。组内按钮复用 Button 组件规范：大、中尺寸左右内边距 12px，最小宽度 88px；小尺寸左右内边距各 8px，宽度随文案变化，无固定最小宽度。在对话框底部使用 large。action 事件返回点击项的 id，由调用方处理业务。",
+  "api": "primary-action 为可选的主要操作。提供时，secondary-actions 可省略或传入最多 3 个次要操作。省略 primary-action 时，secondary-actions 传入全部 1 至 4 个操作。操作字段为 id、label 和可选的 disabled。主要操作可用 type: danger 表示删除确认。size 统一设置组内按钮尺寸，支持 large（32px）、default（28px）和 small（24px）。组内按钮复用 Button 组件规范：大、中尺寸左右内边距 12px，最小宽度 88px；小尺寸左右内边距各 8px，宽度随文案变化，无固定最小宽度。在对话框底部使用 large。action 事件返回点击项的 id，由调用方处理业务。",
   "parts": [
+    "选型边界。单个独立动作用 Button；空间紧或动作较多时，用 Dropdown 收纳低频操作。",
+    "交互接线。通过 action ID 执行对应操作。批量按钮跟随勾选集合启用或禁用，危险确认使用删除样式。",
     "只有 1 个按钮时，需要强调的操作使用主要按钮，其余场景使用次要按钮。",
     "有多个按钮时，可用 1 个主要按钮强调某项操作，也可全部使用次要按钮。次要按钮按传入顺序排列。",
     "整组右对齐，主要按钮在提供时排在最后。空间不足时，按钮换行并保持右对齐。"
@@ -30,5 +32,10 @@
   ],
   "implementation": {
     "source": "assets/reusable/button-actions/index.vue"
-  }
+  },
+  "keywords": [
+    "弹窗底部操作组",
+    "保存与取消",
+    "一组批量按钮"
+  ]
 }

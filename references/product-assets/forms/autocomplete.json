@@ -13,7 +13,7 @@
     "建议浮层：用 popper-class 添加实例类名。"
   ],
   "preview": "#controls/autocomplete",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--input-height-default",

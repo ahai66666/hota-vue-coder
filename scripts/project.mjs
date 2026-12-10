@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-export const SKILL_VERSION = "0.3.0";
+export const SKILL_VERSION = "0.4.0";
+export const previewName = project => project.layout === "src" ? "index.hotal.html" : "index.page.html";
+export const libraryDir = project => project.layout === "src" ? "public/library" : "assets/library";
 export const hash = data => crypto.createHash("sha256").update(data).digest("hex");
 export const slash = value => value.split(path.sep).join("/");
 export function assertInside(root, target) {
@@ -32,7 +34,7 @@ export function listFiles(root) {
   return files;
 }
 export function sourceSnapshot(root) {
-  const targets = ["app.vue", "app.css", "src", "assets", "hota-project.json", "hota-asset-plan.json"];
+  const targets = ["app.vue", "app.css", "src", "assets", "public", "hota-project.json", "hota-asset-plan.json"];
   const files = targets.flatMap(name => {
     const file = path.join(root, name);
     if (!fs.existsSync(file)) return [];
@@ -56,7 +58,7 @@ export function verifyBuildInfo(root) {
   const info = JSON.parse(fs.readFileSync(infoPath, "utf8"));
   if (info.skill !== "hota-vue-coder" || info.schemaVersion !== 1) throw new Error("Invalid build-info.json");
   if (JSON.stringify(info.sources) !== JSON.stringify(sourceSnapshot(root))) throw new Error("STALE_BUILD: source or assets changed; run build before verify/package");
-  if (hash(fs.readFileSync(path.join(root, "index.page.html"))) !== info.htmlSha256) throw new Error("STALE_BUILD: preview HTML changed; rebuild from source");
+  if (hash(fs.readFileSync(path.join(root, previewName(readProject(root))))) !== info.htmlSha256) throw new Error("STALE_BUILD: preview HTML changed; rebuild from source");
   return info;
 }
 export function validateLocalResources(root, html) {

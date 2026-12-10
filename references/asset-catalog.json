@@ -23,7 +23,7 @@
       ],
       "dependencies": [],
       "version": "0.3.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "chart",
@@ -44,7 +44,7 @@
       ],
       "dependencies": [],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "ip-input",
@@ -73,7 +73,7 @@
       ],
       "dependencies": [],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "section-card",
@@ -101,7 +101,7 @@
         }
       ],
       "version": "0.1.2",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "tag",
@@ -127,7 +127,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "status-tag",
@@ -154,7 +154,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "content-state",
@@ -186,7 +186,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "form-field",
@@ -215,7 +215,7 @@
         }
       ],
       "version": "0.1.1",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "search-input",
@@ -244,7 +244,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "advanced-filter",
@@ -281,7 +281,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "read-only-form",
@@ -310,7 +310,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "collapsible-menu",
@@ -339,7 +339,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "step-task",
@@ -381,7 +381,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "first-level-page",
@@ -425,7 +425,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "second-level-page",
@@ -464,7 +464,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "third-level-page",
@@ -507,7 +507,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "page-header",
@@ -533,7 +533,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "button-actions",
@@ -560,7 +560,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "drawer",
@@ -590,7 +590,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "device-detail-drawer",
@@ -630,7 +630,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "header-block",
@@ -656,7 +656,7 @@
         }
       ],
       "version": "0.3.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "aside-block",
@@ -683,7 +683,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "table",
@@ -721,7 +721,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.3; Vue 3.5 / Element Plus 2.13.5"
+      "compatibility": "hota-vue-coder@0.3; Vue 3.5 / Element Plus 2.13.1"
     },
     {
       "id": "card-block",
@@ -770,7 +770,7 @@
         }
       ],
       "version": "0.3.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "card-group",
@@ -802,7 +802,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {
       "id": "form-block",
@@ -834,7 +834,7 @@
         }
       ],
       "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.5; plain CSS + explicit setup TS"
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     }
   ]
 }

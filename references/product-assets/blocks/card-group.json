@@ -2,10 +2,12 @@
   "id": "card-group",
   "name": "卡片组合",
   "english": "Card Group",
-  "when": "用上方统计卡片作为页签，按分类切换下方同一结构的表格数据。「设备分组」适用于查看设备分组、设备说明和组内设备列表。",
+  "when": "多个区块要联动同一批业务数据。例如顶部「全部」及各类型的计数卡片筛选下方同一张表格，或左侧分组树联动右侧说明和列表。",
   "use": "先执行 copy-assets.mjs --dir <项目> --assets card-group --check，确认后去掉 --check 装配。统计卡片页签和设备分组共用此资产 ID，接线见各自的单项说明。",
   "api": "CardGroup 接收 tabs、v-model，提供 #tab 和默认插槽。CardGroupColumns 提供 #left、#right-top、#right-bottom 三个布局插槽，可用 fill-height 填充固定高度的父容器。两个组件分别从 src/components/card-group/index.vue 和 columns.vue 导入。",
   "parts": [
+    "选型边界。只有一张内容卡用 Section Card；表格顶部仅用文字分类切换时用带页签设备表格。",
+    "交互接线。先确定一个状态来源：统计页签用当前分类 ID，设备分组用 groupId，再由它驱动相关区域。",
     "上方是可点击的关键指标，下方沿用相同的列、搜索和分页结构时，选设备统计页签（device-statistic-tabs）。",
     "左侧是分组树，选中后需要同时更新右侧说明和设备表格时，选设备分组（device-group-columns）。",
     "页签只放在一张现有表格卡片内部时，选 Card Block 的带页签设备表格（tabbed-device-table-card）。"
@@ -26,5 +28,10 @@
   "implementation": {
     "source": "assets/reusable/card-group/index.vue"
   },
-  "setup": "以单项说明中的完整 Vue 示例为接线入口。页签选择、分组选择、记录筛选和数据更新由调用页面维护。设备分组的筛选、行内详情和列设置分别使用 funnel、eye、settings。"
+  "setup": "以单项说明中的完整 Vue 示例为接线入口。页签选择、分组选择、记录筛选和数据更新由调用页面维护。设备分组的筛选、行内详情和列设置分别使用 funnel、eye、settings。",
+  "keywords": [
+    "上方统计下方表格",
+    "多个卡片联动",
+    "左侧分组右侧列表"
+  ]
 }

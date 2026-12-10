@@ -43,7 +43,7 @@
     ]
   ],
   "preview": "#controls/notification",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "parts": [
     "无图标时，文字组与通知内容区左边缘对齐。"
   ],

@@ -11,7 +11,7 @@ const scripts=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 function run(name,args) { return spawnSync(process.execPath,[path.join(scripts,name),...args],{encoding:"utf8",timeout:30000,maxBuffer:4*1024*1024}); }
 function pass(name,args) { const result=run(name,args);assert.equal(result.status,0,result.stdout+"\n"+result.stderr);return result.stdout; }
 function temp(t) { const root=fs.mkdtempSync(path.join(os.tmpdir(),"hota-skill-test-"));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));return root; }
-function project(t) { const root=temp(t);pass("init.mjs",["--artifact-folder",root,"--name","test-page"]);return path.join(root,"test-page"); }
+function project(t) { const root=temp(t);pass("init.mjs",["--legacy-layout","--artifact-folder",root,"--name","test-page"]);return path.join(root,"test-page"); }
 function write(root,rel,body) { const file=path.join(root,rel);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,body); }
 function app(root,script,template="<div>{{ result }}</div>",style="") { write(root,"app.vue",'<template>'+template+'</template>\n<script lang="ts">\n'+script+'\n</script>\n'+(style?'<style>'+style+'</style>':"")); }
 function capture(root) { const html=fs.readFileSync(path.join(root,"index.page.html"),"utf8");const code=html.match(/<script data-page-script[^>]*>([\s\S]*?)<\/script>/)[1];let component;const Vue={createApp(value){component=value;return {use(){},mount(){}}}};new Function("Vue","ElementPlus","dayjs",code)(Vue,{},()=> "date-value");return component; }
@@ -40,12 +40,12 @@ test("missing named exports and cyclic imports fail before delivery",t=>{
 
 test("project allocation preserves existing files and copies resources independently",t=>{
   const root=temp(t);
-  const first=pass("init.mjs",["--artifact-folder",root,"--name","demo"]);
-  const second=pass("init.mjs",["--artifact-folder",root,"--name","demo"]);
+  const first=pass("init.mjs",["--legacy-layout","--artifact-folder",root,"--name","demo"]);
+  const second=pass("init.mjs",["--legacy-layout","--artifact-folder",root,"--name","demo"]);
   assert.match(first,/SCAFFOLD_DIR:.*demo\n/);assert.match(second,/SCAFFOLD_DIR:.*demo-2\n/);
   const assets=path.join(root,"demo/assets");assert.equal(fs.lstatSync(assets).isSymbolicLink(),false);
   write(path.join(root,"demo"),"sentinel.txt","user content");
-  const result=run("init.mjs",["--project-dir",path.join(root,"demo")]);
+  const result=run("init.mjs",["--legacy-layout","--project-dir",path.join(root,"demo")]);
   assert.notEqual(result.status,0);assert.equal(fs.readFileSync(path.join(root,"demo/sentinel.txt"),"utf8"),"user content");
 });
 
@@ -169,7 +169,7 @@ test("unresponsive online icon requests reach the bounded local fallback",async(
 
 test("strict asset plan rejects missing plan, wrong variant, raw control and unused import",t=>{
   const dir=temp(t),root=path.join(dir,"strict");
-  pass("init.mjs",["--project-dir",root,"--require-asset-plan"]);
+  pass("init.mjs",["--legacy-layout","--project-dir",root,"--require-asset-plan"]);
   const build=()=>run("build.mjs",["--dir",root]);
   const expectFail=(pattern)=>{const r=build();assert.notEqual(r.status,0);assert.match(r.stderr,pattern);};
   const plan=(guide)=>write(root,"hota-asset-plan.json",JSON.stringify({schemaVersion:1,items:[{role:"结果区",guide,in:"app.vue"}]}));
@@ -247,4 +247,63 @@ test("curated icon builds include registered glyphs and assets, reject missing r
   app(root,src,'<Icon name="arrow-left" />');
   pass("build.mjs",["--dir",root]);
   assert.match(fs.readFileSync(path.join(root,"index.page.html"),"utf8"),/const LUCIDE =/);
+});
+
+test("new projects assemble bilingual pages and package the HOTA offline entry", t => {
+  const folder = temp(t);
+  pass("init.mjs", [folder, "device-list", "--i18n"]);
+  const root = path.join(folder, "device-list");
+  const pagePath = "src/pages/DeviceList/index.vue";
+  const starter = fs.readFileSync(path.join(root,pagePath), "utf8");
+  write(root,pagePath,starter
+    .replace("</main>", '<ElButton :icon="Search">{{ total }}</ElButton></main>')
+    .replace('export default { setup() { return useI18n(); } };', `
+import { ref, onMounted } from "vue";
+import { Search } from "@element-plus/icons-vue";
+import { getDeviceList } from "../../api/demo.js";
+export default {
+  setup() {
+    const total = ref(0);
+    onMounted(async () => { total.value = (await getDeviceList()).total; });
+    return { ...useI18n(), Search, total };
+  },
+};
+`));
+  const build = () => pass("build.mjs", ["--dir",root]);
+  assert.match(build(), /HM_SYMBOL: 0 \| ELEMENT_PLUS: 1/);
+  assert.match(pass("verify-build.mjs",["--dir",root]), /ElementPlus 2\.13\.1 loaded/);
+  write(root,"public/icons/hm-symbol/Search.light.svg",'<svg xmlns="http://www.w3.org/2000/svg"><circle r="4"/></svg>');
+  assert.match(build(), /HM_SYMBOL: 1 \| ELEMENT_PLUS: 0/);
+  assert.match(pass("package.mjs",["--dir",root]), /index\.hotal\.html/);
+  assert.ok(fs.existsSync(path.join(root+"-delivery","public/library/element-plus.full.min.js")));
+});
+
+test("business search phrases locate their intended HOTA asset", async () => {
+  const { assetSearchScore } = await import("../gallery/template/src/views/asset-search.ts");
+  const cases = {
+    "批量删除":"blocks/device-table-card",
+    "按区域筛选设备":"forms/advanced-filter",
+    "查看单台设备的详情":"blocks/device-detail-drawer",
+    "统计卡片切换表格":"blocks/device-statistic-tabs",
+    "左树右表":"blocks/device-group-columns",
+    "文字页签切换表格":"blocks/tabbed-device-table-card",
+    "分步配置":"patterns/step-task",
+    "只展示步骤":"navigation/steps",
+  };
+  for (const [phrase, path] of Object.entries(cases)) {
+    const guide = JSON.parse(fs.readFileSync(new URL("../../references/product-assets/" + path + ".json", import.meta.url)));
+    assert.equal(assetSearchScore({ label: guide.name, english: guide.english, route: guide.preview, keywords: guide.keywords }, [phrase]), 3, phrase);
+  }
+});
+
+test("new dynamic device groups apply their chosen rule within the selected region", async () => {
+  const { devicesInGroup, groupDeviceRecords } = await import("../gallery/template/src/api/group-devices.ts");
+  const group = { id:"dynamic-new", region:"台北机房" };
+  const online = devicesInGroup(groupDeviceRecords,{ ...group, rule:"online-switches" });
+  assert.ok(online.length > 0);
+  assert.ok(online.every(row => row.location === group.region && row.name.startsWith("交换机") && row.status === "在线"));
+  const recent = devicesInGroup(groupDeviceRecords,{ ...group, rule:"recently-active" });
+  assert.ok(recent.length > 0);
+  assert.ok(recent.every(row => row.location === group.region && row.lastActiveAt >= "2026-12-02"));
+  assert.deepEqual(devicesInGroup(groupDeviceRecords,{ ...group,id:"static-new" }), []);
 });

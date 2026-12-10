@@ -299,4 +299,4 @@ Use `--layout-header-height`, `--layout-side-nav-width` and `--layout-side-nav-c
 - Card top-right mutually exclusive view switching uses `el-segmented` or a filter `el-dropdown` (e.g. inside chart card action areas); same-level content sections use `el-tabs`.
 - Table row selection uses el-table `type="selection"` column — never hand-draw `el-checkbox` columns.
 - Keyword search uses the HOTA `search-input` asset. When a different existing pattern needs a search glyph, use `Icon name="search"` from the HOTA icon library.
-- Use actual Element Plus 2.13.5 API and the supported subset in runtime-contract.md. Asset contracts live in assets.md and asset-catalog.json; there is no separate pending component-spec directory.
+- Use actual Element Plus 2.13.1 API and the supported subset in runtime-contract.md. Asset contracts live in assets.md and asset-catalog.json; there is no separate pending component-spec directory.

@@ -9,7 +9,7 @@
   "example": "<el-scrollbar max-height=\"12rem\"><p v-for=\"item in items\" :key=\"item.id\">{{ item.label }}</p></el-scrollbar>",
   "source": "scripts/gallery/template/src/views/controls/scrollbar/index.vue",
   "preview": "#controls/scrollbar",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "implementation": {
     "runtime": "ElScrollbar",
     "style": "scripts/preview/assets/style/element/scrollbar.css"

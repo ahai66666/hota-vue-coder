@@ -9,7 +9,7 @@
   "example": "<el-input-number v-model=\"quantity\" :min=\"1\" :max=\"20\" />",
   "source": "scripts/gallery/template/src/views/controls/input-number/index.vue",
   "preview": "#controls/input-number",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--input-height-default",

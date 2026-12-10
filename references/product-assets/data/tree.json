@@ -9,7 +9,7 @@
   "example": "<el-tree :data=\"nodes\" node-key=\"id\" :indent=\"24\"\n  class=\"hota-selectable-tree\" :show-checkbox=\"treeSelectionMode === 'multiple'\"\n  :highlight-current=\"treeSelectionMode === 'single'\" :expand-on-click-node=\"treeSelectionMode === 'multiple'\"\n  :current-node-key=\"treeCurrentKey\" @node-click=\"treeCurrentKey = $event.id\" :class=\"{ 'hota-tree-with-lines': showTreeLines }\">\n  <template #default=\"{ node }\">\n    <span v-if=\"showTreeLines\" class=\"hota-tree-node-lines\" aria-hidden=\"true\" :style=\"{ '--hota-tree-level': node.level }\">\n      <span v-if=\"node.level > 1\" class=\"hota-tree-node-lines__branch\"></span>\n      <span v-if=\"node.expanded && !node.isLeaf\" class=\"hota-tree-node-lines__stem\"></span>\n    </span>\n    <el-radio\n      v-if=\"treeSelectionMode === 'radio'\"\n      v-model=\"treeCurrentKey\"\n      class=\"hota-tree-node-radio\"\n      name=\"device-tree-node\"\n      :value=\"node.key\"\n      :label=\"node.label\"\n      @click.stop\n      @keydown.stop\n    />\n    <span class=\"hota-tree-node-label\">\n      <Icon v-if=\"showIcons\" class=\"hota-tree-node-label__icon\" name=\"folder\" size=\"var(--size_level8)\" />\n      <span>{{ node.label }}</span>\n    </span>\n  </template>\n</el-tree>",
   "source": "scripts/gallery/template/src/views/controls/tree/index.vue",
   "preview": "#controls/tree",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--font-body-2",

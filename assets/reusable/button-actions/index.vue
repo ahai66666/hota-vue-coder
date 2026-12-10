@@ -7,7 +7,7 @@
       :disabled="action.disabled"
       @click="$emit('action', action.id)"
     >{{ action.label }}</el-button>
-    <el-button v-if="primaryAction" type="primary" :size="size" :disabled="primaryAction.disabled" @click="$emit('action', primaryAction.id)">
+    <el-button v-if="primaryAction" :type="primaryAction.type ?? 'primary'" :size="size" :disabled="primaryAction.disabled" @click="$emit('action', primaryAction.id)">
       {{ primaryAction.label }}
     </el-button>
   </div>
@@ -15,6 +15,8 @@
 
 <script lang="ts">
 import type { PropType } from "vue";
+
+type PrimaryButtonAction = ButtonAction & { type?: "primary" | "danger" };
 
 type ButtonAction = {
   id: string;
@@ -26,7 +28,7 @@ export default {
   name: "ButtonActions",
   props: {
     size: String as PropType<"large" | "default" | "small">,
-    primaryAction: Object as PropType<ButtonAction>,
+    primaryAction: Object as PropType<PrimaryButtonAction>,
     secondaryActions: {
       type: Array as PropType<readonly ButtonAction[]>,
       default: () => [],

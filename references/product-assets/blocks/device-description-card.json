@@ -3,10 +3,18 @@
   "parent": "card-block",
   "name": "设备说明",
   "english": "Device Description Card",
-  "when": "用于展示设备名称、描述和可选的只读字段组；可提供设备列表、查看详情等操作。",
+  "keywords": [
+    "展开设备说明",
+    "从设备卡片进入详情",
+    "设备说明展开",
+    "设备详情顶部概览"
+  ],
+  "when": "已知当前设备，需要展示名称、概要及可展开的只读信息，例如在详情页顶部查看设备说明。",
   "use": "按资产 ID card-block 装配，从项目 src/components/card-block/device-info-card.vue 导入。",
   "api": "使用 DeviceInfoCard，传入 name 和 description。tags 配置可选标签，fields 配置只读字段，#actions 放右上角操作。collapsible 默认开启。",
   "parts": [
+    "选型边界。仅对一行数据短暂查阅多项信息或日志时用设备详情抽屉；跨实体的只读平铺字段用 Form Block。",
+    "交互接线。展开与折叠保留设备身份；「查看详情」按同一个设备 ID 打开对应详情。",
     "无标题设备说明卡片复用设备信息卡片。传入 description 后，下方显示单行描述，超出时显示省略号。标题使用一级文本色，描述使用 --font-body-2 和二级文本色。传入 fields 时，默认显示折叠菜单且字段组初始收起。将 collapsible 设为 false 时，底部只读字段组直接显示。字段组与上方内容相隔 16px。示例一排显示 7 个字段，标签在上、值在下，空间不足时换行。",
     "设备说明卡片通过 actions 插槽在右上方放置大尺寸 Button Actions，与上方内容顶对齐。示例使用一个主要按钮和一个次要按钮，也可只传入一个操作。"
   ],

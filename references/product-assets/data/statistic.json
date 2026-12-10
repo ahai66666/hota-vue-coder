@@ -9,7 +9,7 @@
   "example": "<el-statistic title=\"在线设备\" :value=\"onlineCount\" suffix=\"台\" />\n<el-statistic title=\"在线设备\" :value=\"onlineCount\" suffix=\"台\">\n  <template #prefix>\n    <DecorativeIcon class=\"hota-statistic-icon\" size=\"large\" tone=\"blue\">\n      <svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" fill=\"currentColor\">\n        <path fill-rule=\"evenodd\" d=\"M5 3a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5Zm1 3h2v2H6V6Zm-1 7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5Zm1 3h2v2H6v-2Z\" />\n      </svg>\n    </DecorativeIcon>\n  </template>\n</el-statistic>\n<el-statistic class=\"hota-statistic-inline\" title=\"在线设备\" :value=\"onlineCount\" />",
   "source": "scripts/gallery/template/src/views/controls/statistic/index.vue",
   "preview": "#controls/statistic",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "parts": [
     "默认数据在上，标题在下。",
     "上下排版可在 #prefix 插槽放入大尺寸 DecorativeIcon，并加上 hota-statistic-icon 类定位到左侧。图标与右侧内容垂直居中，省略插槽可使用无图标布局。",

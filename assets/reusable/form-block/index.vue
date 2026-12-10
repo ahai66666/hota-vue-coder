@@ -22,7 +22,8 @@ import ReadOnlyForm from "../read-only-form/index.vue";
 
 type FieldValue = string | number | null;
 type Field = { id: string; label: string; value?: FieldValue };
-type FormValues = Record<string, FieldValue>;
+type FormValue = FieldValue | (string | number)[];
+type FormValues = Record<string, FormValue>;
 
 export default {
   name: "FormBlock",
@@ -35,7 +36,7 @@ export default {
   },
   emits: ["update:modelValue"],
   setup(props: { modelValue: FormValues }, { emit }) {
-    function updateField(id: string, value: FieldValue) {
+    function updateField(id: string, value: FormValue) {
       emit("update:modelValue", { ...props.modelValue, [id]: value });
     }
     return { updateField };

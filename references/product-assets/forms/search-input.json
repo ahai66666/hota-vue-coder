@@ -2,6 +2,7 @@
   "id": "search-input",
   "name": "搜索",
   "english": "Search",
+  "keywords": ["关键词查询", "按设备名称搜索", "按设备代码搜索", "清空搜索", "名称模糊查询"],
   "when": "用于提交关键词搜索，或先指定搜索范围再提交关键词。",
   "use": "按资产 ID search-input 装配，从 src/components/search-input/index.vue 导入 SearchInput。",
   "api": "v-model 绑定关键词，label 和 placeholder 设置可访问名称与占位提示。普通搜索框直接使用。复合搜索框传入 scopes（{ label, value } 数组）并用 v-model:scope 绑定当前范围。search 依次返回关键词和范围，clear 通知关键词已清空。",

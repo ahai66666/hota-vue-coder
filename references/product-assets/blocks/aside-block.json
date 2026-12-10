@@ -2,7 +2,13 @@
   "id": "aside-block",
   "name": "侧栏",
   "english": "Aside",
-  "when": "用于页面侧边的导航区域。",
+  "keywords": [
+    "左侧导航收起",
+    "可折叠侧栏",
+    "常驻左侧导航",
+    "折叠主导航"
+  ],
+  "when": "应用有常驻侧栏并允许折叠导航，例如在设备管理与运维报表之间往返。",
   "use": "按资产 ID aside-block 复制，并从项目 src/components/aside-block/index.vue 导入。",
   "api": "底部按钮切换 v-model:collapsed。默认插槽提供 collapsed 状态，绑定到 Menu 的 collapse。由页面布局确定左侧导航区域的高度和折叠宽度。Grid 或 Flex 布局可让 AsideBlock 拉伸填满导航区域，也可在父容器高度明确时使用 block-size: 100%。导航区滚动时操作区留在底部。",
   "tokens": [
@@ -45,5 +51,9 @@
   ],
   "implementation": {
     "source": "assets/reusable/aside-block/index.vue"
-  }
+  },
+  "parts": [
+    "选型边界。页面级骨架用 First-level Page；页面内选择分组并过滤右侧内容用设备分组。",
+    "交互接线。折叠只改变导航展示，当前路由和选中菜单由调用方持续维护。"
+  ]
 }

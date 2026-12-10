@@ -2,6 +2,7 @@
   "id": "steps",
   "name": "步骤条",
   "english": "Steps",
+  "keywords": ["查看任务进度", "只展示步骤"],
   "when": "用于标示流程阶段。",
   "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
   "api": "active：当前步骤索引；finish-status：已完成步骤状态；el-step 的 title：步骤名。",
@@ -9,7 +10,7 @@
   "example": "<el-steps align-center :active=\"step\" finish-status=\"success\">\n  <el-step title=\"创建\" />\n  <el-step title=\"审核\" />\n  <el-step title=\"完成\" />\n</el-steps>",
   "source": "scripts/gallery/template/src/views/controls/steps/index.vue",
   "preview": "#controls/steps",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "parts": [
     "横向步骤条使用 align-center，标题在对应圆形节点下方居中。普通步骤条按从左到右的顺序编号，从 1 开始。进行中和未开始显示原编号，已完成显示对号。",
     "已完成使用白底和一级文本色描边，进行中使用黑底白字，未开始使用浅灰底和灰色描边。",

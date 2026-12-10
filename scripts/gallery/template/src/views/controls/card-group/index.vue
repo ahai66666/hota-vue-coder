@@ -37,35 +37,33 @@
           </SectionCard>
         </template>
         <template #right-bottom>
-          <DeviceTableCard :key="selectedGroup.id" :aria-label="`${selectedGroup.label}设备表格`" class="gallery-card-table--compact-search"
-            :records="regionalRecords" :columns="regionalColumns" @status-change="updateStatus">
-            <template #cell="{ row, field }">
-              <StatusTag v-if="field.key === 'upgradeStatus'" :text="row.upgradeStatus.label" :tone="row.upgradeStatus.tone" />
-              <StatusTag v-else-if="field.key === 'onlineStatus'" :text="row.status === '离线' ? '离线' : '在线'"
-                :tone="row.status === '离线' ? 'neutral' : 'success'" />
-              <span v-else class="hota-table-cell-text">{{ row[field.key] }}</span>
-            </template>
-            <template #row-actions="{ row }">
-              <TableActions :actions="regionalRowActions" @action="showTableAction(row, $event)" />
-            </template>
-          </DeviceTableCard>
+          <div ref="groupTable" tabindex="-1" :aria-label="`分组设备列表：${selectedGroup.label}`">
+            <DeviceTableCard :key="selectedGroup.id" :aria-label="`${selectedGroup.label}设备表格`" class="gallery-card-table--compact-search"
+              :records="regionalRecords" :columns="regionalColumns" @status-change="updateStatus">
+              <template #cell="{ row, field }">
+                <StatusTag v-if="field.key === 'upgradeStatus'" :text="row.upgradeStatus" :tone="row.upgradeTone" />
+                <StatusTag v-else-if="field.key === 'onlineStatus'" :text="row.onlineStatus"
+                  :tone="row.status === '离线' ? 'neutral' : 'success'" />
+                <span v-else class="hota-table-cell-text">{{ row[field.key] }}</span>
+              </template>
+              <template #row-actions="{ row }">
+                <TableActions :actions="regionalRowActions" @action="openDeviceDetails(row)" />
+              </template>
+            </DeviceTableCard>
+          </div>
         </template>
       </CardGroupColumns>
     </div>
   </section>
-  <el-dialog v-model="tableActionDialog.open" :title="tableActionDialog.title" width="min(400px, 90vw)">
-    <p>{{ tableActionDialog.message }}</p>
-    <template #footer>
-      <el-button type="primary" @click="tableActionDialog.open = false">关闭</el-button>
-    </template>
-  </el-dialog>
+  <DeviceRecordDrawer v-model="drawerOpen" :record="detailDevice" :groups="detailGroups" />
 </template>
 
 <script lang="ts">
 import { computed, ref } from "vue";
 import { ElMessage } from "element-plus";
 import ButtonActions from "../../../components/button-actions/index.vue";
-import { sampleRecords } from "../../../api/preview.ts";
+import { devicesInGroup, groupDeviceRecords } from "../../../api/group-devices.ts";
+import type { GroupRule } from "../../../api/group-devices.ts";
 import CardGroup from "../../../components/card-group/index.vue";
 import CardGroupColumns from "../../../components/card-group/columns.vue";
 import DeviceGroupExample from "../card-block/device-group-example.vue";
@@ -75,13 +73,14 @@ import DeviceStatistic from "../../../components/card-block/device-statistic.vue
 import DeviceTableCard from "../../../components/card-block/device-table-card.vue";
 import StatusTag from "../../../components/status-tag/index.vue";
 import TableActions from "../../../components/table/actions.vue";
-import { tableActions, useTableActionPreview } from "../table-action-preview.ts";
+import { tableActions } from "../table-action-preview.ts";
+import DeviceRecordDrawer from "../device-record-drawer.vue";
 
 export default {
   name: "GalleryCardGroupSample",
   props: { example: String },
   components: { ButtonActions, CardGroup, CardGroupColumns, DeviceGroupExample, DeviceInfoCard, SectionCard, DeviceStatistic, DeviceTableCard,
-    StatusTag, TableActions },
+    StatusTag, TableActions, DeviceRecordDrawer },
   setup() {
     const fillGroupHeight = ref(false);
     const activeTab = ref("online");
@@ -91,12 +90,12 @@ export default {
       { id: "offline", label: "离线设备", iconTone: "red", status: "离线" },
       { id: "all", label: "全部设备", iconTone: "blue" },
     ];
-    const records = ref(sampleRecords);
-    const selectedGroup = ref<{ id: string; label: string; region: string; children?: unknown[] }>({
-      id: "static-0", label: sampleRecords[0].location, region: sampleRecords[0].location, children: [],
+    const records = ref(groupDeviceRecords);
+    const selectedGroup = ref<{ id: string; label: string; region: string; children?: unknown[]; rule?: GroupRule }>({
+      id: "static-0", label: groupDeviceRecords[0].location, region: groupDeviceRecords[0].location, children: [],
     });
     const featured = computed(() => regionalRecords.value[0]);
-    const managementAddress = computed(() => featured.value ? `192.168.1.${10 + featured.value.id}` : "");
+    const managementAddress = computed(() => featured.value?.address ?? "");
     const featuredActions = [
       { id: "list", label: "设备列表" },
       { id: "details", label: "查看详情" },
@@ -115,28 +114,22 @@ export default {
         { id: "ports", label: "端口数量", value: "48" },
       ];
     });
-    const upgradeStatuses = [
-      { label: "升级成功", tone: "success" },
-      { label: "升级中", tone: "info" },
-      { label: "待升级", tone: "neutral" },
-      { label: "升级失败", tone: "error" },
-    ];
-    const staticMembership: Record<string, readonly number[]> = {
-      "static-0-0": [4, 10, 16, 22],
-      "static-0-1": [1, 7, 13, 19, 25],
-      "static-1-0": [5, 8, 14, 20, 26],
-      "static-2-0": [6, 9, 15, 21],
-    };
-    const regionalRecords = computed(() => {
-      const { id, region, children } = selectedGroup.value;
-      const areaDevices = records.value.filter(row => row.location === region)
-        .map(row => ({ ...row, upgradeStatus: upgradeStatuses[(row.id - 1) % upgradeStatuses.length] }));
-      if (children) return areaDevices;
-      if (id === "dynamic-0-0") return areaDevices.filter(row => row.name.startsWith("交换机") && row.status === "在线");
-      if (id === "dynamic-1-0") return areaDevices.filter(row => row.upgradeStatus.label === "待升级");
-      if (id === "dynamic-2-0") return areaDevices.slice(-3);
-      return areaDevices.filter(row => staticMembership[id]?.includes(row.id));
-    });
+    const regionalRecords = computed(() => devicesInGroup(records.value, selectedGroup.value));
+    const groupTable = ref<HTMLElement>();
+    const drawerOpen = ref(false);
+    const detailDevice = ref<typeof groupDeviceRecords[number]>();
+    const detailGroups = ref<{ name: string; type: "static" | "dynamic"; level: string; joinedAt: string }[]>([]);
+
+    function openDeviceDetails(row: typeof groupDeviceRecords[number]) {
+      const group = selectedGroup.value;
+      detailDevice.value = row;
+      detailGroups.value = [{
+        name: group.label, type: group.id.startsWith("dynamic-") ? "dynamic" : "static",
+        level: group.children ? "一级" : "二级", joinedAt: "—",
+      }];
+      drawerOpen.value = true;
+    }
+
     const regionalColumns = ref([
       { key: "name", title: "设备名称", minWidth: 100 },
       { key: "upgradeStatus", title: "升级状态", minWidth: 104 },
@@ -145,7 +138,6 @@ export default {
       { key: "status", title: "状态", minWidth: 80 },
     ]);
     const regionalRowActions = tableActions.slice(0, 1);
-    const { tableActionDialog, showTableAction } = useTableActionPreview();
 
     const tabs = computed(() => groups.map(group => ({
       id: group.id,
@@ -170,16 +162,17 @@ export default {
         return;
       }
       if (action === "details" && featured.value) {
-        showTableAction(featured.value, "details");
+        openDeviceDetails(featured.value);
         return;
       }
-      window.location.hash = "#patterns/second-level-page";
+      groupTable.value?.focus();
+      groupTable.value?.scrollIntoView({ block: "nearest" });
     }
 
     return {
       activeTab, tabs, fillGroupHeight, selectedGroup, featured, featuredFields, featuredActions, regionalRecords, updateStatus, handleFeaturedAction,
       regionalColumns,
-      regionalRowActions, tableActionDialog, showTableAction,
+      regionalRowActions, groupTable, drawerOpen, detailDevice, detailGroups, openDeviceDetails,
     };
   },
 };

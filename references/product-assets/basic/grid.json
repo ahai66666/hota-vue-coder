@@ -9,7 +9,7 @@
   "example": "<section class=\"hota-grid-content\">\n  <el-row class=\"hota-grid-row\">\n    <el-col :span=\"12\">左列</el-col>\n    <el-col :span=\"12\">右列</el-col>\n  </el-row>\n</section>",
   "source": "scripts/gallery/template/src/views/controls/grid/index.vue",
   "preview": "#controls/grid",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "setup": "先按当前内容区宽度划分 24 份。有固定左侧导航时，先扣除导航宽度，右侧实际内容区单独计算。12 + 12 等宽两列，16 + 8 左宽右窄，8 + 8 + 8 等宽三列。",
   "tokens": [
     [

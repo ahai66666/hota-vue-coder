@@ -18,7 +18,7 @@
 import { computed, ref } from "vue";
 import AdvancedFilter from "../../../components/advanced-filter/index.vue";
 
-type FilterValues = Record<string, string | number | null>;
+type FilterValues = Record<string, string | number | (string | number)[] | null>;
 
 export default {
   name: "GalleryAdvancedFilterSample",
@@ -51,8 +51,11 @@ export default {
     function describe(values: FilterValues | null) {
       if (!values) return "";
       const conditions = sampleFields
-        .filter(field => values[field.id] != null && values[field.id] !== "")
-        .map(field => field.label + " " + values[field.id]);
+        .flatMap(field => {
+          const value = values[field.id];
+          if (value == null || value === "" || (Array.isArray(value) && !value.length)) return [];
+          return [field.label + " " + (Array.isArray(value) ? value.join("、") : value)];
+        });
       return conditions.join("，") || "全部设备";
     }
 

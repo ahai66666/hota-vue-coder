@@ -3,12 +3,22 @@
   "parent": "card-block",
   "name": "设备表格 · 带页签",
   "english": "Tabbed Device Table Card",
-  "when": "用于在同一张设备表格卡片顶部按设备分组切换数据，默认逐行单选。",
+  "keywords": [
+    "文字页签切换表格",
+    "按状态切换表格",
+    "页签下的设备列表",
+    "点击设备行查看详情",
+    "文字页签切换列表",
+    "按待处理已完成切换表格"
+  ],
+  "when": "表格上方需要用文字页签切换互斥的分类视图，例如全部、待处理、已完成。每个分类沿用相同列结构。",
   "use": "按资产 ID card-block 装配，从项目 src/components/card-block/tabbed-device-table-card.vue 导入。",
-  "api": "tabs 必传，每项包含 id、label、records；记录含 id、name、location、status。v-model 绑定当前页签 ID。current-change 接收页签 ID 和当前行。可选 selectable 启用复选框与批量操作。",
+  "api": "tabs 必传，每项包含 id、label、records；记录含 id、name、location、status。v-model 绑定当前页签 ID。current-change 接收页签 ID 和当前行。可选 selectable 启用复选框与批量操作。开启 link-names 后，名称链接发出 name-click(row, tabId)，可打开对应设备抽屉。",
   "parts": [
+    "选型边界。需要突出全量及分类数量用设备统计页签；多条件可同时生效时用 Advanced Filter。",
+    "交互接线。维护当前 tabId，以分类驱动记录。详情按行 ID 打开，关闭后保留原页签。",
     "页签放在同一张卡片顶部。搜索、表格和分页沿用设备表格。",
-    "默认没有复选框和批量按钮，点击行高亮当前设备。启用 selectable 后显示复选框及批量操作。"
+    "默认没有复选框和批量按钮，点击行高亮当前设备。开启 link-names 的展台示例可点击设备名称打开详情，关闭抽屉后保留页签和搜索。启用 selectable 后显示复选框及批量操作。"
   ],
   "language": "vue",
   "example": "<TabbedDeviceTableCard v-model=\"activeDeviceTab\" :tabs=\"deviceTableTabs\" @current-change=\"selectDevice\" />",

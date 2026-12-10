@@ -9,7 +9,7 @@
   "example": "<el-dropdown trigger=\"click\" placement=\"bottom-start\" :popper-options=\"{ modifiers: [{ name: 'flip', options: { fallbackPlacements: ['bottom-end', 'top-start', 'top-end'] } }] }\" @command=\"runAction\">\n<el-button>更多操作</el-button>\n<template #dropdown>\n<el-dropdown-menu>\n<el-dropdown-item command=\"export\">导出</el-dropdown-item></el-dropdown-menu></template></el-dropdown>",
   "source": "scripts/gallery/template/src/views/controls/dropdown/index.vue",
   "preview": "#controls/dropdown",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "implementation": {
     "runtime": "ElDropdown"
   }

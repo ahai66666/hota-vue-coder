@@ -2,6 +2,7 @@
   "id": "table",
   "name": "表格",
   "english": "Table",
+  "keywords": ["普通数据列表", "拖动列宽", "列设置", "按表头排序", "表格截断"],
   "when": "用于按列展示和操作结构化数据。",
   "use": "按资产 ID table 装配，从 src/components/table/index.vue 导入 HotaDataTable。表格复用 Element Plus ElTable，并提供统一的列宽拖动和溢出列设置。",
   "api": "data 传入行数据；columns 每项提供 key、title 和可选的 minWidth、width、sortable、sortOrders；leading 传 index 或 selection，省略时无辅助列。#cell 可定制业务单元格，#row-actions 可添加固定在右侧的操作列。原生表格事件继续支持，包括 selection-change、current-change 和 sort-change。",
@@ -75,7 +76,7 @@
     ]
   ],
   "preview": "#controls/table",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "implementation": {
     "runtime": "ElTable",
     "style": "scripts/preview/assets/style/element/table.css",

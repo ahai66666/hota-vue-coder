@@ -9,7 +9,7 @@
   "example": "<el-menu :collapse=\"menuCollapsed\" :collapse-transition=\"false\" aria-label=\"设备菜单\" :default-openeds=\"['devices', 'inventory']\">\n  <el-sub-menu index=\"devices\">\n    <template #title>\n      <Icon v-if=\"menuCollapsed || showPrimaryMenuIcons\" class=\"hota-menu-leading-icon\" name=\"server\" size=\"1rem\" />\n      <span>设备管理</span>\n    </template>\n    <el-sub-menu index=\"inventory\">\n      <template #title>设备资源</template>\n      <el-menu-item index=\"设备列表\">设备列表</el-menu-item>\n      <el-menu-item index=\"设备分组\">设备分组</el-menu-item>\n    </el-sub-menu>\n    <el-menu-item index=\"设备告警\">设备告警</el-menu-item>\n  </el-sub-menu>\n  <el-sub-menu index=\"reports\">\n    <template #title>\n      <Icon v-if=\"menuCollapsed || showPrimaryMenuIcons\" class=\"hota-menu-leading-icon\" name=\"file-chart-column\" size=\"1rem\" />\n      <span>运维报表</span>\n    </template>\n    <el-menu-item index=\"运行报告\">运行报告</el-menu-item>\n  </el-sub-menu>\n  <el-menu-item index=\"系统设置\">\n    <Icon v-if=\"menuCollapsed || showPrimaryMenuIcons\" class=\"hota-menu-leading-icon\" name=\"settings\" size=\"1rem\" />\n    <template #title>系统设置</template>\n  </el-menu-item>\n</el-menu>",
   "source": "scripts/gallery/template/src/views/controls/menu/index.vue",
   "preview": "#controls/menu",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "parts": [
     "一级菜单图标按模块语义选择，如设备管理用 server、报表用 file-chart-column、系统设置用 settings。子菜单展开箭头由 Menu 管理；侧栏整体折叠和展开由 Aside 管理。",
     "侧边栏使用竖向菜单，菜单顶部内边距为 0px，右侧无边线。一、二、三级菜单行高统一为 40px，相邻可见菜单行的上下间距均为 4px。",

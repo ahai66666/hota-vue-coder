@@ -2,6 +2,7 @@
   "id": "step-task",
   "name": "分步式任务",
   "english": "Step-by-step Task",
+  "keywords": ["分步配置", "向导表单", "下一步校验", "分步提交"],
   "when": "适用于设备配置、购买等需要按顺序填写并在最后确认的任务。",
   "use": "按资产 ID step-task 复制，从项目 src/views/step-task/index.vue 导入 StepTask。",
   "api": "steps 传入至少两项有序的 { id, title } 列表，v-model:active 绑定从 0 开始的当前索引。默认插槽接收 step 和 index，传入一张当前步骤所需的 Card Block 卡片。用 next-disabled 控制前进按钮，submit-label 设置末步按钮文案。末步发出 submit，调用方提交成功后将 active 设为 steps.length，显示 #completed 插槽。",

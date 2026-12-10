@@ -9,7 +9,7 @@
   "example": "<el-date-picker v-model=\"date\" type=\"date\" value-format=\"YYYY-MM-DD\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\" placeholder=\"选择日期\" />\n\n<el-date-picker v-model=\"dates\" type=\"daterange\" range-separator=\"~\"\n  value-format=\"YYYY-MM-DD\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\"\n  start-placeholder=\"开始日期\" end-placeholder=\"结束日期\" />\n\n<el-date-picker v-model=\"borderlessDate\" class=\"hota-date-picker--borderless\" type=\"date\"\n  value-format=\"YYYY-MM-DD\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\"\n  :editable=\"false\" :clearable=\"false\" :prefix-icon=\"DateChevron\"\n  aria-label=\"日期\" placeholder=\"选择日期\" />\n\n<el-date-picker v-model=\"borderlessRange\" class=\"hota-date-picker--borderless\" type=\"daterange\" range-separator=\"~\"\n  value-format=\"YYYY-MM-DD\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\"\n  :editable=\"false\" :clearable=\"false\" :prefix-icon=\"DateChevron\" aria-label=\"日期区间\"\n  start-placeholder=\"开始日期\" end-placeholder=\"结束日期\" />",
   "source": "scripts/gallery/template/src/views/controls/date-picker/index.vue",
   "preview": "#controls/date-picker",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--input-height-default",

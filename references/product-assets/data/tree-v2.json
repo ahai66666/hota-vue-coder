@@ -9,7 +9,7 @@
   "example": "<el-tree-v2 :data=\"nodes\" :height=\"288\" :item-size=\"36\" :indent=\"24\"\n  class=\"hota-selectable-tree\" :show-checkbox=\"multiple\"\n  :highlight-current=\"!multiple\" :expand-on-click-node=\"multiple\" />",
   "source": "scripts/gallery/template/src/views/controls/tree-v2/index.vue",
   "preview": "#controls/tree-v2",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "parts": [
     "单选模式隐藏复选框，点击节点直接选中并高亮，点击箭头展开或收起。多选模式显示复选框。",
     "节点默认插槽可在复选框与文字之间加入图标。示例使用文件夹图标，既可统一显示，也可按节点决定是否渲染。省略图标时，文字与复选框保留 8px 间距。",

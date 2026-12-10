@@ -9,7 +9,7 @@
   "example": "<el-date-picker v-model=\"dateTime\" type=\"datetime\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\" placeholder=\"选择日期和时间\" />",
   "source": "scripts/gallery/template/src/views/controls/datetime-picker/index.vue",
   "preview": "#controls/datetime-picker",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--input-height-default",

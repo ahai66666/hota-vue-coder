@@ -20,7 +20,7 @@
       <template #breadcrumb>
         <el-breadcrumb separator="/">
           <el-breadcrumb-item><a href="#patterns/first-level-page">设备概览</a></el-breadcrumb-item>
-          <el-breadcrumb-item><a href="#patterns/second-level-page">设备列表</a></el-breadcrumb-item>
+          <el-breadcrumb-item><a href="#patterns/third-level-page?mode=list">设备列表</a></el-breadcrumb-item>
           <el-breadcrumb-item>设备详情</el-breadcrumb-item>
         </el-breadcrumb>
       </template>
@@ -87,8 +87,9 @@
 
 <script lang="ts">
 import { computed, ref, watch } from "vue";
+import type { PropType } from "vue";
 import { Icon } from "../../../../assets/shared/icon.js";
-import { sampleRecords } from "../../../api/preview.ts";
+import { sampleRecords, getOverviewDevices } from "../../../api/preview.ts";
 import SecondLevelPage from "../../second-level-page/index.vue";
 import ThirdLevelPage from "../../third-level-page/index.vue";
 import ButtonActions from "../../../components/button-actions/index.vue";
@@ -103,27 +104,33 @@ export default {
   components: {
     Icon, SecondLevelPage, ThirdLevelPage, ButtonActions, CardGroup, DeviceDetailDrawer, SectionCard, DeviceStatistic, DeviceTableCard,
   },
-  setup() {
+  props: { deviceRoute: Object as PropType<{ id?: string; list?: boolean }> },
+  setup(props) {
     const mode = ref("breadcrumb");
+    watch(() => props.deviceRoute, route => {
+      mode.value = route?.list ? "drawer" : "breadcrumb";
+    }, { immediate: true });
     const collapsed = ref(false);
     const drawerOpen = ref(false);
     const showAccount = ref(false);
     const activePageTab = ref("online");
     const records = ref(sampleRecords);
-    const deviceOverview = {
-      name: "核心交换机 02",
-      description: "部署于台北机房，负责核心网络接入。",
-      tags: [{ id: "latest", label: "最新获得", color: "purple" }],
-      fields: [
-        { id: "address", label: "管理地址", value: "192.168.1.11" },
-        { id: "location", label: "区域", value: "台北机房" },
-        { id: "owner", label: "负责人", value: "网络运维组" },
-        { id: "version", label: "固件版本", value: "V2.1.0" },
-        { id: "status", label: "状态", value: "在线" },
-        { id: "rack", label: "机柜", value: "A02" },
-        { id: "ports", label: "端口数量", value: 48 },
-      ],
-    };
+    const overviewDevices = getOverviewDevices();
+    const deviceOverview = computed(() => {
+      const device = overviewDevices.find(item => item.id === props.deviceRoute?.id) ?? overviewDevices[1];
+      return {
+        name: device.name,
+        description: device.description,
+        tags: [{ id: "latest", label: "最新获得", color: "purple" }],
+        fields: [
+          { id: "address", label: "管理地址", value: device.address },
+          { id: "location", label: "区域", value: device.location },
+          { id: "owner", label: "负责人", value: device.owner },
+          { id: "version", label: "固件版本", value: device.version },
+          { id: "status", label: "状态", value: device.status },
+        ],
+      };
+    });
     type DeviceRecord = typeof sampleRecords[number];
     type DeviceGroup = { name: string; type: "static" | "dynamic"; level: string; joinedAt: string };
     const deviceId = ref<DeviceRecord["id"]>();
@@ -210,7 +217,7 @@ export default {
       addedGroups.value[row.id] = [...(addedGroups.value[row.id] ?? []), { ...group, joinedAt }];
     }
     function openSecondLevel() {
-      window.location.hash = "#patterns/second-level-page";
+      window.location.hash = "#patterns/third-level-page?mode=list";
     }
     return {
       mode, collapsed, drawerOpen, showAccount, activePageTab, tabs, deviceOverview,

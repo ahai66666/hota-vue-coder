@@ -2,10 +2,22 @@
   "id": "device-detail-drawer",
   "name": "抽屉场景 · 设备详情",
   "english": "Device Detail Drawer",
-  "when": "用于从设备列表查看单台设备的详情。",
+  "keywords": [
+    "查看单台设备的详情",
+    "点击设备行查看详情",
+    "列表打开详情抽屉",
+    "查看设备日志",
+    "保留列表筛选",
+    "列表保留筛选查看详情",
+    "从行打开设备日志"
+  ],
+  "when": "用户在列表、分组或页签里临时查看单条设备的基本信息、分组或日志，并需要回到原列表继续操作。",
   "use": "按资产 ID device-detail-drawer 复制，从项目 src/components/device-detail-drawer/index.vue 导入。",
   "api": "v-model 控制抽屉显隐，device-name、serial-number、system-version 配置概览，status-fields 和 fields 分别传入设备状态和设备信息，groups、upgrade-logs、user-logs、remark 配置分组、日志和备注。action 事件返回 delete 或 join-group，由调用方处理。",
   "parts": [
+    "选型边界。需要独立地址、主工作区或长编辑流程时用三级页面；只需确认一个动作时用 Dialog。",
+    "交互接线。由行操作传入 deviceId，关闭后保留分组、筛选和页码。查看模式可隐藏写操作。",
+    "只查看设备时可设 show-actions=false 隐藏底部写操作。启用操作时由调用方接收 action，并按当前设备 ID 更新数据。",
     "点击设备名称链接，从右侧打开「设备详情」抽屉。框架直接复用抽屉 · Drawer 的 HotaDrawer，宽度为 640px，窄屏时以视口宽度为上限。",
     "概览左侧使用大尺寸装饰图标，与右侧内容顶对齐。右侧使用 20px 标题、设备序列号和系统版本。标题与两行描述依次相隔 4px，概览与页签相隔 24px。",
     "页签包括基础信息、升级日志、用户日志。基础信息依次展示设备状态、设备信息、归属分组信息和备注，四个分区标题使用 --font-headline-3。前两组各放四个上下布局的只读字段，按 2×2 排列。",

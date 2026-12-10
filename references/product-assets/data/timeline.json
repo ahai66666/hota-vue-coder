@@ -9,7 +9,7 @@
   "example": "<el-timeline class=\"hota-task-timeline\">\n  <el-timeline-item timestamp=\"09:30\" data-task-state=\"completed\">\n    <strong>设备接入</strong> · 已完成\n  </el-timeline-item>\n  <el-timeline-item timestamp=\"正在检测设备连通性\" data-task-state=\"current\" aria-current=\"step\">\n    <strong>首次状态检查</strong> · 进行中\n  </el-timeline-item>\n  <el-timeline-item timestamp=\"检查完成后发布结果\" data-task-state=\"pending\" hollow>\n    <strong>发布检查结果</strong> · 未开始\n  </el-timeline-item>\n</el-timeline>\n\n<!-- 小尺寸 -->\n<el-timeline class=\"hota-task-timeline hota-task-timeline--small\">\n  <el-timeline-item timestamp=\"正在检测设备连通性\" data-task-state=\"current\" aria-current=\"step\">\n    首次状态检查 · 进行中\n  </el-timeline-item>\n</el-timeline>",
   "source": "scripts/gallery/template/src/views/controls/timeline/index.vue",
   "preview": "#controls/timeline",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "parts": [
     "进行中使用黑色实心圆点，配合 aria-current=\"step\"。未开始使用浅灰底和灰色描边。已完成使用白底和一级文本色描边。",
     "小尺寸的三个状态共用 8 × 8px 节点，正文使用 --font-headline-1，补充信息使用 --font-body-1。已完成、进行中的补充信息使用一级文本色，未开始使用二级文本色。",

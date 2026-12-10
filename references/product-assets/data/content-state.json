@@ -2,6 +2,7 @@
   "id": "content-state",
   "name": "内容状态",
   "english": "Content State",
+  "keywords": ["加载失败重试", "查询无结果", "没有权限"],
   "when": "用于统一加载、无结果、异常等内容状态。",
   "use": "按资产 ID content-state 复制，从项目 src/components/content-state/index.vue 导入并注册。",
   "api": "state：当前状态；action-label：操作文案；@action：执行业务动作。",

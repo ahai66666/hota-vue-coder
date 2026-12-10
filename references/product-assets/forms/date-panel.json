@@ -9,7 +9,7 @@
   "example": "<el-date-picker-panel v-model=\"date\" />",
   "source": "scripts/gallery/template/src/views/controls/date-panel/index.vue",
   "preview": "#controls/date-panel",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "implementation": {
     "runtime": "ElDatePickerPanel",
     "style": "scripts/preview/assets/style/element/date-picker.css"

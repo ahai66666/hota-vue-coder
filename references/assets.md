@@ -41,7 +41,7 @@ node scripts/preview-components.mjs
 | 表单校验与提交；按字段配置一组输入或只读展示；仅查看键值 | 分别用 [Form](product-assets/forms/form.json)、[Form Block](product-assets/blocks/form-block.json)、[Read-only Form](product-assets/forms/read-only-form.json)。 |
 | 通用卡片容器；复用设备表格或图表卡；组合卡片页签、分组树与设备卡片 | 分别用 [Section Card](product-assets/basic/section-card.json)、[Card Block](product-assets/blocks/card-block.json)、[Card Group](product-assets/blocks/card-group.json)。 |
 | 普通数据表格；大量记录的虚拟化表格 | 分别使用 [Table](product-assets/data/table.json) 和 [Virtualized Table](product-assets/data/table-v2.json)，统一使用表头分隔线调宽及溢出列设置。 |
-| 单张表格顶部切换数据；用多张统计卡片作页签 | 分别用 [Card Block 的带页签设备表格](product-assets/blocks/tabbed-device-table-card.json)和 [Card Group 的统计页签](product-assets/blocks/device-statistic-tabs.json)。 |
+| 用文字页签切换表格类别；用「全部」和各类型的数量卡片筛选同一张表格 | 分别用 [Card Block 的带页签设备表格](product-assets/blocks/tabbed-device-table-card.json)和 [Card Group 的统计页签](product-assets/blocks/device-statistic-tabs.json)。 |
 | 在同一层切换内容；弹出操作列表；原位展开补充内容 | 分别用 [Tabs](product-assets/navigation/tabs.json)、[Dropdown](product-assets/navigation/dropdown.json)、[Collapsible Menu](product-assets/navigation/collapsible-menu.json)。 |
 | 一个独立操作；多项操作需要统一尺寸、顺序和对齐 | 分别用 [Button](product-assets/basic/button.json)和 [Button Actions](product-assets/blocks/button-actions.json)。 |
 

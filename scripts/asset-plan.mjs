@@ -33,7 +33,7 @@ export function checkAssetPlan(root, project, modules, required) {
     const role = item.role.trim();
     roles.add(role);
     const mod = labels.get(item.in);
-    if (!mod?.template) fail(role + "：in 应指向从 app.vue 可达的实际 Vue 源码：" + item.in);
+    if (!mod?.template) fail(role + "：in 应指向从项目入口可达的实际 Vue 源码：" + item.in);
     const byGuide = nonempty(item.guide);
     const exception = nonempty(item.customReason);
     if (byGuide === exception) fail(role + "：guide 或 customReason 只填一项。");

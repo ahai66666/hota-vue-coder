@@ -2,10 +2,12 @@
   "id": "card-block",
   "name": "卡片",
   "english": "Card",
-  "when": "用于复用既有的设备信息、设备说明、表格、图表或步骤条卡片。通用容器用 Section Card，跨卡片联动用 Card Group。",
+  "when": "需要单张设备信息、说明、表格、图表或步骤条卡片，并希望沿用现有字段排列和操作区。",
   "use": "按资产 ID card-block 装配，从项目 src/components/card-block/ 导入对应卡片。设备表格和设备说明的具体接入见各变体说明。",
   "api": "TitledCard 接收 title，默认插槽放正文，#actions 配置标题栏右侧操作。DeviceGroupCard 接收 static-groups、dynamic-groups；StepsCard 接收 steps 和 active。",
   "parts": [
+    "选型边界。拿来承载任意正文时用 Section Card；多张卡片之间需要共享筛选或选中状态时查 Card Group。",
+    "交互接线。从分类目录选具体变体。详情和列表按钮携带设备 ID 或当前范围。",
     "有标题的卡片直接使用 Section Card 的标题区与正文区。TitledCard 的默认插槽装配正文，actions 插槽放置标题栏右侧操作。",
     "有标题和无标题两种卡片均使用 hota-section--flat 去除阴影。"
   ],
@@ -33,5 +35,11 @@
   "implementation": {
     "source": "assets/reusable/card-block/titled-card.vue"
   },
-  "setup": "TitledCard 从 src/components/card-block/titled-card.vue 导入。图表使用项目 assets/shared/chart.js，图表容器需指定高度。"
+  "setup": "TitledCard 从 src/components/card-block/titled-card.vue 导入。图表使用项目 assets/shared/chart.js，图表容器需指定高度。",
+  "keywords": [
+    "设备卡片组合",
+    "图表卡片",
+    "设备信息卡",
+    "步骤条卡片"
+  ]
 }

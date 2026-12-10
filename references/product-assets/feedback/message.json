@@ -51,7 +51,7 @@
     ]
   ],
   "preview": "#controls/message",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "implementation": {
     "runtime": "ElMessage"
   }

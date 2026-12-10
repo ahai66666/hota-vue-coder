@@ -2,6 +2,7 @@
   "id": "table-v2",
   "name": "虚拟化表格",
   "english": "Virtualized Table",
+  "keywords": ["大数据量列表", "虚拟滚动", "虚拟表格"],
   "when": "用于行数多的虚拟化表格。",
   "use": "按资产 ID table 装配，从 src/components/table/virtual-table.vue 导入 HotaVirtualTable。",
   "api": "data / columns：行和列结构；width / height：视口尺寸。header-height / row-height：传入 --size_level20 对应的数值 40。",
@@ -9,7 +10,7 @@
   "example": "<HotaVirtualTable :data=\"rows\" :columns=\"columns\" :width=\"width\" :height=\"height\"\n  :header-height=\"40\" :row-height=\"40\" row-key=\"id\" />",
   "source": "scripts/gallery/template/src/views/controls/table-v2/index.vue",
   "preview": "#controls/table-v2",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--surface-accent-subtle",

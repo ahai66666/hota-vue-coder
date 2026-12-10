@@ -23,6 +23,7 @@ hota-vue-coder/
 |   |-- asset-catalog.json   装配清单，登记资产 ID、依赖与复制路径
 |   |-- asset-selection.md  选型方法、组合示例与构建检查
 |   |-- design_system.md    Token 和组件外观规则
+|   |-- components_index.md  按用途定位组件、Block 和 Pattern
 |   |-- icon-library.md     图标使用与维护规则
 |   `-- runtime-contract.md 项目运行范围和约束
 |-- assets/
@@ -72,12 +73,16 @@ node scripts/preview-components.mjs
 
 | 生成项目中的路径 | 用途 |
 | --- | --- |
-| `app.vue`、`app.css` | 页面入口和项目样式 |
+| `src/App.vue`、`src/main.js` | 页面装配和标准 Vue 入口 |
+| `src/pages/<Page>/` | 页面入口、局部组件和页面专用服务 |
+| `src/api/mock/` | 跨页服务的演示数据 |
+| `src/i18n/locales/` | 按需生成的中英文词典 |
+| `public/library/` | Element Plus 2.13.1 等本地运行库 |
 | `src/components/` | 已装配的 HOTA 组件和 Block |
 | `src/views/` | 已装配的 Pattern 和项目页面 |
-| `assets/` | 当前项目使用的 Token、样式、图标和运行库 |
+| `assets/` | 当前项目使用的 Token、样式和 HOTA 资产 |
 | `hota-project.json` | 项目配置和资产装配记录 |
 | `hota-asset-plan.json` | 记录选用了哪些资产，以及在哪个 Vue 文件里使用 |
-| `index.page.html` | 构建生成的离线页面，打开时保留同目录的 `assets/` |
+| `index.hotal.html` | 构建生成的离线页面，打开时保留同目录的 `assets/` 和 `public/` |
 
 项目装配以 [实际登记的复制路径](references/asset-catalog.json)为准。首次使用请从 [SKILL.md 的运行与交付](SKILL.md#运行与交付)开始。

@@ -9,7 +9,7 @@
   "example": "<el-mention v-model=\"message\" :options=\"people\" />",
   "source": "scripts/gallery/template/src/views/controls/mention/index.vue",
   "preview": "#controls/mention",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "implementation": {
     "runtime": "ElMention"
   }

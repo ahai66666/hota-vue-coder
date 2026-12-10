@@ -9,7 +9,7 @@
   "example": "<el-tooltip :trigger=\"['hover', 'focus']\" placement=\"top\" effect=\"light\"\n  :offset=\"4\" popper-class=\"hota-tooltip\" content=\"复制设备名称\">\n  <el-button>复制</el-button>\n</el-tooltip>",
   "source": "scripts/gallery/template/src/views/controls/tooltip/index.vue",
   "preview": "#controls/tooltip",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "parts": [
     "文字提示与 Popover 共用字体、配色、圆角和阴影。气泡随文字宽度收缩，阴影为 0 8px 24px 0、黑色 16% 不透明度。"
   ],

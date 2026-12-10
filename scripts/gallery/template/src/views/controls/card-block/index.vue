@@ -75,15 +75,15 @@
       <h2 id="card-block-untitled">无标题</h2>
       <section v-if="!example" class="gallery-card-example" aria-labelledby="untitled-card-one">
         <h3 id="untitled-card-one">卡片一 · 设备信息</h3>
-        <DeviceInfoCard name="核心交换机 01" title-href="#patterns/third-level-page" :tags="deviceTags" :fields="deviceFields" />
+        <DeviceInfoCard :name="overviewDevice.name" :title-href="'#patterns/third-level-page?device=' + overviewDevice.id" :tags="deviceTags" :fields="deviceFields" />
       </section>
       <section v-if="!example || example === 'device-description-card'" class="gallery-card-example" aria-labelledby="untitled-card-two">
         <h3 id="untitled-card-two">卡片二 · 设备说明</h3>
         <el-switch v-model="descriptionCollapsible" active-text="显示折叠按钮" aria-label="显示折叠按钮" />
-        <DeviceInfoCard name="核心交换机 02" :tags="deviceTags" description="部署于台北机房，负责核心网络接入。" :fields="deviceDescriptionFields"
+        <DeviceInfoCard :name="descriptionDevice.name" :tags="deviceTags" :description="descriptionDevice.description" :fields="deviceDescriptionFields"
           :collapsible="descriptionCollapsible">
           <template #actions>
-            <ButtonActions size="large" aria-label="核心交换机 02 操作"
+            <ButtonActions size="large" :aria-label="descriptionDevice.name + ' 操作'"
               :primary-action="{ id: 'details', label: '查看详情' }"
               :secondary-actions="[{ id: 'list', label: '设备列表' }]"
               @action="openDevicePage" />
@@ -96,15 +96,43 @@
           <el-radio :value="true">带复选框</el-radio>
           <el-radio :value="false">无复选框</el-radio>
         </el-radio-group>
-        <DeviceTableCard :records="sampleRecords" :selectable="selectable" :row-filter="deviceRowFilter">
+        <DeviceTableCard :records="cardDevices" :columns="deviceColumns" :selectable="selectable"
+          :row-filter="deviceRowFilter" :batch-actions="deviceBatchActions" @batch-action="openDeviceBatch">
           <template #advanced-filter>
             <AdvancedFilter v-model="deviceFilters" :fields="deviceFilterFields" @save="saveDeviceFilters" />
           </template>
         </DeviceTableCard>
+        <el-dialog v-model="deviceBatchOpen" :title="deviceBatchTitle"
+          :width="deviceBatchAction === 'delete' ? '300px' : undefined"
+          :class="{ 'hota-dialog-custom-content': deviceBatchAction !== 'delete' }">
+          <template v-if="deviceBatchAction === 'delete'" #header="{ titleId, titleClass }">
+            <span :id="titleId" :class="[titleClass, 'hota-dialog-title']" role="heading" aria-level="2">
+              <Icon class="hota-dialog-status hota-dialog-status--error" name="dialog-error" size="var(--size_level12)" />
+              <span>{{ deviceBatchTitle }}</span>
+            </span>
+          </template>
+          <p v-if="deviceBatchAction === 'delete'">确定删除选中的 {{ deviceBatchIds.length }} 台设备？</p>
+          <el-form v-else label-position="top" @submit.prevent="confirmDeviceBatch">
+            <el-form-item v-if="deviceBatchAction === 'remark'" label="备注">
+              <el-input v-model="deviceBatchValue" type="textarea" :rows="3" placeholder="请输入备注" />
+            </el-form-item>
+            <el-form-item v-else label="目标分组">
+              <el-select v-model="deviceBatchValue" placeholder="请选择分组" style="width: 100%">
+                <el-option v-for="group in deviceGroups" :key="group" :label="group" :value="group" />
+              </el-select>
+            </el-form-item>
+          </el-form>
+          <template #footer>
+            <ButtonActions size="large" :primary-action="deviceBatchConfirm"
+              :secondary-actions="[{ id: 'cancel', label: '取消' }]" @action="handleDeviceBatchAction" />
+          </template>
+        </el-dialog>
       </section>
       <section v-if="!example || example === 'tabbed-device-table-card'" class="gallery-card-example" aria-labelledby="tabbed-device-table-example">
         <h3 id="tabbed-device-table-example">设备表格 · 带页签</h3>
-        <TabbedDeviceTableCard v-model="activeDeviceTab" :tabs="deviceTableTabs" />
+        <TabbedDeviceTableCard v-model="activeDeviceTab" :tabs="deviceTableTabs" link-names
+          @name-click="openTabbedDevice" />
+        <DeviceRecordDrawer v-model="tabbedDrawerOpen" :record="tabbedDevice" />
       </section>
       <section v-if="!example" class="gallery-card-example" aria-labelledby="untitled-card-four">
         <h3 id="untitled-card-four">卡片四 · 步骤条</h3>
@@ -120,9 +148,11 @@ import { ElMessage } from "element-plus";
 import AdvancedFilter from "../../../components/advanced-filter/index.vue";
 import Chart from "../../../../assets/shared/chart.js";
 import { Icon } from "../../../../assets/shared/icon.js";
-import { sampleRecords } from "../../../api/preview.ts";
+import { groupDeviceRecords } from "../../../api/group-devices.ts";
+import { sampleRecords, getCardDevices, getOverviewDevices } from "../../../api/preview.ts";
 import ButtonActions from "../../../components/button-actions/index.vue";
 import DeviceGroupExample from "./device-group-example.vue";
+import DeviceRecordDrawer from "../device-record-drawer.vue";
 import DeviceInfoCard from "../../../components/card-block/device-info-card.vue";
 import DeviceTableCard from "../../../components/card-block/device-table-card.vue";
 import StepsCard from "../../../components/card-block/steps-card.vue";
@@ -135,23 +165,75 @@ import TitledCard from "../../../components/card-block/titled-card.vue";
 
 export default {
   name: "GalleryCardBlockSample",
-  components: { AdvancedFilter, ButtonActions, Chart, ChartBottomLegend, CircularChartRight, DeviceGroupExample, DeviceInfoCard, DeviceTableCard, HotaDataTable, Icon, StepsCard, TabbedDeviceTableCard, TitledCard },
+  components: { AdvancedFilter, ButtonActions, Chart, ChartBottomLegend, CircularChartRight, DeviceGroupExample, DeviceInfoCard, DeviceRecordDrawer, DeviceTableCard, HotaDataTable, Icon, StepsCard, TabbedDeviceTableCard, TitledCard },
   props: { variant: String, example: String },
   setup() {
     const selectable = ref(true);
-    const deviceFilters = ref<{ location?: string | null; status?: string | null }>({});
-    const deviceFilterFields = ([
-      { id: "location", label: "区域" },
-      { id: "status", label: "状态" },
-    ] as const).map(field => ({
-      ...field,
-      options: [...new Set(sampleRecords.map(row => row[field.id]))].map(value => ({ label: value, value })),
-    }));
+    const cardDevices = ref(getCardDevices());
+    const deviceColumns = [
+      { key: "name", title: "设备名称", minWidth: 110 },
+      { key: "code", title: "设备代码", minWidth: 108, filterable: true },
+      { key: "type", title: "设备类型", minWidth: 100, filterable: true },
+      { key: "location", title: "区域", minWidth: 100, filterable: true },
+      { key: "status", title: "状态", minWidth: 84, filterable: true },
+      { key: "address", title: "管理地址", minWidth: 128 },
+      { key: "remark", title: "备注", minWidth: 110 },
+      { key: "group", title: "分组", minWidth: 100 },
+    ] as const;
+    const filterColumns = deviceColumns.filter(column => "filterable" in column);
+    const deviceFilters = ref<Record<string, (string | number)[]>>({});
+    const deviceFilterFields = computed(() => filterColumns.map(({ key, title }) => ({
+      id: key, label: title,
+      options: [...new Set(cardDevices.value.map(row => row[key]))].map(value => ({ label: value, value })),
+    })));
     const deviceRowFilter = computed(() => {
-      const { location, status } = deviceFilters.value;
-      return (row: typeof sampleRecords[number]) =>
-        (!location || row.location === location) && (!status || row.status === status);
+      const activeFilters = filterColumns.filter(({ key }) => deviceFilters.value[key]?.length)
+        .map(({ key }) => ({ key, value: deviceFilters.value[key] }));
+      return (row: typeof cardDevices.value[number]) =>
+        activeFilters.every(({ key, value }) => value.includes(row[key]));
     });
+
+    const deviceBatchActions = [
+      { id: "remark", label: "批量备注" },
+      { id: "delete", label: "批量删除" },
+      { id: "group", label: "批量加入分组" },
+    ] as const;
+    type BatchActionId = typeof deviceBatchActions[number]["id"];
+    const deviceGroups = ["核心网络", "接入网络", "机房监控"];
+    const deviceBatchOpen = ref(false);
+    const deviceBatchAction = ref<BatchActionId>("remark");
+    const deviceBatchIds = ref<number[]>([]);
+    const deviceBatchValue = ref("");
+    const deviceBatchTitle = computed(() => deviceBatchActions.find(action => action.id === deviceBatchAction.value)?.label);
+
+    const deviceBatchConfirm = computed(() => deviceBatchAction.value === "delete"
+      ? { id: "confirm", label: "删除", type: "danger" as const }
+      : { id: "confirm", label: "确定", disabled: !deviceBatchValue.value.trim() });
+
+    function handleDeviceBatchAction(action: string) {
+      if (action === "cancel") deviceBatchOpen.value = false;
+      else confirmDeviceBatch();
+    }
+
+    function openDeviceBatch({ action, ids }: { action: BatchActionId; ids: number[] }) {
+      deviceBatchAction.value = action;
+      deviceBatchIds.value = ids;
+      deviceBatchValue.value = "";
+      deviceBatchOpen.value = true;
+    }
+
+    function confirmDeviceBatch() {
+      const action = deviceBatchAction.value;
+      const value = deviceBatchValue.value.trim();
+      if (action !== "delete" && !value) return;
+      const selected = new Set(deviceBatchIds.value);
+      if (action === "delete") {
+        cardDevices.value = cardDevices.value.filter(row => !selected.has(row.id));
+      } else {
+        cardDevices.value = cardDevices.value.map(row => selected.has(row.id) ? { ...row, [action]: value } : row);
+      }
+      deviceBatchOpen.value = false;
+    }
 
     function saveDeviceFilters(values: typeof deviceFilters.value) {
       try {
@@ -162,17 +244,23 @@ export default {
       }
     }
     const activeDeviceTab = ref("all");
+    const tabbedDrawerOpen = ref(false);
+    const tabbedDevice = ref<typeof groupDeviceRecords[number]>();
+    function openTabbedDevice(row: typeof groupDeviceRecords[number]) {
+      tabbedDevice.value = row;
+      tabbedDrawerOpen.value = true;
+    }
     const deviceStatusTabs = [
       { id: "online", label: "在线设备", status: "在线" },
       { id: "maintenance", label: "维护中设备", status: "维护中" },
       { id: "offline", label: "离线设备", status: "离线" },
     ];
     const deviceTableTabs = [
-      { id: "all", label: "全部设备", records: sampleRecords },
+      { id: "all", label: "全部设备", records: groupDeviceRecords },
       ...deviceStatusTabs.map(tab => ({
         id: tab.id,
         label: tab.label,
-        records: sampleRecords.filter(row => row.status === tab.status),
+        records: groupDeviceRecords.filter(row => row.status === tab.status),
       })),
     ];
     const descriptionCollapsible = ref(true);
@@ -182,24 +270,29 @@ export default {
       { id: "complete", title: "完成" },
     ];
     function openDevicePage(action: string) {
-      window.location.hash = action === "details" ? "#patterns/third-level-page" : "#patterns/second-level-page";
+      window.location.hash = action === "details"
+        ? "#patterns/third-level-page?device=" + encodeURIComponent(descriptionDevice.id)
+        : "#patterns/third-level-page?mode=list";
     }
     const deviceTags = [{ id: "latest", label: "最新获得", color: "purple" }];
-    const deviceFields = [
-      { id: "address", label: "管理地址", value: "192.168.1.10" },
-      { id: "location", label: "区域", value: "台北机房" },
-      { id: "owner", label: "负责人", value: "网络运维组" },
-      { id: "version", label: "固件版本", value: "V2.1.0" },
-    ];
+    const [overviewDevice, descriptionDevice] = getOverviewDevices();
+    function overviewFields(device: typeof overviewDevice) {
+      return [
+        { id: "address", label: "管理地址", value: device.address },
+        { id: "location", label: "区域", value: device.location },
+        { id: "owner", label: "负责人", value: device.owner },
+        { id: "version", label: "固件版本", value: device.version },
+      ];
+    }
+    const deviceFields = overviewFields(overviewDevice);
     const upgradeResults = [
       { name: "成功", value: 92, color: "var(--color-success)" },
       { name: "失败", value: 8, color: "var(--color-error)" },
       { name: "待升级", value: 25, color: "var(--gray-10)" },
     ];
     const deviceDescriptionFields = [
-      { id: "address", label: "管理地址", value: "192.168.1.11" },
-      ...deviceFields.slice(1),
-      { id: "status", label: "状态", value: "在线" },
+      ...overviewFields(descriptionDevice),
+      { id: "status", label: "状态", value: descriptionDevice.status },
       { id: "rack", label: "机柜", value: "A02" },
       { id: "ports", label: "端口数量", value: "48" },
     ];
@@ -321,7 +414,10 @@ export default {
       chartCards, stackedCharts, trendVersion, trendDays, stackedLegendSelection, onStackedChartRendered, handleStackedLegendAction,
       versionChart, versions, versionListOpen, onVersionChartRendered, upgradeProgress, successful, failed, total, deviceTags, deviceFields, cardSteps,
       deviceDescriptionFields, descriptionCollapsible, selectable, sampleRecords, openDevicePage,
-      activeDeviceTab, deviceTableTabs, deviceFilters, deviceFilterFields, deviceRowFilter, saveDeviceFilters,
+      deviceBatchActions, deviceGroups, deviceBatchOpen, deviceBatchAction, deviceBatchIds,
+      deviceBatchValue, deviceBatchTitle, deviceBatchConfirm, handleDeviceBatchAction, openDeviceBatch, confirmDeviceBatch,
+      overviewDevice, descriptionDevice, tabbedDrawerOpen, tabbedDevice, openTabbedDevice,
+      activeDeviceTab, deviceTableTabs, cardDevices, deviceColumns, deviceFilters, deviceFilterFields, deviceRowFilter, saveDeviceFilters,
     };
   },
 };

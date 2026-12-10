@@ -12,7 +12,7 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { ensureEnvironment } from "./environment.mjs";
-import { readProject, verifyBuildInfo, validateLocalResources } from "./project.mjs";
+import { readProject, previewName, libraryDir, verifyBuildInfo, validateLocalResources } from "./project.mjs";
 ensureEnvironment();
 
 // --- parse --dir argument (the scaffold path to verify) ---
@@ -23,11 +23,11 @@ if (dirIdx === -1 || !args[dirIdx + 1]) {
   process.exit(1);
 }
 const ROOT = resolve(args[dirIdx + 1]);
-readProject(ROOT);
+const project = readProject(ROOT);
 verifyBuildInfo(ROOT);
 
-const HTML = resolve(ROOT, "index.page.html");
-const LIB = (name) => resolve(ROOT, "assets/library", name);
+const HTML = resolve(ROOT, previewName(project));
+const LIB = (name) => resolve(ROOT, libraryDir(project), name);
 
 // --- minimal DOM/browser stubs (enough for UMD init + Vue mount) ---
 let stubDocument; // 先声明(stubElement 在其初始化期间即被调用,此时为 undefined)
@@ -36,6 +36,7 @@ function stubElement(tagName) {
   const attributes = new Map();
   const el = {
     nodeType: 1,
+    getRootNode() { return stubDocument; },
     namespaceURI: "http://www.w3.org/1999/xhtml",
     style: { setProperty() {}, getPropertyValue() { return ""; }, removeProperty() {} },
     sheet: { insertRule() {}, cssRules: [] },
@@ -335,6 +336,9 @@ for (const name of [
   if (!globalThis[name]) globalThis[name] = class {};
   stubWindow[name] = globalThis[name];
 }
+globalThis.Document = class {};
+Object.setPrototypeOf(stubDocument, globalThis.Document.prototype);
+globalThis.ShadowRoot = stubWindow.ShadowRoot = class {};
 if (!globalThis.Image) globalThis.Image = class {};
 
 const Vue = execIife(await readFile(LIB("vue.global.prod.js"), "utf8"), "Vue");
@@ -370,6 +374,10 @@ console.log(`PASS  ElementPlus ${ElementPlus.version} loaded (ElButton/ElConfigP
 // ---- 4. Element Plus zh-cn locale ----
 execUmd(await readFile(LIB("element-zh-cn.min.js"), "utf8"));
 const ElementPlusLocaleZhCn = globalThis.ElementPlusLocaleZhCn;
+if (project.layout === "src") {
+  execUmd(await readFile(LIB("element-en.min.js"), "utf8"));
+  globalThis.ElementPlusIconsVue = execIife(await readFile(LIB("element-plus-icons-vue.iife.min.js"), "utf8"), "ElementPlusIconsVue");
+}
 if (!ElementPlusLocaleZhCn || !ElementPlusLocaleZhCn.el) {
   console.error("FAIL  element-zh-cn.min.js did not expose ElementPlusLocaleZhCn");
   process.exit(1);
@@ -478,5 +486,5 @@ if (collectedErrors.length) {
 }
 
 console.log(`PASS  business #root mounted once; ${Math.max(0,mountCount-rootMountCount)} auxiliary mount(s) allowed`);
-console.log(`OK    index.page.html verified`);
+console.log(`OK    ${previewName(project)} verified`);
 console.log("RUNTIME: stub-dom smoke passed\nBROWSER: not-run\nTYPECHECK: not-run");

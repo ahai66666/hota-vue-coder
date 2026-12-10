@@ -9,7 +9,7 @@
   "example": "<el-tour v-model=\"showTour\">\n<el-tour-step target=\"#save-button\" title=\"保存修改\" /></el-tour>",
   "source": "scripts/gallery/template/src/views/controls/tour/index.vue",
   "preview": "#controls/tour",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "implementation": {
     "runtime": "ElTour"
   }

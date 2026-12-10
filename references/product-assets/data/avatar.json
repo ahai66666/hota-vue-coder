@@ -9,7 +9,7 @@
   "example": "<el-avatar :src=\"avatarUrl\">王</el-avatar>",
   "source": "scripts/gallery/template/src/views/controls/avatar/index.vue",
   "preview": "#controls/avatar",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--size_level12",

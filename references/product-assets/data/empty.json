@@ -9,7 +9,7 @@
   "example": "<el-empty description=\"暂无设备\" />",
   "source": "scripts/gallery/template/src/views/controls/empty/index.vue",
   "preview": "#controls/empty",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "implementation": {
     "runtime": "ElEmpty",
     "style": "scripts/preview/assets/style/element/empty.css"

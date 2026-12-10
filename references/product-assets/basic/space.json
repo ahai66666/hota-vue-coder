@@ -9,7 +9,7 @@
   "example": "<!-- 横排按钮，宽度不足时自动换行 -->\n<el-space wrap style=\"gap: var(--spacing-inline)\">\n  <el-button>编辑</el-button>\n  <el-button>复制</el-button>\n  <el-button>导出</el-button>\n</el-space>\n\n<!-- 竖排状态提示，左对齐 -->\n<el-space direction=\"vertical\" alignment=\"flex-start\" style=\"gap: var(--spacing-2)\">\n  <el-tag type=\"success\">网关运行正常</el-tag>\n  <el-tag type=\"warning\">交换机待检查</el-tag>\n</el-space>",
   "source": "scripts/gallery/template/src/views/controls/space/index.vue",
   "preview": "#controls/space",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "scenarios": [
     "工具栏按钮横排，例如把编辑、复制、导出按相同距离摆在一行。",
     "标签或筛选项数量不固定时用横排加 wrap，宽度不够时自动换到下一行。",

@@ -15,7 +15,7 @@
     ]
   ],
   "preview": "#controls/switch",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "implementation": {
     "runtime": "ElSwitch",
     "style": "scripts/preview/assets/style/element/switch.css"

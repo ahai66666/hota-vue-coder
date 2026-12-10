@@ -48,7 +48,7 @@
         <HotaDataTable :data="userLogs" :columns="userColumns" empty-text="暂无用户日志" />
       </el-tab-pane>
     </el-tabs>
-    <template #footer>
+    <template v-if="showActions" #footer>
       <ButtonActions size="large"
         :primary-action="{ id: 'join-group', label: '加入分组' }"
         :secondary-actions="[{ id: 'delete', label: '删除' }]"
@@ -75,6 +75,7 @@ export default {
   components: { ButtonActions, DecorativeIcon, HotaDataTable, HotaDrawer, Icon, ReadOnlyForm },
   props: {
     modelValue: Boolean,
+    showActions: { type: Boolean, default: true },
     deviceName: { type: String, required: true },
     serialNumber: { type: String, required: true },
     systemVersion: { type: String, required: true },

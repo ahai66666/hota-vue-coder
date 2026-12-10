@@ -61,7 +61,7 @@
   ],
   "setup": "const region = ref([])\nconst regions = [{ value: 'north', label: '北区', children: [{ value: 'room-a', label: 'A 机房' }] }]",
   "preview": "#controls/cascader",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "implementation": {
     "runtime": "ElCascader",
     "style": "scripts/preview/assets/style/element/cascader.css"

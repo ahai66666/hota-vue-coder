@@ -111,6 +111,7 @@ import zhCn from "./assets/shared/element-zh.js";
 import { Icon } from "./assets/shared/icon.js";
 import IconLibrary from "./src/views/icon-library/index.vue";
 import Foundations from "./src/views/foundations/index.vue";
+import { assetSearchScore } from "./src/views/asset-search.ts";
 import { componentGroups } from "./src/views/controls/catalog.ts";
 import ComponentGuide from "./src/views/controls/guide.vue";
 import { gallerySamples } from "./src/views/controls/samples-data.ts";
@@ -200,11 +201,13 @@ export default {
     const activeAsset = computed(() => componentGuide.composites[tab.value]?.find(entry => entry.id === asset.value));
     const variantGuides = Object.values(componentGuide.variants);
     const exampleRoute = ref("");
+    const deviceRoute = ref<{ id?: string; list?: boolean }>({});
     const activeVariant = computed(() => componentGuide.variants[exampleRoute.value]);
     const activeGuide = computed(() => activeVariant.value || activeAsset.value);
     const activeExampleProps = computed(() => ({
       ...(cardVariant.value ? { variant: cardVariant.value.id } : {}),
       ...(activeVariant.value ? { example: activeVariant.value.id } : {}),
+      ...(tab.value === "patterns" && asset.value === "third-level-page" ? { deviceRoute: deviceRoute.value } : {}),
     }));
     const relatedVariants = computed(() => variantGuides.filter(guide => guide.parent === activeAsset.value?.id && guide.id !== activeGuide.value?.id));
     const activeSample = computed(() => {
@@ -220,42 +223,44 @@ export default {
     const searchableAssets = [
       {
         label: "设计基础",
-        items: [{ label: "图标库", english: "Icon Library", route: "icon-library", keywords: "图标 icons" }],
+        items: [{ label: "图标库", english: "Icon Library", route: "icon-library", keywords: ["图标", "icons"] }],
       },
       {
         label: "组件",
         items: components.map(entry => ({
-          label: entry.label, english: entry.english, route: "controls/" + entry.id, keywords: entry.api,
+          ...searchGuide(componentGuide.components[entry.id], "controls/" + entry.id),
+          label: entry.label, english: entry.english,
         })),
       },
       {
         label: "Block",
         items: componentGuide.composites.blocks.flatMap(entry => {
           const route = "blocks/" + entry.id;
-          const block = { label: entry.name, english: entry.english, route, keywords: "" };
+          const block = searchGuide(entry, route);
           const sections = entry.id === "card-block" ? cardVariants.map(variant => ({
             ...block, label: entry.name + " / " + variant.label, route: route + "/" + variant.id,
           })) : [];
-          const examples = variantGuides.filter(guide => guide.parent === entry.id).map(guide => ({
-            label: guide.name, english: guide.english, route: guide.preview.slice(1), keywords: guide.when,
-          }));
+          const examples = variantGuides.filter(guide => guide.parent === entry.id)
+            .map(guide => searchGuide(guide, guide.preview.slice(1)));
           return [block, ...sections, ...examples];
         }),
       },
       {
         label: "Pattern",
-        items: componentGuide.composites.patterns.map(entry => ({
-          label: entry.name, english: entry.english, route: "patterns/" + entry.id, keywords: "",
-        })),
+        items: componentGuide.composites.patterns.map(entry => searchGuide(entry, "patterns/" + entry.id)),
       },
     ];
+    function searchGuide(guide: { name?: string; english?: string; when?: string; api?: string; keywords?: string[] } | undefined, route: string) {
+      return {
+        label: guide?.name ?? "", english: guide?.english, route,
+        keywords: guide?.keywords, description: [guide?.when, guide?.api].join(" "),
+      };
+    }
     const assetSearchResults = computed(() => searchableAssets.map(group => ({
       label: group.label,
-      items: group.items.filter(entry => {
-        const text = [group.label, entry.label, entry.english, entry.route, entry.keywords].join(" ").toLowerCase();
-        return searchTerms.value.every(term => text.includes(term));
-      }),
-    })).filter(group => group.items.length > 0));
+      items: group.items.map(entry => ({ ...entry, score: assetSearchScore(entry, searchTerms.value) }))
+        .filter(entry => entry.score > 0).sort((a, b) => b.score - a.score),
+    })).filter(group => group.items.length > 0).sort((a, b) => b.items[0].score - a.items[0].score));
     const activeRoute = computed(() => {
       if (tab.value === "controls") return "controls/" + component.value;
       if (activeAsset.value) return activeVariant.value?.preview.slice(1) || [tab.value, asset.value, cardVariant.value?.id].filter(Boolean).join("/");
@@ -289,7 +294,10 @@ export default {
       else openGroup(id);
     }
     function applyRoute(route: string) {
-      const [routeSection, routeChild, routeVariant] = route.split("/");
+      const [pathname, query] = route.split("?", 2);
+      const params = new URLSearchParams(query);
+      deviceRoute.value = { id: params.get("device") || undefined, list: params.get("mode") === "list" };
+      const [routeSection, routeChild, routeVariant] = pathname.split("/");
       const section = routeSection === "assets" ? "controls" : routeSection;
       const child = routeSection === "assets" ? "section-card" : routeChild;
       if (!tabs.some(item => item.id === section)) return;
@@ -305,7 +313,7 @@ export default {
       if (entries) {
         asset.value = entries.some(entry => entry.id === child) ? child : defaultAssets[section];
         openGroup(section);
-        if (componentGuide.variants["#" + route]) exampleRoute.value = "#" + route;
+        if (componentGuide.variants["#" + pathname]) exampleRoute.value = "#" + pathname;
         if (section === "blocks" && asset.value === "card-block") {
           cardVariant.value = cardVariants.find(variant => variant.id === routeVariant);
           openGroup("card-block");

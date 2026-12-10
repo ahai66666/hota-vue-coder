@@ -9,7 +9,7 @@
   "example": "<el-cascader-panel v-model=\"region\" :options=\"regions\" />\n\n<el-cascader-panel\n  v-model=\"selectedRegions\"\n  :options=\"regions\"\n  :props=\"{ multiple: true }\"\n/>",
   "source": "scripts/gallery/template/src/views/controls/cascader-panel/index.vue",
   "preview": "#controls/cascader-panel",
-  "elementPlus": "2.13.5",
+  "elementPlus": "2.13.1",
   "tokens": [
     [
       "--spacing-1",
