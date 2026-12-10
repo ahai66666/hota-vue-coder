@@ -11,6 +11,7 @@
     "文字页签切换列表",
     "按待处理已完成切换表格"
   ],
+  "keywords": ["文字页签切换表格", "页签下的设备列表", "文字页签切换列表", "按待处理已完成切换表格"],
   "when": "表格上方需要用文字页签切换互斥的分类视图，例如全部、待处理、已完成。每个分类沿用相同列结构。",
   "use": "按资产 ID card-block 装配，从项目 src/components/card-block/tabbed-device-table-card.vue 导入。",
   "api": "tabs 必传，每项包含 id、label、records；记录含 id、name、location、status。v-model 绑定当前页签 ID。current-change 接收页签 ID 和当前行。可选 selectable 启用复选框与批量操作。开启 link-names 后，名称链接发出 name-click(row, tabId)，可打开对应设备抽屉。",

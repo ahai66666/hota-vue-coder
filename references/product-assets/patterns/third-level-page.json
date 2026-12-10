@@ -2,8 +2,8 @@
   "id": "third-level-page",
   "name": "三级页面",
   "english": "Third-level Page",
-  "keywords": ["三级面包屑", "列表到详情", "列表打开详情抽屉"],
-  "when": "用于需要继续深入查看的详情内容。默认显示独立三级页面，也可通过超链接在抽屉中打开部分三级内容。",
+  "keywords": ["三级面包屑", "从二级页面进入独立详情", "三级面包屑独立详情页"],
+  "when": "从二级页面继续进入独立某条记录详情，例如设备列表进入单台设备详情。需要保留列表操作上下文时，使用二级页面内的设备详情抽屉。",
   "use": "按资产 ID third-level-page 复制，从 src/views/third-level-page/index.vue 导入并注册。",
   "api": "独立页面沿用一级页面布局，通过 #breadcrumb 传入三级 Breadcrumb。device-overview 配置第一张卡片的 name、description、tags 和 fields，#device-actions 可配置卡片右侧操作，默认插槽承载后续卡片。抽屉场景沿用 SecondLevelPage 并复用 Device Detail Drawer，用表格的 name-click 事件打开所选设备的详情。",
   "parts": [

@@ -15,6 +15,7 @@
     "查询列表并批量处理",
     "筛选分页批量删除"
   ],
+  "keywords": ["批量删除", "批量备注", "批量加入分组", "查询分页", "设备查询", "批量操作", "查询列表并批量处理", "筛选分页批量删除"],
   "when": "页面工作集中在一张设备或同类实体列表，包含关键词、条件筛选、翻页、勾选或批量操作。",
   "use": "按资产 ID card-block 装配，从项目 src/components/card-block/device-table-card.vue 导入。",
   "api": "records 必传，每行包含 id、name、location、status。title 和 #actions 配置标题区。show-toolbar 控制搜索和批量操作区。selectable 默认开启，single-select 开启行单选。columns 定义业务列，#cell 定制单元格，#row-actions 启用右侧固定操作列，#operation-header 可改表头。",

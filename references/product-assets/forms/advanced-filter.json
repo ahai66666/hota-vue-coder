@@ -2,8 +2,8 @@
   "id": "advanced-filter",
   "name": "高级筛选",
   "english": "Advanced Filter",
-  "keywords": ["按区域筛选设备", "按状态筛选", "多条件查询", "多条件筛选", "筛选标签", "组合筛选"],
-  "when": "用于从列表或表格工具栏按多项条件筛选。入口默认收起。",
+  "keywords": ["按区域筛选设备", "按状态筛选", "多条件查询", "多条件筛选", "筛选标签", "组合筛选", "确认后应用筛选", "删除筛选标签恢复结果"],
+  "when": "一个列表需要按多个字段组合查询，例如同时按设备类型、区域和状态筛选。先修改草稿，确认后应用并显示可移除的已选条件。",
   "use": "按资产 ID advanced-filter 复制，从 src/components/advanced-filter/index.vue 导入。",
   "api": "fields 按顺序配置 { id, label, type?, options? }。type 支持 select、date、time，默认使用多选下拉选择器。多选字段返回数组，日期和时间保持单值。下拉选项使用 { label, value }，日期和时间仅通过面板选择。展台可切换 2 至 8 项。v-model 保存已应用条件，defaults 配置重置值，label 配置入口文案。#field 接收 field、value、update，可自定义控件。",
   "parts": [

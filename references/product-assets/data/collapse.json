@@ -2,7 +2,8 @@
   "id": "collapse",
   "name": "折叠面板",
   "english": "Collapse",
-  "when": "用于展开或折叠内容，并保留区块标题。",
+  "keywords": ["展开常见问题", "多段分组折叠"],
+  "when": "页面有一组可展开查看的内容段落，在收起时仍显示每段标题，例如按主题展开常见问题。单个行内文字触发展开可用 Collapsible Menu。",
   "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
   "api": "v-model：展开项；accordion：一次只展开一项；子项使用 name 标识。",
   "tokens": [

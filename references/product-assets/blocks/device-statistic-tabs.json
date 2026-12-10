@@ -14,6 +14,7 @@
     "总数卡片和分类卡片",
     "按数量卡片查看明细"
   ],
+  "keywords": ["统计卡片切换表格", "点数量卡片筛选列表", "分类数量联动", "多类型筛选表格", "全部和各类型卡片", "上面是数据下面是表格", "统计卡片页签", "总数卡片和分类卡片", "按数量卡片查看明细"],
   "when": "同一张表格有多种分类，且用户先看数量再钻取。顶部一张「全部」卡片和每类一张数量卡片，下方复用同一张表格。",
   "use": "按资产 ID card-group 装配，从项目 src/components/card-group/index.vue 导入 CardGroup。",
   "api": "tabs 的每项至少提供 id 和 label，v-model 初值为某个已登记的 id。#tab 用 SectionCard 包装 DeviceStatistic 展示分类和数量，默认插槽将该分类的 records 交给 DeviceTableCard。status-change 返回 { ids, status }。",

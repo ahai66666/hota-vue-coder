@@ -4,4 +4,4 @@
 
 | 资产 | 适用场景 | 网页预览 |
 | --- | --- | --- |
-| [Divider · 分割线](divider.json) | 用于分隔同一页面上的内容区。 | [打开](http://127.0.0.1:4173/#controls/divider) |
+| [Divider · 分割线](divider.json) | 同一区域里需要用细线区隔相邻内容或动作组，例如区分表单配置段落。两个面板之间要可拖动时用 Splitter。 | [打开](http://127.0.0.1:4173/#controls/divider) |

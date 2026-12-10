@@ -278,21 +278,57 @@ export default {
   assert.ok(fs.existsSync(path.join(root+"-delivery","public/library/element-plus.full.min.js")));
 });
 
-test("business search phrases locate their intended HOTA asset", async () => {
+test("business search phrases rank the intended HOTA asset first", async () => {
   const { assetSearchScore } = await import("../gallery/template/src/views/asset-search.ts");
+  const { readProductAssetGuides } = await import("../gallery/data.mjs");
+  const guides = readProductAssetGuides(fileURLToPath(new URL("../../references/product-assets/", import.meta.url)));
+  const assets = [...guides.values()].map(guide => ({
+    id: guide.id,
+    label: guide.name,
+    english: guide.english,
+    route: guide.preview.slice(1),
+    keywords: guide.keywords,
+    description: [guide.when, guide.api].join(" "),
+  }));
   const cases = {
-    "批量删除":"blocks/device-table-card",
-    "按区域筛选设备":"forms/advanced-filter",
-    "查看单台设备的详情":"blocks/device-detail-drawer",
-    "统计卡片切换表格":"blocks/device-statistic-tabs",
-    "左树右表":"blocks/device-group-columns",
-    "文字页签切换表格":"blocks/tabbed-device-table-card",
-    "分步配置":"patterns/step-task",
-    "只展示步骤":"navigation/steps",
+    "批量删除": "device-table-card",
+    "确认批量删除": "dialog",
+    "按区域筛选设备": "advanced-filter",
+    "多条件筛选": "advanced-filter",
+    "按设备代码搜索": "search-input",
+    "查看单台设备的详情": "device-detail-drawer",
+    "点击设备行查看详情": "device-detail-drawer",
+    "列表打开详情抽屉": "device-detail-drawer",
+    "从二级页面进入独立详情": "third-level-page",
+    "两级面包屑页面": "second-level-page",
+    "从主导航直接进入模块": "first-level-page",
+    "统计卡片切换表格": "device-statistic-tabs",
+    "左树右表": "device-group-columns",
+    "文字页签切换表格": "tabbed-device-table-card",
+    "详情概览日志切换": "tabs",
+    "分步配置": "step-task",
+    "只展示步骤": "steps",
+    "按时间看处理记录": "timeline",
+    "自由输入并联想": "autocomplete",
+    "从固定列表选中状态": "select",
+    "下拉树选择组织节点": "tree-select",
+    "先选区域再选机房": "cascader",
+    "普通分页表格": "table",
+    "大量记录连续滚动": "table-v2",
+    "保存成功短提示": "message",
+    "后台任务完成通知": "notification",
+    "页面持续显示警告": "alert",
+    "表格刷新时显示加载遮罩": "loading",
+    "首次加载列表占位": "skeleton",
+    "表格加载失败重试": "content-state",
   };
-  for (const [phrase, path] of Object.entries(cases)) {
-    const guide = JSON.parse(fs.readFileSync(new URL("../../references/product-assets/" + path + ".json", import.meta.url)));
-    assert.equal(assetSearchScore({ label: guide.name, english: guide.english, route: guide.preview, keywords: guide.keywords }, [phrase]), 3, phrase);
+  for (const [phrase, expected] of Object.entries(cases)) {
+    const ranked = assets.map(asset => ({ id: asset.id, score: assetSearchScore(asset, [phrase]) }))
+      .filter(asset => asset.score > 0)
+      .sort((a, b) => b.score - a.score);
+    assert.equal(ranked[0]?.id, expected, phrase);
+    assert.equal(ranked[0]?.score, 3, phrase);
+    assert.ok((ranked[1]?.score ?? 0) < ranked[0].score, "Ambiguous first result: " + phrase);
   }
 });
 

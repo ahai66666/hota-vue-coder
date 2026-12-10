@@ -2,7 +2,8 @@
   "id": "collapsible-menu",
   "name": "折叠菜单",
   "english": "Collapsible Menu",
-  "when": "用于按需展开一组链接或补充内容。",
+  "keywords": ["点击展开卡片说明", "单个文字触发展开"],
+  "when": "一个短文字或箭头需要展开附近的链接或补充内容，例如点「展开」查看卡片说明。多段各自有标题时用 Collapse。",
   "use": "按资产 ID collapsible-menu 复制，从项目 src/components/collapsible-menu/index.vue 导入。",
   "api": "label 设置触发文字，默认插槽放入折叠内容。初始为收起状态，可通过 v-model 控制展开状态。需要把内容放在其他位置时，传入 controls 指向内容区域的 ID，并通过 v-model 控制该区域的显示。",
   "parts": [
