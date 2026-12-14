@@ -9,9 +9,10 @@
 | [Aside · 侧栏](aside-block.json) | 应用有常驻侧栏并允许折叠导航，例如在设备管理与运维报表之间往返。 | [打开](http://127.0.0.1:4173/#blocks/aside-block) |
 | [Card · 卡片](card-block.json) | 需要单张设备信息、说明、表格、图表或步骤条卡片，并希望沿用现有字段排列和操作区。 | [打开](http://127.0.0.1:4173/#blocks/card-block) · [有标题](http://127.0.0.1:4173/#blocks/card-block/titled) · [无标题](http://127.0.0.1:4173/#blocks/card-block/untitled) |
 | [设备表格](device-table-card.json) | 页面工作集中在一张设备或同类实体列表，包含关键词、条件筛选、翻页、勾选或批量操作。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/device-table-card) |
-| [设备表格 · 带页签](tabbed-device-table-card.json) | 表格上方需要用文字页签切换互斥的分类视图，例如全部、待处理、已完成。每个分类沿用相同列结构。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/tabbed-device-table-card) |
+| [设备表格 · 带页签](tabbed-device-table-card.json) | 以文字页签作为卡片标题区，切换同一结构表格的互斥分类视图，例如全部、待处理、已完成。每个分类沿用相同列结构。 | [打开](http://127.0.0.1:4173/#blocks/card-block/titled/tabbed-device-table-card) |
 | [设备说明](device-description-card.json) | 已知当前设备，需要展示名称、概要及可展开的只读信息，例如在详情页顶部查看设备说明。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/device-description-card) |
 | [Card Group · 卡片组合](card-group.json) | 多个区块要联动同一批业务数据。例如顶部「全部」及各类型的计数卡片筛选下方同一张表格，或左侧分组树联动右侧说明和列表。 | [打开](http://127.0.0.1:4173/#blocks/card-group) |
+| [设备统计卡片](device-statistic-card.json) | 设备首页或概览并列展示只读的设备总数及各状态数量。 | [打开](http://127.0.0.1:4173/#blocks/card-block/titled/device-statistic-card) |
 | [设备统计页签](device-statistic-tabs.json) | 同一张表格有多种分类，且用户先看数量再钻取。顶部一张「全部」卡片和每类一张数量卡片，下方复用同一张表格。 | [打开](http://127.0.0.1:4173/#blocks/card-group/device-statistic-tabs) |
 | [设备分组](device-group-columns.json) | 用户先从左树选持久分组，再查看组内说明和设备列表，也适用于按规则计算成员的动态分组。 | [打开](http://127.0.0.1:4173/#blocks/card-group/device-group-columns) |
 | [Form Block · 表单组合](form-block.json) | 一组同一对象的字段需要一起编辑或只读展示，例如设备基本信息、一个配置区段。 | [打开](http://127.0.0.1:4173/#blocks/form-block) |

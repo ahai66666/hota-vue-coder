@@ -1,0 +1,28 @@
+{
+  "id": "device-statistic-card",
+  "parent": "card-block",
+  "name": "设备统计卡片",
+  "english": "Device Statistic Card",
+  "keywords": [
+    "设备概览统计",
+    "设备状态总览",
+    "设备统计卡片",
+    "设备总数与在线离线数量",
+    "只读设备指标"
+  ],
+  "when": "设备管理首页或设备概览需要并列展示设备总数、在线、维护中、离线等只读数量。每项由彩色设备图标、数值、台数单位和标签组成。",
+  "use": "按资产 ID card-block 装配。资产计划把只读统计区登记为 device-statistic-card，从项目 src/components/card-block/device-statistic.vue 导入 DeviceStatistic。",
+  "api": "title 是指标标签，value 是数值，icon-tone 支持 blue、green、orange、red。组件自带彩色设备图标和「台」单位。",
+  "parts": [
+    "整页仍按层级选 Pattern，将 DeviceStatistic 放入对应的内容卡片正文。总数与各分类按同一批数据和相同口径计算。",
+    "只读设备数使用 DeviceStatistic。单个通用数值和单位可用 Statistic。点击数量卡片需要筛选同页表格时，选择设备统计页签（device-statistic-tabs）。"
+  ],
+  "language": "vue",
+  "example": "<TitledCard title=\"设备统计\">\n  <DeviceStatistic title=\"设备总数\" :value=\"counts.total\" icon-tone=\"blue\" />\n  <DeviceStatistic title=\"在线设备\" :value=\"counts.online\" icon-tone=\"green\" />\n</TitledCard>",
+  "source": "scripts/gallery/template/src/views/controls/card-block/index.vue",
+  "preview": "#blocks/card-block/titled/device-statistic-card",
+  "assetId": "card-block",
+  "implementation": {
+    "source": "assets/reusable/card-block/device-statistic.vue"
+  }
+}

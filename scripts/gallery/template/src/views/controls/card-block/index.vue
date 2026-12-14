@@ -1,75 +1,91 @@
 <template>
   <section class="gallery-box gallery-stack" data-block="card">
-    <section v-if="!variant || variant === 'titled'" class="gallery-stack" aria-labelledby="card-block-titled">
+    <TitledCard v-if="(!variant || variant === 'titled') && (!example || example === 'device-statistic-card')" title="设备统计">
+      <div class="gallery-device-statistics">
+        <DeviceStatistic title="设备总数" :value="128" icon-tone="blue" />
+        <DeviceStatistic title="在线设备" :value="96" icon-tone="green" />
+        <DeviceStatistic title="维护中" :value="12" icon-tone="orange" />
+        <DeviceStatistic title="离线设备" :value="20" icon-tone="red" />
+      </div>
+    </TitledCard>
+    <section v-if="(!variant || variant === 'titled') && (!example || example === 'tabbed-device-table-card')" class="gallery-stack" aria-labelledby="card-block-titled">
       <h2 id="card-block-titled">有标题</h2>
-      <div class="gallery-chart-grid">
-        <TitledCard v-for="example in chartCards" :key="example.id" :title="example.title">
-          <CircularChartRight :example="example" />
-        </TitledCard>
-        <TitledCard title="升级总进度">
-          <CircularChartRight :example="upgradeProgress">
-            <template #side>
-              <el-timeline class="hota-task-timeline hota-task-timeline--small gallery-upgrade-progress-timeline"
-                aria-label="设备升级状态">
-                <el-timeline-item :timestamp="`成功 ${successful.value} 台 · 失败 ${failed.value} 台`" data-task-state="completed">
-                  已完成
-                </el-timeline-item>
-                <el-timeline-item :timestamp="`设备总数 ${total} 台`" data-task-state="pending" hollow>
-                  未开始
-                </el-timeline-item>
-              </el-timeline>
+      <template v-if="!example">
+        <div class="gallery-chart-grid">
+          <TitledCard v-for="example in chartCards" :key="example.id" :title="example.title">
+            <CircularChartRight :example="example" />
+          </TitledCard>
+          <TitledCard title="升级总进度">
+            <CircularChartRight :example="upgradeProgress">
+              <template #side>
+                <el-timeline class="hota-task-timeline hota-task-timeline--small gallery-upgrade-progress-timeline"
+                  aria-label="设备升级状态">
+                  <el-timeline-item :timestamp="`成功 ${successful.value} 台 · 失败 ${failed.value} 台`" data-task-state="completed">
+                    已完成
+                  </el-timeline-item>
+                  <el-timeline-item :timestamp="`设备总数 ${total} 台`" data-task-state="pending" hollow>
+                    未开始
+                  </el-timeline-item>
+                </el-timeline>
+              </template>
+            </CircularChartRight>
+          </TitledCard>
+          <TitledCard title="版本分布">
+            <template #actions>
+              <el-link class="hota-link-with-arrow" href="#blocks/card-block/titled" @click.prevent="versionListOpen = true">
+                <span>查看全部</span>
+                <Icon name="chevron-right" size="1rem" aria-hidden="true" />
+              </el-link>
             </template>
-          </CircularChartRight>
-        </TitledCard>
-        <TitledCard title="版本分布">
-          <template #actions>
-            <el-link class="hota-link-with-arrow" href="#blocks/card-block/titled" @click.prevent="versionListOpen = true">
-              <span>查看全部</span>
-              <Icon name="chevron-right" size="1rem" aria-hidden="true" />
-            </el-link>
-          </template>
-          <div class="gallery-chart-frame">
-            <Chart :option="versionChart.option" :style="{ height: versionChart.plotHeight }"
-              @rendered="onVersionChartRendered" />
-            <div class="gallery-chart-center" :style="{ left: versionChart.centerSummary.left, top: versionChart.centerSummary.top }">
-              <span class="gallery-chart-center-value">{{ versionChart.centerSummary.value }}</span>
-              <span class="gallery-chart-center-label">{{ versionChart.centerSummary.label }}</span>
+            <div class="gallery-chart-frame">
+              <Chart :option="versionChart.option" :style="{ height: versionChart.plotHeight }"
+                @rendered="onVersionChartRendered" />
+              <div class="gallery-chart-center" :style="{ left: versionChart.centerSummary.left, top: versionChart.centerSummary.top }">
+                <span class="gallery-chart-center-value">{{ versionChart.centerSummary.value }}</span>
+                <span class="gallery-chart-center-label">{{ versionChart.centerSummary.label }}</span>
+              </div>
             </div>
-          </div>
-          <ChartBottomLegend :legend="versionChart.bottomLegend" label="版本图例" />
-        </TitledCard>
-      </div>
-      <div class="gallery-chart-grid">
-        <TitledCard v-for="example in stackedCharts" :key="example.id" :title="example.title">
-          <template #actions>
-            <template v-if="example.id === 'stacked-area'">
-              <el-select v-model="trendVersion" class="hota-select--borderless" aria-label="系统版本">
-                <el-option label="全部版本" value="all" />
-                <el-option v-for="version in versions" :key="version.name" :label="version.name" :value="version.name" />
-              </el-select>
-              <el-select v-model="trendDays" class="hota-select--borderless" aria-label="时间区间">
-                <el-option v-for="days in [7, 14, 30]" :key="days" :label="'最近 ' + days + ' 天'" :value="days" />
-              </el-select>
+            <ChartBottomLegend :legend="versionChart.bottomLegend" label="版本图例" />
+          </TitledCard>
+        </div>
+        <div class="gallery-chart-grid">
+          <TitledCard v-for="example in stackedCharts" :key="example.id" :title="example.title">
+            <template #actions>
+              <template v-if="example.id === 'stacked-area'">
+                <el-select v-model="trendVersion" class="hota-select--borderless" aria-label="系统版本">
+                  <el-option label="全部版本" value="all" />
+                  <el-option v-for="version in versions" :key="version.name" :label="version.name" :value="version.name" />
+                </el-select>
+                <el-select v-model="trendDays" class="hota-select--borderless" aria-label="时间区间">
+                  <el-option v-for="days in [7, 14, 30]" :key="days" :label="'最近 ' + days + ' 天'" :value="days" />
+                </el-select>
+              </template>
+              <el-text v-else type="info" class="hota-text-description">近一周数据</el-text>
             </template>
-            <el-text v-else type="info" class="hota-text-description">近一周数据</el-text>
+            <p class="gallery-chart-axis-unit">单位：{{ example.axisUnit }}</p>
+            <Chart class="gallery-chart" :option="example.option" @rendered="onStackedChartRendered(example.id, $event)" />
+            <ChartBottomLegend :legend="example.bottomLegend" layout="axis"
+              :selection="stackedLegendSelection[example.id]"
+              @action="(type, name) => handleStackedLegendAction(example.id, type, name)" />
+          </TitledCard>
+        </div>
+        <el-dialog v-model="versionListOpen" title="全部版本" width="min(480px, 90vw)">
+          <HotaDataTable :data="versions"
+            :columns="[{ key: 'name', title: '版本' }, { key: 'value', title: '设备数量（台）' }]" />
+        </el-dialog>
+        <DeviceGroupExample />
+        <DeviceTableCard title="设备列表" :records="sampleRecords" :selectable="false" :show-toolbar="false">
+          <template #actions>
+            <el-button size="large" @click="openDevicePage('list')">查看全部</el-button>
           </template>
-          <p class="gallery-chart-axis-unit">单位：{{ example.axisUnit }}</p>
-          <Chart class="gallery-chart" :option="example.option" @rendered="onStackedChartRendered(example.id, $event)" />
-          <ChartBottomLegend :legend="example.bottomLegend" layout="axis"
-            :selection="stackedLegendSelection[example.id]"
-            @action="(type, name) => handleStackedLegendAction(example.id, type, name)" />
-        </TitledCard>
-      </div>
-      <el-dialog v-model="versionListOpen" title="全部版本" width="min(480px, 90vw)">
-        <HotaDataTable :data="versions"
-          :columns="[{ key: 'name', title: '版本' }, { key: 'value', title: '设备数量（台）' }]" />
-      </el-dialog>
-      <DeviceGroupExample />
-      <DeviceTableCard title="设备列表" :records="sampleRecords" :selectable="false" :show-toolbar="false">
-        <template #actions>
-          <el-button size="large" @click="openDevicePage('list')">查看全部</el-button>
-        </template>
-      </DeviceTableCard>
+        </DeviceTableCard>
+      </template>
+      <section class="gallery-card-example" aria-labelledby="tabbed-device-table-example">
+        <h3 id="tabbed-device-table-example">设备表格 · 带页签</h3>
+        <TabbedDeviceTableCard v-model="activeDeviceTab" :tabs="deviceTableTabs" link-names
+          @name-click="openTabbedDevice" />
+        <DeviceRecordDrawer v-model="tabbedDrawerOpen" :record="tabbedDevice" />
+      </section>
     </section>
     <section v-if="!variant || variant === 'untitled'" class="gallery-stack" aria-labelledby="card-block-untitled">
       <h2 id="card-block-untitled">无标题</h2>
@@ -128,12 +144,6 @@
           </template>
         </el-dialog>
       </section>
-      <section v-if="!example || example === 'tabbed-device-table-card'" class="gallery-card-example" aria-labelledby="tabbed-device-table-example">
-        <h3 id="tabbed-device-table-example">设备表格 · 带页签</h3>
-        <TabbedDeviceTableCard v-model="activeDeviceTab" :tabs="deviceTableTabs" link-names
-          @name-click="openTabbedDevice" />
-        <DeviceRecordDrawer v-model="tabbedDrawerOpen" :record="tabbedDevice" />
-      </section>
       <section v-if="!example" class="gallery-card-example" aria-labelledby="untitled-card-four">
         <h3 id="untitled-card-four">卡片四 · 步骤条</h3>
         <StepsCard :steps="cardSteps" :active="1" />
@@ -161,11 +171,12 @@ import { addPieSeparators, addVerticalStackSpacing, chartExamples, createCircula
 import ChartBottomLegend from "../chart/chart-bottom-legend.vue";
 import CircularChartRight from "../chart/circular-chart-right.vue";
 import HotaDataTable from "../../../components/table/index.vue";
+import DeviceStatistic from "../../../components/card-block/device-statistic.vue";
 import TitledCard from "../../../components/card-block/titled-card.vue";
 
 export default {
   name: "GalleryCardBlockSample",
-  components: { AdvancedFilter, ButtonActions, Chart, ChartBottomLegend, CircularChartRight, DeviceGroupExample, DeviceInfoCard, DeviceRecordDrawer, DeviceTableCard, HotaDataTable, Icon, StepsCard, TabbedDeviceTableCard, TitledCard },
+  components: { AdvancedFilter, ButtonActions, Chart, ChartBottomLegend, CircularChartRight, DeviceGroupExample, DeviceInfoCard, DeviceRecordDrawer, DeviceStatistic, DeviceTableCard, HotaDataTable, Icon, StepsCard, TabbedDeviceTableCard, TitledCard },
   props: { variant: String, example: String },
   setup() {
     const selectable = ref(true);
@@ -272,7 +283,7 @@ export default {
     function openDevicePage(action: string) {
       window.location.hash = action === "details"
         ? "#patterns/third-level-page?device=" + encodeURIComponent(descriptionDevice.id)
-        : "#patterns/third-level-page?mode=list";
+        : "#patterns/drawer-page";
     }
     const deviceTags = [{ id: "latest", label: "最新获得", color: "purple" }];
     const [overviewDevice, descriptionDevice] = getOverviewDevices();
@@ -450,6 +461,12 @@ export default {
 
 [data-block="card"] .gallery-chart-grid > .hota-section {
   --gallery-chart-card-insets: calc(2 * var(--spacing-4));
+}
+
+.gallery-device-statistics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: var(--spacing-4);
 }
 
 .gallery-box[data-block="card"] {

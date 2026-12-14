@@ -17,11 +17,9 @@
         </el-breadcrumb>
       </template>
 
+      <DeviceInfoCard :name="device.name" :description="device.description" :fields="deviceFields" />
+      <TabbedDeviceTableCard v-model="activeDeviceTab" :tabs="deviceStatusTabs" />
       <el-alert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
-      <SectionCard class="hota-section--flat"><DeviceStatistic /></SectionCard>
-      <TitledCard title="设备信息">
-        <FormBlock :fields="deviceFields" readonly />
-      </TitledCard>
     </SecondLevelPage>
   </section>
 </template>
@@ -30,27 +28,28 @@
 import { ref } from "vue";
 import { Icon } from "../../../../assets/shared/icon.js";
 import SecondLevelPage from "../../second-level-page/index.vue";
-import SectionCard from "../../../components/section-card/index.vue";
-import TitledCard from "../../../components/card-block/titled-card.vue";
-import DeviceStatistic from "../../../components/card-block/device-statistic.vue";
-import FormBlock from "../../../components/form-block/index.vue";
+import { deviceStatusTabs, getOverviewDevices } from "../../../api/preview.ts";
+import DeviceInfoCard from "../../../components/card-block/device-info-card.vue";
+import TabbedDeviceTableCard from "../../../components/card-block/tabbed-device-table-card.vue";
 
 export default {
   name: "GallerySecondLevelPageSample",
-  components: { Icon, SecondLevelPage, SectionCard, TitledCard, DeviceStatistic, FormBlock },
+  components: { Icon, SecondLevelPage, DeviceInfoCard, TabbedDeviceTableCard },
   setup() {
     const collapsed = ref(false);
     const showAccount = ref(false);
+    const activeDeviceTab = ref("all");
+    const [device] = getOverviewDevices();
     const deviceFields = [
-      { id: "name", label: "设备名称", value: "核心交换机 01" },
-      { id: "location", label: "区域", value: "台北机房" },
-      { id: "owner", label: "负责人", value: "网络运维组" },
-      { id: "version", label: "固件版本", value: "V2.1.0" },
+      { id: "address", label: "管理地址", value: device.address },
+      { id: "location", label: "区域", value: device.location },
+      { id: "owner", label: "负责人", value: device.owner },
+      { id: "version", label: "固件版本", value: device.version },
     ];
     function openOverview() {
       window.location.hash = "#patterns/first-level-page";
     }
-    return { collapsed, showAccount, deviceFields, openOverview };
+    return { collapsed, showAccount, device, deviceFields, activeDeviceTab, deviceStatusTabs, openOverview };
   },
 };
 </script>

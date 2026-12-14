@@ -35,7 +35,7 @@ node scripts/preview-components.mjs
 
 | 场景 | 使用 |
 | --- | --- |
-| 侧栏直达的业务首页；从列表进入详情或配置；再进入更深一层详情 | 依次查阅 [一级页面](product-assets/patterns/first-level-page.json)、[二级页面](product-assets/patterns/second-level-page.json)、[三级页面](product-assets/patterns/third-level-page.json)。三级详情可用独立页面或抽屉。 |
+| 主导航首页、列表与独立详情 | 主导航直达的首页和列表用 [一级页面](product-assets/patterns/first-level-page.json)。独立详情按面包屑层级使用 [二级页面](product-assets/patterns/second-level-page.json) 或 [三级页面](product-assets/patterns/third-level-page.json)。在当前列表临时查看记录并保留列表状态时，使用 [抽屉式页面](product-assets/patterns/drawer-page.json)。 |
 | 按顺序填写、校验并最终确认；仅展示当前进度 | 前者用 [分步式任务](product-assets/patterns/step-task.json)，后者用 [步骤条](product-assets/navigation/steps.json)。 |
 | 关键词或指定搜索范围；按多个字段筛选 | 前者用 [Search](product-assets/forms/search-input.json)，后者用 [Advanced Filter](product-assets/forms/advanced-filter.json)。 |
 | 表单校验与提交；按字段配置一组输入或只读展示；仅查看键值 | 分别用 [Form](product-assets/forms/form.json)、[Form Block](product-assets/blocks/form-block.json)、[Read-only Form](product-assets/forms/read-only-form.json)。 |

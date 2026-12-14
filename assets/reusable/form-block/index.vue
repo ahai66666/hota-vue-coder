@@ -6,7 +6,8 @@
     <el-form v-else class="hota-form-block__fields" :model="modelValue" :label-position="labelPosition"
       :class="{ 'hota-form--wide-label-gap': labelPosition === 'left' }"
       :label-width="labelPosition === 'left' ? 'auto' : undefined" @submit.prevent>
-      <el-form-item v-for="field in fields" :key="field.id" :label="field.label" :prop="field.id">
+      <el-form-item v-for="field in fields" :key="field.id" :label="field.label" :prop="field.id"
+        :rules="field.required ? requiredRule : undefined" :error="field.error">
         <slot name="field" :field="field" :value="modelValue[field.id]"
           :update="value => updateField(field.id, value)">
           <el-input :model-value="modelValue[field.id] ?? ''" @update:model-value="updateField(field.id, $event)" />
@@ -21,7 +22,13 @@ import type { PropType } from "vue";
 import ReadOnlyForm from "../read-only-form/index.vue";
 
 type FieldValue = string | number | null;
-type Field = { id: string; label: string; value?: FieldValue };
+type Field = {
+  id: string;
+  label: string;
+  value?: FieldValue;
+  required?: boolean;
+  error?: string;
+};
 type FormValue = FieldValue | (string | number)[];
 type FormValues = Record<string, FormValue>;
 
@@ -39,7 +46,9 @@ export default {
     function updateField(id: string, value: FormValue) {
       emit("update:modelValue", { ...props.modelValue, [id]: value });
     }
-    return { updateField };
+    // The caller validates fields while editing and supplies its own error text.
+    const requiredRule = { required: true, trigger: "submit" };
+    return { updateField, requiredRule };
   },
 };
 </script>

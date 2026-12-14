@@ -34,7 +34,7 @@ metadata:
    ```
    运行环境提供 artifact-folder 时使用该目录。也可以用 `ARTIFACT_FOLDER` 或 `--artifact-folder` 指定；均未提供时使用当前目录。中英文需求加 `--i18n`。重名自动追加数字。用户指定完整新路径时用 `--project-dir "<完整路径>"`，路径已存在即报冲突。初始化不是已有项目更新工具。
 3. 读取本页适用的 [代码与交互规则](references/code-rules.md)、[运行契约](references/runtime-contract.md)；首次编写自定义样式时读 [设计体系](references/design_system.md)。已在当前上下文读过且未变化的资料不重复加载。
-4. **先选资产，再写业务源码。** 按 [资产选型与验收](references/asset-selection.md) 为本次任务的主要页面角色写 hota-asset-plan.json。对可复制资产先执行 copy-assets 的 `--check`，再复制并按单项示例接线。不按视觉相近猜组件，也不为凑复用率塞入无关资产。已有项目仅更新本次范围，保留旧记录。按运行契约使用随包 Element Plus，业务素材可放 assets/uploads/；不修改公共皮肤和基础 Token。
+4. **先选资产，再写业务源码。为页面骨架和主要业务区分别选型，核对命中 Pattern 的默认插槽、内置 Block 与需要补齐的 Block。需求包含多级页面时，为每个要求实现的页面分别选骨架，预览入口按路由挂载对应页面。** 按 [资产选型与验收](references/asset-selection.md) 为本次任务的主要页面角色写 hota-asset-plan.json。对可复制资产先执行 copy-assets 的 `--check`，再复制并按单项示例接线。不按视觉相近猜组件，也不为凑复用率塞入无关资产。已有项目仅更新本次范围，保留旧记录。按运行契约使用随包 Element Plus，业务素材可放 assets/uploads/；不修改公共皮肤和基础 Token。
 5. 最终源码修改完成后，依次运行；图标引用没有变化时可跳过图标准备。新版构建自动执行挂载验证：
    ```sh
    node "<skillDir>/scripts/fetch-icons.mjs" --dir "<SCAFFOLD_DIR>"

@@ -14,7 +14,7 @@
 | [Pagination · 分页](pagination.json) | 列表或表格按页加载，需要切换页码、跳页或改变每页条数。把页码与页大小传给同一列表查询。 | [打开](http://127.0.0.1:4173/#controls/pagination) |
 | [Segmented · 分段控件](segmented.json) | 在同一个工作区域里用少量短选项切换互斥模式，例如把同一批资源在列表与卡片视图之间切换。内容面板各自独立时用 Tabs。 | [打开](http://127.0.0.1:4173/#controls/segmented) |
 | [Skeleton · 骨架屏](skeleton.json) | 首次加载且已知内容的大致结构时，先展示占位形状，例如为即将出现的列表行预留空间。等待当前区域操作结束时可用 Loading。 | [打开](http://127.0.0.1:4173/#controls/skeleton) |
-| [Statistic · 统计数据](statistic.json) | 需要突出一个可直接读出的关键数值和单位，例如显示当前在线设备数。多张数量卡片还要筛选同一张表格时选设备统计页签。 | [打开](http://127.0.0.1:4173/#controls/statistic) |
+| [Statistic · 统计数据](statistic.json) | 展示一个通用数值和单位。设备首页的只读状态计数选设备统计卡片，点击指标筛选同页表格选设备统计页签。 | [打开](http://127.0.0.1:4173/#controls/statistic) |
 | [Chart · 图表](chart.json) | 用户需要比较分布、趋势或构成，例如查看近七天告警量变化。只有一个当前值时用 Statistic。 | [打开](http://127.0.0.1:4173/#controls/chart) |
 | [Table · 表格](table.json) | 用稳定列结构浏览多条业务记录，例如普通设备列表需要排序、勾选、调整列宽或行操作。还需要搜索、筛选、分页及批量操作的完整区块时用设备表格卡片。 | [打开](http://127.0.0.1:4173/#controls/table) |
 | [Virtualized Table · 虚拟化表格](table-v2.json) | 单个表格在滚动区中要连续浏览大量记录，需要虚拟渲染可见行。常规分页或每页行数较少时先用 Table。 | [打开](http://127.0.0.1:4173/#controls/table-v2) |

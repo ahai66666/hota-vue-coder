@@ -469,7 +469,7 @@
     {
       "id": "third-level-page",
       "kind": "pattern",
-      "description": "默认显示三级面包屑页面，也可通过超链接在抽屉中打开三级页面内容。",
+      "description": "从二级页面进入的独立三级详情页，使用三级面包屑。",
       "props": [
         "title",
         "titleTag",
@@ -496,14 +496,51 @@
       ],
       "dependencies": [
         "first-level-page",
-        "second-level-page",
-        "card-block",
-        "device-detail-drawer"
+        "card-block"
       ],
       "files": [
         {
           "source": "assets/patterns/third-level-page/index.vue",
           "target": "src/views/third-level-page/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "drawer-page",
+      "kind": "pattern",
+      "description": "保留原列表上下文，在当前页面右侧打开抽屉查看所选记录。",
+      "props": [
+        "title",
+        "titleTag",
+        "collapsed",
+        "accountName"
+      ],
+      "events": [
+        "update:collapsed",
+        "account-click",
+        "account-command"
+      ],
+      "slots": [
+        "logo",
+        "header-actions",
+        "navigation(collapsed)",
+        "breadcrumb",
+        "default",
+        "drawer"
+      ],
+      "states": [
+        "drawer closed",
+        "drawer open"
+      ],
+      "dependencies": [
+        "second-level-page"
+      ],
+      "files": [
+        {
+          "source": "assets/patterns/drawer-page/index.vue",
+          "target": "src/views/drawer-page/index.vue"
         }
       ],
       "version": "0.1.0",

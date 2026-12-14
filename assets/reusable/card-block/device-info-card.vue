@@ -59,9 +59,9 @@ export default {
     collapsible: { type: Boolean, default: true },
   },
   setup(props) {
-    const detailsExpanded = ref(false);
+    const detailsExpanded = ref(true);
     watch(() => props.collapsible, () => {
-      detailsExpanded.value = false;
+      detailsExpanded.value = true;
     });
     return { titleId: useId(), detailsId: useId(), detailsExpanded };
   },
@@ -135,6 +135,7 @@ export default {
 }
 
 .hota-read-only-form.gallery-card-device__details {
+  padding-inline-start: var(--size_level32);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
   margin-block-start: var(--spacing-4);
 }

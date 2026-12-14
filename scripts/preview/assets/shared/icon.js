@@ -247,10 +247,17 @@ function localIcon(vm) {
     style:{display:"inline-block",verticalAlign:"middle",width:vm.resolvedSize,height:vm.resolvedSize,...vm.cursorStyle},
   });
   return h("svg", {
-    ...shared, xmlns:"http://www.w3.org/2000/svg", width:vm.resolvedSize, height:vm.resolvedSize,
+    ...shared, xmlns:"http://www.w3.org/2000/svg",
     viewBox:entry.viewBox || "0 0 24 24", fill:"none", stroke:vm.color || "currentColor",
     "stroke-width":vm.strokeWidth, "stroke-linecap":"round", "stroke-linejoin":"round",
-    ...entry.attrs, style:entry.attrs ? vm.cursorStyle : { stroke:vm.color || "currentColor", ...vm.cursorStyle },
+    ...entry.attrs,
+    style: {
+      // CSS custom properties must resolve in CSS, including in offline HTML viewers.
+      width: vm.resolvedSize,
+      height: vm.resolvedSize,
+      ...(entry.attrs ? {} : { stroke: vm.color || "currentColor" }),
+      ...vm.cursorStyle,
+    },
   }, entry.nodes.map(([tag,attrs],i) => h(tag,{key:i,...attrs})));
 }
 

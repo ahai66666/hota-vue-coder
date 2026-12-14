@@ -32,7 +32,7 @@ type TaskStep = { id: string; title: string };
 
 export default {
   name: "StepTask",
-  components: { ButtonActions, SecondLevelPage, SectionCard, StepsCard },
+  components: { ButtonActions, SecondLevelPage, StepsCard, SectionCard },
   inheritAttrs: false,
   props: {
     steps: {

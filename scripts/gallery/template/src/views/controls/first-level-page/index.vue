@@ -13,6 +13,10 @@
             <Icon name="server" class="hota-menu-leading-icon" size="var(--size_level8)" />
             <template #title>设备概览</template>
           </el-menu-item>
+          <el-menu-item index="设备列表">
+            <Icon name="server-filled" class="hota-menu-leading-icon" size="var(--size_level8)" />
+            <template #title>设备列表</template>
+          </el-menu-item>
           <el-menu-item index="运维报表">
             <Icon name="file-chart-column" class="hota-menu-leading-icon" size="var(--size_level8)" />
             <template #title>运维报表</template>
@@ -26,11 +30,12 @@
 
       <el-alert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
       <template v-if="activePage === '设备概览'">
-        <SectionCard class="hota-section--flat"><DeviceStatistic :value="onlineDevices" /></SectionCard>
+        <SectionCard title="设备统计" class="hota-section--flat"><DeviceStatistic :value="onlineDevices" /></SectionCard>
         <SectionCard title="设备信息" class="hota-section--flat">
           <FormBlock :fields="deviceFields" readonly />
         </SectionCard>
       </template>
+      <DeviceTableCard v-else-if="activePage === '设备列表'" :records="listRecords" :selectable="false" />
       <SectionCard v-else title="运行报告" class="hota-section--flat">
         <p>本周已完成 {{ completedUpgrades }} 台设备升级。</p>
       </SectionCard>
@@ -44,11 +49,13 @@ import { Icon } from "../../../../assets/shared/icon.js";
 import FirstLevelPage from "../../first-level-page/index.vue";
 import SectionCard from "../../../components/section-card/index.vue";
 import FormBlock from "../../../components/form-block/index.vue";
+import { sampleRecords } from "../../../api/preview.ts";
+import DeviceTableCard from "../../../components/card-block/device-table-card.vue";
 import DeviceStatistic from "../../../components/card-block/device-statistic.vue";
 
 export default {
   name: "GalleryFirstLevelPageSample",
-  components: { FirstLevelPage, SectionCard, FormBlock, DeviceStatistic, Icon },
+  components: { FirstLevelPage, SectionCard, FormBlock, DeviceStatistic, DeviceTableCard, Icon },
   setup() {
     const activePage = ref("设备概览");
     const collapsed = ref(false);
@@ -57,10 +64,13 @@ export default {
     const showAccount = ref(false);
     const onlineDevices = ref(128);
     const completedUpgrades = ref(100);
+    const listRecords = ref([...sampleRecords]);
 
     function refreshCards() {
       if (activePage.value === "设备概览") {
         onlineDevices.value = onlineDevices.value === 128 ? 132 : 128;
+      } else if (activePage.value === "设备列表") {
+        listRecords.value = [...sampleRecords];
       } else {
         completedUpgrades.value = completedUpgrades.value === 100 ? 104 : 100;
       }
@@ -72,7 +82,7 @@ export default {
       { id: "owner", label: "负责人", value: "网络运维组" },
       { id: "version", label: "固件版本", value: "V2.1.0" },
     ];
-    return { activePage, collapsed, showTitleDescription, showTitleButton, showAccount, deviceFields, onlineDevices, completedUpgrades, refreshCards };
+    return { activePage, collapsed, showTitleDescription, showTitleButton, showAccount, deviceFields, onlineDevices, completedUpgrades, listRecords, refreshCards };
   },
 };
 </script>

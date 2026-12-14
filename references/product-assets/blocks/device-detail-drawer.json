@@ -15,7 +15,7 @@
   "use": "按资产 ID device-detail-drawer 复制，从项目 src/components/device-detail-drawer/index.vue 导入。",
   "api": "v-model 控制抽屉显隐，device-name、serial-number、system-version 配置概览，status-fields 和 fields 分别传入设备状态和设备信息，groups、upgrade-logs、user-logs、remark 配置分组、日志和备注。action 事件返回 delete 或 join-group，由调用方处理。",
   "parts": [
-    "选型边界。需要独立地址、主工作区或长编辑流程时用三级页面；只需确认一个动作时用 Dialog。",
+    "选型边界。需要独立地址、主工作区或长编辑流程时用三级页面；需要组合完整列表页与抽屉时用抽屉式页面 Pattern 承载此 Block。只需确认一个动作时用 Dialog。",
     "交互接线。由行操作传入 deviceId，关闭后保留分组、筛选和页码。查看模式可隐藏写操作。",
     "只查看设备时可设 show-actions=false 隐藏底部写操作。启用操作时由调用方接收 action，并按当前设备 ID 更新数据。",
     "点击设备名称链接，从右侧打开「设备详情」抽屉。框架直接复用抽屉 · Drawer 的 HotaDrawer，宽度为 640px，窄屏时以视口宽度为上限。",

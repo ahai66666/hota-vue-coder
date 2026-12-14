@@ -104,6 +104,12 @@ export function writeGalleryData(root,catalog,samples,productAssets) {
     section,
     primaryGuides.filter(([id, guide]) => guide.preview === "#" + section + "/" + id).map(([, guide]) => guide),
   ]));
+  const patternOrder = ["first-level-page", "second-level-page", "third-level-page", "step-task", "drawer-page"];
+  const patternsById = new Map(composites.patterns.map(guide => [guide.id, guide]));
+  composites.patterns = [
+    ...patternOrder.map(id => patternsById.get(id)).filter(Boolean),
+    ...composites.patterns.filter(guide => !patternOrder.includes(guide.id)),
+  ];
   const guideFile = path.join(root,"src/views/controls/guide-data.ts");
   writeFileSync(guideFile, "export const componentGuide = " + literal({components, composites, variants}) + ";\n");
   const exports = Object.entries({tokenLayers,typeSamples,galleryCatalog:entries,officialCatalog:officialInventory(root)});

@@ -9,12 +9,14 @@
 | 关键词找设备、清空搜索 | [Search](product-assets/forms/search-input.json) |
 | 按区域、状态等多条件查询，显示已选标签 | [高级筛选](product-assets/forms/advanced-filter.json) |
 | 查询、分页、批量备注或删除所选行 | [设备表格卡片](product-assets/blocks/device-table-card.json) |
-| 用文字页签按分类切换设备表格 | [带页签设备表格](product-assets/blocks/tabbed-device-table-card.json) |
+| 以文字页签作为卡片标题区，按分类切换设备表格 | [带页签设备表格](product-assets/blocks/tabbed-device-table-card.json) |
+| 首页或概览并列展示设备总数、在线、维护中、离线等只读指标 | [设备统计卡片](product-assets/blocks/device-statistic-card.json) |
 | 同一张表格按多种类型筛选，顶部用「全部」及各类型数量卡片切换 | [设备统计页签](product-assets/blocks/device-statistic-tabs.json) |
 | 点左侧分组树，右侧显示组内说明和设备表格 | [设备分组](product-assets/blocks/device-group-columns.json) |
 | 点击设备行查看资料或日志，保留列表上下文 | [设备详情抽屉](product-assets/blocks/device-detail-drawer.json) |
-| 顶部导航、左侧菜单和主区滚动 | [一级页面](product-assets/patterns/first-level-page.json) |
+| 从主导航直达首页或列表页，共用品牌页头、左侧菜单和主区滚动 | [一级页面](product-assets/patterns/first-level-page.json) |
 | 分步配置，逐步校验后确认提交 | [分步式任务](product-assets/patterns/step-task.json) |
+| 分步填写中的成组字段、必填标记与错误提示 | [表单组合](product-assets/blocks/form-block.json) |
 | 只展示任务进度，不采集表单 | [步骤条](product-assets/navigation/steps.json) |
 
 展台搜索读取各单项说明的 `keywords`、用途和 API。补充资产时，记录用户会说的业务短语，并用同类场景区分目录里的相近条目。
@@ -26,8 +28,8 @@
 | 页面层级 | 整页或流程 → Pattern<br>独立业务区 → Block<br>单项操作 → Component |
 | 表单取值 | 用户输入可自由保留的值 → [Autocomplete](product-assets/forms/autocomplete.json)<br>必须选已有值 → [Select](product-assets/forms/select.json)<br>逐层选路径 → [Cascader](product-assets/forms/cascader.json)<br>直接选树节点 → [Tree Select](product-assets/forms/tree-select.json) |
 | 列表查询 | 按关键词找记录 → [Search](product-assets/forms/search-input.json)<br>按多个字段提交条件 → [Advanced Filter](product-assets/forms/advanced-filter.json)<br>还需要分页、选中行和批量操作 → [Device Table Card](product-assets/blocks/device-table-card.json) |
-| 页签与分类 | 多个独立内容面板 → [Tabs](product-assets/navigation/tabs.json)<br>按分类切换同结构表格 → [Tabbed Device Table Card](product-assets/blocks/tabbed-device-table-card.json)<br>顶部同时展示全量和分类数量 → [Device Statistic Tabs](product-assets/blocks/device-statistic-tabs.json) |
-| 页面与详情 | 从主菜单进入 → [一级页面](product-assets/patterns/first-level-page.json)<br>从模块首页进入子页 → [二级页面](product-assets/patterns/second-level-page.json)<br>从子页进入可独立访问的详情 → [三级页面](product-assets/patterns/third-level-page.json)<br>留在原列表临时查看设备 → [设备详情抽屉](product-assets/blocks/device-detail-drawer.json) |
+| 页签与分类 | 多个独立内容面板 → [Tabs](product-assets/navigation/tabs.json)<br>按分类切换同结构表格 → [Tabbed Device Table Card](product-assets/blocks/tabbed-device-table-card.json)<br>顶部计数卡片点击后筛选同页表格 → [Device Statistic Tabs](product-assets/blocks/device-statistic-tabs.json) |
+| 页面与详情 | 从主菜单进入 → [一级页面](product-assets/patterns/first-level-page.json)<br>从模块首页进入子页 → [二级页面](product-assets/patterns/second-level-page.json)<br>从子页进入可独立访问的详情 → [三级页面](product-assets/patterns/third-level-page.json)<br>留在原列表查看记录 → [抽屉式页面](product-assets/patterns/drawer-page.json)<br>设备详情内容 → [设备详情抽屉](product-assets/blocks/device-detail-drawer.json) |
 | 反馈方式 | 操作后立即反馈 → [Message](product-assets/feedback/message.json)<br>页面内持续提示 → [Alert](product-assets/feedback/alert.json)<br>独立事件需要关注 → [Notification](product-assets/feedback/notification.json) |
 | 加载与空态 | 初次等待且结构已知 → [Skeleton](product-assets/data/skeleton.json)<br>现有区域正在刷新 → [Loading](product-assets/feedback/loading.json)<br>一个区域要支持加载、空和失败切换 → [Content State](product-assets/data/content-state.json) |
 | 阶段与进度 | 按发生时间查看历史 → [Timeline](product-assets/data/timeline.json)<br>只看流程阶段 → [Steps](product-assets/navigation/steps.json)<br>逐步填写校验并提交 → [分步式任务](product-assets/patterns/step-task.json) |
@@ -44,7 +46,7 @@
 | [Virtualized Table](product-assets/data/table-v2.json) | 长列表使用 HotaVirtualTable。拖动分隔线调整左侧列，最后一个业务列补齐剩余宽度。 |
 | [Advanced Filter](product-assets/forms/advanced-filter.json) | 管理条件草稿和生效标签；在表格 Block 或页面内接真实的筛选与分页结果。 |
 | [Card Group](product-assets/blocks/card-group.json) | 统计卡片页签切换同结构表格数据；设备分组使用左树和右侧说明及表格。按场景查单项变体。 |
-| [First-level Page](product-assets/patterns/first-level-page.json) | 页面主区域使用骨架提供的高度和滚动边界，再按业务装配 Block。 |
+| [First-level Page](product-assets/patterns/first-level-page.json) | 首页默认使用有标题的 Block 卡片，列表页默认使用无标题的 Block 卡片。 |
 
 ## 组件 · 基础与布局
 
@@ -73,11 +75,12 @@
 | 已知当前设备，需要展示名称、概要及可展开的只读信息，例如在详情页顶部查看设备说明。 | [设备说明 · Device Description Card](product-assets/blocks/device-description-card.json) |
 | 用户在列表、分组或页签里临时查看单条设备的基本信息、分组或日志，并需要回到原列表继续操作。 | [抽屉场景 · 设备详情 · Device Detail Drawer](product-assets/blocks/device-detail-drawer.json) |
 | 用户先从左树选持久分组，再查看组内说明和设备列表，也适用于按规则计算成员的动态分组。 | [设备分组 · Device Group](product-assets/blocks/device-group-columns.json) |
+| 并列展示设备总数及各状态的只读数量，每项使用标准彩色设备图标、数值、单位和标签。 | [设备统计卡片 · Device Statistic Card](product-assets/blocks/device-statistic-card.json) |
 | 同一张表格有多种分类，且用户先看数量再钻取。顶部一张「全部」卡片和每类一张数量卡片，下方复用同一张表格。 | [设备统计页签 · Device Statistic Tabs](product-assets/blocks/device-statistic-tabs.json) |
 | 页面工作集中在一张设备或同类实体列表，包含关键词、条件筛选、翻页、勾选或批量操作。 | [设备表格 · Device Table Card](product-assets/blocks/device-table-card.json) |
 | 一组同一对象的字段需要一起编辑或只读展示，例如设备基本信息、一个配置区段。 | [表单组合 · Form Block](product-assets/blocks/form-block.json) |
 | 应用级页头需要统一展示品牌与账号入口，并在页面切换时保留。 | [页头 · Header](product-assets/blocks/header-block.json) |
-| 表格上方需要用文字页签切换互斥的分类视图，例如全部、待处理、已完成。每个分类沿用相同列结构。 | [设备表格 · 带页签 · Tabbed Device Table Card](product-assets/blocks/tabbed-device-table-card.json) |
+| 以文字页签作为卡片标题区，切换同一结构表格的互斥分类视图，例如全部、待处理、已完成。每个分类沿用相同列结构。 | [设备表格 · 带页签 · Tabbed Device Table Card](product-assets/blocks/tabbed-device-table-card.json) |
 
 ## 组件 · 数据展示
 
@@ -94,7 +97,7 @@
 | 列表或表格按页加载，需要切换页码、跳页或改变每页条数。把页码与页大小传给同一列表查询。 | [分页 · Pagination](product-assets/data/pagination.json) |
 | 在同一个工作区域里用少量短选项切换互斥模式，例如把同一批资源在列表与卡片视图之间切换。内容面板各自独立时用 Tabs。 | [分段控件 · Segmented](product-assets/data/segmented.json) |
 | 首次加载且已知内容的大致结构时，先展示占位形状，例如为即将出现的列表行预留空间。等待当前区域操作结束时可用 Loading。 | [骨架屏 · Skeleton](product-assets/data/skeleton.json) |
-| 需要突出一个可直接读出的关键数值和单位，例如显示当前在线设备数。多张数量卡片还要筛选同一张表格时选设备统计页签。 | [统计数据 · Statistic](product-assets/data/statistic.json) |
+| 展示单个通用指标的数值和单位。设备概览的只读状态计数使用设备统计卡片。 | [统计数据 · Statistic](product-assets/data/statistic.json) |
 | 用文字和语义圆点标记对象的业务状态，例如在线、离线和维护中。自由分类或可选标签用 Tag 或 Check Tag。 | [状态标签 · Status Tag](product-assets/data/status-tag.json) |
 | 单个表格在滚动区中要连续浏览大量记录，需要虚拟渲染可见行。常规分页或每页行数较少时先用 Table。 | [虚拟化表格 · Virtualized Table](product-assets/data/table-v2.json) |
 | 用稳定列结构浏览多条业务记录，例如普通设备列表需要排序、勾选、调整列宽或行操作。还需要搜索、筛选、分页及批量操作的完整区块时用设备表格卡片。 | [表格 · Table](product-assets/data/table.json) |
@@ -169,9 +172,12 @@
 
 ## Pattern · 页面骨架与流程
 
+独立详情页归入二级或三级 Pattern。首卡使用[无标题卡片二 · 设备说明](product-assets/blocks/device-description-card.json)，下方按业务主题组合有标题的表格、图表或其他 Block，也可使用以文字页签为标题区的[带页签设备表格](product-assets/blocks/tabbed-device-table-card.json)。一级页面用于主导航直达的首页和列表页。
+
 | 用途 | 单项说明 |
 | --- | --- |
-| 从应用主导航直接进入的模块首页，例如设备概览或运维报表。需要统一品牌页头、常驻侧栏和有明确高度的独立主内容滚动区。 | [一级页面 · First-level Page](product-assets/patterns/first-level-page.json) |
+| 用于从应用主导航直接进入的首页或列表页，例如设备概览、运维报表和设备列表。页面共用品牌页头、常驻侧栏和独立的主内容滚动区。 | [一级页面 · First-level Page](product-assets/patterns/first-level-page.json) |
 | 从模块首页进入一个独立子页面，例如设备概览打开设备列表。用两级面包屑保留返回入口，正文装配该页的业务 Block。 | [二级页面 · Second-level Page](product-assets/patterns/second-level-page.json) |
-| 用户必须按顺序分阶段填写并校验，末步确认提交，例如依次填写设备信息、网络参数和确认配置。只展示阶段时用 Steps。 | [分步式任务 · Step-by-step Task](product-assets/patterns/step-task.json) |
-| 从二级页面继续进入独立某条记录详情，例如设备列表进入单台设备详情。需要保留列表操作上下文时，使用二级页面内的设备详情抽屉。 | [三级页面 · Third-level Page](product-assets/patterns/third-level-page.json) |
+| 从二级页面进入可独立访问的记录详情。用三级面包屑返回上级页面，并通过路由中的记录 ID 恢复刷新前的详情。 | [三级页面 · Third-level Page](product-assets/patterns/third-level-page.json) |
+| 用户必须按顺序分阶段填写并校验，末步确认提交，例如依次填写设备信息、网络参数和确认配置。填写和确认步骤使用有标题的 Block 卡片，完成结果使用无标题卡片。只展示阶段时用 Steps。 | [分步式任务 · Step-by-step Task](product-assets/patterns/step-task.json) |
+| 在列表中打开某条记录的详情，关闭后继续在原页筛选、翻页或操作。 | [抽屉式页面 · Drawer Page](product-assets/patterns/drawer-page.json) |

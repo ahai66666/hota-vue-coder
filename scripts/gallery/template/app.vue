@@ -201,7 +201,7 @@ export default {
     const activeAsset = computed(() => componentGuide.composites[tab.value]?.find(entry => entry.id === asset.value));
     const variantGuides = Object.values(componentGuide.variants);
     const exampleRoute = ref("");
-    const deviceRoute = ref<{ id?: string; list?: boolean }>({});
+    const deviceRoute = ref<{ id?: string }>({});
     const activeVariant = computed(() => componentGuide.variants[exampleRoute.value]);
     const activeGuide = computed(() => activeVariant.value || activeAsset.value);
     const activeExampleProps = computed(() => ({
@@ -296,7 +296,7 @@ export default {
     function applyRoute(route: string) {
       const [pathname, query] = route.split("?", 2);
       const params = new URLSearchParams(query);
-      deviceRoute.value = { id: params.get("device") || undefined, list: params.get("mode") === "list" };
+      deviceRoute.value = { id: params.get("device") || undefined };
       const [routeSection, routeChild, routeVariant] = pathname.split("/");
       const section = routeSection === "assets" ? "controls" : routeSection;
       const child = routeSection === "assets" ? "section-card" : routeChild;
@@ -332,6 +332,10 @@ export default {
         history.replaceState(null, "", "#controls/section-card");
       } else if (window.location.hash === "#blocks/card-block/plain") {
         history.replaceState(null, "", "#blocks/card-block/untitled");
+      } else if (window.location.hash.split("?")[0] === "#blocks/card-block/untitled/tabbed-device-table-card") {
+        history.replaceState(null, "", window.location.hash.replace("#blocks/card-block/untitled/tabbed-device-table-card", "#blocks/card-block/titled/tabbed-device-table-card"));
+      } else if (window.location.hash === "#patterns/third-level-page?mode=list") {
+        history.replaceState(null, "", "#patterns/drawer-page");
       } else if (window.location.hash === "#patterns/query-table") {
         history.replaceState(null, "", "#patterns/first-level-page");
       }
