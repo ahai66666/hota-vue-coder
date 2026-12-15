@@ -75,6 +75,7 @@ metadata:
 - 页面只调用 Promise 服务；筛选、排序、分页和错误语义由服务统一提供。mock 由服务读取。修改已有项目时保留其目录和预览入口。
 - 默认中文。启用中英文后，两份词典共享 `msg.页面.分类.语义` 键，覆盖界面、提示、校验和可访问名称。Element Plus 内置文案随当前语言切换。业务开放文本经服务返回。
 - 新写 Vue SFC 可使用普通 JavaScript 或 HOTA 已支持的显式 TypeScript。复用资产使用各自的 Vue 与 CSS 文件，继续使用 HOTA 浅色主题。
+- **页面左侧导航** 从 [Menu](references/product-assets/navigation/menu.json) 读取图标与缩进规范。在 #navigation 中将 Aside 的 collapsed 传给 el-menu。一级图标使用 HOTA 线性 Icon 和 hota-menu-leading-icon。子级共用 Menu 的自动缩进。
 - **新业务操作图标**从 `@element-plus/icons-vue` 按实际导出名称命名引入。外网使用本地 Element Plus。内网用 `fetch-icons.mjs` 通过 IconPlus 检索，仅采用来源可确认的鸿蒙图标库 HM Symbol 浅色图标，缓存到 `public/icons/hm-symbol/`。未命中或来源不明确时回退到 Element Plus。生成的预览可离线打开。HOTA 既有组件继续使用其[已登记的资产图标](references/icon-library.md)。
 
 ## 组件预览

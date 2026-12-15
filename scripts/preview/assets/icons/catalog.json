@@ -38,16 +38,28 @@
     },
     {
       "id": "eye",
-      "label": "查看详情",
+      "label": "预览",
       "category": "操作",
       "kind": "lucide",
       "aliases": [
         "查看",
-        "详情",
         "预览",
         "view"
       ],
-      "usage": "用于设备表格行内的查看详情操作。编辑操作使用 pencil。"
+      "usage": "用于预览内容或切换可见性。"
+    },
+    {
+      "id": "file-text",
+      "label": "查看详情",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "文档",
+        "详情",
+        "设备详情",
+        "details"
+      ],
+      "usage": "用于表格操作列的查看详情。"
     },
     {
       "id": "file-up",
@@ -94,7 +106,7 @@
         "编辑设备",
         "edit"
       ],
-      "usage": "用于进入编辑。查看详情使用 eye。"
+      "usage": "用于进入编辑。查看详情使用 file-text。"
     },
     {
       "id": "plus",
@@ -128,9 +140,11 @@
       "aliases": [
         "齿轮",
         "列设置",
-        "系统设置"
+        "系统设置",
+        "系统设置导航",
+        "一级菜单"
       ],
-      "usage": "用于配置入口，如表格列显示设置或系统设置导航。"
+      "usage": "用于系统设置的一级导航线性图标。用于表格列设置等操作。"
     },
     {
       "id": "x",
@@ -233,9 +247,11 @@
       "kind": "lucide",
       "aliases": [
         "运维报表",
-        "报告"
+        "报告",
+        "运维报表导航",
+        "一级菜单"
       ],
-      "usage": "用于报表模块或报表导航。"
+      "usage": "用于运维报表的一级导航线性图标。用于报表内容区。"
     },
     {
       "id": "hash",
@@ -278,9 +294,11 @@
       "kind": "lucide",
       "aliases": [
         "服务器",
-        "设备管理"
+        "设备管理",
+        "设备管理导航",
+        "一级菜单"
       ],
-      "usage": "用于设备管理导航。统计卡的面型装饰使用 server-filled。"
+      "usage": "用于设备管理的一级导航线性图标。用于内容区的线性服务器图标。"
     },
     {
       "id": "circle-check",
@@ -505,7 +523,7 @@
         "设备统计",
         "面型服务器"
       ],
-      "usage": "用于设备统计卡片的装饰图标。设备管理导航使用 server。"
+      "usage": "用于设备统计卡片的面型装饰。"
     },
     {
       "id": "table-filter-active",
@@ -605,6 +623,188 @@
       "aliases": [
         "表头排序"
       ]
+    },
+    {
+      "id": "home-filled",
+      "label": "首页（面型）",
+      "category": "内容",
+      "kind": "glyph",
+      "attrs": {
+        "fill": "currentColor",
+        "stroke": "none"
+      },
+      "nodes": [
+        [
+          "path",
+          {
+            "fill-rule": "evenodd",
+            "d": "M2 11 12 2l10 9-2 2-1-1v9h-5v-7h-4v7H5v-9l-1 1Z"
+          }
+        ]
+      ],
+      "aliases": [
+        "首页"
+      ],
+      "usage": "用于首页的面型装饰。"
+    },
+    {
+      "id": "package-filled",
+      "label": "升级包管理（面型）",
+      "category": "内容",
+      "kind": "glyph",
+      "attrs": {
+        "fill": "currentColor",
+        "stroke": "none"
+      },
+      "nodes": [
+        [
+          "path",
+          {
+            "fill-rule": "evenodd",
+            "d": "M12 2 3 6.5l9 4.5 9-4.5ZM3 8.8l8 4V22l-8-4Zm18 0-8 4V22l8-4Z"
+          }
+        ]
+      ],
+      "aliases": [
+        "升级包管理"
+      ],
+      "usage": "用于升级包管理的面型装饰。"
+    },
+    {
+      "id": "upgrade-filled",
+      "label": "升级任务（面型）",
+      "category": "内容",
+      "kind": "glyph",
+      "attrs": {
+        "fill": "currentColor",
+        "stroke": "none"
+      },
+      "nodes": [
+        [
+          "path",
+          {
+            "fill-rule": "evenodd",
+            "d": "M12 2 3 12h5v5h8v-5h5ZM4 19h16v3H4Z"
+          }
+        ]
+      ],
+      "aliases": [
+        "升级任务"
+      ],
+      "usage": "用于升级任务的面型装饰。"
+    },
+    {
+      "id": "report-filled",
+      "label": "运维报表（面型）",
+      "category": "内容",
+      "kind": "glyph",
+      "attrs": {
+        "fill": "currentColor",
+        "stroke": "none"
+      },
+      "nodes": [
+        [
+          "path",
+          {
+            "fill-rule": "evenodd",
+            "d": "M3 3h18v18H3ZM7 11H5v7h2Zm6-5h-2v12h2Zm6 3h-2v9h2Z"
+          }
+        ]
+      ],
+      "aliases": [
+        "运维报表"
+      ],
+      "usage": "用于运维报表的面型装饰。"
+    },
+    {
+      "id": "log-filled",
+      "label": "操作日志（面型）",
+      "category": "内容",
+      "kind": "glyph",
+      "attrs": {
+        "fill": "currentColor",
+        "stroke": "none"
+      },
+      "nodes": [
+        [
+          "path",
+          {
+            "fill-rule": "evenodd",
+            "d": "M4 2h11l5 5v15H4Zm3 6h6V6H7Zm0 5h10v-2H7Zm0 5h10v-2H7Z"
+          }
+        ]
+      ],
+      "aliases": [
+        "操作日志"
+      ],
+      "usage": "用于操作日志的面型装饰。"
+    },
+    {
+      "id": "settings-filled",
+      "label": "系统设置（面型）",
+      "category": "内容",
+      "kind": "glyph",
+      "attrs": {
+        "fill": "currentColor",
+        "stroke": "none"
+      },
+      "nodes": [
+        [
+          "path",
+          {
+            "fill-rule": "evenodd",
+            "d": "M10 2h4l.7 2.6 2 .9 2.5-1.1 2.3 3.5-1.8 2.1v4l1.8 2.1-2.3 3.5-2.5-1.1-2 .9L14 22h-4l-.7-2.6-2-.9-2.5 1.1-2.3-3.5L4.3 14v-4L2.5 7.9l2.3-3.5 2.5 1.1 2-.9ZM8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0Z"
+          }
+        ]
+      ],
+      "aliases": [
+        "系统设置"
+      ],
+      "usage": "用于系统设置的面型装饰。"
+    },
+    {
+      "id": "house",
+      "label": "首页",
+      "kind": "lucide",
+      "category": "导航",
+      "aliases": [
+        "首页导航",
+        "一级菜单"
+      ],
+      "usage": "用于首页的一级导航线性图标。"
+    },
+    {
+      "id": "package",
+      "label": "升级包管理",
+      "kind": "lucide",
+      "category": "导航",
+      "aliases": [
+        "升级包管理导航",
+        "一级菜单"
+      ],
+      "usage": "用于升级包管理的一级导航线性图标。"
+    },
+    {
+      "id": "list-checks",
+      "label": "升级任务",
+      "kind": "lucide",
+      "category": "导航",
+      "aliases": [
+        "升级任务导航",
+        "一级菜单"
+      ],
+      "usage": "用于升级任务的一级导航线性图标。"
+    },
+    {
+      "id": "scroll-text",
+      "label": "操作日志",
+      "kind": "lucide",
+      "category": "导航",
+      "aliases": [
+        "操作日志导航",
+        "一级菜单"
+      ],
+      "usage": "用于操作日志的一级导航线性图标。"
     }
   ]
 }

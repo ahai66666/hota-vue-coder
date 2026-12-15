@@ -1,5 +1,5 @@
 <template>
-  <SectionCard class="hota-section--flat gallery-card-table" :title="title" :aria-label="title || '设备表格卡片'">
+  <SectionCard ref="card" :class="{ 'gallery-card-table--fill': fillHeight }" class="hota-section--flat gallery-card-table" :title="title" :aria-label="title || '设备表格卡片'">
     <template v-if="$slots.actions" #actions>
       <slot name="actions" />
     </template>
@@ -13,16 +13,13 @@
       </div>
 
       <div v-if="multipleSelection && secondaryActions.length" class="gallery-card-table-actions">
-        <span v-if="selectedRows.length" role="status">
-          <slot name="selection-summary" :count="selectedRows.length">已选 {{ selectedRows.length }} 项</slot>
-        </span>
         <ButtonActions role="group" :aria-busy="batchPending"
           aria-label="批量操作" size="large" :secondary-actions="secondaryActions"
           @action="applyBatchAction" />
       </div>
     </div>
 
-    <HotaDataTable ref="table" :key="multipleSelection" :data="pageRows" :columns="tableColumns" :preference-key="preferenceKey" @sort-change="changeSort" row-key="id"
+    <HotaDataTable ref="table" :max-height="tableLimit" :key="multipleSelection" :data="pageRows" :columns="tableColumns" :preference-key="preferenceKey" @sort-change="changeSort" row-key="id"
       :leading="multipleSelection ? 'selection' : undefined" :action-width="96"
       empty-text="未找到匹配设备" :highlight-current-row="singleSelect"
       @current-change="singleSelect && $emit('current-change', $event)"
@@ -41,13 +38,17 @@
 
     <template #footer>
       <el-pagination v-model:current-page="page" v-model:page-size="pageSize" class="hota-pagination"
-        :total="filteredRows.length" :page-sizes="[10, 20, 30]" layout="total, ->, prev, pager, next, jumper, sizes" />
+        :total="filteredRows.length" :page-sizes="[10, 20, 30]" :layout="filteredRows.length < 10 ? 'total, slot' : 'total, slot, ->, prev, pager, next, jumper, sizes'">
+        <span v-if="multipleSelection && selectedRows.length" class="gallery-card-selection" role="status">
+          <slot name="selection-summary" :count="selectedRows.length">，已选择 {{ selectedRows.length }} 条</slot>
+        </span>
+      </el-pagination>
     </template>
   </SectionCard>
 </template>
 
 <script lang="ts">
-import { computed, ref, watch } from "vue";
+import { computed, ref, watch, onMounted, onBeforeUnmount } from "vue";
 import type { PropType } from "vue";
 import ButtonActions from "../button-actions/index.vue";
 import SearchInput from "../search-input/index.vue";
@@ -80,6 +81,7 @@ export default {
       ],
     },
     title: String,
+    fillHeight: Boolean,
     showToolbar: { type: Boolean, default: true },
     selectable: { type: Boolean, default: true },
     singleSelect: Boolean,
@@ -102,6 +104,34 @@ export default {
     const requestedSize = initial?.pageSize ?? 10;
     const page = ref(Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1);
     const pageSize = ref([10, 20, 30].includes(requestedSize) ? requestedSize : 10);
+    const card = ref<{ $el: HTMLElement } | null>(null);
+    const tableLimit = ref<number>();
+    let observer: ResizeObserver | undefined;
+    onMounted(() => {
+      if (!props.fillHeight || !card.value) return;
+      const root = card.value.$el;
+      const footer = root.querySelector<HTMLElement>(".hota-section__footer")!;
+      let autoSize = initial?.pageSize == null && requestedPage === 1;
+      function measure() {
+        const grid = root.querySelector<HTMLElement>(".hota-data-table");
+        if (!grid || !root.clientHeight) return;
+        const css = getComputedStyle(root);
+        const available = root.getBoundingClientRect().bottom - grid.getBoundingClientRect().top
+          - footer.offsetHeight - parseFloat(css.paddingBottom) - parseFloat(css.rowGap);
+        const header = grid.querySelector<HTMLElement>("thead")?.offsetHeight || 40;
+        const row = grid.querySelector<HTMLElement>("tbody tr")?.offsetHeight || 40;
+        tableLimit.value = Math.max(header + row, Math.floor(available));
+        if (autoSize) {
+          autoSize = false;
+          const capacity = Math.floor((tableLimit.value - header) / row);
+          pageSize.value = [10, 20, 30].find(size => size >= capacity) ?? 30;
+        }
+      }
+      observer = new ResizeObserver(measure);
+      root.querySelectorAll(".gallery-card-table-toolbar, .hota-section__header, .hota-section__footer").forEach(el => observer!.observe(el));
+      observer.observe(root);
+    });
+    onBeforeUnmount(() => observer?.disconnect());
     const keyword = ref(initial?.keyword ?? "");
     const sort = ref<Sort>({ prop: "", order: null });
     const tableColumns = computed(() => props.columns.map(column =>
@@ -225,7 +255,7 @@ export default {
     }
 
     return {
-      table, tableColumns, filterFields, changeSort, selectedRows, page, pageSize, keyword, searchScopes, searchScope, filteredRows, pageRows,
+      card, tableLimit, table, tableColumns, filterFields, changeSort, selectedRows, page, pageSize, keyword, searchScopes, searchScope, filteredRows, pageRows,
       multipleSelection, secondaryActions, applySearch, clearSearch, applyBatchAction,
     };
   },
@@ -233,6 +263,12 @@ export default {
 </script>
 
 <style>
+.hota-section.gallery-card-table--fill {
+  block-size: 100%;
+  box-sizing: border-box;
+  align-content: start;
+  grid-auto-rows: max-content;
+}
 .gallery-card-table-toolbar {
   display: flex;
   align-items: center;
@@ -294,5 +330,8 @@ export default {
     flex: 1 1 12rem;
     min-inline-size: 0;
   }
+}
+.el-pagination.hota-pagination > .gallery-card-selection {
+  margin-inline-start: calc(-1 * var(--spacing-2));
 }
 </style>

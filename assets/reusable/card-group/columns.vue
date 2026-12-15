@@ -52,6 +52,23 @@ export default {
 </script>
 
 <style>
+/* A standalone group fills the page below its heading; embedded groups use their host. */
+.hota-first-level-page__main:has(> .hota-first-level-page__content > .hota-card-group-columns:only-child) {
+  display: flex;
+  flex-direction: column;
+}
+
+.hota-first-level-page__content:has(> .hota-card-group-columns:only-child) {
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hota-first-level-page__content:has(> .hota-card-group-columns--fill:only-child) {
+  flex: 1 1 0;
+  min-block-size: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
 .hota-card-group-columns__layout {
   display: flex;
   flex-wrap: wrap;
@@ -71,17 +88,29 @@ export default {
 }
 
 .hota-card-group-columns__stack {
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100%;
   gap: var(--spacing-gutter);
 }
 
-.hota-card-group-columns__stack--left {
-  min-block-size: 100%;
-  align-content: stretch;
+.hota-card-group-columns__stack > * {
+  flex: none;
+  min-inline-size: 0;
+}
+
+/* Keep the overview at its natural height and give the remaining space to the table. */
+.hota-card-group-columns__stack > :last-child {
+  flex: 1 0 auto;
+}
+
+.hota-card-group-columns__stack .gallery-card-table {
+  display: flex;
+  flex-direction: column;
 }
 
 .hota-card-group-columns__stack--left > .hota-section {
+  flex: 1 0 auto;
   align-content: start;
 }
 
@@ -96,19 +125,20 @@ export default {
   visibility: hidden;
 }
 
-.hota-card-group-columns:not(.hota-card-group-columns--fill) .hota-card-group-columns__column--left,
-.hota-card-group-columns:not(.hota-card-group-columns--fill) .hota-card-group-columns__column--left > .el-scrollbar__wrap {
+.hota-card-group-columns:not(.hota-card-group-columns--fill),
+.hota-card-group-columns:not(.hota-card-group-columns--fill) .hota-card-group-columns__column,
+.hota-card-group-columns:not(.hota-card-group-columns--fill) > .el-scrollbar__wrap,
+.hota-card-group-columns:not(.hota-card-group-columns--fill) .hota-card-group-columns__column > .el-scrollbar__wrap {
   display: flex;
   flex-direction: column;
-}
-
-.hota-card-group-columns:not(.hota-card-group-columns--fill) .hota-card-group-columns__column--left > .el-scrollbar__wrap {
-  flex: 1 1 auto;
   block-size: auto;
 }
 
-.hota-card-group-columns:not(.hota-card-group-columns--fill) .hota-card-group-columns__stack--left {
-  flex: 1 1 auto;
+.hota-card-group-columns:not(.hota-card-group-columns--fill) > .el-scrollbar__wrap,
+.hota-card-group-columns:not(.hota-card-group-columns--fill) .hota-card-group-columns__column > .el-scrollbar__wrap,
+.hota-card-group-columns:not(.hota-card-group-columns--fill) .hota-card-group-columns__layout,
+.hota-card-group-columns:not(.hota-card-group-columns--fill) .hota-card-group-columns__stack {
+  flex: 1 0 auto;
   min-block-size: 0;
 }
 

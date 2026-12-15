@@ -109,6 +109,11 @@
   gap: var(--spacing-2);
 }
 
+.el-pagination.hota-pagination > .el-pagination__total,
+.el-pagination.hota-pagination > .gallery-card-selection {
+  color: var(--color-text-secondary);
+}
+
 .el-pagination.hota-pagination > .el-pagination__total.is-first {
   margin-inline-start: 0;
   padding-inline-start: 0;

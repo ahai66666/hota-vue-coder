@@ -65,13 +65,19 @@
   border-radius: var(--radius-lg);
 }
 /* Keep the additional leading-icon space on the left only. */
-.el-menu--vertical:not(.el-menu--inline) > .el-sub-menu:has(> .el-sub-menu__title > .hota-menu-leading-icon) > .el-menu--inline {
+.el-menu--vertical:not(.el-menu--inline) > .el-sub-menu:has(> .el-sub-menu__title > :is(.hota-menu-leading-icon, .el-icon:not(.el-sub-menu__icon-arrow))) > .el-menu--inline {
   --hota-menu-icon-indent: calc(var(--size_level8) + var(--spacing-2));
 }
 .el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) :is(.el-menu-item, .el-sub-menu__title, .el-menu-item-group__title) {
   padding-inline-start: calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding) + var(--hota-menu-icon-indent, 0px));
 }
+/* Normalize leading icons supplied through the navigation slot, including ElIcon. */
+.el-menu--vertical:not(.el-menu--popup-container) > .el-menu-item > .el-icon,
+.el-menu--vertical:not(.el-menu--popup-container) > .el-sub-menu > .el-sub-menu__title > .el-icon:not(.el-sub-menu__icon-arrow),
 .el-menu--vertical .hota-menu-leading-icon {
+  width: var(--size_level8);
+  height: var(--size_level8);
+  font-size: var(--size_level8);
   flex: none;
   margin-inline-end: var(--spacing-2);
 }
@@ -197,6 +203,8 @@
   display: none;
 }
 
+.el-menu.el-menu--collapse > .el-sub-menu > .el-sub-menu__title > .el-icon:not(.el-sub-menu__icon-arrow),
+.el-menu.el-menu--collapse > .el-menu-item .el-icon,
 .el-menu--collapse .hota-menu-leading-icon {
   flex: none;
   visibility: visible;
@@ -263,4 +271,10 @@
   .hota-menu-motion .hota-menu-motion__label {
     transition: none;
   }
+}
+
+.el-menu--vertical svg.hota-menu-leading-icon > *,
+.el-menu--vertical .hota-menu-leading-icon svg > * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1px;
 }

@@ -3,12 +3,7 @@
     <ThirdLevelPage v-model:collapsed="collapsed" title="设备详情" :device-overview="deviceOverview"
       account-name="管理员" class="gallery-third-level-page" @account-click="showAccount = !showAccount">
       <template #navigation="{ collapsed: isCollapsed }">
-        <el-menu :collapse="isCollapsed" :collapse-transition="false" default-active="devices" aria-label="三级页面导航">
-          <el-menu-item index="devices" @click="openSecondLevel">
-            <Icon name="server" class="hota-menu-leading-icon" size="var(--size_level8)" />
-            <template #title>设备列表</template>
-          </el-menu-item>
-        </el-menu>
+        <PatternMenu :collapsed="isCollapsed" :active="deviceOverview.id" />
       </template>
       <template #breadcrumb>
         <el-breadcrumb separator="/">
@@ -34,7 +29,7 @@
 <script lang="ts">
 import { computed, ref } from "vue";
 import type { PropType } from "vue";
-import { Icon } from "../../../../assets/shared/icon.js";
+import PatternMenu from "../first-level-page/navigation.vue";
 import Chart from "../../../../assets/shared/chart.js";
 import { deviceStatusTabs, getOverviewDevices } from "../../../api/preview.ts";
 import ThirdLevelPage from "../../third-level-page/index.vue";
@@ -44,7 +39,7 @@ import TitledCard from "../../../components/card-block/titled-card.vue";
 
 export default {
   name: "GalleryThirdLevelPageSample",
-  components: { Icon, ThirdLevelPage, ButtonActions, Chart, TabbedDeviceTableCard, TitledCard },
+  components: { PatternMenu, ThirdLevelPage, ButtonActions, Chart, TabbedDeviceTableCard, TitledCard },
   props: { deviceRoute: Object as PropType<{ id?: string }> },
   setup(props) {
     const collapsed = ref(false);
@@ -69,6 +64,7 @@ export default {
     const deviceOverview = computed(() => {
       const device = overviewDevices.find(item => item.id === props.deviceRoute?.id) ?? overviewDevices[1];
       return {
+        id: device.id,
         name: device.name,
         description: device.description,
         tags: [{ id: "latest", label: "最新获得", color: "purple" }],

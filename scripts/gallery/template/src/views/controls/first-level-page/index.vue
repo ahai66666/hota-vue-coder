@@ -7,21 +7,7 @@
     <FirstLevelPage v-model:collapsed="collapsed" :title="activePage" title-tag="h2" class="gallery-first-level-page"
       account-name="管理员" @account-click="showAccount = !showAccount">
       <template #navigation="{ collapsed: isCollapsed }">
-        <el-menu :collapse="isCollapsed" :collapse-transition="false" :default-active="activePage"
-          aria-label="一级页面导航" @select="activePage = $event">
-          <el-menu-item index="设备概览">
-            <Icon name="server" class="hota-menu-leading-icon" size="var(--size_level8)" />
-            <template #title>设备概览</template>
-          </el-menu-item>
-          <el-menu-item index="设备列表">
-            <Icon name="server-filled" class="hota-menu-leading-icon" size="var(--size_level8)" />
-            <template #title>设备列表</template>
-          </el-menu-item>
-          <el-menu-item index="运维报表">
-            <Icon name="file-chart-column" class="hota-menu-leading-icon" size="var(--size_level8)" />
-            <template #title>运维报表</template>
-          </el-menu-item>
-        </el-menu>
+        <PatternMenu :collapsed="isCollapsed" :active="activePage" />
       </template>
       <template v-if="showTitleDescription" #title-description>演示数据</template>
       <template v-if="showTitleButton" #title-actions>
@@ -52,7 +38,7 @@
 <script lang="ts">
 import TitledCard from "../../../components/card-block/titled-card.vue";
 import { computed, ref } from "vue";
-import { Icon } from "../../../../assets/shared/icon.js";
+import PatternMenu from "../first-level-page/navigation.vue";
 import FirstLevelPage from "../../first-level-page/index.vue";
 import SectionCard from "../../../components/section-card/index.vue";
 import FormBlock from "../../../components/form-block/index.vue";
@@ -62,9 +48,10 @@ import DeviceStatistic from "../../../components/card-block/device-statistic.vue
 
 export default {
   name: "GalleryFirstLevelPageSample",
-  components: { TitledCard, FirstLevelPage, SectionCard, FormBlock, DeviceStatistic, DeviceTableCard, Icon },
-  setup() {
-    const activePage = ref("设备概览");
+  components: { TitledCard, FirstLevelPage, SectionCard, FormBlock, DeviceStatistic, DeviceTableCard, PatternMenu },
+  props: { view: String },
+  setup(props) {
+    const activePage = computed(() => props.view === "list" ? "设备列表" : props.view === "report" ? "运维报表" : "设备概览");
     const collapsed = ref(false);
     const showTitleDescription = ref(false);
     const showTitleButton = ref(false);

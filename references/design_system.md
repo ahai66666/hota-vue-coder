@@ -156,7 +156,7 @@ Use the rendered icon’s width and height to choose the stroke width. The stand
 | 16 × 16px | 1px |
 | 12 × 12px | 0.75px |
 
-For the tree expand/collapse control, the 12 × 12px icon uses a 0.75px stroke inside its 16 × 16px click target.
+For the tree expand/collapse control, use a fixed 16 × 16px icon with a non-scaling 1px stroke, matching Menu. Reserve the same space for leaf nodes.
 
 ### Fixed Component Dimensions
 

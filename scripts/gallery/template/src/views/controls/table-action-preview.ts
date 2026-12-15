@@ -1,7 +1,7 @@
 import { reactive } from "vue";
 
 export const tableActions = [
-  { id: "details", label: "查看详情", icon: "eye" },
+  { id: "details", label: "查看详情", icon: "file-text" },
   { id: "location", label: "查看区域", icon: "map-pin" },
   { id: "status", label: "查看状态", icon: "activity" },
   { id: "id", label: "查看编号", icon: "hash" },

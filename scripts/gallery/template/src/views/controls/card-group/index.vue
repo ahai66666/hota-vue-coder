@@ -18,7 +18,7 @@
       <el-switch v-model="fillGroupHeight" active-text="固定高度" aria-label="固定高度" />
     </div>
     <div v-if="!example || example === 'device-group-columns'" class="gallery-card-tabs-stage"
-      :style="fillGroupHeight ? { blockSize: '26rem' } : undefined">
+      :class="fillGroupHeight ? 'gallery-group-fixed' : 'gallery-group-auto'">
       <CardGroupColumns :fill-height="fillGroupHeight" aria-labelledby="card-group-columns-title">
         <template #left>
           <DeviceGroupExample :selected-id="selectedGroup.id" @select="selectedGroup = $event" />
@@ -37,7 +37,7 @@
           </SectionCard>
         </template>
         <template #right-bottom>
-          <div ref="groupTable" tabindex="-1" :aria-label="`分组设备列表：${selectedGroup.label}`">
+          <div ref="groupTable" class="gallery-group-table" tabindex="-1" :aria-label="`分组设备列表：${selectedGroup.label}`">
             <DeviceTableCard :key="selectedGroup.id" :aria-label="`${selectedGroup.label}设备表格`" class="gallery-card-table--compact-search"
               :records="regionalRecords" :columns="regionalColumns" @status-change="updateStatus">
               <template #cell="{ row, field }">
@@ -177,3 +177,18 @@ export default {
   },
 };
 </script>
+
+<style>
+.gallery-group-fixed {
+  block-size: calc(100dvh - 4rem);
+}
+.gallery-group-auto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: calc(100dvh - 4rem);
+}
+.gallery-group-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+</style>

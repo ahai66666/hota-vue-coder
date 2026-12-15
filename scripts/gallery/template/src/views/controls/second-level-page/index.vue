@@ -3,12 +3,7 @@
     <SecondLevelPage v-model:collapsed="collapsed" title="设备详情" class="gallery-first-level-page"
       @account-click="showAccount = !showAccount">
       <template #navigation="{ collapsed: isCollapsed }">
-        <el-menu :collapse="isCollapsed" :collapse-transition="false" default-active="devices" aria-label="二级页面导航">
-          <el-menu-item index="devices" @click="openOverview">
-            <Icon name="server" class="hota-menu-leading-icon" size="var(--size_level8)" />
-            <template #title>设备概览</template>
-          </el-menu-item>
-        </el-menu>
+        <PatternMenu :collapsed="isCollapsed" active="设备详情" />
       </template>
       <template #breadcrumb>
         <el-breadcrumb separator="/">
@@ -26,7 +21,7 @@
 
 <script lang="ts">
 import { ref } from "vue";
-import { Icon } from "../../../../assets/shared/icon.js";
+import PatternMenu from "../first-level-page/navigation.vue";
 import SecondLevelPage from "../../second-level-page/index.vue";
 import { deviceStatusTabs, getOverviewDevices } from "../../../api/preview.ts";
 import DeviceInfoCard from "../../../components/card-block/device-info-card.vue";
@@ -34,7 +29,7 @@ import TabbedDeviceTableCard from "../../../components/card-block/tabbed-device-
 
 export default {
   name: "GallerySecondLevelPageSample",
-  components: { Icon, SecondLevelPage, DeviceInfoCard, TabbedDeviceTableCard },
+  components: { PatternMenu, SecondLevelPage, DeviceInfoCard, TabbedDeviceTableCard },
   setup() {
     const collapsed = ref(false);
     const showAccount = ref(false);
@@ -46,10 +41,7 @@ export default {
       { id: "owner", label: "负责人", value: device.owner },
       { id: "version", label: "固件版本", value: device.version },
     ];
-    function openOverview() {
-      window.location.hash = "#patterns/first-level-page";
-    }
-    return { collapsed, showAccount, device, deviceFields, activeDeviceTab, deviceStatusTabs, openOverview };
+    return { collapsed, showAccount, device, deviceFields, activeDeviceTab, deviceStatusTabs };
   },
 };
 </script>

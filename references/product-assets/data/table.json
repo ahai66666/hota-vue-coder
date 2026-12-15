@@ -14,7 +14,7 @@
     "clearSort()：通过表格 ref 清除排序并恢复原始数据顺序。"
   ],
   "parts": [
-    "关键词查询用 Search 组件自带的 search。行内查看详情用 eye，更多操作用 ellipsis，列设置用 settings。表头排序和筛选图标由 Table 皮肤管理。需要展开多条件表单时使用 Advanced Filter。",
+    "关键词查询用 Search 组件自带的 search。行内查看详情用 file-text，更多操作用 ellipsis，列设置用 settings。表头排序和筛选图标由 Table 皮肤管理。需要展开多条件表单时使用 Advanced Filter。",
     "表头可通过 #header 插槽定制。只有开启 sortable 的列显示排序图标，点击列名或排序图标触发同一排序循环。",
     "默认排序顺序为 ['ascending', 'descending', null]。初始显示双向图标，第一次点击升序，第二次点击降序，第三次点击取消排序、恢复原始数据顺序及双向图标。排序状态以当前列头图标为准。",
     "默认每次只按一列排序。点击另一可排序列，从该列配置的第一种排序开始，并清除上一列的排序状态。需要先看最新或最大值时，可将该列的 sortOrders 调整为降序、升序、取消。保留 null 可让用户从列头取消排序。",

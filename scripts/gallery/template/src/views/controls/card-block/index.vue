@@ -110,7 +110,7 @@
           <el-radio :value="true">带复选框</el-radio>
           <el-radio :value="false">无复选框</el-radio>
         </el-radio-group>
-        <DeviceTableCard :records="cardDevices" :columns="deviceColumns" :selectable="selectable"
+        <DeviceTableCard fill-height style="block-size: max(20rem, calc(100dvh - 11rem))" :records="cardDevices" :columns="deviceColumns" :selectable="selectable"
           :filters="deviceFilters" preference-key="gallery.device-list" :batch-actions="deviceBatchActions" @batch-action="openDeviceBatch">
           <template #advanced-filter="{ fields }">
             <AdvancedFilter v-model="deviceFilters" :fields="fields" @save="saveDeviceFilters" />

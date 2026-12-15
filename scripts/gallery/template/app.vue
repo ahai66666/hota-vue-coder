@@ -201,10 +201,12 @@ export default {
     const activeAsset = computed(() => componentGuide.composites[tab.value]?.find(entry => entry.id === asset.value));
     const variantGuides = Object.values(componentGuide.variants);
     const exampleRoute = ref("");
+    const firstLevelView = ref("");
     const deviceRoute = ref<{ id?: string }>({});
     const activeVariant = computed(() => componentGuide.variants[exampleRoute.value]);
     const activeGuide = computed(() => activeVariant.value || activeAsset.value);
     const activeExampleProps = computed(() => ({
+      ...(tab.value === "patterns" && asset.value === "first-level-page" ? { view: firstLevelView.value } : {}),
       ...(cardVariant.value ? { variant: cardVariant.value.id } : {}),
       ...(activeVariant.value ? { example: activeVariant.value.id } : {}),
       ...(tab.value === "patterns" && asset.value === "third-level-page" ? { deviceRoute: deviceRoute.value } : {}),
@@ -296,6 +298,7 @@ export default {
     function applyRoute(route: string) {
       const [pathname, query] = route.split("?", 2);
       const params = new URLSearchParams(query);
+      firstLevelView.value = params.get("view") || "";
       deviceRoute.value = { id: params.get("device") || undefined };
       const [routeSection, routeChild, routeVariant] = pathname.split("/");
       const section = routeSection === "assets" ? "controls" : routeSection;

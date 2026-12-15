@@ -45,7 +45,7 @@
   "implementation": {
     "source": "assets/reusable/card-group/index.vue"
   },
-  "setup": "以单项说明中的完整 Vue 示例为接线入口。页签选择、分组选择、记录筛选和数据更新由调用页面维护。设备分组的筛选、行内详情和列设置分别使用 funnel、eye、settings。",
+  "setup": "以单项说明中的完整 Vue 示例为接线入口。页签选择、分组选择、记录筛选和数据更新由调用页面维护。设备分组的筛选、行内详情和列设置分别使用 funnel、file-text、settings。",
   "keywords": [
     "上方统计下方表格",
     "多个卡片联动",

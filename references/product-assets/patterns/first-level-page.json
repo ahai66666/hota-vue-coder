@@ -2,7 +2,14 @@
   "id": "first-level-page",
   "name": "一级页面",
   "english": "First-level Page",
-  "keywords": ["后台首页骨架", "侧栏主页面", "设备管理首页", "从主导航直接进入模块", "模块首页布局", "主导航直达列表页"],
+  "keywords": [
+    "后台首页骨架",
+    "侧栏主页面",
+    "设备管理首页",
+    "从主导航直接进入模块",
+    "模块首页布局",
+    "主导航直达列表页"
+  ],
   "avoid": [
     {
       "scene": "从首页下钻子页",
@@ -19,12 +26,14 @@
   ],
   "related": [
     "device-statistic-card",
-    "device-table-card"
+    "device-table-card",
+    "menu"
   ],
   "when": "用于从应用主导航直接进入的首页或列表页，例如设备概览、运维报表和设备列表。页面共用品牌页头、常驻侧栏和独立的主内容滚动区。",
   "use": "按资产 ID first-level-page 复制，从 src/views/first-level-page/index.vue 导入并注册。",
   "api": "title 为页面标题，title-tag 默认 h1。v-model:collapsed 控制侧栏折叠。主导航直达页用 title 和 #title-actions 配置标题与新增等动作。提供 #breadcrumb 会切换为仅显示面包屑的标题栏，描述和右侧操作都不会渲染。带面包屑的页面可把业务操作放到正文卡片的操作区。",
   "parts": [
+    "导航统一使用 Menu（el-menu）。一级入口使用 16px 线性 Icon 并设置 hota-menu-leading-icon，图文相距 8px。二三级只放文字和必要箭头。以菜单左边为基准，有图标时文字起点依次为 32、44、56px，无图标时为 8、20、32px。每级只增加 12px，不手动补空格或 padding。",
     "首页默认使用有标题的 Block 卡片。若要求并列展示只读设备指标，按 device-statistic-card 装配 TitledCard statistics 和 DeviceStatistic。",
     "列表页默认使用无标题的 Block 卡片。",
     "作为独立页面时，骨架默认占当前可视窗口的高度。页头下方的侧栏和右侧内容区填充剩余高度，右侧长内容在区域内部滚动。有底部操作栏时，操作栏留在右侧内容区下方。内嵌到有明确高度的容器时，可在 FirstLevelPage 上用样式类或 style 设置 block-size: 100%，也可以指定固定高度。",
@@ -33,7 +42,7 @@
     "通过 #title-description 和 #title-actions 分别配置标题栏描述和大尺寸次要按钮。两个槽位均可独立省略，按钮可用于刷新下方卡片数据或新建内容。默认插槽按场景装配 Block 卡片。长内容滚动到底部时保留 24px 底部留白。"
   ],
   "language": "vue",
-  "example": "<FirstLevelPage title=\"设备概览\" v-model:collapsed=\"collapsed\">\n  <template #navigation=\"{ collapsed }\">\n    <el-menu :collapse=\"collapsed\">\n      <el-menu-item index=\"overview\">设备概览</el-menu-item>\n    </el-menu>\n  </template>\n  <template #title-description>演示数据</template>\n  <template #title-actions>\n    <el-button size=\"large\" @click=\"refreshCards\">刷新</el-button>\n  </template>\n  <TitledCard title=\"设备信息\"><FormBlock :fields=\"fields\" readonly /></TitledCard>\n</FirstLevelPage>",
+  "example": "<FirstLevelPage title=\"设备概览\" v-model:collapsed=\"collapsed\">\n  <template #navigation=\"{ collapsed }\">\n    <el-menu :collapse=\"collapsed\" :collapse-transition=\"false\" aria-label=\"主导航\"\n      :default-active=\"active\" :default-openeds=\"['management', 'favorites']\" @select=\"navigate\">\n      <el-menu-item index=\"设备概览\">\n        <Icon class=\"hota-menu-leading-icon\" name=\"house\" size=\"var(--size_level8)\" />\n        <template #title>设备概览</template>\n      </el-menu-item>\n      <el-sub-menu index=\"management\">\n        <template #title>\n          <Icon class=\"hota-menu-leading-icon\" name=\"server\" size=\"var(--size_level8)\" />\n          <span>设备管理</span>\n        </template>\n        <el-menu-item index=\"设备列表\">设备列表</el-menu-item>\n        <el-menu-item index=\"设备详情\">设备详情</el-menu-item>\n        <el-sub-menu index=\"favorites\">\n          <template #title>常用设备</template>\n          <el-menu-item v-for=\"device in devices\" :key=\"device.id\" :index=\"device.id\">{{ device.name }}</el-menu-item>\n        </el-sub-menu>\n      </el-sub-menu>\n      <el-menu-item index=\"运维报表\">\n        <Icon class=\"hota-menu-leading-icon\" name=\"file-chart-column\" size=\"var(--size_level8)\" />\n        <template #title>运维报表</template>\n      </el-menu-item>\n    </el-menu>\n  </template>\n  <template #title-description>演示数据</template>\n  <template #title-actions>\n    <el-button size=\"large\" @click=\"refreshCards\">刷新</el-button>\n  </template>\n  <TitledCard title=\"设备信息\"><FormBlock :fields=\"fields\" readonly /></TitledCard>\n</FirstLevelPage>",
   "source": "scripts/gallery/template/src/views/controls/first-level-page/index.vue",
   "preview": "#patterns/first-level-page",
   "assetId": "first-level-page",
@@ -52,5 +61,6 @@
       "--spacing-gutter",
       "标题到内容区、相邻卡片之间的间距，16px"
     ]
-  ]
+  ],
+  "setup": " 导航示例从 assets/shared/icon.js 导入 Icon。active 为当前入口 ID，devices 为含 id、name 的收藏列表，navigate 按菜单 ID 跳转。使用本页业务数据替换示例，不从展台导入组件。"
 }

@@ -2,7 +2,14 @@
   "id": "second-level-page",
   "name": "二级页面",
   "english": "Second-level Page",
-  "keywords": ["二级面包屑", "设备管理子页面", "从模块首页进入子页面", "两级面包屑页面", "二级详情页", "首页进入设备详情"],
+  "keywords": [
+    "二级面包屑",
+    "设备管理子页面",
+    "从模块首页进入子页面",
+    "两级面包屑页面",
+    "二级详情页",
+    "首页进入设备详情"
+  ],
   "avoid": [
     {
       "scene": "从二级页继续进入独立详情",
@@ -19,15 +26,18 @@
   ],
   "related": [
     "device-description-card",
-    "tabbed-device-table-card"
+    "tabbed-device-table-card",
+    "menu"
   ],
   "when": "从模块首页进入一个独立子页面，例如设备概览打开设备列表或直接打开设备详情。用两级面包屑保留返回入口，正文装配该页的业务 Block。",
   "use": "按资产 ID second-level-page 复制，从 src/views/second-level-page/index.vue 导入并注册。用作详情页时，同时装配 card-block 并在默认插槽按顺序放置设备说明与其他业务卡片。",
   "api": "通过 #breadcrumb 传入 Breadcrumb，第一项链接到一级页面，第二项显示当前页。v-model:collapsed 控制侧栏折叠。需要在当前页面展开更深层内容时，可在默认插槽组合 Drawer。",
   "parts": [
+    "导航统一使用 Menu（el-menu）。一级入口使用 16px 线性 Icon 并设置 hota-menu-leading-icon，图文相距 8px。二三级只放文字和必要箭头。以菜单左边为基准，有图标时文字起点依次为 32、44、56px，无图标时为 8、20、32px。每级只增加 12px，不手动补空格或 padding。",
     "此卡片规则仅适用于二级、三级独立详情页。首卡固定使用 Card Block「无标题」的卡片二 · 设备说明（DeviceInfoCard，传入 description）。下方按业务主题组合一张或多张有标题的 Block，可用普通有标题表格、带页签表格、图表卡片或表格与图表混排。带页签表格以页签栏作为标题区。",
     "沿用一级页面的 Header、Aside 和内容区布局。标题栏只显示 Page Header 的面包屑，高度随面包屑。",
-    "默认插槽装配内容卡片；从列表打开抽屉详情并保留原页上下文时，选用抽屉式页面 Pattern。长内容滚动到底部时保留 24px 底部留白。"
+    "默认插槽装配内容卡片；从列表打开抽屉详情并保留原页上下文时，选用抽屉式页面 Pattern。长内容滚动到底部时保留 24px 底部留白。",
+    "通过 #navigation=\"{ collapsed }\" 复用一级页面的菜单和选中路径。菜单深度与面包屑页级分别按信息架构和实际路由确定。"
   ],
   "language": "vue",
   "example": "<SecondLevelPage title=\"设备详情\" v-model:collapsed=\"collapsed\">\n  <template #breadcrumb>\n    <el-breadcrumb separator=\"/\">\n      <el-breadcrumb-item><a :href=\"overviewUrl\">设备概览</a></el-breadcrumb-item>\n      <el-breadcrumb-item>设备详情</el-breadcrumb-item>\n    </el-breadcrumb>\n  </template>\n  <DeviceInfoCard :name=\"device.name\" :description=\"device.description\" :fields=\"deviceFields\" />\n  <TabbedDeviceTableCard v-model=\"activeDeviceTab\" :tabs=\"deviceTabs\" />\n</SecondLevelPage>",

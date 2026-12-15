@@ -52,7 +52,7 @@
     "右侧操作列的 #row-actions 插槽使用 TableActions 图标按钮组，从 src/components/table/actions.vue 导入。图标 ID 写入 hota-project.json 的 icons.include；工具栏的批量操作继续使用 ButtonActions。",
     "表格复用 HotaDataTable。拖动分隔线只改变左侧列宽，横向溢出时右上角显示列设置。使用 columns 和 #cell 配置自定义业务列及内容。",
     "initial-query 在挂载时恢复 keyword、scope、page、pageSize。query-change 同步已提交查询。filters 由调用方保留。preference-key 可选，按应用、用户、表格区分，记忆列宽、顺序与显隐。只在允许本地偏好时启用。",
-    "batch-pending 防重复操作。selection-summary 插槽接收 count，双语项目用词典显示已选数量。翻页清空勾选。"
+    "batch-pending 防重复操作。工具栏不显示已选数量。多选表格勾选后在分页总数后追加「，已选择 N 条」，清空勾选后只显示总数。翻页清空勾选。主列表默认使用 fill-height，父容器分配剩余高度。首次显示扣除工具栏、表头、分页和间距，按可见行数向上选择 10、20、30 条，最多 30 条，优先保留已指定页容量。超高时表体滚动，少量数据时表格顶对齐，分页紧跟表格，留白在下方。筛选结果总数少于 10 条时隐藏右侧翻页、跳页和每页条数选择器，保留左侧总数和已选数。"
   ],
   "language": "vue",
   "example": "<DeviceTableCard title=\"设备列表\" :records=\"records\" :selectable=\"false\" :show-toolbar=\"false\">\n  <template #actions>\n    <el-button size=\"large\" @click=\"openDeviceList\">查看全部</el-button>\n  </template>\n</DeviceTableCard>\n\n<!-- 无标题列表。批量操作由页面处理 -->\n<DeviceTableCard :records=\"records\" :columns=\"columns\" :filters=\"filters\"\n  :batch-actions=\"batchActions\" @batch-action=\"handleBatch\">\n  <template #advanced-filter=\"{ fields }\">\n    <AdvancedFilter v-model=\"filters\" :fields=\"fields\" />\n  </template>\n</DeviceTableCard>",
