@@ -2,8 +2,26 @@
   "id": "second-level-page",
   "name": "二级页面",
   "english": "Second-level Page",
-  "keywords": ["二级面包屑", "设备管理子页面", "从模块首页进入子页面", "两级面包屑页面"],
-  "when": "从模块首页进入一个独立子页面，例如设备概览打开设备列表。用两级面包屑保留返回入口，正文装配该页的业务 Block。",
+  "keywords": ["二级面包屑", "设备管理子页面", "从模块首页进入子页面", "两级面包屑页面", "二级详情页", "首页进入设备详情"],
+  "avoid": [
+    {
+      "scene": "从二级页继续进入独立详情",
+      "use": "third-level-page"
+    }
+  ],
+  "events": [
+    "面包屑返回首页",
+    "详情按路由 ID 恢复首卡及后续内容"
+  ],
+  "states": [
+    "普通子页",
+    "二级详情"
+  ],
+  "related": [
+    "device-description-card",
+    "tabbed-device-table-card"
+  ],
+  "when": "从模块首页进入一个独立子页面，例如设备概览打开设备列表或直接打开设备详情。用两级面包屑保留返回入口，正文装配该页的业务 Block。",
   "use": "按资产 ID second-level-page 复制，从 src/views/second-level-page/index.vue 导入并注册。用作详情页时，同时装配 card-block 并在默认插槽按顺序放置设备说明与其他业务卡片。",
   "api": "通过 #breadcrumb 传入 Breadcrumb，第一项链接到一级页面，第二项显示当前页。v-model:collapsed 控制侧栏折叠。需要在当前页面展开更深层内容时，可在默认插槽组合 Drawer。",
   "parts": [

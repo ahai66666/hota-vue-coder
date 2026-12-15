@@ -9,6 +9,22 @@
     "设备说明展开",
     "设备详情顶部概览"
   ],
+  "avoid": [
+    {
+      "scene": "临时查看一行",
+      "use": "device-detail-drawer"
+    }
+  ],
+  "events": [
+    "点收起或展开 → 保持同一设备，上方操作携带当前 ID"
+  ],
+  "states": [
+    "默认展开",
+    "已收起"
+  ],
+  "related": [
+    "button-actions"
+  ],
   "when": "已知当前设备，需要展示名称、概要及可展开的只读信息，例如在详情页顶部查看设备说明。",
   "use": "按资产 ID card-block 装配，从项目 src/components/card-block/device-info-card.vue 导入。",
   "api": "使用 DeviceInfoCard，传入 name 和 description。tags 配置可选标签，fields 配置只读字段，#actions 放右上角操作。collapsible 默认开启。",

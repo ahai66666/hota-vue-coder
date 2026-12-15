@@ -10,6 +10,23 @@
     "一组配置项",
     "只读信息组"
   ],
+  "avoid": [
+    {
+      "scene": "只展示任务阶段",
+      "use": "steps"
+    }
+  ],
+  "events": [
+    "update:modelValue → 更新同一份草稿，字段错误绑定对应 ID"
+  ],
+  "states": [
+    "只读",
+    "编辑",
+    "校验"
+  ],
+  "related": [
+    "read-only-form"
+  ],
   "when": "一组同一对象的字段需要一起编辑或只读展示，例如设备基本信息、一个配置区段。",
   "use": "按资产 ID form-block 复制，从 src/components/form-block/index.vue 导入。可编辑模式复用 Form，使用 ElForm、ElFormItem 和 ElInput。只读模式复用 ReadOnlyForm。",
   "api": "fields 提供 id 和 label。只读字段可提供 value。编辑字段可提供 required 标记和 error 校验文案。v-model 保存输入。#field 接收 field、value、update，可接下拉、数字或分段地址输入。readonly 开启只读，label-position 设置 top（上下）或 left（左右）。",

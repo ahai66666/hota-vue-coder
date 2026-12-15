@@ -11,6 +11,23 @@
     "列表保留筛选查看详情",
     "从行打开设备日志"
   ],
+  "avoid": [
+    {
+      "scene": "独立三级详情",
+      "use": "third-level-page"
+    }
+  ],
+  "events": [
+    "update:modelValue → 关闭后还原触发行焦点",
+    "action → 操作当前设备"
+  ],
+  "states": [
+    "打开",
+    "关闭"
+  ],
+  "related": [
+    "drawer-page"
+  ],
   "when": "用户在列表、分组或页签里临时查看单条设备的基本信息、分组或日志，并需要回到原列表继续操作。",
   "use": "按资产 ID device-detail-drawer 复制，从项目 src/components/device-detail-drawer/index.vue 导入。",
   "api": "v-model 控制抽屉显隐，device-name、serial-number、system-version 配置概览，status-fields 和 fields 分别传入设备状态和设备信息，groups、upgrade-logs、user-logs、remark 配置分组、日志和备注。action 事件返回 delete 或 join-group，由调用方处理。",

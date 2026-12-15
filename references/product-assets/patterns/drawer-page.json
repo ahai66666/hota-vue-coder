@@ -8,6 +8,24 @@
     "列表详情抽屉保留上下文",
     "关闭详情后保留列表状态"
   ],
+  "avoid": [
+    {
+      "scene": "需要独立三级地址",
+      "use": "third-level-page"
+    }
+  ],
+  "events": [
+    "触发行 → 设置 ID 并打开 drawer 插槽",
+    "关闭 → 保持原查询位置"
+  ],
+  "states": [
+    "原页",
+    "原页及抽屉"
+  ],
+  "related": [
+    "device-table-card",
+    "device-detail-drawer"
+  ],
   "when": "在列表中打开某条记录的详情，关闭后继续在原页筛选、翻页或操作。",
   "use": "按资产 ID drawer-page 复制，从 src/views/drawer-page/index.vue 导入。设备详情同时装配 device-detail-drawer Block。",
   "api": "默认插槽承载原页内容，#drawer 接收抽屉。调用方保存所选记录 ID 和抽屉显隐状态。点击记录时更新 ID 并打开抽屉，关闭时保留原页和列表状态。",

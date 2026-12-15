@@ -12,6 +12,23 @@
     "左侧树右侧详情和表格",
     "分组规则筛选设备"
   ],
+  "avoid": [
+    {
+      "scene": "仅按分类数量切换列表",
+      "use": "device-statistic-tabs"
+    }
+  ],
+  "events": [
+    "左树 select → 同步组 ID、说明和右表，清除旧组勾选"
+  ],
+  "states": [
+    "静态分组",
+    "动态分组"
+  ],
+  "related": [
+    "device-description-card",
+    "device-table-card"
+  ],
   "when": "用户先从左树选持久分组，再查看组内说明和设备列表，也适用于按规则计算成员的动态分组。",
   "use": "按资产 ID card-group 装配，从项目 src/components/card-group/columns.vue 导入 CardGroupColumns。使用状态标签时另装配 status-tag。",
   "api": "#left 放 DeviceGroupCard，#right-top 放组内说明，#right-bottom 放 DeviceTableCard。树根节点提供 id、label、region；子节点提供 id、label 和可选 children。树卡的 select 事件返回所选节点。 fill-height 用于填充有明确高度的父容器。",
@@ -30,11 +47,11 @@
       "卡片之间的间距，16px"
     ]
   ],
-  "example": "<template>\n  <CardGroupColumns>\n    <template #left>\n      <DeviceGroupCard :static-groups=\"groups\" :selected-id=\"groupId\" @select=\"selectGroup\" />\n    </template>\n    <template #right-top>\n      <DeviceInfoCard v-if=\"device\" :name=\"device.name\" :fields=\"deviceFields\" :collapsible=\"false\" />\n      <SectionCard v-else class=\"hota-section--flat\">\n        <el-empty description=\"该分组暂无设备\" />\n      </SectionCard>\n    </template>\n    <template #right-bottom>\n      <DeviceTableCard :key=\"groupId\" :records=\"groupRecords\" :selectable=\"false\" :show-toolbar=\"false\" />\n    </template>\n  </CardGroupColumns>\n</template>\n\n<script lang=\"ts\">\nimport { computed, ref } from \"vue\";\nimport CardGroupColumns from \"./src/components/card-group/columns.vue\";\nimport DeviceGroupCard from \"./src/components/card-block/device-group-card.vue\";\nimport DeviceInfoCard from \"./src/components/card-block/device-info-card.vue\";\nimport DeviceTableCard from \"./src/components/card-block/device-table-card.vue\";\nimport SectionCard from \"./src/components/section-card/index.vue\";\n\nexport default {\n  components: { CardGroupColumns, DeviceGroupCard, DeviceInfoCard, DeviceTableCard, SectionCard },\n  setup() {\n    const groups = [\n      { id: \"taipei\", label: \"台北机房\", region: \"台北机房\" },\n      { id: \"hsinchu\", label: \"新竹机房\", region: \"新竹机房\" },\n    ];\n    const records = [{ id: 1, name: \"网关 01\", location: \"台北机房\", status: \"在线\" }];\n    const groupId = ref(groups[0].id);\n    const groupRecords = computed(() => {\n      const group = groups.find(item => item.id === groupId.value);\n      return records.filter(row => row.location === group?.region);\n    });\n    const device = computed(() => groupRecords.value[0]);\n    const deviceFields = computed(() => device.value ? [\n      { id: \"region\", label: \"区域\", value: device.value.location },\n      { id: \"status\", label: \"状态\", value: device.value.status },\n    ] : []);\n    function selectGroup(group: { id: string }) {\n      groupId.value = group.id;\n    }\n    return { groups, groupId, groupRecords, device, deviceFields, selectGroup };\n  },\n};\n</script>",
+  "example": "<template>\n  <CardGroupColumns>\n    <template #left>\n      <DeviceGroupCard :static-groups=\"groups\" :selected-id=\"groupId\" @select=\"selectGroup\" />\n    </template>\n    <template #right-top>\n      <DeviceInfoCard v-if=\"device\" :name=\"device.name\" :fields=\"deviceFields\" :collapsible=\"false\" />\n      <SectionCard v-else class=\"hota-section--flat\">\n        <el-empty description=\"该分组暂无设备\" />\n      </SectionCard>\n    </template>\n    <template #right-bottom>\n      <DeviceTableCard :key=\"groupId\" :records=\"groupRecords\" :selectable=\"false\" :show-toolbar=\"false\" />\n    </template>\n  </CardGroupColumns>\n</template>\n\n<script lang=\"ts\">\nimport { computed, ref } from \"vue\";\nimport CardGroupColumns from \"../../components/card-group/columns.vue\";\nimport DeviceGroupCard from \"../../components/card-block/device-group-card.vue\";\nimport DeviceInfoCard from \"../../components/card-block/device-info-card.vue\";\nimport DeviceTableCard from \"../../components/card-block/device-table-card.vue\";\nimport SectionCard from \"../../components/section-card/index.vue\";\n\nexport default {\n  components: { CardGroupColumns, DeviceGroupCard, DeviceInfoCard, DeviceTableCard, SectionCard },\n  setup() {\n    const groups = [\n      { id: \"taipei\", label: \"台北机房\", region: \"台北机房\" },\n      { id: \"hsinchu\", label: \"新竹机房\", region: \"新竹机房\" },\n    ];\n    const records = [{ id: 1, name: \"网关 01\", location: \"台北机房\", status: \"在线\" }];\n    const groupId = ref(groups[0].id);\n    const groupRecords = computed(() => {\n      const group = groups.find(item => item.id === groupId.value);\n      return records.filter(row => row.location === group?.region);\n    });\n    const device = computed(() => groupRecords.value[0]);\n    const deviceFields = computed(() => device.value ? [\n      { id: \"region\", label: \"区域\", value: device.value.location },\n      { id: \"status\", label: \"状态\", value: device.value.status },\n    ] : []);\n    function selectGroup(group: { id: string }) {\n      groupId.value = group.id;\n    }\n    return { groups, groupId, groupRecords, device, deviceFields, selectGroup };\n  },\n};\n</script>",
   "implementation": {
     "source": "assets/reusable/card-group/columns.vue"
   },
-  "setup": "示例按分组 ID 映射设备所属区域，以组内首台设备展示说明，表格只读。需要批量修改时，开启复选与工具栏，并接收 status-change 来保存新状态。 嵌入示例可在外层使用 style=\"block-size: 360px\"，并将 <CardGroupColumns> 改为 <CardGroupColumns fill-height>。",
+  "setup": "示例位于 src/pages/<Page>/index.vue。示例按分组 ID 映射设备所属区域，以组内首台设备展示说明，表格只读。需要批量修改时，开启复选与工具栏，并接收 status-change 来保存新状态。 嵌入示例可在外层使用 style=\"block-size: 360px\"，并将 <CardGroupColumns> 改为 <CardGroupColumns fill-height>。",
   "parent": "card-group",
   "language": "vue",
   "source": "scripts/gallery/template/src/views/controls/card-group/index.vue",

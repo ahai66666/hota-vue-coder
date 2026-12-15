@@ -757,7 +757,7 @@
           "target": "src/components/table/virtual-table.vue"
         }
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "compatibility": "hota-vue-coder@0.3; Vue 3.5 / Element Plus 2.13.1"
     },
     {
@@ -806,7 +806,7 @@
           "target": "src/components/card-block/steps-card.vue"
         }
       ],
-      "version": "0.3.0",
+      "version": "0.4.0",
       "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
     },
     {

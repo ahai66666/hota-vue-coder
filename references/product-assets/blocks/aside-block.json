@@ -8,6 +8,22 @@
     "常驻左侧导航",
     "折叠主导航"
   ],
+  "avoid": [
+    {
+      "scene": "需要整页框架",
+      "use": "first-level-page"
+    }
+  ],
+  "events": [
+    "update:collapsed → 同步菜单折叠与内容宽度"
+  ],
+  "states": [
+    "展开",
+    "折叠"
+  ],
+  "related": [
+    "header-block"
+  ],
   "when": "应用有常驻侧栏并允许折叠导航，例如在设备管理与运维报表之间往返。",
   "use": "按资产 ID aside-block 复制，并从项目 src/components/aside-block/index.vue 导入。",
   "api": "底部按钮切换 v-model:collapsed。默认插槽提供 collapsed 状态，绑定到 Menu 的 collapse。由页面布局确定左侧导航区域的高度和折叠宽度。Grid 或 Flex 布局可让 AsideBlock 拉伸填满导航区域，也可在父容器高度明确时使用 block-size: 100%。导航区滚动时操作区留在底部。",

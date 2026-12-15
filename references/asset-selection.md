@@ -4,10 +4,7 @@
 2. 按 [组件、Block 与 Pattern 选型索引](components_index.md) 找候选。用需求里的动作及其结果定位，例如「点击统计卡片让表格变更」或「保留列表打开设备详情」。先判断作用范围：整页骨架或流程查 Pattern、独立业务区查 Block、单项交互查 Component。已有页面按受影响的范围选用。将用户的动作、处理对象和可见结果与索引的场景对齐。按单项说明的 `when` 判断用途，按 `api` / `example` 接线，不只看图或名称。相近资产先排除错误用法：
    - 关键词或范围搜索用 Search；多字段筛选用 Advanced Filter。普通文本输入不套搜索。
    - 配置步骤要校验并提交，用 Step Task；只展示进度不套任务骨架。
-   - 主导航直达的首页和列表页都可选 [一级页面](product-assets/patterns/first-level-page.json)。首页默认使用有标题的 Block 卡片，列表页默认使用无标题的 Block 卡片。
-   - 设备首页并列展示设备总数及各状态数量时，统计区选择 [设备统计卡片](product-assets/blocks/device-statistic-card.json)，资产计划填写 `device-statistic-card`，正文使用 `DeviceStatistic`。单个通用数值仍可选 Statistic。
-   - 同一张表格需要按多种类型筛选，且顶部要显示全量及各类型数量，用设备统计页签。顶部一张「全部」卡片及每种类型各一张，点击后更新下方记录。
-   - 需要带页签设备表格时选具体变体，而不是把同属 `card-block` 的普通表格卡当成完成。
+   - 统计区按[点击结果与标题](components_index.md#容易选错的场景)选择具体变体。文字页签表格使用 tabbed-device-table-card，页签已充当标题。
    - 命中 Block 后先核对单项说明的选型边界和交互接线，确认触发人、输入数据或 ID、可见结果与任务一致。
 3. 区分说明 ID 和复制 ID。计划里的 `guide` 用单项说明的 `id`，复制命令用其 `assetId`；项目内置组件从 `assets/shared` 引入，Element Plus 用登记的组件或服务。不从展台示例目录导入，不把组件内部 DOM 或皮肤抄进业务页。
 4. 把本次角色写进项目根目录的 `hota-asset-plan.json`，在 `in` 写实际装配它的 Vue 文件。没有适用资产才写 `customReason`，说明缺在什么场景、状态或能力；按公共 Token 做局部组合，不在业务页重造已有资产。已有页面保留未改部分的计划。
@@ -20,6 +17,7 @@
 | --- | --- |
 | 分步填写多个字段、逐步校验并确认 | StepTask 管理流程，FormBlock 管理编辑字段，ReadOnlyForm 展示确认数据。填写和确认步骤使用有标题的 Card Block（TitledCard），每张卡片以内容主题命名。表单和确认页使用同一份草稿。完成结果使用无标题卡片。 |
 | 主导航直达的一级页面 | 首页默认使用有标题的 Block 卡片，列表页默认使用无标题的 Block 卡片。 |
+| 首页进入普通子页 | 用 SecondLevelPage 和两级面包屑。列表按查询需求选择表格，只有独立详情才需要设备说明首卡。 |
 | 二级或三级独立详情页 | 按面包屑层级选 SecondLevelPage 或 ThirdLevelPage。此卡片规则仅适用于二级、三级独立详情页。首卡固定使用 Card Block「无标题」的卡片二 · 设备说明（DeviceInfoCard，传入 description）。下方按业务主题组合一张或多张有标题的 Block，可用普通有标题表格、带页签表格、图表卡片或表格与图表混排。带页签表格以页签栏作为标题区。 二级页在默认插槽放首卡。三级页通过 device-overview 配置内置首卡，默认插槽追加后续卡片。 |
 | 查询、翻页并临时查阅一条记录 | 用抽屉式页面（drawer-page）组合列表和抽屉。列表区用设备表格卡片或相应变体，设备详情用 Device Detail Drawer Block。关闭抽屉保留列表状态。 |
 
@@ -30,12 +28,13 @@
   "schemaVersion": 1,
   "items": [
     { "role": "设备总览页面骨架", "guide": "first-level-page", "in": "src/pages/DeviceConsole/index.vue" },
-    { "role": "统计卡片切换设备表格数据", "guide": "device-statistic-tabs", "in": "src/pages/DeviceConsole/index.vue" }
+    { "role": "统计卡片切换设备表格数据", "guide": "device-statistic-tabs", "in": "src/pages/DeviceConsole/index.vue" },
+    { "role": "当前分类的查询与分页", "guide": "device-table-card", "in": "src/pages/DeviceConsole/index.vue" }
   ]
 }
 ```
 
-这个示例只需查阅 [First-level Page](product-assets/patterns/first-level-page.json) 和 [设备统计页签](product-assets/blocks/device-statistic-tabs.json)。前者的装配 ID 为 `first-level-page`，后者的装配 ID 为 `card-group`。
+这个示例查阅[设备表格](product-assets/blocks/device-table-card.json)、 [First-level Page](product-assets/patterns/first-level-page.json) 和 [设备统计页签](product-assets/blocks/device-statistic-tabs.json)。装配 first-level-page 和 card-group 时会带入依赖 card-block。
 
 ```sh
 node "<skillDir>/scripts/copy-assets.mjs" --dir "<project>" --assets first-level-page,card-group --check
@@ -58,6 +57,8 @@ node "<skillDir>/scripts/copy-assets.mjs" --dir "<project>" --assets first-level
 | --- | --- |
 | 按统计卡片切换表格 | 点击不同分类，同源计数与对应行一致；改一条状态后，来源与目标分类的数量同步更新。 |
 | 分组树联动设备列表 | 切换分组后右侧说明、列表及详情使用同一分组上下文；新建动态分组按其规则重新取数；空分组显示空状态。 |
+| 独立详情路由 | 用记录 ID 直接打开并刷新实际交付入口，核对仍为同一条记录。返回列表保留原查询和页码。宿主工具栏刷新与浏览器刷新分别记录。 |
+| 宽表 | 在拖动中和松手后检查只有分隔线左列变化。溢出时通过列设置隐藏再恢复同一列。 |
 | 从表格打开设备详情 | 逐个打开两台不同设备，详情名称与 ID 各自对应；关闭后当前页签、筛选或分组仍在。 |
 | 多条件查询和批量操作 | 关键词、筛选与总数使用同一数据口径；移除最后一个条件后恢复当前关键词结果；只有选中目标才可批量操作。 |
 | 分步配置 | 当前步骤校验通过后才能继续，确认页展示同一份草稿，提交结果由调用方处理。 |

@@ -2,7 +2,24 @@
   "id": "third-level-page",
   "name": "三级页面",
   "english": "Third-level Page",
-  "keywords": ["三级面包屑", "从二级页面进入独立详情", "三级面包屑独立详情页"],
+  "keywords": ["三级面包屑", "从二级页面进入独立详情", "三级面包屑独立详情页", "三级详情页", "二级列表进入设备详情"],
+  "avoid": [
+    {
+      "scene": "保留原页临时查看",
+      "use": "drawer-page"
+    }
+  ],
+  "events": [
+    "刷新 → 按 ID 加载 device-overview",
+    "面包屑 → 返回相应上级"
+  ],
+  "states": [
+    "独立详情"
+  ],
+  "related": [
+    "device-description-card",
+    "tabbed-device-table-card"
+  ],
   "when": "从二级页面进入可独立访问的记录详情。用三级面包屑返回上级页面，并通过路由中的记录 ID 恢复刷新前的详情。",
   "use": "按资产 ID third-level-page 复制，从 src/views/third-level-page/index.vue 导入并注册。",
   "api": "独立页面沿用一级页面布局，通过 #breadcrumb 传入三级 Breadcrumb。device-overview 配置第一张卡片的 name、description、tags 和 fields，#device-actions 可配置卡片右侧操作，默认插槽承载后续卡片。",

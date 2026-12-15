@@ -9,15 +9,20 @@
         label="设备搜索" @search="applySearch" @clear="clearSearch" />
 
       <div v-if="$slots['advanced-filter']" class="gallery-card-table-toolbar__filter">
-        <slot name="advanced-filter" />
+        <slot name="advanced-filter" :fields="filterFields" />
       </div>
 
-      <ButtonActions v-if="multipleSelection && secondaryActions.length" class="gallery-card-table-actions" role="group"
-        aria-label="批量操作" size="large" :secondary-actions="secondaryActions"
-        @action="applyBatchAction" />
+      <div v-if="multipleSelection && secondaryActions.length" class="gallery-card-table-actions">
+        <span v-if="selectedRows.length" role="status">
+          <slot name="selection-summary" :count="selectedRows.length">已选 {{ selectedRows.length }} 项</slot>
+        </span>
+        <ButtonActions role="group" :aria-busy="batchPending"
+          aria-label="批量操作" size="large" :secondary-actions="secondaryActions"
+          @action="applyBatchAction" />
+      </div>
     </div>
 
-    <HotaDataTable ref="table" :key="multipleSelection" :data="pageRows" :columns="columns" row-key="id"
+    <HotaDataTable ref="table" :key="multipleSelection" :data="pageRows" :columns="tableColumns" :preference-key="preferenceKey" @sort-change="changeSort" row-key="id"
       :leading="multipleSelection ? 'selection' : undefined" :action-width="96"
       empty-text="未找到匹配设备" :highlight-current-row="singleSelect"
       @current-change="singleSelect && $emit('current-change', $event)"
@@ -51,7 +56,13 @@ import HotaDataTable from "../table/index.vue";
 
 type BatchAction = { id: string; label: string; disabled?: boolean };
 
-type DeviceColumn = { key: string; title: string; minWidth?: number };
+type DeviceColumn = {
+  key: string; title: string; minWidth?: number; width?: number;
+  filterable?: boolean; searchable?: boolean; sortable?: boolean;
+  resizable?: boolean; configurable?: boolean;
+};
+type Filters = Record<string, readonly (string | number)[] | null>;
+type Sort = { prop: string; order: "ascending" | "descending" | null };
 
 type DeviceRow = { id: string | number; name: string; location: string; status: string; [key: string]: unknown };
 
@@ -73,38 +84,79 @@ export default {
     selectable: { type: Boolean, default: true },
     singleSelect: Boolean,
     linkNames: Boolean,
+    filters: { type: Object as PropType<Filters>, default: () => ({}) },
+    batchPending: Boolean,
+    preferenceKey: String,
+    initialQuery: Object as PropType<{ keyword?: string; scope?: string; page?: number; pageSize?: number }>,
     batchActions: Array as PropType<readonly BatchAction[]>,
     rowFilter: Function as PropType<(row: DeviceRow) => boolean>,
   },
-  emits: ["status-change", "batch-action", "name-click", "current-change"],
+  emits: ["query-change", "status-change", "batch-action", "name-click", "current-change"],
   setup(props, { emit }) {
     const multipleSelection = computed(() => props.selectable && !props.singleSelect);
     const rows = ref(props.records.map(row => ({ ...row })));
     const selectedRows = ref<DeviceRow[]>([]);
     const table = ref<{ clearSelection: () => void } | null>(null);
-    const page = ref(1);
-    const pageSize = ref(10);
-    const keyword = ref("");
+    const initial = props.initialQuery;
+    const requestedPage = initial?.page ?? 1;
+    const requestedSize = initial?.pageSize ?? 10;
+    const page = ref(Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1);
+    const pageSize = ref([10, 20, 30].includes(requestedSize) ? requestedSize : 10);
+    const keyword = ref(initial?.keyword ?? "");
+    const sort = ref<Sort>({ prop: "", order: null });
+    const tableColumns = computed(() => props.columns.map(column =>
+      column.sortable ? { ...column, sortable: "custom" as const } : column));
+    function changeSort({ prop, order }: Sort) {
+      sort.value = { prop, order };
+    }
+    const filterFields = computed(() => props.columns.filter(c => c.filterable).map(({ key, title }) => {
+      const values = new Set<string | number>();
+      for (const row of rows.value) {
+        const value = row[key];
+        if (typeof value === "number" || (typeof value === "string" && value !== "")) values.add(value);
+      }
+      return { id: key, label: title, options: [...values].map(value => ({ label: String(value), value })) };
+    }));
     const searchScopes = computed(() => [
       { value: "all", label: "全部" },
-      ...props.columns.filter(column => column.key !== "all")
+      ...props.columns.filter(column => column.key !== "all" && column.searchable !== false)
         .map(column => ({ value: column.key, label: column.title })),
     ]);
-    const searchScope = ref("all");
-    const search = ref({ keyword: "", scope: "all" });
+    const searchScope = ref(searchScopes.value.find(s => s.value === initial?.scope)?.value ?? "all");
+    const search = ref({ keyword: keyword.value.trim(), scope: searchScope.value });
+    watch(searchScopes, scopes => {
+      if (!scopes.some(s => s.value === searchScope.value)) searchScope.value = "all";
+      if (!scopes.some(s => s.value === search.value.scope)) search.value = { ...search.value, scope: "all" };
+    });
+    watch([search, page, pageSize], () => {
+      emit("query-change", { ...search.value, page: page.value, pageSize: pageSize.value });
+    });
 
     const filteredRows = computed(() => {
       const { keyword, scope } = search.value;
-      const matchingRows = props.rowFilter ? rows.value.filter(props.rowFilter) : rows.value;
-      if (!keyword) return matchingRows;
-      return matchingRows.filter(row => {
-        const fields = scope === "all" ? props.columns.map(column => column.key) : [scope];
-        return fields.some(field => {
+      const fields = scope === "all" ? searchScopes.value.slice(1).map(s => s.value) : [scope];
+      const active = props.columns.filter(c => c.filterable && props.filters[c.key]?.length);
+      const term = keyword.toLowerCase();
+      const result = rows.value.filter(row => {
+        if (props.rowFilter && !props.rowFilter(row)) return false;
+        if (!active.every(c => props.filters[c.key]?.includes(row[c.key] as string | number))) return false;
+        return !term || fields.some(field => {
           const value = row[field];
           return (typeof value === "string" || typeof value === "number") &&
-            String(value).toLowerCase().includes(keyword);
+            String(value).toLowerCase().includes(term);
         });
       });
+      const { prop, order } = sort.value;
+      if (order) {
+        const collator = new Intl.Collator(undefined, { numeric: true });
+        result.sort((a, b) => {
+          const x = a[prop], y = b[prop];
+          const diff = typeof x === "number" && typeof y === "number" ? x - y
+            : collator.compare(String(x ?? ""), String(y ?? ""));
+          return order === "ascending" ? diff : -diff;
+        });
+      }
+      return result;
     });
 
     const pageRows = computed(() => {
@@ -118,30 +170,36 @@ export default {
       { id: "online", label: "设为在线" },
     ];
     const secondaryActions = computed(() => (props.batchActions ?? defaultBatchActions).map(action => ({
-      ...action, disabled: action.disabled || selectedRows.value.length === 0,
+      ...action, disabled: props.batchPending || action.disabled || selectedRows.value.length === 0,
     })));
-
-    watch(multipleSelection, () => {
-      selectedRows.value = [];
-    });
 
     watch(() => props.records, records => {
       rows.value = records.map(row => ({ ...row }));
-      page.value = 1;
-      selectedRows.value = [];
-      table.value?.clearSelection();
     });
 
-    watch([() => props.rowFilter, pageSize], resetPage);
+    // A stable rowFilter can read reactive criteria without changing identity.
+    let awaitingRecords = props.records.length === 0 && page.value > 1;
+    watch([filteredRows, pageSize], () => {
+      if (!awaitingRecords) resetPage();
+      if (props.records.length) awaitingRecords = false;
+    });
+    watch(() => filteredRows.value.length, total => {
+      if (total) page.value = Math.min(page.value, Math.ceil(total / pageSize.value));
+    }, { immediate: true });
+    watch([page, multipleSelection], clearSelection);
 
     function resetPage() {
       page.value = 1;
+      clearSelection();
+    }
+
+    function clearSelection() {
       selectedRows.value = [];
       table.value?.clearSelection();
     }
 
     function applySearch() {
-      search.value = { keyword: keyword.value.trim().toLowerCase(), scope: searchScope.value };
+      search.value = { keyword: keyword.value.trim(), scope: searchScope.value };
       resetPage();
     }
 
@@ -167,7 +225,7 @@ export default {
     }
 
     return {
-      table, selectedRows, page, pageSize, keyword, searchScopes, searchScope, filteredRows, pageRows,
+      table, tableColumns, filterFields, changeSort, selectedRows, page, pageSize, keyword, searchScopes, searchScope, filteredRows, pageRows,
       multipleSelection, secondaryActions, applySearch, clearSearch, applyBatchAction,
     };
   },
@@ -210,6 +268,7 @@ export default {
 }
 
 .hota-section.gallery-card-table {
+  container: hota-table-card / inline-size;
   row-gap: var(--spacing-2);
 }
 
@@ -218,6 +277,22 @@ export default {
 }
 
 .gallery-card-table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  max-inline-size: 100%;
   margin-inline-start: auto;
+}
+@container hota-table-card (width < 44rem) {
+  .gallery-card-table-actions {
+    flex-basis: 100%;
+    margin-block-start: var(--spacing-2);
+  }
+  .gallery-card-table-toolbar > form {
+    flex: 1 1 12rem;
+    min-inline-size: 0;
+  }
 }
 </style>

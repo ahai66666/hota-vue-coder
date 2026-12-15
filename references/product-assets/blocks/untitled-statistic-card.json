@@ -1,0 +1,42 @@
+{
+  "id": "untitled-statistic-card",
+  "parent": "card-block",
+  "name": "无标题统计卡片",
+  "english": "Untitled Statistic Card",
+  "keywords": [
+    "图标数值标题统计卡片",
+    "无标题统计卡片",
+    "列表页单项统计卡片"
+  ],
+  "avoid": [
+    {
+      "scene": "多指标共用标题",
+      "use": "device-statistic-card"
+    }
+  ],
+  "events": [
+    "只读，数值随数据源更新"
+  ],
+  "states": [
+    "无标题",
+    "只读"
+  ],
+  "related": [
+    "statistic"
+  ],
+  "when": "页面已交代业务主题，需要用一张无标题卡片展示一个只读指标，例如在线设备数量。卡片内部使用 Statistic 的「纵向统计（带图标）」样式，左侧为图标，右侧上方为数值、下方为指标名称。",
+  "use": "按资产 ID card-block 装配。使用 SectionCard 的无阴影样式承载 DeviceStatistic。从 src/components/section-card/index.vue 和 src/components/card-block/device-statistic.vue 导入。",
+  "api": "DeviceStatistic 的 title 是指标名称，value 是数值，icon-tone 控制图标底色。设备指标自带「台」单位。SectionCard 使用 hota-section--flat，省略 title。",
+  "parts": [
+    "数值下方的指标名称属于 Statistic 正文。卡片顶部省略独立标题栏。",
+    "要给多项指标加统一的区块标题时，使用有标题的设备统计卡片。需要点击指标筛选表格时，使用设备统计页签。"
+  ],
+  "language": "vue",
+  "example": "<SectionCard class=\"hota-section--flat\">\n  <DeviceStatistic title=\"在线设备\" :value=\"96\" icon-tone=\"green\" />\n</SectionCard>",
+  "source": "scripts/gallery/template/src/views/controls/card-block/index.vue",
+  "preview": "#blocks/card-block/untitled/untitled-statistic-card",
+  "assetId": "card-block",
+  "implementation": {
+    "source": "assets/reusable/card-block/device-statistic.vue"
+  }
+}

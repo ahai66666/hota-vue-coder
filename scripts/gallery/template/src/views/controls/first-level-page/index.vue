@@ -30,12 +30,18 @@
 
       <el-alert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
       <template v-if="activePage === '设备概览'">
-        <SectionCard title="设备统计" class="hota-section--flat"><DeviceStatistic :value="onlineDevices" /></SectionCard>
+        <TitledCard title="设备统计" statistics>
+          <DeviceStatistic title="设备总数" :value="listRecords.length" icon-tone="blue" />
+          <DeviceStatistic title="在线设备" :value="counts.online" icon-tone="green" />
+          <DeviceStatistic title="维护中" :value="counts.maintenance" icon-tone="orange" />
+          <DeviceStatistic title="离线设备" :value="counts.offline" icon-tone="red" />
+        </TitledCard>
         <SectionCard title="设备信息" class="hota-section--flat">
           <FormBlock :fields="deviceFields" readonly />
         </SectionCard>
       </template>
-      <DeviceTableCard v-else-if="activePage === '设备列表'" :records="listRecords" :selectable="false" />
+      <DeviceTableCard v-else-if="activePage === '设备列表'" :records="listRecords" :selectable="false"
+        :initial-query="listQuery" @query-change="listQuery = $event" />
       <SectionCard v-else title="运行报告" class="hota-section--flat">
         <p>本周已完成 {{ completedUpgrades }} 台设备升级。</p>
       </SectionCard>
@@ -44,7 +50,8 @@
 </template>
 
 <script lang="ts">
-import { ref } from "vue";
+import TitledCard from "../../../components/card-block/titled-card.vue";
+import { computed, ref } from "vue";
 import { Icon } from "../../../../assets/shared/icon.js";
 import FirstLevelPage from "../../first-level-page/index.vue";
 import SectionCard from "../../../components/section-card/index.vue";
@@ -55,22 +62,27 @@ import DeviceStatistic from "../../../components/card-block/device-statistic.vue
 
 export default {
   name: "GalleryFirstLevelPageSample",
-  components: { FirstLevelPage, SectionCard, FormBlock, DeviceStatistic, DeviceTableCard, Icon },
+  components: { TitledCard, FirstLevelPage, SectionCard, FormBlock, DeviceStatistic, DeviceTableCard, Icon },
   setup() {
     const activePage = ref("设备概览");
     const collapsed = ref(false);
     const showTitleDescription = ref(false);
     const showTitleButton = ref(false);
     const showAccount = ref(false);
-    const onlineDevices = ref(128);
     const completedUpgrades = ref(100);
+    const listQuery = ref({});
     const listRecords = ref([...sampleRecords]);
+    const counts = computed(() => ({
+      online: listRecords.value.filter(row => row.status === "在线").length,
+      maintenance: listRecords.value.filter(row => row.status === "维护中").length,
+      offline: listRecords.value.filter(row => row.status === "离线").length,
+    }));
 
     function refreshCards() {
-      if (activePage.value === "设备概览") {
-        onlineDevices.value = onlineDevices.value === 128 ? 132 : 128;
-      } else if (activePage.value === "设备列表") {
-        listRecords.value = [...sampleRecords];
+      if (activePage.value === "设备概览" || activePage.value === "设备列表") {
+        listRecords.value = listRecords.value.map((row, index) => index === 0
+          ? { ...row, status: row.status === "在线" ? "维护中" : "在线" }
+          : row);
       } else {
         completedUpgrades.value = completedUpgrades.value === 100 ? 104 : 100;
       }
@@ -82,7 +94,7 @@ export default {
       { id: "owner", label: "负责人", value: "网络运维组" },
       { id: "version", label: "固件版本", value: "V2.1.0" },
     ];
-    return { activePage, collapsed, showTitleDescription, showTitleButton, showAccount, deviceFields, onlineDevices, completedUpgrades, listRecords, refreshCards };
+    return { activePage, collapsed, showTitleDescription, showTitleButton, showAccount, deviceFields, counts, completedUpgrades, listRecords, listQuery, refreshCards };
   },
 };
 </script>

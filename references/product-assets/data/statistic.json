@@ -2,7 +2,7 @@
   "id": "statistic",
   "name": "统计数据",
   "english": "Statistic",
-  "keywords": ["展示在线设备总数", "单个带单位指标"],
+  "keywords": ["展示在线设备总数", "单个带单位指标", "纵向统计（无图标）", "纵向统计（带图标）", "横向统计"],
   "when": "展示一个通用数值和单位。设备首页的只读状态计数选设备统计卡片，点击指标筛选同页表格选设备统计页签。",
   "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。 装饰图标从 assets/shared/icon.js 导入 DecorativeIcon。",
   "api": "Statistic 的 title / value 用于设置标题和值，suffix 用于设置单位。",
@@ -12,9 +12,9 @@
   "preview": "#controls/statistic",
   "elementPlus": "2.13.1",
   "parts": [
-    "默认数据在上，标题在下。",
-    "上下排版可在 #prefix 插槽放入大尺寸 DecorativeIcon，并加上 hota-statistic-icon 类定位到左侧。图标与右侧内容垂直居中，省略插槽可使用无图标布局。",
-    "横排统计使用 hota-statistic-inline，数值在左，标题在右，文字底部视觉对齐。",
+    "纵向统计（无图标）。默认数值在上，标题在下。",
+    "纵向统计（带图标）。在 #prefix 插槽放入大尺寸 DecorativeIcon，并加上 hota-statistic-icon 类。左侧图标与右侧的数值和标题垂直居中。",
+    "横向统计。使用 hota-statistic-inline，数值在左，标题在右，文字底部视觉对齐。",
     "统计数值右侧可通过 suffix 填写单位或名称，如“台”。需要自定义内容时使用 #suffix 插槽。"
   ],
   "tokens": [

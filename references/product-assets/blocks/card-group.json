@@ -2,6 +2,23 @@
   "id": "card-group",
   "name": "卡片组合",
   "english": "Card Group",
+  "avoid": [
+    {
+      "scene": "文字页签切换表格",
+      "use": "tabbed-device-table-card"
+    }
+  ],
+  "events": [
+    "CardGroup 的 update:modelValue → 切换分类，分组布局由调用方管理选中项"
+  ],
+  "states": [
+    "当前分类",
+    "当前分组"
+  ],
+  "related": [
+    "device-statistic-tabs",
+    "device-group-columns"
+  ],
   "when": "多个区块要联动同一批业务数据。例如顶部「全部」及各类型的计数卡片筛选下方同一张表格，或左侧分组树联动右侧说明和列表。",
   "use": "先执行 copy-assets.mjs --dir <项目> --assets card-group --check，确认后去掉 --check 装配。统计卡片页签和设备分组共用此资产 ID，接线见各自的单项说明。",
   "api": "CardGroup 接收 tabs、v-model，提供 #tab 和默认插槽。CardGroupColumns 提供 #left、#right-top、#right-bottom 三个布局插槽，可用 fill-height 填充固定高度的父容器。两个组件分别从 src/components/card-group/index.vue 和 columns.vue 导入。",

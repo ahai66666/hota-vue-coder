@@ -1,12 +1,10 @@
 <template>
   <section class="gallery-box gallery-stack" data-block="card">
-    <TitledCard v-if="(!variant || variant === 'titled') && (!example || example === 'device-statistic-card')" title="设备统计">
-      <div class="gallery-device-statistics">
-        <DeviceStatistic title="设备总数" :value="128" icon-tone="blue" />
-        <DeviceStatistic title="在线设备" :value="96" icon-tone="green" />
-        <DeviceStatistic title="维护中" :value="12" icon-tone="orange" />
-        <DeviceStatistic title="离线设备" :value="20" icon-tone="red" />
-      </div>
+    <TitledCard v-if="(!variant || variant === 'titled') && (!example || example === 'device-statistic-card')" title="设备统计" statistics>
+      <DeviceStatistic title="设备总数" :value="128" icon-tone="blue" />
+      <DeviceStatistic title="在线设备" :value="96" icon-tone="green" />
+      <DeviceStatistic title="维护中" :value="12" icon-tone="orange" />
+      <DeviceStatistic title="离线设备" :value="20" icon-tone="red" />
     </TitledCard>
     <section v-if="(!variant || variant === 'titled') && (!example || example === 'tabbed-device-table-card')" class="gallery-stack" aria-labelledby="card-block-titled">
       <h2 id="card-block-titled">有标题</h2>
@@ -113,9 +111,9 @@
           <el-radio :value="false">无复选框</el-radio>
         </el-radio-group>
         <DeviceTableCard :records="cardDevices" :columns="deviceColumns" :selectable="selectable"
-          :row-filter="deviceRowFilter" :batch-actions="deviceBatchActions" @batch-action="openDeviceBatch">
-          <template #advanced-filter>
-            <AdvancedFilter v-model="deviceFilters" :fields="deviceFilterFields" @save="saveDeviceFilters" />
+          :filters="deviceFilters" preference-key="gallery.device-list" :batch-actions="deviceBatchActions" @batch-action="openDeviceBatch">
+          <template #advanced-filter="{ fields }">
+            <AdvancedFilter v-model="deviceFilters" :fields="fields" @save="saveDeviceFilters" />
           </template>
         </DeviceTableCard>
         <el-dialog v-model="deviceBatchOpen" :title="deviceBatchTitle"
@@ -148,6 +146,13 @@
         <h3 id="untitled-card-four">卡片四 · 步骤条</h3>
         <StepsCard :steps="cardSteps" :active="1" />
       </section>
+      <section v-if="!example || example === 'untitled-statistic-card'" class="gallery-card-example"
+        aria-labelledby="untitled-card-five">
+        <h3 id="untitled-card-five">卡片五 · 统计数据</h3>
+        <SectionCard class="hota-section--flat">
+          <DeviceStatistic title="在线设备" :value="96" icon-tone="green" />
+        </SectionCard>
+      </section>
     </section>
   </section>
 </template>
@@ -172,17 +177,18 @@ import ChartBottomLegend from "../chart/chart-bottom-legend.vue";
 import CircularChartRight from "../chart/circular-chart-right.vue";
 import HotaDataTable from "../../../components/table/index.vue";
 import DeviceStatistic from "../../../components/card-block/device-statistic.vue";
+import SectionCard from "../../../components/section-card/index.vue";
 import TitledCard from "../../../components/card-block/titled-card.vue";
 
 export default {
   name: "GalleryCardBlockSample",
-  components: { AdvancedFilter, ButtonActions, Chart, ChartBottomLegend, CircularChartRight, DeviceGroupExample, DeviceInfoCard, DeviceRecordDrawer, DeviceStatistic, DeviceTableCard, HotaDataTable, Icon, StepsCard, TabbedDeviceTableCard, TitledCard },
+  components: { AdvancedFilter, ButtonActions, Chart, ChartBottomLegend, CircularChartRight, DeviceGroupExample, DeviceInfoCard, DeviceRecordDrawer, DeviceStatistic, DeviceTableCard, HotaDataTable, Icon, SectionCard, StepsCard, TabbedDeviceTableCard, TitledCard },
   props: { variant: String, example: String },
   setup() {
     const selectable = ref(true);
     const cardDevices = ref(getCardDevices());
     const deviceColumns = [
-      { key: "name", title: "设备名称", minWidth: 110 },
+      { key: "name", title: "设备名称", minWidth: 110, sortable: true },
       { key: "code", title: "设备代码", minWidth: 108, filterable: true },
       { key: "type", title: "设备类型", minWidth: 100, filterable: true },
       { key: "location", title: "区域", minWidth: 100, filterable: true },
@@ -191,18 +197,7 @@ export default {
       { key: "remark", title: "备注", minWidth: 110 },
       { key: "group", title: "分组", minWidth: 100 },
     ] as const;
-    const filterColumns = deviceColumns.filter(column => "filterable" in column);
     const deviceFilters = ref<Record<string, (string | number)[]>>({});
-    const deviceFilterFields = computed(() => filterColumns.map(({ key, title }) => ({
-      id: key, label: title,
-      options: [...new Set(cardDevices.value.map(row => row[key]))].map(value => ({ label: value, value })),
-    })));
-    const deviceRowFilter = computed(() => {
-      const activeFilters = filterColumns.filter(({ key }) => deviceFilters.value[key]?.length)
-        .map(({ key }) => ({ key, value: deviceFilters.value[key] }));
-      return (row: typeof cardDevices.value[number]) =>
-        activeFilters.every(({ key, value }) => value.includes(row[key]));
-    });
 
     const deviceBatchActions = [
       { id: "remark", label: "批量备注" },
@@ -428,7 +423,7 @@ export default {
       deviceBatchActions, deviceGroups, deviceBatchOpen, deviceBatchAction, deviceBatchIds,
       deviceBatchValue, deviceBatchTitle, deviceBatchConfirm, handleDeviceBatchAction, openDeviceBatch, confirmDeviceBatch,
       overviewDevice, descriptionDevice, tabbedDrawerOpen, tabbedDevice, openTabbedDevice,
-      activeDeviceTab, deviceTableTabs, cardDevices, deviceColumns, deviceFilters, deviceFilterFields, deviceRowFilter, saveDeviceFilters,
+      activeDeviceTab, deviceTableTabs, cardDevices, deviceColumns, deviceFilters, saveDeviceFilters,
     };
   },
 };
@@ -461,12 +456,6 @@ export default {
 
 [data-block="card"] .gallery-chart-grid > .hota-section {
   --gallery-chart-card-insets: calc(2 * var(--spacing-4));
-}
-
-.gallery-device-statistics {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  gap: var(--spacing-4);
 }
 
 .gallery-box[data-block="card"] {

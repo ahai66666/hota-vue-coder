@@ -14,11 +14,11 @@
           :class-name="!leading && index === 0 ? 'hota-table-leading-data' : ''">
           <template #header>
             {{ column.title }}
-            <TableColumnResize v-if="index > 0" previous :title="visibleColumns[index - 1].title"
+            <TableColumnResize v-if="index > 0 && visibleColumns[index - 1].resizable !== false" previous :title="visibleColumns[index - 1].title"
               @resize="resizeColumn($event, visibleColumns[index - 1].key)" />
-            <TableColumnResize v-else-if="leading" previous :min-width="48"
+            <TableColumnResize v-else-if="index === 0 && leading" previous :min-width="48"
               :title="leading === 'index' ? '序号' : '复选框'" @resize="resizeColumn($event)" />
-            <TableColumnResize v-if="index === visibleColumns.length - 1"
+            <TableColumnResize v-if="index === visibleColumns.length - 1 && column.resizable !== false"
               :class="{ 'hota-data-table-resize-at-end': $slots['row-actions'] }"
               :title="column.title" @resize="resizeColumn($event, column.key)" />
           </template>
@@ -29,7 +29,7 @@
       </slot>
       <el-table-column v-if="$slots['row-actions']" label="操作" :width="actionWidth" fixed="right">
         <template #header>
-          <TableColumnResize v-if="visibleColumns.length && !$slots.columns" previous
+          <TableColumnResize v-if="visibleColumns.length && visibleColumns.at(-1).resizable !== false && !$slots.columns" previous
             class="hota-data-table-resize-before-operation" :title="visibleColumns.at(-1).title"
             @resize="resizeColumn($event, visibleColumns.at(-1).key)" />
           <slot name="operation-header">
@@ -50,7 +50,7 @@
 </template>
 
 <script lang="ts">
-import { computed, nextTick, reactive, ref } from "vue";
+import { computed, nextTick, reactive, ref, watch } from "vue";
 import type { PropType } from "vue";
 import TableColumnResize from "./column-resize.vue";
 import TableColumnSettings from "./column-settings.vue";
@@ -60,6 +60,8 @@ type DataColumn = {
   title: string;
   minWidth?: number;
   width?: number;
+  configurable?: boolean;
+  resizable?: boolean;
   sortable?: boolean | "custom";
   sortOrders?: Array<"ascending" | "descending" | null>;
 };
@@ -80,6 +82,7 @@ export default {
     leading: String as PropType<"index" | "selection">,
     actionWidth: { type: Number, default: 112 },
     showColumnSettingsWhenFits: Boolean,
+    preferenceKey: String,
   },
   setup(props, { expose }) {
     const table = ref<TableInstance | null>(null);
@@ -96,10 +99,44 @@ export default {
       ] as DataColumn[];
     });
     const visibleColumns = computed(() => orderedColumns.value.filter(column => !hidden.has(column.key)));
+    watch(() => props.columns, columns => {
+      const available = new Set(columns.filter(c => c.configurable !== false).map(c => c.key));
+      for (const key of hidden) if (!available.has(key)) hidden.delete(key);
+      if (columns.length && !visibleColumns.value.length) hidden.delete(columns[0].key);
+    });
 
+    // Preferences contain column metadata only. Never persist rows, queries or selection.
+    const storageKey = computed(() => props.preferenceKey && "hota.columns.v1." + props.preferenceKey);
+    watch(storageKey, key => {
+      hidden.clear();
+      order.value = [];
+      auxWidth.value = undefined;
+      for (const field of Object.keys(widths)) delete widths[field];
+      if (!key) return;
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || "null");
+        if (!saved || !Array.isArray(saved.order) || !Array.isArray(saved.hidden)) return;
+        const known = new Set(props.columns.map(c => c.key));
+        order.value = [...new Set<string>(saved.order.filter((k: string) => known.has(k)))];
+        for (const c of props.columns) {
+          if (c.configurable !== false && saved.hidden.includes(c.key) && hidden.size < known.size - 1) hidden.add(c.key);
+          const w = saved.widths?.[c.key];
+          if (c.resizable !== false && Number.isFinite(w) && w >= 32 && w <= 10000) widths[c.key] = w;
+        }
+      } catch { /* Storage may be unavailable in embedded previews. */ }
+    }, { immediate: true });
+    function saveColumns() {
+      if (!storageKey.value) return;
+      try {
+        localStorage.setItem(storageKey.value, JSON.stringify({ order: order.value, hidden: [...hidden], widths }));
+      } catch { /* Keep the live layout when storage is disabled. */ }
+    }
     function toggleColumn(key: string, visible: boolean) {
+      if (props.columns.find(c => c.key === key)?.configurable === false) return;
+      if (!visible && visibleColumns.value.length <= 1) return;
       if (visible) hidden.delete(key);
       else hidden.add(key);
+      saveColumns();
     }
     function moveColumn(key: string, index: number) {
       const keys = orderedColumns.value.map(column => column.key);
@@ -108,6 +145,7 @@ export default {
       keys.splice(from, 1);
       keys.splice(index, 0, key);
       order.value = keys;
+      saveColumns();
     }
     function releaseScrollReserve({ scrollLeft }: { scrollLeft: number }) {
       resizeScrollLeft.value = Math.min(resizeScrollLeft.value, Math.max(0, scrollLeft));
@@ -126,6 +164,7 @@ export default {
       // Apply the column widths and table layout before the browser paints.
       await nextTick();
       instance?.doLayout();
+      saveColumns();
     }
     expose({
       clearSelection: () => table.value?.clearSelection(),

@@ -17,7 +17,7 @@
             <Icon name="grip-vertical" size="1rem" />
           </el-button>
           <span>{{ column.title }}</span>
-          <el-switch size="small" :aria-label="column.title" :model-value="!hidden.has(column.key)"
+          <el-switch size="small" :disabled="column.configurable === false || (!hidden.has(column.key) && columns.length - hidden.size <= 1)" :aria-label="column.title" :model-value="!hidden.has(column.key)"
             @change="$emit('toggle', column.key, $event)" />
         </li>
       </ul>

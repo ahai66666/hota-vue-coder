@@ -1,5 +1,7 @@
 # HOTA 组件、Block 与 Pattern 选型索引
 
+先查[业务场景](scenarios.md)和[交互规范](interaction.md)中与当前任务相关的部分。
+
 从需求提取「作用范围、用户动作、处理对象、可见结果」。例如「在设备列表按关键词查询，勾选行后批量删除」先匹配设备表格卡片，再按需读取搜索与确认对话框。先找命中的行，再按需阅读单项 JSON 的 `when`、`use`、`api`、`parts` 和 `example`。资产计划使用说明 `id`，装配使用 `assetId`（缺省时同 ID）。
 
 组件承担单项交互，Block 组合多个组件完成局部任务，Pattern 定义整页布局或流程。以 HOTA 说明确定使用场景和状态，以 Element Plus 2.13.1 的接口编写对应控件。
@@ -22,6 +24,16 @@
 展台搜索读取各单项说明的 `keywords`、用途和 API。补充资产时，记录用户会说的业务短语，并用同类场景区分目录里的相近条目。
 
 ## 容易选错的场景
+
+先看点击结果，再看卡片标题。每个业务区按下表选择一个入口，只有需要联动时再读相关资产。
+
+| 统计需求 | 优先选择 |
+| --- | --- |
+| 点数量筛选同页表格 | [设备统计页签](product-assets/blocks/device-statistic-tabs.json)，数量与表格同源 |
+| 首页多个只读指标，共用区块标题 | [设备统计卡片](product-assets/blocks/device-statistic-card.json)，使用 TitledCard statistics |
+| 单项设备指标独立成卡，无区块标题 | [无标题统计卡片](product-assets/blocks/untitled-statistic-card.json)，使用无标题 SectionCard |
+| 容器已存在，只需数字和标签 | [Statistic](product-assets/data/statistic.json)，按空间选纵向统计（无图标）、纵向统计（带图标）或横向统计 |
+
 
 | 需求范围 | 场景与优先资产 |
 | --- | --- |
@@ -75,6 +87,7 @@
 | 已知当前设备，需要展示名称、概要及可展开的只读信息，例如在详情页顶部查看设备说明。 | [设备说明 · Device Description Card](product-assets/blocks/device-description-card.json) |
 | 用户在列表、分组或页签里临时查看单条设备的基本信息、分组或日志，并需要回到原列表继续操作。 | [抽屉场景 · 设备详情 · Device Detail Drawer](product-assets/blocks/device-detail-drawer.json) |
 | 用户先从左树选持久分组，再查看组内说明和设备列表，也适用于按规则计算成员的动态分组。 | [设备分组 · Device Group](product-assets/blocks/device-group-columns.json) |
+| 在无标题卡片里展示一个只读指标，例如列表页的在线设备数量，使用图标、数值和指标名称。 | [无标题统计卡片](product-assets/blocks/untitled-statistic-card.json) |
 | 并列展示设备总数及各状态的只读数量，每项使用标准彩色设备图标、数值、单位和标签。 | [设备统计卡片 · Device Statistic Card](product-assets/blocks/device-statistic-card.json) |
 | 同一张表格有多种分类，且用户先看数量再钻取。顶部一张「全部」卡片和每类一张数量卡片，下方复用同一张表格。 | [设备统计页签 · Device Statistic Tabs](product-assets/blocks/device-statistic-tabs.json) |
 | 页面工作集中在一张设备或同类实体列表，包含关键词、条件筛选、翻页、勾选或批量操作。 | [设备表格 · Device Table Card](product-assets/blocks/device-table-card.json) |

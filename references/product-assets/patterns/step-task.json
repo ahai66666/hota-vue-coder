@@ -3,6 +3,26 @@
   "name": "分步式任务",
   "english": "Step-by-step Task",
   "keywords": ["分步配置", "向导表单", "下一步校验", "分步提交", "分阶段填写并校验后提交", "逐步配置设备"],
+  "avoid": [
+    {
+      "scene": "只展示进度",
+      "use": "steps"
+    }
+  ],
+  "events": [
+    "update:active → 保存草稿",
+    "submit → 成功后进入 completed"
+  ],
+  "states": [
+    "填写",
+    "确认",
+    "完成"
+  ],
+  "related": [
+    "form-block",
+    "read-only-form",
+    "card-block"
+  ],
   "when": "用户必须按顺序分阶段填写并校验，末步确认提交，例如依次填写设备信息、网络参数和确认配置。只展示阶段时用 Steps。",
   "use": "按资产 ID step-task 复制，从项目 src/views/step-task/index.vue 导入 StepTask。",
   "api": "steps 传入至少两项有序的 { id, title } 列表，v-model:active 绑定从 0 开始的当前索引。默认插槽接收 step 和 index，装配当前步骤所需的一张或多张有标题的 Card Block 卡片。用 next-disabled 控制前进按钮，submit-label 设置末步按钮文案。末步发出 submit，调用方提交成功后将 active 设为 steps.length，在无标题卡片中显示 #completed 插槽。",
