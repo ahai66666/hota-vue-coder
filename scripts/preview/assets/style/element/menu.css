@@ -19,16 +19,16 @@
 }
 .el-menu--vertical {
   --el-menu-base-level-padding: var(--spacing-2);
-  --el-menu-item-height: var(--size_level20);
-  --el-menu-sub-item-height: var(--size_level20);
+  --el-menu-item-height: var(--size_level24);
+  --el-menu-sub-item-height: var(--size_level24);
   --el-menu-level-padding: var(--spacing-3);
   padding-block-start: var(--spacing-0);
 }
 .el-menu--vertical .el-menu--inline {
   --el-menu-base-level-padding: var(--spacing-2);
   --el-menu-level-padding: var(--spacing-3);
-  --el-menu-item-height: var(--size_level20);
-  --el-menu-sub-item-height: var(--size_level20);
+  --el-menu-item-height: var(--size_level24);
+  --el-menu-sub-item-height: var(--size_level24);
 }
 .el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container),
 .el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) :is(.el-sub-menu, .el-menu--inline) {
