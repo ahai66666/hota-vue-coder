@@ -41,6 +41,7 @@
   "use": "按资产 ID card-block 装配，从项目 src/components/card-block/device-table-card.vue 导入。",
   "api": "records 必传，每行包含 id、name、location、status。title 和 #actions 配置标题区。show-toolbar 控制搜索和批量操作区。selectable 默认开启，single-select 开启行单选。columns 定义业务列，#cell 定制单元格，#row-actions 启用右侧固定操作列，#operation-header 可改表头。 列支持 searchable（默认开）、filterable（默认关）、sortable（默认关，整组结果排序后分页）、resizable 和 configurable（默认开，分别控制列宽与显隐）。",
   "parts": [
+    "有标题、无标题和带页签的分页表格均按内容定高，分页紧跟末行，由页面纵向滚动。默认每页 10 条，仅当表格卡片位于页面正文末尾，且按 10 条测得卡片底边至页面可视区底边的留白大于 200px 时，默认每页 20 条。留白恰好 200px 时仍为 10 条。优先保留手动选择或已恢复的每页条数。",
     "选型边界。只需展示少量结构化数据用 Table。数据由服务端分页时，使用 Search、Advanced Filter、Table 和 Pagination 接统一查询。",
     "交互接线。本地模式给完整 records；条件变化更新结果与总数，批量操作只提交所选 ID，删除使用确认框。",
     "此 Block 对传入的完整 records 做本地搜索与分页。后台按页查询时使用 Search、Advanced Filter、Table 和 Pagination 接同一服务的筛选参数、记录与总数，避免对当前页再次分页。自定义单元格用于搜索的文本应放在对应列 key 的行字段中。",
@@ -52,7 +53,7 @@
     "右侧操作列的 #row-actions 插槽使用 TableActions 图标按钮组，从 src/components/table/actions.vue 导入。图标 ID 写入 hota-project.json 的 icons.include；工具栏的批量操作继续使用 ButtonActions。",
     "表格复用 HotaDataTable。拖动分隔线只改变左侧列宽，横向溢出时右上角显示列设置。使用 columns 和 #cell 配置自定义业务列及内容。",
     "initial-query 在挂载时恢复 keyword、scope、page、pageSize。query-change 同步已提交查询。filters 由调用方保留。preference-key 可选，按应用、用户、表格区分，记忆列宽、顺序与显隐。只在允许本地偏好时启用。",
-    "batch-pending 防重复操作。工具栏不显示已选数量。多选表格勾选后在分页总数后追加「，已选择 N 条」，清空勾选后只显示总数。翻页清空勾选。主列表默认使用 fill-height，父容器分配剩余高度。首次显示扣除工具栏、表头、分页和间距，按可见行数向上选择 10、20、30 条，最多 30 条，优先保留已指定页容量。超高时表体滚动，少量数据时表格顶对齐，分页紧跟表格，留白在下方。筛选结果总数少于 10 条时隐藏右侧翻页、跳页和每页条数选择器，保留左侧总数和已选数。"
+    "batch-pending 防重复操作。工具栏不显示已选数量。多选表格勾选后在分页总数后追加「，已选择 N 条」，清空勾选后只显示总数。翻页清空勾选。筛选结果总数少于 10 条时隐藏右侧翻页、跳页和每页条数选择器，保留左侧总数和已选数。"
   ],
   "language": "vue",
   "example": "<DeviceTableCard title=\"设备列表\" :records=\"records\" :selectable=\"false\" :show-toolbar=\"false\">\n  <template #actions>\n    <el-button size=\"large\" @click=\"openDeviceList\">查看全部</el-button>\n  </template>\n</DeviceTableCard>\n\n<!-- 无标题列表。批量操作由页面处理 -->\n<DeviceTableCard :records=\"records\" :columns=\"columns\" :filters=\"filters\"\n  :batch-actions=\"batchActions\" @batch-action=\"handleBatch\">\n  <template #advanced-filter=\"{ fields }\">\n    <AdvancedFilter v-model=\"filters\" :fields=\"fields\" />\n  </template>\n</DeviceTableCard>",

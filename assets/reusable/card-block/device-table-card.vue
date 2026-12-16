@@ -1,5 +1,5 @@
 <template>
-  <SectionCard ref="card" :class="{ 'gallery-card-table--fill': fillHeight }" class="hota-section--flat gallery-card-table" :title="title" :aria-label="title || '设备表格卡片'">
+  <SectionCard ref="card" class="hota-section--flat gallery-card-table" :title="title" :aria-label="title || '设备表格卡片'">
     <template v-if="$slots.actions" #actions>
       <slot name="actions" />
     </template>
@@ -19,7 +19,7 @@
       </div>
     </div>
 
-    <HotaDataTable ref="table" :max-height="tableLimit" :key="multipleSelection" :data="pageRows" :columns="tableColumns" :preference-key="preferenceKey" @sort-change="changeSort" row-key="id"
+    <HotaDataTable ref="table" :key="multipleSelection" :data="pageRows" :columns="tableColumns" :preference-key="preferenceKey" @sort-change="changeSort" row-key="id"
       :leading="multipleSelection ? 'selection' : undefined" :action-width="96"
       empty-text="未找到匹配设备" :highlight-current-row="singleSelect"
       @current-change="singleSelect && $emit('current-change', $event)"
@@ -37,7 +37,7 @@
     </HotaDataTable>
 
     <template #footer>
-      <el-pagination v-model:current-page="page" v-model:page-size="pageSize" class="hota-pagination"
+      <el-pagination v-model:current-page="page" :page-size="pageSize" @update:page-size="choosePageSize" class="hota-pagination"
         :total="filteredRows.length" :page-sizes="[10, 20, 30]" :layout="filteredRows.length < 10 ? 'total, slot' : 'total, slot, ->, prev, pager, next, jumper, sizes'">
         <span v-if="multipleSelection && selectedRows.length" class="gallery-card-selection" role="status">
           <slot name="selection-summary" :count="selectedRows.length">，已选择 {{ selectedRows.length }} 条</slot>
@@ -81,7 +81,6 @@ export default {
       ],
     },
     title: String,
-    fillHeight: Boolean,
     showToolbar: { type: Boolean, default: true },
     selectable: { type: Boolean, default: true },
     singleSelect: Boolean,
@@ -105,33 +104,60 @@ export default {
     const page = ref(Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1);
     const pageSize = ref([10, 20, 30].includes(requestedSize) ? requestedSize : 10);
     const card = ref<{ $el: HTMLElement } | null>(null);
-    const tableLimit = ref<number>();
-    let observer: ResizeObserver | undefined;
-    onMounted(() => {
-      if (!props.fillHeight || !card.value) return;
-      const root = card.value.$el;
-      const footer = root.querySelector<HTMLElement>(".hota-section__footer")!;
-      let autoSize = initial?.pageSize == null && requestedPage === 1;
-      function measure() {
-        const grid = root.querySelector<HTMLElement>(".hota-data-table");
-        if (!grid || !root.clientHeight) return;
-        const css = getComputedStyle(root);
-        const available = root.getBoundingClientRect().bottom - grid.getBoundingClientRect().top
-          - footer.offsetHeight - parseFloat(css.paddingBottom) - parseFloat(css.rowGap);
-        const header = grid.querySelector<HTMLElement>("thead")?.offsetHeight || 40;
-        const row = grid.querySelector<HTMLElement>("tbody tr")?.offsetHeight || 40;
-        tableLimit.value = Math.max(header + row, Math.floor(available));
-        if (autoSize) {
-          autoSize = false;
-          const capacity = Math.floor((tableLimit.value - header) / row);
-          pageSize.value = [10, 20, 30].find(size => size >= capacity) ?? 30;
+    let automatic = initial?.pageSize == null && requestedPage === 1;
+    function choosePageSize(size: number) {
+      automatic = false;
+      pageSize.value = size;
+    }
+
+    // Measure in page coordinates so scrolling and the extra rows on a 20-row page
+    // cannot change the decision. A tabbed table includes its outer card padding.
+    function fitPage() {
+      const root = card.value?.$el;
+      if (!automatic || page.value !== 1 || !root?.offsetHeight) return;
+      const outer = root.closest<HTMLElement>(".hota-tabbed-device-table-card") ?? root;
+      const viewport = outer.closest<HTMLElement>(".hota-first-level-page__main, main");
+      const bounds = outer.getBoundingClientRect();
+      let last = true;
+      for (let node: HTMLElement | null = outer; node && node !== viewport && node !== document.body; node = node.parentElement) {
+        for (let next = node.nextElementSibling; next; next = next.nextElementSibling) {
+          const rect = next.getBoundingClientRect();
+          if (rect.height && rect.bottom > bounds.bottom && !["absolute", "fixed"].includes(getComputedStyle(next).position)) {
+            last = false;
+            break;
+          }
         }
+        if (!last) break;
       }
-      observer = new ResizeObserver(measure);
-      root.querySelectorAll(".gallery-card-table-toolbar, .hota-section__header, .hota-section__footer").forEach(el => observer!.observe(el));
+      const rows = root.querySelectorAll(".el-table__body tbody > tr.el-table__row");
+      if (rows.length < 10) return;
+      const extra = rows[rows.length - 1].getBoundingClientRect().bottom - rows[9].getBoundingClientRect().bottom;
+      const local = viewport && ["auto", "scroll"].includes(getComputedStyle(viewport).overflowY);
+      const bottom = local ? viewport.getBoundingClientRect().top + viewport.clientHeight - viewport.scrollTop
+        : window.innerHeight - window.scrollY;
+      pageSize.value = last && bottom - bounds.bottom + extra > 200 ? 20 : 10;
+    }
+    let observer: ResizeObserver | undefined;
+    let frame = 0;
+    function scheduleFit() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(fitPage);
+    }
+    onMounted(() => {
+      if (!automatic || !card.value) return;
+      const root = card.value.$el;
+      observer = new ResizeObserver(scheduleFit);
       observer.observe(root);
+      const viewport = root.closest(".hota-first-level-page__main, main");
+      if (viewport) observer.observe(viewport);
+      window.addEventListener("resize", scheduleFit);
     });
-    onBeforeUnmount(() => observer?.disconnect());
+
+    onBeforeUnmount(() => {
+      observer?.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", scheduleFit);
+    });
     const keyword = ref(initial?.keyword ?? "");
     const sort = ref<Sort>({ prop: "", order: null });
     const tableColumns = computed(() => props.columns.map(column =>
@@ -255,7 +281,7 @@ export default {
     }
 
     return {
-      card, tableLimit, table, tableColumns, filterFields, changeSort, selectedRows, page, pageSize, keyword, searchScopes, searchScope, filteredRows, pageRows,
+      card, choosePageSize, table, tableColumns, filterFields, changeSort, selectedRows, page, pageSize, keyword, searchScopes, searchScope, filteredRows, pageRows,
       multipleSelection, secondaryActions, applySearch, clearSearch, applyBatchAction,
     };
   },
@@ -263,12 +289,6 @@ export default {
 </script>
 
 <style>
-.hota-section.gallery-card-table--fill {
-  block-size: 100%;
-  box-sizing: border-box;
-  align-content: start;
-  grid-auto-rows: max-content;
-}
 .gallery-card-table-toolbar {
   display: flex;
   align-items: center;

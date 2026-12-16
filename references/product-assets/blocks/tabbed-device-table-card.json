@@ -31,6 +31,7 @@
   "use": "按资产 ID card-block 装配，从项目 src/components/card-block/tabbed-device-table-card.vue 导入。",
   "api": "tabs 必传，每项包含 id、label、records；记录含 id、name、location、status。v-model 绑定当前页签 ID。current-change 接收页签 ID 和当前行。可选 selectable 启用复选框与批量操作。开启 link-names 后，名称链接发出 name-click(row, tabId)，可打开对应设备抽屉。",
   "parts": [
+    "有标题、无标题和带页签的分页表格均按内容定高，分页紧跟末行，由页面纵向滚动。默认每页 10 条，仅当表格卡片位于页面正文末尾，且按 10 条测得卡片底边至页面可视区底边的留白大于 200px 时，默认每页 20 条。留白恰好 200px 时仍为 10 条。优先保留手动选择或已恢复的每页条数。",
     "选型边界。需要突出全量及分类数量用设备统计页签；多条件可同时生效时用 Advanced Filter。",
     "交互接线。维护当前 tabId，以分类驱动记录。详情按行 ID 打开，关闭后保留原页签。",
     "归入「有标题」卡片。顶部页签栏就是卡片标题区。放在二级或三级详情页时，位于设备说明首卡之后，可接在有标题的图表卡片下方。搜索、表格和分页沿用设备表格。",

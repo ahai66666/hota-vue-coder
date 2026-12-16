@@ -4,7 +4,7 @@
       <el-switch v-model="showTitleDescription" active-text="显示标题描述" aria-label="显示标题描述" />
       <el-switch v-model="showTitleButton" active-text="显示标题右侧按钮" aria-label="显示标题右侧按钮" />
     </div>
-    <FirstLevelPage v-model:collapsed="collapsed" :title="activePage" title-tag="h2" class="gallery-first-level-page"
+    <FirstLevelPage v-model:collapsed="collapsed" :title="activePage" title-tag="h2" class="gallery-first-level-page" :class="{ 'gallery-first-level-page--list': view === 'list' }"
       account-name="管理员" @account-click="showAccount = !showAccount">
       <template #navigation="{ collapsed: isCollapsed }">
         <PatternMenu :collapsed="isCollapsed" :active="activePage" />
@@ -92,5 +92,8 @@ export default {
   border-radius: var(--radius-container);
   overflow: hidden;
   border: var(--border-width-thin) solid var(--divider);
+}
+.gallery-first-level-page--list {
+  block-size: max(24rem, calc(100dvh - 4rem));
 }
 </style>

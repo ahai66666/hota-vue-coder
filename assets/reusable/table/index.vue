@@ -9,7 +9,7 @@
       <slot name="columns">
         <el-table-column v-for="(column, index) in visibleColumns" :key="column.key + '-' + index"
           :prop="column.key" :label="column.title" :min-width="column.minWidth"
-          :width="widths[column.key] ?? column.width" :sortable="column.sortable" :resizable="false"
+          :width="displayWidth(column, index, !!$slots['row-actions'])" :sortable="column.sortable" :resizable="false"
           :sort-orders="column.sortOrders ?? ['ascending', 'descending', null]"
           :class-name="!leading && index === 0 ? 'hota-table-leading-data' : ''">
           <template #header>
@@ -27,7 +27,7 @@
           </template>
         </el-table-column>
       </slot>
-      <el-table-column v-if="$slots['row-actions']" label="操作" :width="actionWidth" fixed="right">
+      <el-table-column v-if="$slots['row-actions']" label="操作" :width="actionWidth + spareWidth(true)" fixed="right">
         <template #header>
           <TableColumnResize v-if="visibleColumns.length && visibleColumns.at(-1).resizable !== false && !$slots.columns" previous
             class="hota-data-table-resize-before-operation" :title="visibleColumns.at(-1).title"
@@ -50,7 +50,7 @@
 </template>
 
 <script lang="ts">
-import { computed, nextTick, reactive, ref, watch } from "vue";
+import { computed, nextTick, reactive, ref, watch, onMounted, onBeforeUnmount } from "vue";
 import type { PropType } from "vue";
 import TableColumnResize from "./column-resize.vue";
 import TableColumnSettings from "./column-settings.vue";
@@ -99,6 +99,32 @@ export default {
       ] as DataColumn[];
     });
     const visibleColumns = computed(() => orderedColumns.value.filter(column => !hidden.has(column.key)));
+    // Keep only requested widths in preferences. The final column absorbs unused space.
+    const viewportWidth = ref(0);
+    let observer: ResizeObserver | undefined;
+    onMounted(() => {
+      const root = table.value?.$el;
+      if (!root) return;
+      viewportWidth.value = root.clientWidth;
+      observer = new ResizeObserver(() => { viewportWidth.value = root.clientWidth; });
+      observer.observe(root);
+    });
+    onBeforeUnmount(() => observer?.disconnect());
+    function spareWidth(hasActions: boolean) {
+      let used = hasActions ? props.actionWidth : 0;
+      if (props.leading) used += auxWidth.value ?? (props.leading === "index" ? 64 : 56);
+      for (const column of visibleColumns.value) {
+        const width = widths[column.key] ?? column.width;
+        if (width == null) return 0; // Element Plus still has flexible columns.
+        used += width;
+      }
+      return Math.max(0, viewportWidth.value - used);
+    }
+    function displayWidth(column: DataColumn, index: number, hasActions: boolean) {
+      const width = widths[column.key] ?? column.width;
+      return width != null && !hasActions && index === visibleColumns.value.length - 1
+        ? width + spareWidth(false) : width;
+    }
     watch(() => props.columns, columns => {
       const available = new Set(columns.filter(c => c.configurable !== false).map(c => c.key));
       for (const key of hidden) if (!available.has(key)) hidden.delete(key);
@@ -170,7 +196,7 @@ export default {
       clearSelection: () => table.value?.clearSelection(),
       clearSort: () => table.value?.clearSort(),
     });
-    return { table, widths, hidden, auxWidth, orderedColumns, visibleColumns, resizeScrollLeft,
+    return { table, spareWidth, displayWidth, hidden, auxWidth, orderedColumns, visibleColumns, resizeScrollLeft,
       toggleColumn, moveColumn, releaseScrollReserve, resizeColumn };
   },
 };

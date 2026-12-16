@@ -99,16 +99,6 @@ export default {
   min-inline-size: 0;
 }
 
-/* Keep the overview at its natural height and give the remaining space to the table. */
-.hota-card-group-columns__stack > :last-child {
-  flex: 1 0 auto;
-}
-
-.hota-card-group-columns__stack .gallery-card-table {
-  display: flex;
-  flex-direction: column;
-}
-
 .hota-card-group-columns__stack--left > .hota-section {
   flex: 1 0 auto;
   align-content: start;
