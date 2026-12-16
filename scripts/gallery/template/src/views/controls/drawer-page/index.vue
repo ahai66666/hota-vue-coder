@@ -35,31 +35,27 @@
           v-model="drawerOpen" :device-name="selectedDevice.name" v-bind="deviceDetails"
           :groups="selectedGroups" @action="openDeviceAction" />
 
-        <el-dialog v-model="deviceActionOpen" append-to-body
-          :title="deviceAction === 'delete' ? '删除设备' : '加入分组'" width="min(400px, 90vw)">
+        <AssetDialog v-model="deviceActionOpen" append-to-body
+          :title="deviceAction === 'delete' ? '删除设备' : '加入分组'" :status="deviceAction === 'delete' ? 'error' : undefined"
+          :primary-action="{ id: 'confirm', type: deviceAction === 'delete' ? 'danger' : 'primary', label: deviceAction === 'delete' ? '删除' : '加入', disabled: deviceAction !== 'delete' && !selectedGroupName }"
+          @action="applyDeviceAction">
           <p v-if="deviceAction === 'delete'">确认从示例列表删除「{{ selectedDevice?.name }}」？</p>
           <el-select v-else v-model="selectedGroupName" placeholder="请选择分组" aria-label="选择分组">
             <el-option v-for="group in availableGroups" :key="group.name" :label="group.name" :value="group.name"
               :disabled="selectedGroups.some(item => item.name === group.name)" />
           </el-select>
-          <template #footer>
-            <ButtonActions size="large"
-              :primary-action="{ id: 'confirm', label: deviceAction === 'delete' ? '删除' : '加入', disabled: deviceAction !== 'delete' && !selectedGroupName }"
-              :secondary-actions="[{ id: 'cancel', label: '取消' }]"
-              @action="applyDeviceAction" />
-          </template>
-        </el-dialog>
+        </AssetDialog>
       </template>
     </DrawerPage>
   </section>
 </template>
 
 <script lang="ts">
+import AssetDialog from "../dialog/asset-dialog.vue";
 import { computed, ref } from "vue";
 import { Icon } from "../../../../assets/shared/icon.js";
 import { sampleRecords } from "../../../api/preview.ts";
 import DrawerPage from "../../drawer-page/index.vue";
-import ButtonActions from "../../../components/button-actions/index.vue";
 import CardGroup from "../../../components/card-group/index.vue";
 import DeviceDetailDrawer from "../../../components/device-detail-drawer/index.vue";
 import SectionCard from "../../../components/section-card/index.vue";
@@ -68,8 +64,8 @@ import DeviceTableCard from "../../../components/card-block/device-table-card.vu
 
 export default {
   name: "GalleryDrawerPageSample",
-  components: {
-    Icon, DrawerPage, ButtonActions, CardGroup, DeviceDetailDrawer, SectionCard, DeviceStatistic, DeviceTableCard,
+  components: { AssetDialog,
+    Icon, DrawerPage, CardGroup, DeviceDetailDrawer, SectionCard, DeviceStatistic, DeviceTableCard,
   },
   setup() {
     const collapsed = ref(false);

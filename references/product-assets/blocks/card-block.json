@@ -24,6 +24,7 @@
   "use": "按资产 ID card-block 装配，从项目 src/components/card-block/ 导入对应卡片。设备表格和设备说明的具体接入见各变体说明。",
   "api": "TitledCard 接收 title，默认插槽放正文，#actions 配置标题栏右侧操作。DeviceGroupCard 接收 static-groups、dynamic-groups；StepsCard 接收 steps 和 active。 有标题的多指标区启用 TitledCard 的 statistics 属性，示例见 device-statistic-card。",
   "parts": [
+    "所有分组启用 DeviceGroupCard 的 editable 后，静态和动态分组均可悬停打开更多菜单。监听 @edit 和 @delete（参数为分组 ID、类型）。编辑名称及描述，保存后同步当前分组。删除须先确认完整子分组范围，仅删除分组，保留设备。删除选中项后回到父分组或剩余根分组。",
     "有标题、无标题和带页签的分页表格均按内容定高，分页紧跟末行，由页面纵向滚动。默认每页 10 条，仅当表格卡片位于页面正文末尾，且按 10 条测得卡片底边至页面可视区底边的留白大于 200px 时，默认每页 20 条。留白恰好 200px 时仍为 10 条。优先保留手动选择或已恢复的每页条数。",
     "选型边界。拿来承载任意正文时用 Section Card；多张卡片之间需要共享筛选或选中状态时查 Card Group。",
     "交互接线。从分类目录选具体变体。详情和列表按钮携带设备 ID 或当前范围。",

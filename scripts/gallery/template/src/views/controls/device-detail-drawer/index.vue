@@ -6,30 +6,26 @@
       system-version="V2.1.0" :status-fields="statusFields" :fields="deviceFields" :groups="groups"
       :upgrade-logs="upgradeLogs" :user-logs="userLogs" remark="负责台北机房的核心网络接入。"
       @action="openAction" />
-    <el-dialog v-model="actionOpen" append-to-body :title="pendingAction === 'delete' ? '删除设备' : '加入分组'" width="min(400px, 90vw)">
+    <AssetDialog v-model="actionOpen" append-to-body :title="pendingAction === 'delete' ? '删除设备' : '加入分组'" :status="pendingAction === 'delete' ? 'error' : undefined"
+      :primary-action="{ id: 'confirm', type: pendingAction === 'delete' ? 'danger' : 'primary', label: pendingAction === 'delete' ? '删除' : '加入', disabled: pendingAction !== 'delete' && !selectedGroup }"
+      @action="applyAction">
       <p v-if="pendingAction === 'delete'">确认从示例列表中删除「核心交换机 01」？</p>
       <el-select v-else v-model="selectedGroup" placeholder="请选择分组" aria-label="选择分组">
         <el-option v-for="group in availableGroups" :key="group.name" :label="group.name" :value="group.name"
           :disabled="groups.some(entry => entry.name === group.name)" />
       </el-select>
-      <template #footer>
-        <ButtonActions size="large"
-          :primary-action="{ id: 'confirm', label: pendingAction === 'delete' ? '删除' : '加入', disabled: pendingAction !== 'delete' && !selectedGroup }"
-          :secondary-actions="[{ id: 'cancel', label: '取消' }]"
-          @action="applyAction" />
-      </template>
-    </el-dialog>
+    </AssetDialog>
   </section>
 </template>
 
 <script lang="ts">
+import AssetDialog from "../dialog/asset-dialog.vue";
 import { ref } from "vue";
-import ButtonActions from "../../../components/button-actions/index.vue";
 import DeviceDetailDrawer from "../../../components/device-detail-drawer/index.vue";
 
 export default {
   name: "GalleryDeviceDetailDrawerSample",
-  components: { ButtonActions, DeviceDetailDrawer },
+  components: { AssetDialog, DeviceDetailDrawer },
   setup() {
     const drawerOpen = ref(false);
     const actionOpen = ref(false);

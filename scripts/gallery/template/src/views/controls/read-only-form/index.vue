@@ -8,26 +8,22 @@
       <h2>左右布局</h2>
       <ReadOnlyForm :fields="readOnlyFields" label-position="left" @edit="editName" />
     </section>
-    <el-dialog v-model="editing" title="编辑设备名称" width="min(400px, 90vw)">
+    <AssetDialog v-model="editing" title="编辑设备名称"
+      :primary-action="{ id: 'save', label: '保存', disabled: !draftName.trim() }"
+      @action="handleEditAction">
       <el-input v-model="draftName" aria-label="设备名称" @keydown.enter="saveName" />
-      <template #footer>
-        <ButtonActions size="large"
-          :primary-action="{ id: 'save', label: '保存', disabled: !draftName.trim() }"
-          :secondary-actions="[{ id: 'cancel', label: '取消' }]"
-          @action="handleEditAction" />
-      </template>
-    </el-dialog>
+    </AssetDialog>
   </section>
 </template>
 
 <script lang="ts">
+import AssetDialog from "../dialog/asset-dialog.vue";
 import { ref } from "vue";
-import ButtonActions from "../../../components/button-actions/index.vue";
 import ReadOnlyForm from "../../../components/read-only-form/index.vue";
 
 export default {
   name: "GalleryReadOnlyFormSample",
-  components: { ButtonActions, ReadOnlyForm },
+  components: { AssetDialog, ReadOnlyForm },
   setup() {
     const readOnlyFields = ref([
       { id: "name", label: "设备名称", value: "核心交换机 01", editable: true },

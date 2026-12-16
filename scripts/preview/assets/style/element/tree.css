@@ -167,3 +167,26 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+.hota-tree-node-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hota-tree-more {
+  display: inline-flex;
+  flex: none;
+  margin-inline-start: auto;
+  margin-inline-end: var(--spacing-2);
+  opacity: 0;
+  pointer-events: none;
+}
+.el-tree-node__content:hover > .hota-tree-more,
+.hota-tree-more:focus-within,
+.hota-tree-more:has([aria-expanded="true"]) {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: none) {
+  .hota-tree-more { opacity: 1; pointer-events: auto; }
+}

@@ -25,7 +25,7 @@
         </template>
         <template #right-top>
           <DeviceInfoCard v-if="featured" :name="featured.name"
-            :description="`部署于${featured.location}，当前分组为「${selectedGroup.label}」。`"
+            :description="`部署于${featured.location}，当前分组为「${selectedGroup.label}」。${selectedGroup.description || ''}`"
             :fields="featuredFields" :collapsible="false">
             <template #actions>
               <ButtonActions size="large" role="group" :aria-label="`${featured.name} 操作`"
@@ -91,7 +91,7 @@ export default {
       { id: "all", label: "全部设备", iconTone: "blue" },
     ];
     const records = ref(groupDeviceRecords);
-    const selectedGroup = ref<{ id: string; label: string; region: string; children?: unknown[]; rule?: GroupRule }>({
+    const selectedGroup = ref<{ id: string; label: string; description?: string; region: string; children?: unknown[]; rule?: GroupRule }>({
       id: "static-0", label: groupDeviceRecords[0].location, region: groupDeviceRecords[0].location, children: [],
     });
     const featured = computed(() => regionalRecords.value[0]);

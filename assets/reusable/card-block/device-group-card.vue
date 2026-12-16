@@ -37,7 +37,20 @@
             <template #default="{ node }">
               <span class="hota-tree-node-label">
                 <Icon class="hota-tree-node-label__icon" name="folder" size="var(--size_level8)" aria-hidden="true" />
-                <span>{{ node.label }}</span>
+                <span class="hota-tree-node-name" :title="node.data.description || node.label">{{ node.label }}</span>
+              </span>
+              <span v-if="editable" class="hota-tree-more" @click.stop @keydown.stop>
+                <el-dropdown trigger="click" placement="bottom-end" @command="$emit($event, node.data.id, activeType)">
+                  <el-button text size="small" class="hota-icon-button" :aria-label="node.label + '更多操作'" title="更多操作">
+                    <Icon name="ellipsis" size="1rem" />
+                  </el-button>
+                  <template #dropdown>
+                    <el-dropdown-menu>
+                      <el-dropdown-item command="edit">编辑</el-dropdown-item>
+                      <el-dropdown-item command="delete">删除</el-dropdown-item>
+                    </el-dropdown-menu>
+                  </template>
+                </el-dropdown>
               </span>
             </template>
           </el-tree>
@@ -55,7 +68,7 @@ import SearchInput from "../search-input/index.vue";
 import TitledCard from "./titled-card.vue";
 
 type GroupType = "static" | "dynamic";
-type GroupNode = { id: string; label: string; children?: GroupNode[] };
+type GroupNode = { id: string; label: string; description?: string; children?: GroupNode[] };
 type GroupRegion = GroupNode & { region: string };
 
 function filterBranch(node: GroupNode, term: string): GroupNode | undefined {
@@ -71,10 +84,11 @@ export default {
   components: { Icon, SearchInput, TitledCard },
   props: {
     selectedId: String,
+    editable: Boolean,
     staticGroups: { type: Array as PropType<readonly GroupRegion[]>, default: () => [] },
     dynamicGroups: { type: Array as PropType<readonly GroupRegion[]>, default: () => [] },
   },
-  emits: ["create", "select"],
+  emits: ["create", "select", "edit", "delete"],
   setup(props) {
     const groupTypes = [
       { id: "static", label: "静态分组" },

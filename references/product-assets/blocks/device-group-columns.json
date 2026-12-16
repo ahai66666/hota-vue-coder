@@ -33,6 +33,7 @@
   "use": "按资产 ID card-group 装配，从项目 src/components/card-group/columns.vue 导入 CardGroupColumns。使用状态标签时另装配 status-tag。",
   "api": "#left 放 DeviceGroupCard，#right-top 放组内说明，#right-bottom 放 DeviceTableCard。树根节点提供 id、label、region；子节点提供 id、label 和可选 children。树卡的 select 事件返回所选节点。 fill-height 用于填充有明确高度的父容器。",
   "parts": [
+    "所有分组启用 DeviceGroupCard 的 editable 后，静态和动态分组均可悬停打开更多菜单。监听 @edit 和 @delete（参数为分组 ID、类型）。编辑名称及描述，保存后同步当前分组。删除须先确认完整子分组范围，仅删除分组，保留设备。删除选中项后回到父分组或剩余根分组。",
     "选型边界。若只有少量横向分类并展示计数，用设备统计页签；若要逐条检查列表实体，用设备详情抽屉。",
     "交互接线。以 groupId 同步右上、右下两区；新建动态分组需选择规则，详情按 deviceId 打开，空组显示空状态。",
     "调用方保存选中的分组 ID，由同一个 ID 获取右上说明和右下记录。展台用组内首台设备作为说明对象。「设备列表」定位当前组表格；卡片与表格的「查看详情」用实际设备打开详情抽屉，关闭后保留分组。动态分组按区域和规则计算，空结果显示空状态。有单独的分组详情接口时，也可以在 #right-top 展示分组资料。",

@@ -13,16 +13,14 @@
       </HotaDataTable>
     </section>
   </section>
-  <el-dialog
-    v-model="tableActionDialog.open" :title="tableActionDialog.title" width="min(400px, 90vw)">
+  <AssetDialog
+    v-model="tableActionDialog.open" :title="tableActionDialog.title" status="info">
     <p>{{ tableActionDialog.message }}</p>
-    <template #footer>
-      <el-button type="primary" @click="tableActionDialog.open = false">关闭</el-button>
-    </template>
-  </el-dialog>
+  </AssetDialog>
 </template>
 
 <script lang="ts">
+import AssetDialog from "../dialog/asset-dialog.vue";
 import HotaDataTable from "../../../components/table/index.vue";
 import TableActions from "../../../components/table/actions.vue";
 import { sampleRecords } from "../../../api/preview.ts";
@@ -30,7 +28,7 @@ import { tableActions, useTableActionPreview } from "../table-action-preview.ts"
 
 export default {
   name: "GalleryTableSample",
-  components: { HotaDataTable, TableActions },
+  components: { AssetDialog, HotaDataTable, TableActions },
   setup() {
     const { tableActionDialog, showTableAction } = useTableActionPreview();
     const tableRows = sampleRecords.slice(0, 5).map((row, index) =>

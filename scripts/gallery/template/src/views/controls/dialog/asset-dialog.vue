@@ -1,0 +1,41 @@
+<template>
+  <el-dialog v-bind="$attrs" :model-value="modelValue" :title="title"
+    :class="['hota-dialog--' + size, { 'hota-dialog-custom-content': !status }]"
+    :close-on-click-modal="false" @update:model-value="$emit('update:modelValue', $event)">
+    <template v-if="status" #header="{ titleId, titleClass }">
+      <span :id="titleId" :class="[titleClass, 'hota-dialog-title']" role="heading" aria-level="2">
+        <Icon :class="['hota-dialog-status', 'hota-dialog-status--' + status]"
+          :name="icons[status]" size="var(--size_level12)" />
+        <span>{{ title }}</span>
+      </span>
+    </template>
+    <slot />
+    <template #footer>
+      <ButtonActions size="large" :primary-action="primaryAction || { id: 'close', label: '关闭' }"
+        :secondary-actions="primaryAction ? [{ id: 'cancel', label: '取消' }] : []"
+        @action="primaryAction ? $emit('action', $event) : $emit('update:modelValue', false)" />
+    </template>
+  </el-dialog>
+</template>
+
+<script lang="ts">
+import { Icon } from "../../../../assets/shared/icon.js";
+import ButtonActions from "../../../components/button-actions/index.vue";
+
+export default {
+  name: "AssetDialog",
+  inheritAttrs: false,
+  components: { Icon, ButtonActions },
+  props: {
+    modelValue: Boolean,
+    title: String,
+    size: { type: String, default: "small" },
+    status: String,
+    primaryAction: Object,
+  },
+  emits: ["update:modelValue", "action"],
+  setup() {
+    return { icons: { info: "dialog-info", success: "dialog-success", warning: "dialog-warning", error: "dialog-error" } };
+  },
+};
+</script>

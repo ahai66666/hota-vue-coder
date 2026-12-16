@@ -12,16 +12,14 @@
       </div>
     </section>
   </section>
-  <el-dialog
-    v-model="tableActionDialog.open" :title="tableActionDialog.title" width="min(400px, 90vw)">
+  <AssetDialog
+    v-model="tableActionDialog.open" :title="tableActionDialog.title" status="info">
     <p>{{ tableActionDialog.message }}</p>
-    <template #footer>
-      <el-button type="primary" @click="tableActionDialog.open = false">关闭</el-button>
-    </template>
-  </el-dialog>
+  </AssetDialog>
 </template>
 
 <script lang="ts">
+import AssetDialog from "../dialog/asset-dialog.vue";
 import { h, reactive } from "vue";
 import { ElCheckbox } from "element-plus";
 import HotaVirtualTable from "../../../components/table/virtual-table.vue";
@@ -30,7 +28,7 @@ import { tableActions, useTableActionPreview } from "../table-action-preview.ts"
 
 export default {
   name: "GalleryTableV2Sample",
-  components: { HotaVirtualTable },
+  components: { AssetDialog, HotaVirtualTable },
   setup() {
     const { tableActionDialog, showTableAction } = useTableActionPreview();
     const tableRowHeight = typeof window === "undefined"

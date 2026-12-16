@@ -25,6 +25,10 @@
         <SectionCard title="设备信息" class="hota-section--flat">
           <FormBlock :fields="deviceFields" readonly />
         </SectionCard>
+        <TitledCard title="机房设备分布">
+          <HotaDataTable :data="regions" :columns="regionColumns" row-key="location" />
+        </TitledCard>
+        <DeviceTableCard title="设备清单" :records="listRecords" :selectable="false" />
       </template>
       <DeviceTableCard v-else-if="activePage === '设备列表'" :records="listRecords" :selectable="false"
         :initial-query="listQuery" @query-change="listQuery = $event" />
@@ -36,6 +40,7 @@
 </template>
 
 <script lang="ts">
+import HotaDataTable from "../../../components/table/index.vue";
 import TitledCard from "../../../components/card-block/titled-card.vue";
 import { computed, ref } from "vue";
 import PatternMenu from "../first-level-page/navigation.vue";
@@ -48,7 +53,7 @@ import DeviceStatistic from "../../../components/card-block/device-statistic.vue
 
 export default {
   name: "GalleryFirstLevelPageSample",
-  components: { TitledCard, FirstLevelPage, SectionCard, FormBlock, DeviceStatistic, DeviceTableCard, PatternMenu },
+  components: { HotaDataTable, TitledCard, FirstLevelPage, SectionCard, FormBlock, DeviceStatistic, DeviceTableCard, PatternMenu },
   props: { view: String },
   setup(props) {
     const activePage = computed(() => props.view === "list" ? "设备列表" : props.view === "report" ? "运维报表" : "设备概览");
@@ -59,11 +64,25 @@ export default {
     const completedUpgrades = ref(100);
     const listQuery = ref({});
     const listRecords = ref([...sampleRecords]);
-    const counts = computed(() => ({
-      online: listRecords.value.filter(row => row.status === "在线").length,
-      maintenance: listRecords.value.filter(row => row.status === "维护中").length,
-      offline: listRecords.value.filter(row => row.status === "离线").length,
+    function summarize(records: typeof sampleRecords) {
+      return {
+        online: records.filter(row => row.status === "在线").length,
+        maintenance: records.filter(row => row.status === "维护中").length,
+        offline: records.filter(row => row.status === "离线").length,
+      };
+    }
+    const counts = computed(() => summarize(listRecords.value));
+    const regions = computed(() => [...new Set(listRecords.value.map(row => row.location))].map(location => {
+      const records = listRecords.value.filter(row => row.location === location);
+      return { location, total: records.length, ...summarize(records) };
     }));
+    const regionColumns = [
+      { key: "location", title: "机房", minWidth: 120 },
+      { key: "total", title: "设备总数" },
+      { key: "online", title: "在线" },
+      { key: "maintenance", title: "维护中" },
+      { key: "offline", title: "离线" },
+    ];
 
     function refreshCards() {
       if (activePage.value === "设备概览" || activePage.value === "设备列表") {
@@ -81,7 +100,7 @@ export default {
       { id: "owner", label: "负责人", value: "网络运维组" },
       { id: "version", label: "固件版本", value: "V2.1.0" },
     ];
-    return { activePage, collapsed, showTitleDescription, showTitleButton, showAccount, deviceFields, counts, completedUpgrades, listRecords, listQuery, refreshCards };
+    return { regions, regionColumns, activePage, collapsed, showTitleDescription, showTitleButton, showAccount, deviceFields, counts, completedUpgrades, listRecords, listQuery, refreshCards };
   },
 };
 </script>

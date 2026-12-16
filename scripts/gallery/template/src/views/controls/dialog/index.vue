@@ -16,60 +16,37 @@
         </el-button>
       </div>
     </section>
-    <el-dialog v-model="dialog">
-      <template #header="{ titleId, titleClass }">
-        <span :id="titleId" :class="[titleClass, 'hota-dialog-title']" role="heading" aria-level="2">
-          <Icon
-            :class="['hota-dialog-status', 'hota-dialog-status--' + dialogExample.type]"
-            :name="dialogExample.icon" size="var(--size_level12)"
-          />
-          <span>{{ dialogExample.title }}</span>
-        </span>
-      </template>
+    <AssetDialog v-model="dialog" :title="dialogExample.title" :status="dialogExample.type"
+      :primary-action="{ id: 'confirm', label: '确认' }"
+      @action="dialog = false">
       <p>{{ dialogExample.message }}</p>
-      <template #footer>
-        <ButtonActions
-          size="large"
-          :primary-action="{ id: 'confirm', label: '确认' }"
-          :secondary-actions="[{ id: 'cancel', label: '取消' }]"
-          @action="dialog = false"
-        />
-      </template>
-    </el-dialog>
-    <el-dialog v-model="customDialog" class="hota-dialog-custom-content" title="编辑设备"
-      :class="'hota-dialog--' + customSize">
+    </AssetDialog>
+    <AssetDialog v-model="customDialog" title="编辑设备" :size="customSize"
+      :primary-action="{ id: 'save', label: '保存', disabled: !draftDeviceName.trim() }"
+      @action="handleCustomDialogAction">
       <el-form label-position="top" @submit.prevent="handleCustomDialogAction('save')">
         <el-form-item label="设备名称" style="margin-bottom: 0">
           <el-input v-model="draftDeviceName" />
         </el-form-item>
       </el-form>
-      <template #footer>
-        <ButtonActions
-          size="large"
-          :primary-action="{ id: 'save', label: '保存', disabled: !draftDeviceName.trim() }"
-          :secondary-actions="[{ id: 'cancel', label: '取消' }]"
-          @action="handleCustomDialogAction"
-        />
-      </template>
-    </el-dialog>
+    </AssetDialog>
   </section>
 </template>
 
 <script lang="ts">
+import AssetDialog from "./asset-dialog.vue";
 import { ref } from "vue";
-import { Icon } from "../../../../assets/shared/icon.js";
-import ButtonActions from "../../../components/button-actions/index.vue";
 
 export default {
   name: "GalleryDialogSample",
-  components: { ButtonActions, Icon },
+  components: { AssetDialog },
   setup() {
     const dialog = ref(false);
     const dialogExamples = [
-      { type: "info", icon: "dialog-info", label: "消息对话框", title: "维护通知", message: "设备将在今晚 22:00 开始维护。" },
-      { type: "success", icon: "dialog-success", label: "成功对话框", title: "配置已保存", message: "设备将在下一次同步时应用新配置。" },
-      { type: "warning", icon: "dialog-warning", label: "告警对话框", title: "设备即将离线", message: "重启会暂时中断设备连接，请确认当前没有运行中的任务。" },
-      { type: "error", icon: "dialog-error", label: "错误对话框", title: "同步失败", message: "设备未响应。请检查连接后重试。" },
+      { type: "info", label: "消息对话框", title: "维护通知", message: "设备将在今晚 22:00 开始维护。" },
+      { type: "success", label: "成功对话框", title: "配置已保存", message: "设备将在下一次同步时应用新配置。" },
+      { type: "warning", label: "告警对话框", title: "设备即将离线", message: "重启会暂时中断设备连接，请确认当前没有运行中的任务。" },
+      { type: "error", label: "错误对话框", title: "同步失败", message: "设备未响应。请检查连接后重试。" },
     ];
     const dialogExample = ref(dialogExamples[0]);
     function openDialog(example: typeof dialogExamples[number]) {
