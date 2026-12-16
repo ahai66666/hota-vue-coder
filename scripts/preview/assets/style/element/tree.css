@@ -20,7 +20,7 @@
   height: 28px;
   line-height: 28px;
   font-weight: 400;
-  border-radius: var(--radius-base);
+  border-radius: var(--radius-lg);
   padding-left: var(--spacing-1);
 }
 .custom-tree-node:hover {
@@ -30,7 +30,7 @@
   background-color: transparent;
 }
 .el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content .custom-tree-node {
-  background-color: var(--color-select);
+  background-color: var(--surface-accent-subtle);
 }
 .el-tree-node__content > label.el-checkbox {
   margin-right: var(--spacing-1);
@@ -141,8 +141,8 @@
 }
 
 .el-tree.hota-selectable-tree.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
-  background-color: var(--color-select);
-  border-radius: var(--radius-base);
+  background-color: var(--surface-accent-subtle);
+  border-radius: var(--radius-lg);
 }
 
 .el-tree.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content

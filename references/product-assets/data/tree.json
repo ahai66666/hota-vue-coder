@@ -21,8 +21,8 @@
       "直接点击单选时选中文字的字重，与 --font-headline-2 一致，为 Medium 500"
     ],
     [
-      "--radius-base",
-      "节点选中背景的圆角，4px"
+      "--radius-lg",
+      "节点选中背景的圆角，8px"
     ],
     [
       "--size_level8",
@@ -41,8 +41,8 @@
       "层级连线，引用 --gray-10。叶子节点的横线延伸至箭头热区的末端。"
     ],
     [
-      "--color-select",
-      "直接点击单选时的节点高亮背景"
+      "--surface-accent-subtle",
+      "直接点击单选时的节点高亮背景，与 Menu 选中背景一致"
     ]
   ],
   "parts": [
