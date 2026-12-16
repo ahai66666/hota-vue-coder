@@ -49,7 +49,7 @@
     "无标题表格卡片从上到下为操作区、表格与分页区。复合搜索框默认宽 320px，添加 gallery-card-table--compact-search 时宽 280px，空间不足时随容器收窄。分页区与表格间距 8px，左侧显示总条数，右侧使用完整 Pagination。columns 与 #cell 可自定义业务列，#row-actions 启用固定在最右侧的操作列，#operation-header 可配置其表头。link-names 可将设备名称显示为超链接，并通过 name-click 事件传出被点击的设备行。",
     "表格带复选框时，操作区右侧使用大尺寸（32px）次要按钮，例如批量备注、批量删除或批量加入分组。未勾选时整组禁用，勾选至少一行后启用。无复选框时隐藏批量按钮组，搜索框与可选的高级筛选仍可使用。",
     "添加高级筛选后，搜索框、筛选入口和批量按钮组在同一行时顶对齐，展开和收起均保持对齐。展开面板及已选标签占工具栏下方整行。卡片三有 30 条模拟设备，显示设备名称、设备代码、设备类型、区域、状态、管理地址、备注和分组。批量备注和加入分组更新选中设备的对应列，批量删除使用 默认小尺寸（380px）的错误 Dialog 确认，并更新结果总数。备注与分组使用自定义内容 Dialog。示例操作只作用于当前页面的模拟数据。关键词可搜索全部业务列或指定列。高级筛选只显示设备代码、设备类型、区域和状态，字段名称来自列标题，选项来自同一数据集的去重值。同一字段选中任一值即可匹配，不同字段同时匹配，结果总数与分页跟随变化。关闭已应用标签会立即重新筛选并回到第一页。删完标签后恢复关键词搜索对应的列表，无关键词时显示全部设备。通过 #advanced-filter 放置 AdvancedFilter，通过 filters 传入选中值，row-filter 可叠加业务条件。",
-    "可通过 batch-actions 配置 1 至 4 个 { id, label, disabled? } 批量操作，使用 batch-action 接收 { action, ids } 并执行业务逻辑。默认提供状态操作。调用方提供设备数据，并通过 status-change 接收 { ids, status } 更新共享记录或提交服务。开启 link-names 后由调用方处理 name-click，决定跳转或打开抽屉。",
+    "需要混排批量操作与常驻入口时，用 #toolbar-actions 接收 selected 并渲染 Button Actions，仅禁用依赖勾选的操作。可通过 batch-actions 配置 1 至 4 个 { id, label, disabled? } 批量操作，使用 batch-action 接收 { action, ids } 并执行业务逻辑。默认提供状态操作。调用方提供设备数据，并通过 status-change 接收 { ids, status } 更新共享记录或提交服务。开启 link-names 后由调用方处理 name-click，决定跳转或打开抽屉。",
     "右侧操作列的 #row-actions 插槽使用 TableActions 图标按钮组，从 src/components/table/actions.vue 导入。图标 ID 写入 hota-project.json 的 icons.include；工具栏的批量操作继续使用 ButtonActions。",
     "表格复用 HotaDataTable。拖动分隔线只改变左侧列宽，横向溢出时右上角显示列设置。使用 columns 和 #cell 配置自定义业务列及内容。",
     "initial-query 在挂载时恢复 keyword、scope、page、pageSize。query-change 同步已提交查询。filters 由调用方保留。preference-key 可选，按应用、用户、表格区分，记忆列宽、顺序与显隐。只在允许本地偏好时启用。",

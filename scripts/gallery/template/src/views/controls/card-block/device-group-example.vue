@@ -32,7 +32,7 @@
 
 <script lang="ts">
 import AssetDialog from "../dialog/asset-dialog.vue";
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { groupRules } from "../../../api/group-devices.ts";
 import type { GroupRule } from "../../../api/group-devices.ts";
 import DeviceGroupCard from "../../../components/card-block/device-group-card.vue";
@@ -41,7 +41,7 @@ export default {
   name: "GalleryDeviceGroupExample",
   components: { AssetDialog, DeviceGroupCard },
   props: { selectedId: String },
-  emits: ["select"],
+  emits: ["select", "static-groups"],
   setup(props, { emit }) {
     const groupRegions = ["台北机房", "新竹机房", "高雄机房"];
     type GroupType = "static" | "dynamic";
@@ -59,6 +59,7 @@ export default {
       }));
     }
     const staticGroups = ref(makeGroups("static", [["核心网络", "接入网络"], ["办公网络"], ["机房监控"]]));
+    onMounted(() => emit("static-groups", staticGroups.value));
     const dynamicGroups = ref(makeGroups("dynamic", [["在线交换机"], ["待升级设备"], ["最近 7 天活跃"]]));
     let nextId = 0;
     type Group = { id: string; label: string; region: string; description?: string; children?: Group[]; rule?: GroupRule };

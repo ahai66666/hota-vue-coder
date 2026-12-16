@@ -12,7 +12,8 @@
         <slot name="advanced-filter" :fields="filterFields" />
       </div>
 
-      <div v-if="multipleSelection && secondaryActions.length" class="gallery-card-table-actions">
+      <slot v-if="$slots['toolbar-actions']" name="toolbar-actions" :selected="selectedRows" />
+      <div v-else-if="multipleSelection && secondaryActions.length" class="gallery-card-table-actions">
         <ButtonActions role="group" :aria-busy="batchPending"
           aria-label="批量操作" size="large" :secondary-actions="secondaryActions"
           @action="applyBatchAction" />

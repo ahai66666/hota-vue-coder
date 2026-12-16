@@ -1,6 +1,7 @@
 <template>
   <el-config-provider :locale="zhCn">
-    <div class="gallery">
+    <UpgradeTask v-if="upgradePage" />
+    <div v-else class="gallery">
       <header class="gallery-top">
         <a class="gallery-brand" href="#type" @click.prevent="navigate('type')"><span>H</span> HOTA <small>设计资产</small></a>
       </header>
@@ -109,6 +110,7 @@
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import zhCn from "./assets/shared/element-zh.js";
 import { Icon } from "./assets/shared/icon.js";
+import UpgradeTask from "./src/views/controls/card-group/upgrade-task.vue";
 import IconLibrary from "./src/views/icon-library/index.vue";
 import Foundations from "./src/views/foundations/index.vue";
 import { assetSearchScore } from "./src/views/asset-search.ts";
@@ -119,8 +121,9 @@ import { componentGuide } from "./src/views/controls/guide-data.ts";
 import { galleryCatalog } from "./src/views/foundations/data.ts";
 import "./app.css";
 export default {
-  components: { Icon, IconLibrary, Foundations, ComponentGuide },
+  components: { UpgradeTask, Icon, IconLibrary, Foundations, ComponentGuide },
   setup() {
+    const upgradePage = new URLSearchParams(window.location.search).has("upgrade");
     const minSidebarWidth = 200;
     const defaultSidebarWidth = 352;
     const preferredSidebarWidth = ref(defaultSidebarWidth);
@@ -371,7 +374,7 @@ export default {
       window.removeEventListener("hashchange",syncLocation);
       window.removeEventListener("popstate",syncLocation);
     });
-    return { componentGuide, activeSample, activeAsset, activeGuide, activeExampleProps, relatedVariants, asset, cardVariants, cardVariant, assetQuery, searchingAssets, assetSearchResults, activeRoute, openFirstSearchResult, clearAssetSearch, toggleComposite, minSidebarWidth, maxSidebarWidth, sidebarWidth, layoutColumns, resizingSidebar, startSidebarResize, moveSidebarResize, stopSidebarResize, resizeSidebarWithKeys, zhCn, groups, tab, current, activeGroup, componentGroups, component, activeComponent, activeCategory, controlsOpen, openGroups, toggleControls, toggleGroup, extraAssets, navigate };
+    return { upgradePage, componentGuide, activeSample, activeAsset, activeGuide, activeExampleProps, relatedVariants, asset, cardVariants, cardVariant, assetQuery, searchingAssets, assetSearchResults, activeRoute, openFirstSearchResult, clearAssetSearch, toggleComposite, minSidebarWidth, maxSidebarWidth, sidebarWidth, layoutColumns, resizingSidebar, startSidebarResize, moveSidebarResize, stopSidebarResize, resizeSidebarWithKeys, zhCn, groups, tab, current, activeGroup, componentGroups, component, activeComponent, activeCategory, controlsOpen, openGroups, toggleControls, toggleGroup, extraAssets, navigate };
   }
 };
 </script>

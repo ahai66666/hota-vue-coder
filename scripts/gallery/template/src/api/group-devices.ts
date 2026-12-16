@@ -8,11 +8,20 @@ const upgradeStates = [
 ];
 
 const activityDate = Date.UTC(2026, 11, 8);
+const memberships: Record<string, readonly number[]> = {
+  "static-0-0": [4, 10, 16, 22],
+  "static-0-1": [1, 7, 13, 19, 25],
+  "static-1-0": [5, 8, 14, 20, 26],
+  "static-2-0": [6, 9, 15, 21],
+};
+
 export const groupDeviceRecords = sampleRecords.map(row => {
   const upgrade = upgradeStates[(row.id - 1) % upgradeStates.length];
   return {
     ...row,
+    staticGroupId: Object.keys(memberships).find(id => memberships[id].includes(row.id)),
     address: "192.168.1." + (10 + row.id),
+    upgradeTask: undefined as string | undefined,
     upgradeStatus: upgrade.label,
     upgradeTone: upgrade.tone,
     lastActiveAt: new Date(activityDate - ((row.id * 7) % 13) * 86400000).toISOString().slice(0, 10),
@@ -29,22 +38,19 @@ export const groupRules = [
 
 type Group = { id: string; region: string; children?: unknown[]; rule?: GroupRule };
 
-const memberships: Record<string, readonly number[]> = {
-  "static-0-0": [4, 10, 16, 22],
-  "static-0-1": [1, 7, 13, 19, 25],
-  "static-1-0": [5, 8, 14, 20, 26],
-  "static-2-0": [6, 9, 15, 21],
-};
-
 export function devicesInGroup(records: typeof groupDeviceRecords, group: Group) {
   return records.filter(row => {
+    if (group.id.startsWith("static-")) {
+      if (!row.staticGroupId) return !!group.children && row.location === group.region;
+      return row.staticGroupId === group.id || (!!group.children && row.staticGroupId.startsWith(group.id + "-"));
+    }
     if (row.location !== group.region) return false;
     if (group.children) return true;
     switch (group.rule) {
       case "online-switches": return row.name.startsWith("交换机") && row.status === "在线";
       case "pending-upgrade": return row.upgradeStatus === "待升级";
       case "recently-active": return activityDate - Date.parse(row.lastActiveAt) <= 6 * 86400000;
-      default: return memberships[group.id]?.includes(row.id) ?? false;
+      default: return false;
     }
   }).map(row => ({ ...row, onlineStatus: row.status === "离线" ? "离线" : "在线" }));
 }

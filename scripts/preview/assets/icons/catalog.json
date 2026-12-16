@@ -805,6 +805,20 @@
         "一级菜单"
       ],
       "usage": "用于操作日志的一级导航线性图标。"
+    },
+    {
+      "id": "folder-input",
+      "label": "移动分组",
+      "category": "操作",
+      "kind": "lucide",
+      "usage": "用于表格行操作中的移动分组。"
+    },
+    {
+      "id": "trash-2",
+      "label": "删除",
+      "category": "操作",
+      "kind": "lucide",
+      "usage": "用于表格行操作中的删除。"
     }
   ]
 }
