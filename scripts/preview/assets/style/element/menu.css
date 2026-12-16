@@ -97,15 +97,12 @@
 .el-menu--vertical .el-sub-menu__title:hover {
   background-color: rgb(from var(--gray-90) r g b / 0.05);
 }
-.el-menu--vertical .el-icon el-sub-menu__icon-arrow svg {
-  transform: rotateZ(270deg);
-}
 .el-menu--vertical .el-sub-menu .el-icon.el-sub-menu__icon-arrow {
   width: var(--size_level8);
   height: var(--size_level8);
   margin-top: calc(var(--size_level8) / -2);
   font-size: var(--size_level8);
-  transform: rotateZ(-90deg) !important;
+  transform: rotateZ(0deg) !important;
 }
 .el-menu--vertical .el-sub-menu .el-sub-menu__icon-arrow svg[viewBox="0 0 1024 1024"] > path {
   d: path("M 208 360 L 512 664 L 816 360");
@@ -120,7 +117,7 @@
   color: var(--color-action);
 }
 .el-menu--vertical .el-sub-menu.is-opened > .el-sub-menu__title .el-icon.el-sub-menu__icon-arrow {
-  transform: rotateZ(0deg) !important;
+  transform: rotateZ(180deg) !important;
 }
 .el-menu--vertical .el-sub-menu.is-opened > .el-sub-menu__title .el-icon.el-sub-menu__icon-arrow svg path {
   stroke: var(--color-action);
@@ -187,7 +184,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-1);
-  width: var(--size_level20);
+  width: var(--size_level24);
   max-width: 100%;
 }
 
@@ -212,7 +209,7 @@
 }
 
 /* The first popup is level two. Level three opens inside that popup. */
-.el-menu--vertical.el-menu--popup-container .el-sub-menu.is-opened > .el-sub-menu__title .el-icon.el-sub-menu__icon-arrow {
+.el-menu--vertical.el-menu--popup-container .el-sub-menu > .el-sub-menu__title .el-icon.el-sub-menu__icon-arrow {
   transform: rotateZ(-90deg) !important;
 }
 
@@ -240,8 +237,8 @@
     --hota-menu-motion-icon-inset 600ms cubic-bezier(.3, 1.3, .45, 1);
 }
 .el-menu--vertical.hota-menu-motion--rail {
-  width: var(--size_level20);
-  --hota-menu-motion-icon-inset: calc((var(--size_level20) - var(--size_level8)) / 2);
+  width: var(--size_level24);
+  --hota-menu-motion-icon-inset: calc((var(--size_level24) - var(--size_level8)) / 2);
 }
 .el-menu--vertical.hota-menu-motion > .el-sub-menu > .el-sub-menu__title,
 .el-menu--vertical.hota-menu-motion:not(.el-menu--collapse) > .el-menu-item,

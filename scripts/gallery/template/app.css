@@ -190,7 +190,7 @@ button.gallery-chart-legend-item {
   block-size: 100%;
 }
 
-.gallery-aside-block--collapsed { width: calc(var(--size_level20) + 2 * var(--spacing-2)); }
+.gallery-aside-block--collapsed { width: calc(var(--size_level24) + 2 * var(--spacing-2)); }
 
 .official-cell { background:var(--surface-variant); border-radius:var(--radius-action); }
 .official-layout { overflow:hidden; background:var(--surface-container-lowest); border:var(--border-width-thin) solid var(--outline-variant); border-radius:var(--radius-container); }

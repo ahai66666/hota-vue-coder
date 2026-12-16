@@ -13,7 +13,7 @@
         :aria-expanded="!collapsed"
         @click="$emit('update:collapsed', !collapsed)"
       >
-        <Icon :name="collapsed ? 'panel-left-open' : 'panel-left-close'" size="var(--size_level10)" :stroke-width="1.5" />
+        <Icon :name="collapsed ? 'panel-left-open' : 'panel-left-close'" size="var(--size_level8)" :stroke-width="1.5" />
       </el-button>
     </footer>
   </aside>
@@ -59,8 +59,12 @@ export default {
   padding-inline: var(--spacing-2);
 }
 
+.hota-aside-block--collapsed > .hota-aside-block__footer {
+  justify-content: center;
+}
+
 .el-button.hota-aside-block__toggle {
-  --el-button-size: var(--size_level20);
+  --el-button-size: var(--size_level24);
   border-radius: var(--radius-lg);
 }
 </style>

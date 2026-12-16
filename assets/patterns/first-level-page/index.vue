@@ -70,7 +70,7 @@ export default {
 }
 
 .hota-first-level-page__body--collapsed {
-  grid-template-columns: calc(var(--size_level20) + 2 * var(--spacing-2)) minmax(0, 1fr);
+  grid-template-columns: calc(var(--size_level24) + 2 * var(--spacing-2)) minmax(0, 1fr);
 }
 
 .hota-first-level-page__body--with-footer {
