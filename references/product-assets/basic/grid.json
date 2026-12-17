@@ -2,12 +2,15 @@
   "id": "grid",
   "name": "栅格布局",
   "english": "Layout",
-  "keywords": ["三张卡片同排", "响应式栅格排列"],
+  "keywords": [
+    "三张卡片同排",
+    "响应式栅格排列"
+  ],
   "when": "多个内容区需要按列比例在一行对齐或在窄窗口换行，例如一排三张指标卡。用户需要拖动改变面板宽度时用 Splitter。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "use": "装配 grid，从 src/components/grid/index.ts 默认导入 HotaRow。",
   "api": "span：占用列数；xs / sm / md：响应式列宽。HOTA 栅格外层使用 hota-grid-content，ElRow 使用 hota-grid-row。",
   "language": "vue",
-  "example": "<section class=\"hota-grid-content\">\n  <el-row class=\"hota-grid-row\">\n    <el-col :span=\"12\">左列</el-col>\n    <el-col :span=\"12\">右列</el-col>\n  </el-row>\n</section>",
+  "example": "<section class=\"hota-grid-content\">\n  <HotaRow class=\"hota-grid-row\">\n    <el-col :span=\"12\">左列</el-col>\n    <el-col :span=\"12\">右列</el-col>\n  </HotaRow>\n</section>",
   "source": "scripts/gallery/template/src/views/controls/grid/index.vue",
   "preview": "#controls/grid",
   "elementPlus": "2.13.1",
@@ -28,6 +31,11 @@
   ],
   "implementation": {
     "runtime": "ElRow / ElCol",
-    "style": "scripts/preview/assets/style/element/skeleton.css"
-  }
+    "style": "scripts/preview/assets/style/element/skeleton.css",
+    "source": "assets/reusable/grid/index.ts"
+  },
+  "assetId": "grid",
+  "assetSources": [
+    "assets/reusable/grid/index.ts"
+  ]
 }

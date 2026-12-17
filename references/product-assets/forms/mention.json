@@ -2,16 +2,24 @@
   "id": "mention",
   "name": "提及",
   "english": "Mention",
-  "keywords": ["评论中艾特同事", "在文本里提及负责人"],
+  "keywords": [
+    "评论中艾特同事",
+    "在文本里提及负责人"
+  ],
   "when": "用户写评论或说明时，通过 @ 插入一个人或其他被提及对象，例如在工单评论提醒值班人。整字段候选输入用 Autocomplete 或 Select。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "use": "装配 mention，从 src/components/mention/index.ts 默认导入 HotaMention。",
   "api": "v-model：文本内容；options：候选项；@select：接收选中的候选项。",
   "language": "vue",
-  "example": "<el-mention v-model=\"message\" :options=\"people\" />",
+  "example": "<HotaMention v-model=\"message\" :options=\"people\" />",
   "source": "scripts/gallery/template/src/views/controls/mention/index.vue",
   "preview": "#controls/mention",
   "elementPlus": "2.13.1",
   "implementation": {
-    "runtime": "ElMention"
-  }
+    "runtime": "ElMention",
+    "source": "assets/reusable/mention/index.ts"
+  },
+  "assetId": "mention",
+  "assetSources": [
+    "assets/reusable/mention/index.ts"
+  ]
 }

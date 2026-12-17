@@ -2,12 +2,15 @@
   "id": "message",
   "name": "消息提示",
   "english": "Message",
-  "keywords": ["保存成功短提示", "复制失败轻提示"],
+  "keywords": [
+    "保存成功短提示",
+    "复制失败轻提示"
+  ],
   "when": "用户刚完成操作，需要简短即时反馈，例如保存成功或复制失败。与当前操作无关、需要额外关注的事件用 Notification。",
-  "use": "从 element-plus 命名导入 ElMessage，在操作处理函数中调用。",
-  "api": "ElMessage 的类型方法：按 success、warning、error 等显示对应提示。",
+  "use": "装配 message，从 src/components/message/index.ts 默认导入 HotaMessage。",
+  "api": "HotaMessage 的类型方法：按 success、warning、error 等显示对应提示。",
   "language": "ts",
-  "example": "ElMessage.success(\"已保存\")",
+  "example": "HotaMessage.success(\"已保存\")",
   "source": "scripts/gallery/template/src/views/controls/message/index.vue",
   "tokens": [
     [
@@ -54,6 +57,11 @@
   "preview": "#controls/message",
   "elementPlus": "2.13.1",
   "implementation": {
-    "runtime": "ElMessage"
-  }
+    "runtime": "ElMessage",
+    "source": "assets/reusable/message/index.ts"
+  },
+  "assetId": "message",
+  "assetSources": [
+    "assets/reusable/message/index.ts"
+  ]
 }

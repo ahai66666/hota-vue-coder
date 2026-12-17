@@ -2,12 +2,15 @@
   "id": "popover",
   "name": "气泡弹出框",
   "english": "Popover",
-  "keywords": ["点击图标看补充信息", "锚定到按钮的轻量弹层"],
+  "keywords": [
+    "点击图标看补充信息",
+    "锚定到按钮的轻量弹层"
+  ],
   "when": "在触发控件旁展示一小段结构化信息或轻量操作，例如点击帮助图标查看两行规则。悬停时只解释一个图标用 Tooltip。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "use": "装配 popover，从 src/components/popover/index.ts 默认导入 HotaPopover。",
   "api": "trigger 使用 click，点击触发控件打开气泡。placement 支持 top、bottom、left、right。effect 为 light（白底黑字）或 dark（黑底白字）。width 设为 max-content 时，气泡按内容宽度收缩。",
   "language": "vue",
-  "example": "<el-popover trigger=\"click\" placement=\"top\" effect=\"light\" width=\"max-content\" content=\"已完成同步\">\n  <template #reference><el-button>查看说明</el-button></template>\n</el-popover>",
+  "example": "<HotaPopover trigger=\"click\" placement=\"top\" effect=\"light\" width=\"max-content\" content=\"已完成同步\">\n  <template #reference><el-button>查看说明</el-button></template>\n</HotaPopover>",
   "source": "scripts/gallery/template/src/views/controls/popover/index.vue",
   "parts": [
     "#reference：触发控件。",
@@ -48,6 +51,11 @@
   "preview": "#controls/popover",
   "elementPlus": "2.13.1",
   "implementation": {
-    "runtime": "ElPopover"
-  }
+    "runtime": "ElPopover",
+    "source": "assets/reusable/popover/index.ts"
+  },
+  "assetId": "popover",
+  "assetSources": [
+    "assets/reusable/popover/index.ts"
+  ]
 }

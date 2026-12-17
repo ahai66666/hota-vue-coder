@@ -2,12 +2,15 @@
   "id": "tooltip",
   "name": "文字提示",
   "english": "Tooltip",
-  "keywords": ["悬停解释图标", "悬停显示完整文本"],
+  "keywords": [
+    "悬停解释图标",
+    "悬停显示完整文本"
+  ],
   "when": "用户悬停或键盘聚焦时需要知道短文案，例如只显示图标的操作名称或被截断文本的完整值。需要点击或编辑的内容用 Popover。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "use": "装配 tooltip，从 src/components/tooltip/index.ts 默认导入 HotaTooltip。",
   "api": "content 设置提示内容，trigger 使用 hover 和 focus。placement 支持 top、bottom、left、right。effect 使用 light（白底深字）或 dark（黑底白字）。popper-class 设为 hota-tooltip 以应用气泡样式。 offset 设为 4，使气泡边缘距触发控件 4px。",
   "language": "vue",
-  "example": "<el-tooltip :trigger=\"['hover', 'focus']\" placement=\"top\" effect=\"light\"\n  :offset=\"4\" popper-class=\"hota-tooltip\" content=\"复制设备名称\">\n  <el-button>复制</el-button>\n</el-tooltip>",
+  "example": "<HotaTooltip :trigger=\"['hover', 'focus']\" placement=\"top\" effect=\"light\"\n  :offset=\"4\" popper-class=\"hota-tooltip\" content=\"复制设备名称\">\n  <el-button>复制</el-button>\n</HotaTooltip>",
   "source": "scripts/gallery/template/src/views/controls/tooltip/index.vue",
   "preview": "#controls/tooltip",
   "elementPlus": "2.13.1",
@@ -49,6 +52,11 @@
     ]
   ],
   "implementation": {
-    "runtime": "ElTooltip"
-  }
+    "runtime": "ElTooltip",
+    "source": "assets/reusable/tooltip/index.ts"
+  },
+  "assetId": "tooltip",
+  "assetSources": [
+    "assets/reusable/tooltip/index.ts"
+  ]
 }

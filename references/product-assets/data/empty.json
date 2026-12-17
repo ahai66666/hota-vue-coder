@@ -2,18 +2,22 @@
   "id": "empty",
   "name": "空状态",
   "english": "Empty",
-  "keywords": ["还没有设备记录", "空列表插画"],
+  "keywords": [
+    "还没有设备记录",
+    "空列表插画"
+  ],
   "when": "一次读取已结束但没有记录或内容，需要显示空状态插画和说明，例如首次进入一个没有设备的分组。请求失败时用 Content State 表达异常。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "use": "装配 empty，从 src/components/empty/index.ts 默认导入 HotaEmpty。",
   "api": "description：空态说明；默认插槽可以放后续操作。",
   "language": "vue",
-  "example": "<el-empty description=\"暂无设备\" />",
+  "example": "<HotaEmpty description=\"暂无设备\" />",
   "source": "scripts/gallery/template/src/views/controls/empty/index.vue",
   "preview": "#controls/empty",
   "elementPlus": "2.13.1",
   "implementation": {
     "runtime": "ElEmpty",
-    "style": "scripts/preview/assets/style/element/empty.css"
+    "style": "scripts/preview/assets/style/element/empty.css",
+    "source": "assets/reusable/empty/index.ts"
   },
   "parts": [
     "插画区域固定为 64 × 64px。"
@@ -23,5 +27,9 @@
       "--size_level32",
       "插画区域的宽度和高度，均为 64px"
     ]
+  ],
+  "assetId": "empty",
+  "assetSources": [
+    "assets/reusable/empty/index.ts"
   ]
 }

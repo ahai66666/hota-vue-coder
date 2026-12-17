@@ -2,17 +2,25 @@
   "id": "config-provider",
   "name": "全局配置",
   "english": "Config Provider",
-  "keywords": ["组件统一切换语言", "统一组件默认尺寸"],
+  "keywords": [
+    "组件统一切换语言",
+    "统一组件默认尺寸"
+  ],
   "when": "一个页面或局部区域的 Element Plus 控件要统一跟随当前语言或尺寸，例如让分页和日期控件同步切换中文与英文。",
-  "use": "HOTA 项目入口已配置中文。区域内的按钮和表单控件可以继承该区域的尺寸设置。",
+  "use": "装配 config-provider，从 src/components/config-provider/index.ts 默认导入 HotaConfigProvider。",
   "api": "locale 设置组件自带文案的语言，size 设置支持尺寸的子组件的默认大小。",
   "language": "vue",
-  "example": "<el-config-provider size=\"small\">\n  <div style=\"display: flex; gap: var(--spacing-inline)\">\n    <el-button type=\"primary\">主要按钮</el-button>\n    <el-button>次要按钮</el-button>\n  </div>\n</el-config-provider>",
+  "example": "<HotaConfigProvider size=\"small\">\n  <div style=\"display: flex; gap: var(--spacing-inline)\">\n    <el-button type=\"primary\">主要按钮</el-button>\n    <el-button>次要按钮</el-button>\n  </div>\n</HotaConfigProvider>",
   "source": "scripts/gallery/template/src/views/controls/config-provider/index.vue",
   "preview": "#controls/config-provider",
   "elementPlus": "2.13.1",
   "setup": "两个按钮直接使用 ElButton。外层设置 size=\"small\" 后，主要按钮和次要按钮都会继承小尺寸。",
   "implementation": {
-    "runtime": "ElConfigProvider"
-  }
+    "runtime": "ElConfigProvider",
+    "source": "assets/reusable/config-provider/index.ts"
+  },
+  "assetId": "config-provider",
+  "assetSources": [
+    "assets/reusable/config-provider/index.ts"
+  ]
 }

@@ -2,12 +2,15 @@
   "id": "carousel",
   "name": "走马灯",
   "english": "Carousel",
-  "keywords": ["轮播公告图片", "轮换同位置内容"],
+  "keywords": [
+    "轮播公告图片",
+    "轮换同位置内容"
+  ],
   "when": "多张图片或同位置的内容需要轮换浏览，例如轮播一组公告封面。用户明确选择业务内容面板时用 Tabs。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "use": "装配 carousel，从 src/components/carousel/index.ts 默认导入 HotaCarousel。",
   "api": "height：展示区域高度；autoplay：是否自动播放；@change：切换时回调。 arrow=\"hover\"：悬停轮播区时显示切换箭头。",
   "language": "vue",
-  "example": "<el-carousel height=\"12rem\" :autoplay=\"false\" arrow=\"hover\">\n<el-carousel-item v-for=\"item in slides\" :key=\"item.id\">{{ item.title }}</el-carousel-item></el-carousel>",
+  "example": "<HotaCarousel height=\"12rem\" :autoplay=\"false\" arrow=\"hover\">\n<el-carousel-item v-for=\"item in slides\" :key=\"item.id\">{{ item.title }}</el-carousel-item></HotaCarousel>",
   "source": "scripts/gallery/template/src/views/controls/carousel/index.vue",
   "preview": "#controls/carousel",
   "elementPlus": "2.13.1",
@@ -22,6 +25,11 @@
   ],
   "implementation": {
     "runtime": "ElCarousel",
-    "style": "scripts/preview/assets/style/element/carousel.css"
-  }
+    "style": "scripts/preview/assets/style/element/carousel.css",
+    "source": "assets/reusable/carousel/index.ts"
+  },
+  "assetId": "carousel",
+  "assetSources": [
+    "assets/reusable/carousel/index.ts"
+  ]
 }

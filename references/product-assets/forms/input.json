@@ -2,12 +2,15 @@
   "id": "input",
   "name": "输入框",
   "english": "Input",
-  "keywords": ["填写巡检备注", "输入密码或长描述"],
+  "keywords": [
+    "填写巡检备注",
+    "输入密码或长描述"
+  ],
   "when": "用户填写自由文本、长描述或密码，例如编辑巡检备注。提交关键词更新列表用 Search，边输入边给文字建议用 Autocomplete。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签。关键词搜索使用独立的 Search（search-input）组件。",
+  "use": "装配 input，从 src/components/input/index.ts 默认导入 HotaInput。",
   "api": "v-model 绑定输入内容。type=\"textarea\" 用于多行输入，rows 设置初始行数。可编辑的多行框默认可拖动右下角调整宽高，disabled 用于禁用。单行框可用 clearable 添加清除入口。密码框使用 type=\"password\" 与 show-password。 单行输入可用 hota-input-with-unit 和 #append 连接 Select，输入内容与单位分别绑定。",
   "language": "vue",
-  "example": "<!-- 单行 -->\n<el-input v-model=\"keyword\" placeholder=\"输入设备名称\" clearable />\n<el-input model-value=\"设备编号\" disabled />\n\n<!-- 单行输入带单位选择 -->\n<el-input v-model=\"sizeValue\" class=\"hota-input-with-unit\" aria-label=\"容量\" placeholder=\"输入容量\">\n  <template #append>\n    <el-select v-model=\"sizeUnit\" aria-label=\"容量单位\">\n      <el-option label=\"MB\" value=\"MB\" />\n      <el-option label=\"GB\" value=\"GB\" />\n      <el-option label=\"TB\" value=\"TB\" />\n    </el-select>\n  </template>\n</el-input>\n\n<!-- 多行 -->\n<el-input v-model=\"memo\" type=\"textarea\" :rows=\"3\" placeholder=\"填写备注\" />\n<el-input type=\"textarea\" :rows=\"3\" model-value=\"这条备注暂不可编辑。\" disabled />\n\n<!-- 密码框 -->\n<el-input v-model=\"password\" type=\"password\" show-password aria-label=\"密码\" />",
+  "example": "<!-- 单行 -->\n<HotaInput v-model=\"keyword\" placeholder=\"输入设备名称\" clearable />\n<HotaInput model-value=\"设备编号\" disabled />\n\n<!-- 单行输入带单位选择 -->\n<HotaInput v-model=\"sizeValue\" class=\"hota-input-with-unit\" aria-label=\"容量\" placeholder=\"输入容量\">\n  <template #append>\n    <el-select v-model=\"sizeUnit\" aria-label=\"容量单位\">\n      <el-option label=\"MB\" value=\"MB\" />\n      <el-option label=\"GB\" value=\"GB\" />\n      <el-option label=\"TB\" value=\"TB\" />\n    </el-select>\n  </template>\n</HotaInput>\n\n<!-- 多行 -->\n<HotaInput v-model=\"memo\" type=\"textarea\" :rows=\"3\" placeholder=\"填写备注\" />\n<HotaInput type=\"textarea\" :rows=\"3\" model-value=\"这条备注暂不可编辑。\" disabled />\n\n<!-- 密码框 -->\n<HotaInput v-model=\"password\" type=\"password\" show-password aria-label=\"密码\" />",
   "source": "scripts/gallery/template/src/views/controls/input/index.vue",
   "methods": [
     "focus()：聚焦输入框。",
@@ -43,6 +46,11 @@
   "setup": "用 keyword 和 memo 分别绑定单行及多行内容。把可拖动的多行框放进能留出横向空间的容器中。",
   "implementation": {
     "runtime": "ElInput",
-    "style": "scripts/preview/assets/style/element/input.css"
-  }
+    "style": "scripts/preview/assets/style/element/input.css",
+    "source": "assets/reusable/input/index.ts"
+  },
+  "assetId": "input",
+  "assetSources": [
+    "assets/reusable/input/index.ts"
+  ]
 }

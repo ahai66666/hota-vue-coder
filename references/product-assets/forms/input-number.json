@@ -2,12 +2,15 @@
   "id": "input-number",
   "name": "数字输入框",
   "english": "Input Number",
-  "keywords": ["填写精确重试次数", "步进调整数值"],
+  "keywords": [
+    "填写精确重试次数",
+    "步进调整数值"
+  ],
   "when": "字段要求输入范围内的精确数值，例如超时秒数、重试次数并按步长加减。强调拖动或观察相对强弱时用 Slider。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "use": "装配 input-number，从 src/components/input-number/index.ts 默认导入 HotaInputNumber。",
   "api": "v-model：数值；min / max：范围；step：增减步长。",
   "language": "vue",
-  "example": "<el-input-number v-model=\"quantity\" :min=\"1\" :max=\"20\" />",
+  "example": "<HotaInputNumber v-model=\"quantity\" :min=\"1\" :max=\"20\" />",
   "source": "scripts/gallery/template/src/views/controls/input-number/index.vue",
   "preview": "#controls/input-number",
   "elementPlus": "2.13.1",
@@ -19,6 +22,11 @@
   ],
   "implementation": {
     "runtime": "ElInputNumber",
-    "style": "scripts/preview/assets/style/element/input-number.css"
-  }
+    "style": "scripts/preview/assets/style/element/input-number.css",
+    "source": "assets/reusable/input-number/index.ts"
+  },
+  "assetId": "input-number",
+  "assetSources": [
+    "assets/reusable/input-number/index.ts"
+  ]
 }

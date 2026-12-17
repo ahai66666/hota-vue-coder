@@ -2,12 +2,15 @@
   "id": "anchor",
   "name": "锚点",
   "english": "Anchor",
-  "keywords": ["页面目录跳到指定段落", "长页面区块定位"],
+  "keywords": [
+    "页面目录跳到指定段落",
+    "长页面区块定位"
+  ],
   "when": "当前长页面有多个标题区，需要点击目录滚动到某一段，例如跳到配置页的网络设置。跨页面返回上级用 Breadcrumb。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "use": "装配 anchor，从 src/components/anchor/index.ts 默认导入 HotaAnchor。",
   "api": "el-anchor 的 container 指定右侧滚动容器，el-anchor-link 的 href 对应右侧段落的 ID。",
   "language": "vue",
-  "example": "<div style=\"display: grid; grid-template-columns: 8rem minmax(0, 1fr)\">\n  <el-anchor container=\"#detail-scroll\" select-scroll-top @click=\"event => event.preventDefault()\">\n    <el-anchor-link href=\"#overview\" title=\"设备概况\" />\n    <el-anchor-link href=\"#records\" title=\"运行记录\" />\n  </el-anchor>\n  <div id=\"detail-scroll\" style=\"height: 20rem; overflow-y: auto\" tabindex=\"0\">\n    <section id=\"overview\" style=\"min-height: 100%\">设备概况内容</section>\n    <section id=\"records\" style=\"min-height: 100%\">运行记录内容</section>\n  </div>\n</div>",
+  "example": "<div style=\"display: grid; grid-template-columns: 8rem minmax(0, 1fr)\">\n  <HotaAnchor container=\"#detail-scroll\" select-scroll-top @click=\"event => event.preventDefault()\">\n    <el-anchor-link href=\"#overview\" title=\"设备概况\" />\n    <el-anchor-link href=\"#records\" title=\"运行记录\" />\n  </HotaAnchor>\n  <div id=\"detail-scroll\" style=\"height: 20rem; overflow-y: auto\" tabindex=\"0\">\n    <section id=\"overview\" style=\"min-height: 100%\">设备概况内容</section>\n    <section id=\"records\" style=\"min-height: 100%\">运行记录内容</section>\n  </div>\n</div>",
   "source": "scripts/gallery/template/src/views/controls/anchor/index.vue",
   "preview": "#controls/anchor",
   "elementPlus": "2.13.1",
@@ -17,6 +20,11 @@
   ],
   "implementation": {
     "runtime": "ElAnchor",
-    "style": "scripts/preview/assets/style/element/anchor.css"
-  }
+    "style": "scripts/preview/assets/style/element/anchor.css",
+    "source": "assets/reusable/anchor/index.ts"
+  },
+  "assetId": "anchor",
+  "assetSources": [
+    "assets/reusable/anchor/index.ts"
+  ]
 }

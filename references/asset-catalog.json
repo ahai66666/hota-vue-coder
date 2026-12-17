@@ -1534,6 +1534,2021 @@
         "radio",
         "multiple"
       ]
+    },
+    {
+      "id": "switch",
+      "kind": "component",
+      "description": "开关",
+      "component": "HotaSwitch",
+      "props": [
+        "modelValue",
+        "disabled",
+        "loading",
+        "size",
+        "width",
+        "inlinePrompt",
+        "inactiveActionIcon",
+        "activeActionIcon",
+        "activeIcon",
+        "inactiveIcon",
+        "activeText",
+        "inactiveText",
+        "activeValue",
+        "inactiveValue",
+        "name",
+        "validateEvent",
+        "beforeChange",
+        "id",
+        "tabindex",
+        "ariaLabel"
+      ],
+      "events": [
+        "update:modelValue",
+        "change",
+        "input"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/switch/index.ts",
+          "target": "src/components/switch/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "input-tag",
+      "kind": "component",
+      "description": "标签输入框",
+      "component": "HotaInputTag",
+      "props": [
+        "modelValue",
+        "max",
+        "tagType",
+        "tagEffect",
+        "trigger",
+        "draggable",
+        "delimiter",
+        "size",
+        "clearable",
+        "clearIcon",
+        "disabled",
+        "validateEvent",
+        "readonly",
+        "autofocus",
+        "id",
+        "tabindex",
+        "maxlength",
+        "minlength",
+        "placeholder",
+        "autocomplete",
+        "saveOnBlur",
+        "collapseTags",
+        "collapseTagsTooltip",
+        "maxCollapseTags",
+        "ariaLabel"
+      ],
+      "events": [
+        "update:modelValue",
+        "change",
+        "input",
+        "add-tag",
+        "remove-tag",
+        "drag-tag",
+        "focus",
+        "blur",
+        "clear"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/input-tag/index.ts",
+          "target": "src/components/input-tag/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "input-number",
+      "kind": "component",
+      "description": "数字输入框",
+      "component": "HotaInputNumber",
+      "props": [
+        "id",
+        "step",
+        "stepStrictly",
+        "max",
+        "min",
+        "modelValue",
+        "readonly",
+        "disabled",
+        "size",
+        "controls",
+        "controlsPosition",
+        "valueOnClear",
+        "name",
+        "placeholder",
+        "precision",
+        "validateEvent",
+        "ariaLabel",
+        "inputmode",
+        "align",
+        "disabledScientific"
+      ],
+      "events": [
+        "change",
+        "blur",
+        "focus",
+        "input",
+        "update:modelValue"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/input-number/index.ts",
+          "target": "src/components/input-number/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "autocomplete",
+      "kind": "component",
+      "description": "自动补全输入框",
+      "component": "HotaAutocomplete",
+      "props": [
+        "id",
+        "size",
+        "disabled",
+        "modelValue",
+        "modelModifiers",
+        "maxlength",
+        "minlength",
+        "type",
+        "resize",
+        "autosize",
+        "autocomplete",
+        "formatter",
+        "parser",
+        "placeholder",
+        "form",
+        "readonly",
+        "clearable",
+        "clearIcon",
+        "showPassword",
+        "showWordLimit",
+        "wordLimitPosition",
+        "suffixIcon",
+        "prefixIcon",
+        "containerRole",
+        "tabindex",
+        "validateEvent",
+        "inputStyle",
+        "autofocus",
+        "rows",
+        "ariaLabel",
+        "inputmode",
+        "name",
+        "valueKey",
+        "debounce",
+        "placement",
+        "fetchSuggestions",
+        "popperClass",
+        "popperStyle",
+        "triggerOnFocus",
+        "selectWhenUnmatched",
+        "hideLoading",
+        "teleported",
+        "appendTo",
+        "highlightFirstItem",
+        "fitInputWidth",
+        "loopNavigation"
+      ],
+      "events": [
+        "update:modelValue",
+        "input",
+        "change",
+        "focus",
+        "blur",
+        "clear",
+        "select"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/autocomplete/index.ts",
+          "target": "src/components/autocomplete/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "mention",
+      "kind": "component",
+      "description": "提及",
+      "component": "HotaMention",
+      "props": [
+        "id",
+        "size",
+        "disabled",
+        "modelValue",
+        "modelModifiers",
+        "maxlength",
+        "minlength",
+        "type",
+        "resize",
+        "autosize",
+        "autocomplete",
+        "formatter",
+        "parser",
+        "placeholder",
+        "form",
+        "readonly",
+        "clearable",
+        "clearIcon",
+        "showPassword",
+        "showWordLimit",
+        "wordLimitPosition",
+        "suffixIcon",
+        "prefixIcon",
+        "containerRole",
+        "tabindex",
+        "validateEvent",
+        "inputStyle",
+        "autofocus",
+        "rows",
+        "ariaLabel",
+        "inputmode",
+        "name",
+        "options",
+        "prefix",
+        "split",
+        "filterOption",
+        "placement",
+        "showArrow",
+        "offset",
+        "whole",
+        "checkIsWhole",
+        "loading",
+        "popperClass",
+        "popperStyle",
+        "popperOptions",
+        "props"
+      ],
+      "events": [
+        "update:modelValue",
+        "whole-remove",
+        "input",
+        "search",
+        "select",
+        "focus",
+        "blur"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/mention/index.ts",
+          "target": "src/components/mention/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "transfer",
+      "kind": "component",
+      "description": "穿梭框",
+      "component": "HotaTransfer",
+      "props": [
+        "data",
+        "titles",
+        "buttonTexts",
+        "filterPlaceholder",
+        "filterMethod",
+        "leftDefaultChecked",
+        "rightDefaultChecked",
+        "renderContent",
+        "modelValue",
+        "format",
+        "filterable",
+        "props",
+        "targetOrder",
+        "validateEvent"
+      ],
+      "events": [
+        "change",
+        "update:modelValue",
+        "left-check-change",
+        "right-check-change"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/transfer/index.ts",
+          "target": "src/components/transfer/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "cascader",
+      "kind": "component",
+      "description": "级联选择器",
+      "component": "HotaCascader",
+      "props": [
+        "modelValue",
+        "options",
+        "props",
+        "size",
+        "placeholder",
+        "disabled",
+        "clearable",
+        "clearIcon",
+        "filterable",
+        "filterMethod",
+        "separator",
+        "showAllLevels",
+        "collapseTags",
+        "maxCollapseTags",
+        "collapseTagsTooltip",
+        "maxCollapseTagsTooltipHeight",
+        "debounce",
+        "beforeFilter",
+        "placement",
+        "fallbackPlacements",
+        "popperClass",
+        "popperStyle",
+        "teleported",
+        "effect",
+        "tagType",
+        "tagEffect",
+        "validateEvent",
+        "persistent",
+        "showCheckedStrategy",
+        "checkOnClickNode",
+        "showPrefix",
+        "emptyValues",
+        "valueOnClear"
+      ],
+      "events": [
+        "update:modelValue",
+        "change",
+        "focus",
+        "blur",
+        "clear",
+        "visibleChange",
+        "expandChange",
+        "removeTag"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/cascader/index.ts",
+          "target": "src/components/cascader/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "input",
+      "kind": "component",
+      "description": "输入框",
+      "component": "HotaInput",
+      "props": [
+        "id",
+        "size",
+        "disabled",
+        "modelValue",
+        "modelModifiers",
+        "maxlength",
+        "minlength",
+        "type",
+        "resize",
+        "autosize",
+        "autocomplete",
+        "formatter",
+        "parser",
+        "placeholder",
+        "form",
+        "readonly",
+        "clearable",
+        "clearIcon",
+        "showPassword",
+        "showWordLimit",
+        "wordLimitPosition",
+        "suffixIcon",
+        "prefixIcon",
+        "containerRole",
+        "tabindex",
+        "validateEvent",
+        "inputStyle",
+        "autofocus",
+        "rows",
+        "ariaLabel",
+        "inputmode",
+        "name"
+      ],
+      "events": [
+        "update:modelValue",
+        "input",
+        "change",
+        "focus",
+        "blur",
+        "clear",
+        "mouseleave",
+        "mouseenter",
+        "keydown",
+        "compositionstart",
+        "compositionupdate",
+        "compositionend"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/input/index.ts",
+          "target": "src/components/input/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "slider",
+      "kind": "component",
+      "description": "滑块",
+      "component": "HotaSlider",
+      "props": [
+        "modelValue",
+        "id",
+        "min",
+        "max",
+        "step",
+        "showInput",
+        "showInputControls",
+        "size",
+        "inputSize",
+        "showStops",
+        "showTooltip",
+        "formatTooltip",
+        "disabled",
+        "range",
+        "vertical",
+        "height",
+        "rangeStartLabel",
+        "rangeEndLabel",
+        "formatValueText",
+        "tooltipClass",
+        "placement",
+        "marks",
+        "validateEvent",
+        "persistent",
+        "ariaLabel"
+      ],
+      "events": [
+        "update:modelValue",
+        "input",
+        "change"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/slider/index.ts",
+          "target": "src/components/slider/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "date-picker",
+      "kind": "component",
+      "description": "日期选择器",
+      "component": "HotaDatePicker",
+      "props": [
+        "automaticDropdown",
+        "id",
+        "name",
+        "popperClass",
+        "popperStyle",
+        "format",
+        "valueFormat",
+        "dateFormat",
+        "timeFormat",
+        "type",
+        "clearable",
+        "clearIcon",
+        "editable",
+        "prefixIcon",
+        "size",
+        "readonly",
+        "disabled",
+        "placeholder",
+        "popperOptions",
+        "modelValue",
+        "rangeSeparator",
+        "startPlaceholder",
+        "endPlaceholder",
+        "defaultValue",
+        "defaultTime",
+        "isRange",
+        "disabledHours",
+        "disabledMinutes",
+        "disabledSeconds",
+        "disabledDate",
+        "cellClassName",
+        "shortcuts",
+        "arrowControl",
+        "tabindex",
+        "validateEvent",
+        "unlinkPanels",
+        "placement",
+        "fallbackPlacements",
+        "emptyValues",
+        "valueOnClear",
+        "ariaLabel",
+        "showNow",
+        "showConfirm",
+        "showFooter",
+        "showWeekNumber"
+      ],
+      "events": [
+        "update:modelValue"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/date-picker/index.ts",
+          "target": "src/components/date-picker/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "time-picker",
+      "kind": "component",
+      "description": "时间选择器",
+      "component": "HotaTimePicker",
+      "props": [
+        "automaticDropdown",
+        "id",
+        "name",
+        "popperClass",
+        "popperStyle",
+        "format",
+        "valueFormat",
+        "dateFormat",
+        "timeFormat",
+        "type",
+        "clearable",
+        "clearIcon",
+        "editable",
+        "prefixIcon",
+        "size",
+        "readonly",
+        "disabled",
+        "placeholder",
+        "popperOptions",
+        "modelValue",
+        "rangeSeparator",
+        "startPlaceholder",
+        "endPlaceholder",
+        "defaultValue",
+        "defaultTime",
+        "isRange",
+        "disabledHours",
+        "disabledMinutes",
+        "disabledSeconds",
+        "disabledDate",
+        "cellClassName",
+        "shortcuts",
+        "arrowControl",
+        "tabindex",
+        "validateEvent",
+        "unlinkPanels",
+        "placement",
+        "fallbackPlacements",
+        "emptyValues",
+        "valueOnClear",
+        "ariaLabel",
+        "showNow",
+        "showConfirm",
+        "showFooter",
+        "showWeekNumber"
+      ],
+      "events": [
+        "update:modelValue"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/time-picker/index.ts",
+          "target": "src/components/time-picker/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "checkbox",
+      "kind": "component",
+      "description": "多选框",
+      "component": "HotaCheckbox",
+      "props": [
+        "modelValue",
+        "label",
+        "value",
+        "indeterminate",
+        "disabled",
+        "checked",
+        "name",
+        "trueValue",
+        "falseValue",
+        "trueLabel",
+        "falseLabel",
+        "id",
+        "border",
+        "size",
+        "tabindex",
+        "validateEvent",
+        "ariaLabel",
+        "ariaControls"
+      ],
+      "events": [
+        "update:modelValue",
+        "change"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/checkbox/index.ts",
+          "target": "src/components/checkbox/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "cascader-panel",
+      "kind": "component",
+      "description": "级联选择器面板",
+      "component": "HotaCascaderPanel",
+      "props": [
+        "modelValue",
+        "options",
+        "props",
+        "border",
+        "renderLabel"
+      ],
+      "events": [
+        "update:modelValue",
+        "change",
+        "close",
+        "expand-change"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/cascader-panel/index.ts",
+          "target": "src/components/cascader-panel/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "radio",
+      "kind": "component",
+      "description": "单选框",
+      "component": "HotaRadio",
+      "props": [
+        "modelValue",
+        "size",
+        "disabled",
+        "label",
+        "value",
+        "name",
+        "border"
+      ],
+      "events": [
+        "update:modelValue",
+        "change"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/radio/index.ts",
+          "target": "src/components/radio/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "datetime-picker",
+      "kind": "component",
+      "description": "日期时间选择器",
+      "component": "HotaDateTimePicker",
+      "props": [
+        "automaticDropdown",
+        "id",
+        "name",
+        "popperClass",
+        "popperStyle",
+        "format",
+        "valueFormat",
+        "dateFormat",
+        "timeFormat",
+        "type",
+        "clearable",
+        "clearIcon",
+        "editable",
+        "prefixIcon",
+        "size",
+        "readonly",
+        "disabled",
+        "placeholder",
+        "popperOptions",
+        "modelValue",
+        "rangeSeparator",
+        "startPlaceholder",
+        "endPlaceholder",
+        "defaultValue",
+        "defaultTime",
+        "isRange",
+        "disabledHours",
+        "disabledMinutes",
+        "disabledSeconds",
+        "disabledDate",
+        "cellClassName",
+        "shortcuts",
+        "arrowControl",
+        "tabindex",
+        "validateEvent",
+        "unlinkPanels",
+        "placement",
+        "fallbackPlacements",
+        "emptyValues",
+        "valueOnClear",
+        "ariaLabel",
+        "showNow",
+        "showConfirm",
+        "showFooter",
+        "showWeekNumber"
+      ],
+      "events": [
+        "update:modelValue"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/datetime-picker/index.vue",
+          "target": "src/components/datetime-picker/index.vue"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "tree-select",
+      "kind": "component",
+      "description": "树形选择器",
+      "component": "HotaTreeSelect",
+      "props": [
+        "name",
+        "id",
+        "modelValue",
+        "autocomplete",
+        "automaticDropdown",
+        "size",
+        "effect",
+        "disabled",
+        "clearable",
+        "filterable",
+        "allowCreate",
+        "loading",
+        "popperClass",
+        "popperStyle",
+        "popperOptions",
+        "remote",
+        "debounce",
+        "loadingText",
+        "noMatchText",
+        "noDataText",
+        "remoteMethod",
+        "filterMethod",
+        "multiple",
+        "multipleLimit",
+        "placeholder",
+        "defaultFirstOption",
+        "reserveKeyword",
+        "valueKey",
+        "collapseTags",
+        "collapseTagsTooltip",
+        "maxCollapseTags",
+        "teleported",
+        "persistent",
+        "clearIcon",
+        "fitInputWidth",
+        "suffixIcon",
+        "tagType",
+        "tagEffect",
+        "validateEvent",
+        "remoteShowSuffix",
+        "showArrow",
+        "offset",
+        "placement",
+        "fallbackPlacements",
+        "tabindex",
+        "appendTo",
+        "options",
+        "props",
+        "emptyValues",
+        "valueOnClear",
+        "ariaLabel",
+        "data",
+        "emptyText",
+        "renderAfterExpand",
+        "nodeKey",
+        "checkStrictly",
+        "defaultExpandAll",
+        "expandOnClickNode",
+        "checkOnClickNode",
+        "checkOnClickLeaf",
+        "checkDescendants",
+        "autoExpandParent",
+        "defaultCheckedKeys",
+        "defaultExpandedKeys",
+        "currentNodeKey",
+        "renderContent",
+        "showCheckbox",
+        "draggable",
+        "allowDrag",
+        "allowDrop",
+        "lazy",
+        "highlightCurrent",
+        "load",
+        "filterNodeMethod",
+        "accordion",
+        "indent",
+        "icon",
+        "cacheData"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/tree-select/index.ts",
+          "target": "src/components/tree-select/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "select-v2",
+      "kind": "component",
+      "description": "虚拟化选择器",
+      "component": "HotaSelectV2",
+      "props": [
+        "allowCreate",
+        "autocomplete",
+        "automaticDropdown",
+        "clearable",
+        "clearIcon",
+        "effect",
+        "collapseTags",
+        "collapseTagsTooltip",
+        "maxCollapseTags",
+        "defaultFirstOption",
+        "disabled",
+        "estimatedOptionHeight",
+        "filterable",
+        "filterMethod",
+        "height",
+        "itemHeight",
+        "id",
+        "loading",
+        "loadingText",
+        "modelValue",
+        "multiple",
+        "multipleLimit",
+        "name",
+        "noDataText",
+        "noMatchText",
+        "remoteMethod",
+        "reserveKeyword",
+        "options",
+        "placeholder",
+        "teleported",
+        "persistent",
+        "popperClass",
+        "popperStyle",
+        "popperOptions",
+        "remote",
+        "debounce",
+        "size",
+        "props",
+        "valueKey",
+        "scrollbarAlwaysOn",
+        "validateEvent",
+        "offset",
+        "remoteShowSuffix",
+        "showArrow",
+        "placement",
+        "fallbackPlacements",
+        "tagType",
+        "tagEffect",
+        "tabindex",
+        "appendTo",
+        "fitInputWidth",
+        "suffixIcon",
+        "emptyValues",
+        "valueOnClear",
+        "ariaLabel"
+      ],
+      "events": [
+        "update:modelValue",
+        "change",
+        "remove-tag",
+        "visible-change",
+        "focus",
+        "blur",
+        "clear"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/select-v2/index.ts",
+          "target": "src/components/select-v2/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "date-panel",
+      "kind": "component",
+      "description": "日期选择器面板",
+      "component": "HotaDatePickerPanel",
+      "props": [
+        "valueFormat",
+        "dateFormat",
+        "timeFormat",
+        "disabled",
+        "modelValue",
+        "defaultValue",
+        "defaultTime",
+        "isRange",
+        "disabledHours",
+        "disabledMinutes",
+        "disabledSeconds",
+        "disabledDate",
+        "cellClassName",
+        "shortcuts",
+        "arrowControl",
+        "unlinkPanels",
+        "showNow",
+        "showConfirm",
+        "showFooter",
+        "showWeekNumber",
+        "type",
+        "clearable",
+        "border",
+        "editable"
+      ],
+      "events": [
+        "update:modelValue",
+        "calendar-change",
+        "panel-change",
+        "visible-change",
+        "clear"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/date-panel/index.ts",
+          "target": "src/components/date-panel/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "divider",
+      "kind": "component",
+      "description": "分割线",
+      "component": "HotaDivider",
+      "props": [
+        "direction",
+        "contentPosition",
+        "borderStyle"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/divider/index.ts",
+          "target": "src/components/divider/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "config-provider",
+      "kind": "component",
+      "description": "全局配置",
+      "component": "HotaConfigProvider",
+      "props": [
+        "a11y",
+        "locale",
+        "size",
+        "button",
+        "card",
+        "dialog",
+        "link",
+        "experimentalFeatures",
+        "keyboardNavigation",
+        "message",
+        "zIndex",
+        "namespace",
+        "emptyValues",
+        "valueOnClear"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/config-provider/index.ts",
+          "target": "src/components/config-provider/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "scrollbar",
+      "kind": "component",
+      "description": "滚动条",
+      "component": "HotaScrollbar",
+      "props": [
+        "distance",
+        "height",
+        "maxHeight",
+        "native",
+        "wrapStyle",
+        "wrapClass",
+        "viewClass",
+        "viewStyle",
+        "noresize",
+        "tag",
+        "always",
+        "minSize",
+        "tabindex",
+        "id",
+        "role",
+        "ariaLabel",
+        "ariaOrientation"
+      ],
+      "events": [
+        "end-reached",
+        "scroll"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/scrollbar/index.ts",
+          "target": "src/components/scrollbar/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "space",
+      "kind": "component",
+      "description": "间距",
+      "component": "HotaSpace",
+      "props": [
+        "direction",
+        "class",
+        "style",
+        "alignment",
+        "prefixCls",
+        "spacer",
+        "wrap",
+        "fill",
+        "fillRatio",
+        "size"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/space/index.ts",
+          "target": "src/components/space/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "splitter",
+      "kind": "component",
+      "description": "分隔面板",
+      "component": "HotaSplitter",
+      "props": [
+        "layout",
+        "lazy"
+      ],
+      "events": [
+        "resizeStart",
+        "resize",
+        "resizeEnd",
+        "collapse"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/splitter/index.ts",
+          "target": "src/components/splitter/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "container",
+      "kind": "component",
+      "description": "布局容器",
+      "component": "HotaContainer",
+      "props": [
+        "direction"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/container/index.ts",
+          "target": "src/components/container/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "grid",
+      "kind": "component",
+      "description": "栅格布局",
+      "component": "HotaRow",
+      "props": [
+        "tag",
+        "gutter",
+        "justify",
+        "align"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/grid/index.ts",
+          "target": "src/components/grid/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "link",
+      "kind": "component",
+      "description": "链接",
+      "component": "HotaLink",
+      "props": [
+        "type",
+        "underline",
+        "disabled",
+        "href",
+        "target",
+        "icon"
+      ],
+      "events": [
+        "click"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/link/index.ts",
+          "target": "src/components/link/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "text",
+      "kind": "component",
+      "description": "文本",
+      "component": "HotaText",
+      "props": [
+        "type",
+        "size",
+        "truncated",
+        "lineClamp",
+        "tag"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/text/index.ts",
+          "target": "src/components/text/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "anchor",
+      "kind": "component",
+      "description": "锚点",
+      "component": "HotaAnchor",
+      "props": [
+        "container",
+        "offset",
+        "bound",
+        "duration",
+        "marker",
+        "type",
+        "direction",
+        "selectScrollTop"
+      ],
+      "events": [
+        "change",
+        "click"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/anchor/index.ts",
+          "target": "src/components/anchor/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "breadcrumb",
+      "kind": "component",
+      "description": "面包屑",
+      "component": "HotaBreadcrumb",
+      "props": [
+        "separator",
+        "separatorIcon"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/breadcrumb/index.ts",
+          "target": "src/components/breadcrumb/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "loading",
+      "kind": "component",
+      "description": "加载遮罩",
+      "component": "HotaLoading",
+      "props": [
+        "active",
+        "text"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/loading/index.vue",
+          "target": "src/components/loading/index.vue"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "tour",
+      "kind": "component",
+      "description": "漫游式引导",
+      "component": "HotaTour",
+      "props": [
+        "modelValue",
+        "current",
+        "showArrow",
+        "showClose",
+        "closeIcon",
+        "placement",
+        "contentStyle",
+        "mask",
+        "gap",
+        "zIndex",
+        "scrollIntoViewOptions",
+        "type",
+        "appendTo",
+        "closeOnPressEscape",
+        "targetAreaClickable"
+      ],
+      "events": [
+        "update:modelValue",
+        "update:current",
+        "close",
+        "finish",
+        "change"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/tour/index.ts",
+          "target": "src/components/tour/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "tooltip",
+      "kind": "component",
+      "description": "文字提示",
+      "component": "HotaTooltip",
+      "props": [
+        "role",
+        "visible",
+        "onUpdate:visible",
+        "showAfter",
+        "hideAfter",
+        "autoClose",
+        "boundariesPadding",
+        "fallbackPlacements",
+        "gpuAcceleration",
+        "offset",
+        "placement",
+        "popperOptions",
+        "strategy",
+        "arrowOffset",
+        "id",
+        "style",
+        "className",
+        "effect",
+        "enterable",
+        "pure",
+        "focusOnShow",
+        "trapping",
+        "popperClass",
+        "popperStyle",
+        "referenceEl",
+        "triggerTargetEl",
+        "stopPopperMouseEvent",
+        "virtualTriggering",
+        "zIndex",
+        "ariaLabel",
+        "loop",
+        "appendTo",
+        "content",
+        "rawContent",
+        "persistent",
+        "transition",
+        "teleported",
+        "disabled",
+        "virtualRef",
+        "onMouseenter",
+        "onMouseleave",
+        "onClick",
+        "onKeydown",
+        "onFocus",
+        "onBlur",
+        "onContextmenu",
+        "open",
+        "trigger",
+        "triggerKeys",
+        "focusOnTarget",
+        "showArrow"
+      ],
+      "events": [
+        "update:visible",
+        "before-show",
+        "before-hide",
+        "show",
+        "hide",
+        "open",
+        "close"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/tooltip/index.ts",
+          "target": "src/components/tooltip/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "alert",
+      "kind": "component",
+      "description": "警告提示",
+      "component": "HotaAlert",
+      "props": [
+        "title",
+        "description",
+        "type",
+        "closable",
+        "closeText",
+        "showIcon",
+        "center",
+        "effect",
+        "showAfter",
+        "hideAfter",
+        "autoClose"
+      ],
+      "events": [
+        "close"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/alert/index.ts",
+          "target": "src/components/alert/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "notification",
+      "kind": "component",
+      "description": "通知",
+      "component": "HotaNotification",
+      "props": [],
+      "events": [],
+      "slots": [],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/notification/index.ts",
+          "target": "src/components/notification/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "popover",
+      "kind": "component",
+      "description": "气泡弹出框",
+      "component": "HotaPopover",
+      "props": [
+        "trigger",
+        "triggerKeys",
+        "placement",
+        "disabled",
+        "visible",
+        "transition",
+        "popperOptions",
+        "tabindex",
+        "content",
+        "popperStyle",
+        "popperClass",
+        "enterable",
+        "effect",
+        "teleported",
+        "appendTo",
+        "title",
+        "width",
+        "offset",
+        "showAfter",
+        "hideAfter",
+        "autoClose",
+        "showArrow",
+        "persistent",
+        "onUpdate:visible"
+      ],
+      "events": [
+        "update:visible",
+        "before-enter",
+        "before-leave",
+        "after-enter",
+        "after-leave"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/popover/index.ts",
+          "target": "src/components/popover/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "message",
+      "kind": "component",
+      "description": "消息提示",
+      "component": "HotaMessage",
+      "props": [],
+      "events": [],
+      "slots": [],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/message/index.ts",
+          "target": "src/components/message/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "empty",
+      "kind": "component",
+      "description": "空状态",
+      "component": "HotaEmpty",
+      "props": [
+        "image",
+        "imageSize",
+        "description"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/empty/index.ts",
+          "target": "src/components/empty/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "segmented",
+      "kind": "component",
+      "description": "分段控件",
+      "component": "HotaSegmented",
+      "props": [
+        "direction",
+        "options",
+        "modelValue",
+        "props",
+        "block",
+        "size",
+        "disabled",
+        "validateEvent",
+        "id",
+        "name",
+        "ariaLabel"
+      ],
+      "events": [
+        "update:modelValue",
+        "change"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/segmented/index.ts",
+          "target": "src/components/segmented/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "tree-v2",
+      "kind": "component",
+      "description": "虚拟化树形控件",
+      "component": "HotaTreeV2",
+      "props": [
+        "data",
+        "emptyText",
+        "height",
+        "props",
+        "highlightCurrent",
+        "showCheckbox",
+        "defaultCheckedKeys",
+        "checkStrictly",
+        "defaultExpandedKeys",
+        "indent",
+        "itemSize",
+        "icon",
+        "expandOnClickNode",
+        "checkOnClickNode",
+        "checkOnClickLeaf",
+        "currentNodeKey",
+        "accordion",
+        "filterMethod",
+        "perfMode",
+        "scrollbarAlwaysOn"
+      ],
+      "events": [
+        "node-click",
+        "node-drop",
+        "node-expand",
+        "node-collapse",
+        "current-change",
+        "check",
+        "check-change",
+        "node-contextmenu"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/tree-v2/index.ts",
+          "target": "src/components/tree-v2/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "collapse",
+      "kind": "component",
+      "description": "折叠面板",
+      "component": "HotaCollapse",
+      "props": [
+        "accordion",
+        "modelValue",
+        "expandIconPosition",
+        "beforeCollapse"
+      ],
+      "events": [
+        "update:modelValue",
+        "change"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/collapse/index.ts",
+          "target": "src/components/collapse/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "carousel",
+      "kind": "component",
+      "description": "走马灯",
+      "component": "HotaCarousel",
+      "props": [
+        "initialIndex",
+        "height",
+        "trigger",
+        "autoplay",
+        "interval",
+        "indicatorPosition",
+        "arrow",
+        "type",
+        "cardScale",
+        "loop",
+        "direction",
+        "pauseOnHover",
+        "motionBlur"
+      ],
+      "events": [
+        "change"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/carousel/index.ts",
+          "target": "src/components/carousel/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "timeline",
+      "kind": "component",
+      "description": "时间线",
+      "component": "HotaTimeline",
+      "props": [
+        "mode",
+        "reverse"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/timeline/index.ts",
+          "target": "src/components/timeline/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "skeleton",
+      "kind": "component",
+      "description": "骨架屏",
+      "component": "HotaSkeleton",
+      "props": [
+        "animated",
+        "count",
+        "rows",
+        "loading",
+        "throttle"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/skeleton/index.ts",
+          "target": "src/components/skeleton/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "avatar",
+      "kind": "component",
+      "description": "头像",
+      "component": "HotaAvatar",
+      "props": [
+        "size",
+        "shape",
+        "icon",
+        "src",
+        "alt",
+        "srcSet",
+        "fit"
+      ],
+      "events": [
+        "error"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/avatar/index.ts",
+          "target": "src/components/avatar/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "image",
+      "kind": "component",
+      "description": "图片与查看器",
+      "component": "HotaImage",
+      "props": [
+        "hideOnClickModal",
+        "src",
+        "fit",
+        "loading",
+        "lazy",
+        "scrollContainer",
+        "previewSrcList",
+        "previewTeleported",
+        "zIndex",
+        "initialIndex",
+        "infinite",
+        "closeOnPressEscape",
+        "zoomRate",
+        "scale",
+        "minScale",
+        "maxScale",
+        "showProgress",
+        "crossorigin"
+      ],
+      "events": [
+        "load",
+        "error",
+        "switch",
+        "close",
+        "show"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/image/index.ts",
+          "target": "src/components/image/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "badge",
+      "kind": "component",
+      "description": "徽章",
+      "component": "HotaBadge",
+      "props": [
+        "value",
+        "max",
+        "isDot",
+        "hidden",
+        "type",
+        "showZero",
+        "color",
+        "badgeStyle",
+        "offset",
+        "badgeClass"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/badge/index.ts",
+          "target": "src/components/badge/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
     }
   ]
 }

@@ -2,12 +2,15 @@
   "id": "divider",
   "name": "分割线",
   "english": "Divider",
-  "keywords": ["用细线分隔区段", "分隔同级内容"],
+  "keywords": [
+    "用细线分隔区段",
+    "分隔同级内容"
+  ],
   "when": "同一区域里需要用细线区隔相邻内容或动作组，例如区分表单配置段落。两个面板之间要可拖动时用 Splitter。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "use": "装配 divider，从 src/components/divider/index.ts 默认导入 HotaDivider。",
   "api": "direction：方向；content-position：带文字时的对齐位置。",
   "language": "vue",
-  "example": "<el-divider content-position=\"left\">运行记录</el-divider>",
+  "example": "<HotaDivider content-position=\"left\">运行记录</HotaDivider>",
   "source": "scripts/gallery/template/src/views/controls/divider/index.vue",
   "preview": "#controls/divider",
   "elementPlus": "2.13.1",
@@ -19,6 +22,11 @@
   ],
   "implementation": {
     "runtime": "ElDivider",
-    "style": "scripts/preview/assets/style/element/divider.css"
-  }
+    "style": "scripts/preview/assets/style/element/divider.css",
+    "source": "assets/reusable/divider/index.ts"
+  },
+  "assetId": "divider",
+  "assetSources": [
+    "assets/reusable/divider/index.ts"
+  ]
 }

@@ -2,16 +2,24 @@
   "id": "tour",
   "name": "漫游式引导",
   "english": "Tour",
-  "keywords": ["新手逐步高亮界面", "新功能操作引导"],
+  "keywords": [
+    "新手逐步高亮界面",
+    "新功能操作引导"
+  ],
   "when": "首次使用或功能更新后，需要依次高亮真实控件并说明如何操作。向导需要采集表单并提交时用 Step-by-step Task。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "use": "装配 tour，从 src/components/tour/index.ts 默认导入 HotaTour。",
   "api": "v-model：显示状态；el-tour-step 的 target / title：定位目标和说明。",
   "language": "vue",
-  "example": "<el-tour v-model=\"showTour\">\n<el-tour-step target=\"#save-button\" title=\"保存修改\" /></el-tour>",
+  "example": "<HotaTour v-model=\"showTour\">\n<el-tour-step target=\"#save-button\" title=\"保存修改\" /></HotaTour>",
   "source": "scripts/gallery/template/src/views/controls/tour/index.vue",
   "preview": "#controls/tour",
   "elementPlus": "2.13.1",
   "implementation": {
-    "runtime": "ElTour"
-  }
+    "runtime": "ElTour",
+    "source": "assets/reusable/tour/index.ts"
+  },
+  "assetId": "tour",
+  "assetSources": [
+    "assets/reusable/tour/index.ts"
+  ]
 }

@@ -2,12 +2,15 @@
   "id": "alert",
   "name": "警告提示",
   "english": "Alert",
-  "keywords": ["页面持续显示警告", "列表顶部保留告警"],
+  "keywords": [
+    "页面持续显示警告",
+    "列表顶部保留告警"
+  ],
   "when": "某个状态需要留在页面或区域里供用户持续查看，例如设备列表长期显示服务异常提示。操作后短暂反馈用 Message。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "use": "装配 alert，从 src/components/alert/index.ts 默认导入 HotaAlert。",
   "api": "title：提示内容；type：提示类型；closable：是否显示右侧关闭按钮，可配置。",
   "language": "vue",
-  "example": "<el-alert title=\"检查连接状态\" type=\"warning\" show-icon :closable=\"alertClosable\" />",
+  "example": "<HotaAlert title=\"检查连接状态\" type=\"warning\" show-icon :closable=\"alertClosable\" />",
   "source": "scripts/gallery/template/src/views/controls/alert/index.vue",
   "preview": "#controls/alert",
   "elementPlus": "2.13.1",
@@ -47,6 +50,11 @@
   ],
   "implementation": {
     "runtime": "ElAlert",
-    "style": "scripts/preview/assets/style/element/alert.css"
-  }
+    "style": "scripts/preview/assets/style/element/alert.css",
+    "source": "assets/reusable/alert/index.ts"
+  },
+  "assetId": "alert",
+  "assetSources": [
+    "assets/reusable/alert/index.ts"
+  ]
 }

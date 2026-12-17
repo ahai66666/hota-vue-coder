@@ -2,16 +2,24 @@
   "id": "image",
   "name": "图片与查看器",
   "english": "Image / Image Viewer",
-  "keywords": ["点击照片查看大图", "预览图片细节"],
+  "keywords": [
+    "点击照片查看大图",
+    "预览图片细节"
+  ],
   "when": "显示图片，并允许用户打开大图查看，例如查看设备照片细节。选择新文件交给 Upload。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "use": "装配 image，从 src/components/image/index.ts 默认导入 HotaImage。",
   "api": "src：图片地址；fit：填充方式；preview-src-list：预览图片列表。",
   "language": "vue",
-  "example": "<el-image :src=\"imageUrl\" :preview-src-list=\"[imageUrl]\" fit=\"cover\" />",
+  "example": "<HotaImage :src=\"imageUrl\" :preview-src-list=\"[imageUrl]\" fit=\"cover\" />",
   "source": "scripts/gallery/template/src/views/controls/image/index.vue",
   "preview": "#controls/image",
   "elementPlus": "2.13.1",
   "implementation": {
-    "runtime": "ElImage / ElImageViewer"
-  }
+    "runtime": "ElImage / ElImageViewer",
+    "source": "assets/reusable/image/index.ts"
+  },
+  "assetId": "image",
+  "assetSources": [
+    "assets/reusable/image/index.ts"
+  ]
 }

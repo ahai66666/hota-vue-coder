@@ -2,17 +2,25 @@
   "id": "breadcrumb",
   "name": "面包屑",
   "english": "Breadcrumb",
-  "keywords": ["显示所在页面层级", "面包屑返回上级"],
+  "keywords": [
+    "显示所在页面层级",
+    "面包屑返回上级"
+  ],
   "when": "用户需要知道当前页的层级并可回到上级，例如设备概览、设备列表、设备详情。整页结构交给对应页面 Pattern。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
+  "use": "装配 breadcrumb，从 src/components/breadcrumb/index.ts 默认导入 HotaBreadcrumb。",
   "api": "separator：分隔符；el-breadcrumb-item 的 to：路由目标。",
   "language": "vue",
-  "example": "<el-breadcrumb separator=\"/\">\n<el-breadcrumb-item>设备管理</el-breadcrumb-item>\n<el-breadcrumb-item>设备详情</el-breadcrumb-item></el-breadcrumb>",
+  "example": "<HotaBreadcrumb separator=\"/\">\n<el-breadcrumb-item>设备管理</el-breadcrumb-item>\n<el-breadcrumb-item>设备详情</el-breadcrumb-item></HotaBreadcrumb>",
   "source": "scripts/gallery/template/src/views/controls/breadcrumb/index.vue",
   "preview": "#controls/breadcrumb",
   "elementPlus": "2.13.1",
   "implementation": {
     "runtime": "ElBreadcrumb",
-    "style": "scripts/preview/assets/style/element/breadcrumb.css"
-  }
+    "style": "scripts/preview/assets/style/element/breadcrumb.css",
+    "source": "assets/reusable/breadcrumb/index.ts"
+  },
+  "assetId": "breadcrumb",
+  "assetSources": [
+    "assets/reusable/breadcrumb/index.ts"
+  ]
 }
