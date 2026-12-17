@@ -25,8 +25,12 @@ const guides = listFiles(root + "references/product-assets").filter(p => p.endsW
   return { guide, score, path: relative(root, file).split("\\").join("/") };
 });
 const matches = guides.filter(item => item.score > 0).sort((a,b) => b.score - a.score);
+const registry = new Map(JSON.parse(readFileSync(root + "references/asset-catalog.json", "utf8")).assets.map(asset => [asset.id, asset]));
 const results = matches.slice(0, 4).map(({ guide: g, path, score }) => ({
-  guide: g.id, assetId: g.assetId ?? null, implementation: g.implementation, name: g.name, path, when: g.when, preview: g.preview,
+  guide: g.id,
+  entry: registry.get(g.assetId)?.files?.find(file => file.source === g.implementation?.source)?.target ?? registry.get(g.assetId)?.source?.replace(/^scripts\/preview\//, ""),
+  dependencies: registry.get(g.assetId)?.dependencies, example: g.example,
+  assetId: g.assetId ?? null, implementation: g.implementation, name: g.name, path, when: g.when, preview: g.preview,
   match: score >= 3 ? "名称或关键词" : score === 2.5 ? "业务场景" : "文本相关",
   related: g.related, avoid: g.avoid
 }));

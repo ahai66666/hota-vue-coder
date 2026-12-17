@@ -10,7 +10,7 @@
   "use": "装配 config-provider，从 src/components/config-provider/index.ts 默认导入 HotaConfigProvider。",
   "api": "locale 设置组件自带文案的语言，size 设置支持尺寸的子组件的默认大小。",
   "language": "vue",
-  "example": "<HotaConfigProvider size=\"small\">\n  <div style=\"display: flex; gap: var(--spacing-inline)\">\n    <el-button type=\"primary\">主要按钮</el-button>\n    <el-button>次要按钮</el-button>\n  </div>\n</HotaConfigProvider>",
+  "example": "<HotaConfigProvider size=\"small\">\n  <div style=\"display: flex; gap: var(--spacing-inline)\">\n    <HotaButton type=\"primary\">主要按钮</HotaButton>\n    <HotaButton>次要按钮</HotaButton>\n  </div>\n</HotaConfigProvider>",
   "source": "scripts/gallery/template/src/views/controls/config-provider/index.vue",
   "preview": "#controls/config-provider",
   "elementPlus": "2.13.1",

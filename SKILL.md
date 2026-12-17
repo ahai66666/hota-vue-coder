@@ -2,7 +2,7 @@
 name: hota-vue-coder
 description: 在 HOTA 项目中根据文字、PRD、截图或 HTML 生成或修改页面。从 HOTA 资产库装配页面 Pattern、业务 Block 和组件，交付 Vue 3 + Element Plus / TypeScript 源码及离线预览；不用手写 HTML 代替 Vue 源码。
 metadata:
-  version: "0.5.0"
+  version: "1.0.0"
 ---
 
 # HOTA Vue Coder
@@ -16,9 +16,15 @@ metadata:
 
 ## 资产复用顺序
 
-页面使用 Pattern，业务内容通过插槽组合标准 Block，Block 直接引用标准 Component。先查 references/asset-catalog.json 的 dependencies 和 files，已有的子资产随父资产装配，避免重复渲染。展台示例只参考调用方式，不复制内部模板或样式。
+页面使用 Pattern，业务内容通过插槽组合标准 Block，Block 直接引用标准 Component。按需使用 query-assets.mjs 查询单项入口和直接依赖，已有的子资产随父资产装配，避免重复渲染。展台示例只参考调用方式，不复制内部模板或样式。
 - 带标题卡片使用 TitledCard，设备表格使用 DeviceTableCard（内置 HotaDataTable 和 HotaPagination）。独立分页使用 HotaPagination，按钮和拖拽上传使用 HotaUpload。
 - 业务层传数据、文案、事件和插槽，只控制外层布局。保留组件默认列宽、内边距和交互状态，避免用深层选择器覆盖。无对应资产时才组合基础控件，通用差异在共享组件提供可选参数。
+
+先匹配整页和业务区，再查对应的变体和公开接口。直接导入装配后的 .vue 或 .ts 默认导出并在 components 注册，服务在业务函数中调用。复合控件的配套子标签（如 el-option、el-form-item）沿用原生接口。已注册的独立资产不要用裸标签重写。确认框使用 HotaDialog，树的 edit、delete 事件由业务层接线，删除必须确认。
+- 使用 query-assets.mjs 查询单项的 entry、dependencies 和调用示例。仅复制本次需要的顶层资产，copy-assets 自动补齐依赖。避免把整个注册表或展台源码加载到上下文。
+- 标准能力不够时，依次考虑现有变体、插槽、基础控件组合。记录缺失能力后才新增局部实现，保留原项目定制。
+
+菜单、统计、行操作、弹窗随装配登记常用图标。自定义图标 ID 先查图标库，再加入 hota-project.json 的 icons.include，其他动态 Icon 也必须登记。
 
 ## 选择任务路径
 
@@ -81,7 +87,7 @@ metadata:
 - 页面只调用 Promise 服务；筛选、排序、分页和错误语义由服务统一提供。mock 由服务读取。修改已有项目时保留其目录和预览入口。
 - 默认中文。启用中英文后，两份词典共享 `msg.页面.分类.语义` 键，覆盖界面、提示、校验和可访问名称。Element Plus 内置文案随当前语言切换。业务开放文本经服务返回。
 - 新写 Vue SFC 可使用普通 JavaScript 或 HOTA 已支持的显式 TypeScript。复用资产使用各自的 Vue 与 CSS 文件，继续使用 HOTA 浅色主题。
-- **页面左侧导航** 从 [Menu](references/product-assets/navigation/menu.json) 读取图标与缩进规范。在 #navigation 中将 Aside 的 collapsed 传给 el-menu。一级图标使用 HOTA 线性 Icon 和 hota-menu-leading-icon。子级共用 Menu 的自动缩进。
+- **页面左侧导航** 从 [Menu](references/product-assets/navigation/menu.json) 读取图标与缩进规范。优先传 menu-items、active-menu、opened-menus 和 @menu-select。自定义 #navigation 时将 collapsed 传给 HotaMenu。一级传线性图标 ID。子级共用 Menu 的自动缩进。
 - **新业务操作图标**从 `@element-plus/icons-vue` 按实际导出名称命名引入。外网使用本地 Element Plus。内网用 `fetch-icons.mjs` 通过 IconPlus 检索，仅采用来源可确认的鸿蒙图标库 HM Symbol 浅色图标，缓存到 `public/icons/hm-symbol/`。未命中或来源不明确时回退到 Element Plus。生成的预览可离线打开。HOTA 既有组件继续使用其[已登记的资产图标](references/icon-library.md)。
 
 ## 组件预览

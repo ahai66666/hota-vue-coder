@@ -26,6 +26,21 @@ export function checkAssetPlan(root, project, modules, required) {
     return [guide.id, guide];
   }));
   const labels = new Map(modules.map(mod => [mod.label, mod]));
+  // Follow only registered project components rendered by the selected page.
+  const installed = new Set(project.installedAssets?.flatMap(asset => asset.files.map(file => file.path)));
+  function renders(mod, target, seen = new Set()) {
+    if (!mod?.template || seen.has(mod.label)) return false;
+    seen.add(mod.label);
+    const tags = tagNames(mod.template);
+    return mod.defImports.some(({ key, local }) => {
+      if (!installed.has(key)) return false;
+      if (key === target && /\/(message|notification)\/index\.ts$/.test(key)) {
+        return new RegExp("\\b" + local + "(?:\\.[a-zA-Z]+)?\\s*\\(").test(mod.code);
+      }
+      if (!tags.has(canonical(local))) return false;
+      return key === target || renders(labels.get(key), target, seen);
+    });
+  }
   const roles = new Set();
   let reused = 0;
   for (const item of plan.items) {
@@ -53,9 +68,13 @@ export function checkAssetPlan(root, project, modules, required) {
       const target = asset.files?.find(entry => entry.source === impl.source)?.target;
       const installed = project.installedAssets?.find(entry => entry.id === asset.id);
       matched = Boolean(target && installed?.files?.some(entry => entry.path === target) &&
-        mod.defImports.some(entry => entry.key === target && hasTag(entry.local)));
+        renders(mod, target));
     }
-    if (!matched && impl.runtime) {
+    if (!matched && guide.id === "tag") {
+      matched = asset.files.some(file => renders(mod, file.target));
+    }
+    const legacy = project.layout !== "src" || !Number.parseInt(project.skillVersion, 10);
+    if (!matched && impl.runtime && (legacy || !impl.source || guide.id === "loading")) {
       const names = impl.runtime.split("·")[0].split("/").map(name => name.trim());
       matched = names.some(name => /^El[A-Za-z0-9]+$/.test(name) && (hasTag(name) || (mod.epNames.includes(name) && new RegExp("\\b" + name + "\\s*(?:[.(])").test(mod.code))));
       if (names.includes("v-loading")) matched ||= /<[^>]*\sv-loading(?=[\s=>])/.test(mod.template.replace(/<!--[\s\S]*?-->/g, ""));

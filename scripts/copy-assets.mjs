@@ -46,12 +46,12 @@ try {
       assertNoLinks(skill,source);assertNoLinks(root,target);
       const bytes=fs.readFileSync(source),sha256=hash(bytes);
       if(fs.existsSync(target)&&hash(fs.readFileSync(target))!==sha256)throw new Error("ASSET_CONFLICT: preserved modified file "+file.target+"; inspect differences and merge deliberately");
-      plans.push({asset,source,target,path:file.target,sha256,bytes,existing:fs.existsSync(target)});
+      plans.push({asset,icons:file.icons,source,target,path:file.target,sha256,bytes,existing:fs.existsSync(target)});
     }
     if(!args.includes("--check")){
       for(const plan of plans)if(!plan.existing){fs.mkdirSync(path.dirname(plan.target),{recursive:true});assertNoLinks(root,plan.target);fs.writeFileSync(plan.target,plan.bytes,{flag:"wx"});}
       for(const asset of selected.values()){
-        const entry={id:asset.id,version:asset.version,files:plans.filter(plan=>plan.asset.id===asset.id).map(plan=>({path:plan.path,sha256:plan.sha256}))};
+        const entry={id:asset.id,version:asset.version,files:plans.filter(plan=>plan.asset.id===asset.id).map(plan=>({path:plan.path,sha256:plan.sha256,...(plan.icons ? {icons:plan.icons} : {})}))};
         const i=project.installedAssets.findIndex(item=>item.id===asset.id);
         if(i<0)project.installedAssets.push(entry);else project.installedAssets[i]=entry;
       }

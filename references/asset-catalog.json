@@ -100,8 +100,9 @@
           "target": "src/components/section-card/index.vue"
         }
       ],
-      "version": "0.1.2",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "SectionCard"
     },
     {
       "id": "tag",
@@ -134,8 +135,14 @@
           "target": "src/components/tag/check.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "HotaTag",
+      "variants": [
+        "standard",
+        "closable",
+        "check"
+      ]
     },
     {
       "id": "status-tag",
@@ -161,8 +168,9 @@
           "target": "src/components/status-tag/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "StatusTag"
     },
     {
       "id": "content-state",
@@ -193,8 +201,9 @@
           "target": "src/components/content-state/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "ContentState"
     },
     {
       "id": "form-field",
@@ -222,8 +231,9 @@
           "target": "src/components/form-field/index.vue"
         }
       ],
-      "version": "0.1.1",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "FormField"
     },
     {
       "id": "search-input",
@@ -255,8 +265,9 @@
           "target": "src/components/search-input/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "SearchInput"
     },
     {
       "id": "advanced-filter",
@@ -294,8 +305,9 @@
           "target": "src/components/advanced-filter/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "AdvancedFilter"
     },
     {
       "id": "read-only-form",
@@ -325,8 +337,9 @@
           "target": "src/components/read-only-form/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "ReadOnlyForm"
     },
     {
       "id": "collapsible-menu",
@@ -354,8 +367,9 @@
           "target": "src/components/collapsible-menu/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "CollapsibleMenu"
     },
     {
       "id": "step-task",
@@ -400,8 +414,9 @@
           "target": "src/views/step-task/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "StepTask"
     },
     {
       "id": "first-level-page",
@@ -448,8 +463,9 @@
           "target": "src/views/first-level-page/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "FirstLevelPage"
     },
     {
       "id": "second-level-page",
@@ -494,8 +510,9 @@
           "target": "src/views/second-level-page/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "SecondLevelPage"
     },
     {
       "id": "third-level-page",
@@ -538,8 +555,9 @@
           "target": "src/views/third-level-page/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "ThirdLevelPage"
     },
     {
       "id": "drawer-page",
@@ -581,8 +599,9 @@
           "target": "src/views/drawer-page/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "DrawerPage"
     },
     {
       "id": "page-header",
@@ -609,12 +628,13 @@
           "target": "src/components/page-header/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "PageHeader"
     },
     {
       "id": "button-actions",
-      "kind": "component",
+      "kind": "block",
       "description": "1 至 4 个操作的右对齐按钮组，主要按钮置于最右侧",
       "props": [
         "primaryAction",
@@ -638,8 +658,9 @@
           "target": "src/components/button-actions/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "ButtonActions"
     },
     {
       "id": "drawer",
@@ -668,8 +689,9 @@
           "target": "src/components/drawer/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "HotaDrawer"
     },
     {
       "id": "device-detail-drawer",
@@ -710,12 +732,13 @@
           "target": "src/components/device-detail-drawer/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "DeviceDetailDrawer"
     },
     {
       "id": "header-block",
-      "kind": "component",
+      "kind": "block",
       "description": "用于页面顶部的品牌展示与账号管理。",
       "props": [
         "accountName"
@@ -739,18 +762,23 @@
           "target": "src/components/header-block/index.vue"
         }
       ],
-      "version": "0.3.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "HeaderBlock"
     },
     {
       "id": "aside-block",
-      "kind": "component",
+      "kind": "block",
       "description": "用于页面侧边的导航区域。",
       "props": [
-        "collapsed"
+        "collapsed",
+        "items",
+        "active",
+        "opened"
       ],
       "events": [
-        "update:collapsed"
+        "update:collapsed",
+        "select"
       ],
       "slots": [
         "default"
@@ -769,8 +797,9 @@
           "target": "src/components/aside-block/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "AsideBlock"
     },
     {
       "id": "table",
@@ -793,7 +822,13 @@
       "files": [
         {
           "source": "assets/reusable/table/actions.vue",
-          "target": "src/components/table/actions.vue"
+          "target": "src/components/table/actions.vue",
+          "icons": [
+            "file-text",
+            "folder-input",
+            "trash-2",
+            "ellipsis"
+          ]
         },
         {
           "source": "assets/reusable/table/column-resize.vue",
@@ -812,8 +847,9 @@
           "target": "src/components/table/virtual-table.vue"
         }
       ],
-      "version": "0.2.0",
-      "compatibility": "hota-vue-coder@0.3; Vue 3.5 / Element Plus 2.13.1"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.3; Vue 3.5 / Element Plus 2.13.1",
+      "component": "HotaDataTable"
     },
     {
       "id": "card-block",
@@ -871,8 +907,9 @@
           "target": "src/components/card-block/steps-card.vue"
         }
       ],
-      "version": "0.4.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "TitledCard"
     },
     {
       "id": "card-group",
@@ -906,8 +943,9 @@
           "target": "src/components/card-group/columns.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "CardGroup"
     },
     {
       "id": "form-block",
@@ -940,8 +978,9 @@
           "target": "src/components/form-block/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "FormBlock"
     },
     {
       "id": "pagination",
@@ -971,8 +1010,9 @@
           "target": "src/components/pagination/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "HotaPagination"
     },
     {
       "id": "upload",
@@ -1010,8 +1050,9 @@
           "target": "src/components/upload/index.vue"
         }
       ],
-      "version": "0.1.0",
-      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+      "version": "1.0.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS",
+      "component": "HotaUpload"
     },
     {
       "id": "form",
@@ -1124,7 +1165,12 @@
         "popup-scroll"
       ],
       "slots": [
-        "default"
+        "default",
+        "header",
+        "tag",
+        "prefix",
+        "empty",
+        "footer"
       ],
       "states": [
         "single",
@@ -1338,7 +1384,13 @@
         },
         {
           "source": "assets/reusable/menu/nodes.vue",
-          "target": "src/components/menu/nodes.vue"
+          "target": "src/components/menu/nodes.vue",
+          "icons": [
+            "house",
+            "server",
+            "file-chart-column",
+            "settings"
+          ]
         }
       ],
       "version": "1.0.0",
@@ -1448,7 +1500,8 @@
         "action"
       ],
       "slots": [
-        "default"
+        "default",
+        "footer"
       ],
       "states": [
         "small",
@@ -1461,7 +1514,13 @@
       "files": [
         {
           "source": "assets/reusable/dialog/index.vue",
-          "target": "src/components/dialog/index.vue"
+          "target": "src/components/dialog/index.vue",
+          "icons": [
+            "dialog-info",
+            "dialog-warning",
+            "dialog-error",
+            "dialog-success"
+          ]
         }
       ],
       "version": "1.0.0",
@@ -1499,7 +1558,7 @@
         "update:period"
       ],
       "slots": [
-        "default"
+        "suffix"
       ],
       "states": [
         "vertical",
@@ -1513,7 +1572,10 @@
       "files": [
         {
           "source": "assets/reusable/statistic/index.vue",
-          "target": "src/components/statistic/index.vue"
+          "target": "src/components/statistic/index.vue",
+          "icons": [
+            "server-filled"
+          ]
         }
       ],
       "version": "1.0.0",

@@ -2,12 +2,15 @@
   "id": "page-header",
   "name": "标题栏",
   "english": "Page Header",
-  "keywords": ["当前页面标题和新增", "内容页标题栏"],
+  "keywords": [
+    "当前页面标题和新增",
+    "内容页标题栏"
+  ],
   "when": "在当前内容页顶部呈现标题、面包屑或页面级操作，例如设备列表标题与新增操作。应用级品牌和账号入口用 Header Block。",
   "use": "按资产 ID page-header 复制，从 src/components/page-header/index.vue 导入并注册。",
   "api": "标题模式通过 title 设置标题，title-tag 默认 h1，#description 和 #actions 可独立配置。传入 #breadcrumb 即切换为面包屑模式，标题、描述和右侧操作不会渲染。需要业务按钮时在正文卡片的操作区放置。title-id 可关联内容区域。",
   "language": "vue",
-  "example": "<PageHeader title=\"设备概览\">\n  <template #description>最近更新 10:30</template>\n  <template #actions>\n    <el-button size=\"large\" @click=\"refreshCards\">刷新</el-button>\n  </template>\n</PageHeader>\n\n<PageHeader>\n  <template #breadcrumb>\n    <el-breadcrumb separator=\"/\">\n      <el-breadcrumb-item>设备管理</el-breadcrumb-item>\n      <el-breadcrumb-item>设备列表</el-breadcrumb-item>\n      <el-breadcrumb-item>设备详情</el-breadcrumb-item>\n    </el-breadcrumb>\n  </template>\n</PageHeader>",
+  "example": "<PageHeader title=\"设备概览\">\n  <template #description>最近更新 10:30</template>\n  <template #actions>\n    <HotaButton size=\"large\" @click=\"refreshCards\">刷新</HotaButton>\n  </template>\n</PageHeader>\n\n<PageHeader>\n  <template #breadcrumb>\n    <HotaBreadcrumb separator=\"/\">\n      <el-breadcrumb-item>设备管理</el-breadcrumb-item>\n      <el-breadcrumb-item>设备列表</el-breadcrumb-item>\n      <el-breadcrumb-item>设备详情</el-breadcrumb-item>\n    </HotaBreadcrumb>\n  </template>\n</PageHeader>",
   "source": "scripts/gallery/template/src/views/controls/page-header/index.vue",
   "preview": "#controls/page-header",
   "tokens": [

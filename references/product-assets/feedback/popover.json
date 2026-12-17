@@ -10,7 +10,7 @@
   "use": "装配 popover，从 src/components/popover/index.ts 默认导入 HotaPopover。",
   "api": "trigger 使用 click，点击触发控件打开气泡。placement 支持 top、bottom、left、right。effect 为 light（白底黑字）或 dark（黑底白字）。width 设为 max-content 时，气泡按内容宽度收缩。",
   "language": "vue",
-  "example": "<HotaPopover trigger=\"click\" placement=\"top\" effect=\"light\" width=\"max-content\" content=\"已完成同步\">\n  <template #reference><el-button>查看说明</el-button></template>\n</HotaPopover>",
+  "example": "<HotaPopover trigger=\"click\" placement=\"top\" effect=\"light\" width=\"max-content\" content=\"已完成同步\">\n  <template #reference><HotaButton>查看说明</HotaButton></template>\n</HotaPopover>",
   "source": "scripts/gallery/template/src/views/controls/popover/index.vue",
   "parts": [
     "#reference：触发控件。",

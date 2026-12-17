@@ -10,7 +10,7 @@
   "use": "装配 tooltip，从 src/components/tooltip/index.ts 默认导入 HotaTooltip。",
   "api": "content 设置提示内容，trigger 使用 hover 和 focus。placement 支持 top、bottom、left、right。effect 使用 light（白底深字）或 dark（黑底白字）。popper-class 设为 hota-tooltip 以应用气泡样式。 offset 设为 4，使气泡边缘距触发控件 4px。",
   "language": "vue",
-  "example": "<HotaTooltip :trigger=\"['hover', 'focus']\" placement=\"top\" effect=\"light\"\n  :offset=\"4\" popper-class=\"hota-tooltip\" content=\"复制设备名称\">\n  <el-button>复制</el-button>\n</HotaTooltip>",
+  "example": "<HotaTooltip :trigger=\"['hover', 'focus']\" placement=\"top\" effect=\"light\"\n  :offset=\"4\" popper-class=\"hota-tooltip\" content=\"复制设备名称\">\n  <HotaButton>复制</HotaButton>\n</HotaTooltip>",
   "source": "scripts/gallery/template/src/views/controls/tooltip/index.vue",
   "preview": "#controls/tooltip",
   "elementPlus": "2.13.1",

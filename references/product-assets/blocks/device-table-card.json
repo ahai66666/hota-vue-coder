@@ -56,7 +56,7 @@
     "batch-pending 防重复操作。工具栏不显示已选数量。多选表格勾选后在分页总数后追加「，已选择 N 条」，清空勾选后只显示总数。翻页清空勾选。筛选结果总数少于 10 条时隐藏右侧翻页、跳页和每页条数选择器，保留左侧总数和已选数。"
   ],
   "language": "vue",
-  "example": "<DeviceTableCard title=\"设备列表\" :records=\"records\" :selectable=\"false\" :show-toolbar=\"false\">\n  <template #actions>\n    <el-button size=\"large\" @click=\"openDeviceList\">查看全部</el-button>\n  </template>\n</DeviceTableCard>\n\n<!-- 无标题列表。批量操作由页面处理 -->\n<DeviceTableCard :records=\"records\" :columns=\"columns\" :filters=\"filters\"\n  :batch-actions=\"batchActions\" @batch-action=\"handleBatch\">\n  <template #advanced-filter=\"{ fields }\">\n    <AdvancedFilter v-model=\"filters\" :fields=\"fields\" />\n  </template>\n</DeviceTableCard>",
+  "example": "<DeviceTableCard title=\"设备列表\" :records=\"records\" :selectable=\"false\" :show-toolbar=\"false\">\n  <template #actions>\n    <HotaButton size=\"large\" @click=\"openDeviceList\">查看全部</HotaButton>\n  </template>\n</DeviceTableCard>\n\n<!-- 无标题列表。批量操作由页面处理 -->\n<DeviceTableCard :records=\"records\" :columns=\"columns\" :filters=\"filters\"\n  :batch-actions=\"batchActions\" @batch-action=\"handleBatch\">\n  <template #advanced-filter=\"{ fields }\">\n    <AdvancedFilter v-model=\"filters\" :fields=\"fields\" />\n  </template>\n</DeviceTableCard>",
   "source": "scripts/gallery/template/src/views/controls/card-block/index.vue",
   "preview": "#blocks/card-block/untitled/device-table-card",
   "assetId": "card-block",

@@ -37,6 +37,12 @@
 
     <details>
       <summary>{{ info.language === 'ts' ? 'TypeScript 用法' : 'Vue 模板用法' }}</summary>
+      <template v-if="info.contract">
+        <p v-if="info.contract.variants?.length">变体　{{ info.contract.variants.join('、') }}</p>
+        <p v-if="info.contract.events?.length">事件　{{ info.contract.events.join('、') }}</p>
+        <p v-if="info.contract.slots?.length">插槽　{{ info.contract.slots.join('、') }}</p>
+        <p v-if="info.contract.dependencies?.length">装配依赖　{{ info.contract.dependencies.join('、') }}</p>
+      </template>
       <div class="gallery-guide-example">
         <pre><code>{{ info.example }}</code></pre>
         <HotaButton size="small" @click="copyExample(info.example)">复制示例</HotaButton>

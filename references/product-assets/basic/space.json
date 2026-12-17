@@ -10,7 +10,7 @@
   "use": "装配 space，从 src/components/space/index.ts 默认导入 HotaSpace。",
   "api": "direction 决定方向，默认横排；vertical 表示竖排。wrap 允许横排换行。size 可指定组件内置间距或像素数。按 HOTA 规范排间距时，直接用 CSS gap 引用 Token。",
   "language": "vue",
-  "example": "<!-- 横排按钮，宽度不足时自动换行 -->\n<HotaSpace wrap style=\"gap: var(--spacing-inline)\">\n  <el-button>编辑</el-button>\n  <el-button>复制</el-button>\n  <el-button>导出</el-button>\n</HotaSpace>\n\n<!-- 竖排状态提示，左对齐 -->\n<HotaSpace direction=\"vertical\" alignment=\"flex-start\" style=\"gap: var(--spacing-2)\">\n  <el-tag type=\"success\">网关运行正常</el-tag>\n  <el-tag type=\"warning\">交换机待检查</el-tag>\n</HotaSpace>",
+  "example": "<!-- 横排按钮，宽度不足时自动换行 -->\n<HotaSpace wrap style=\"gap: var(--spacing-inline)\">\n  <HotaButton>编辑</HotaButton>\n  <HotaButton>复制</HotaButton>\n  <HotaButton>导出</HotaButton>\n</HotaSpace>\n\n<!-- 竖排状态提示，左对齐 -->\n<HotaSpace direction=\"vertical\" alignment=\"flex-start\" style=\"gap: var(--spacing-2)\">\n  <el-tag type=\"success\">网关运行正常</el-tag>\n  <el-tag type=\"warning\">交换机待检查</el-tag>\n</HotaSpace>",
   "source": "scripts/gallery/template/src/views/controls/space/index.vue",
   "preview": "#controls/space",
   "elementPlus": "2.13.1",

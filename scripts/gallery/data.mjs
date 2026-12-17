@@ -24,11 +24,12 @@ function officialInventory(root) {
     vm.runInContext(readFileSync(path.join(root,"assets/library",file),"utf8"),context,{timeout:5000});
   }
   const sampleFiles = listFiles(path.join(root, "src/views/controls")).filter(file => file.endsWith(".vue"));
-  const tags = [path.join(root, "app.vue"), ...sampleFiles]
+  const tags = [path.join(root, "app.vue"), ...sampleFiles, ...listFiles(path.join(root, "src/components"))]
     .map(file => readFileSync(file, "utf8")).join("\n");
   const seen = new Set([...tags.matchAll(/<(el-[a-z0-9-]+)(?=[\s/>])/g)].map(match =>
     match[1].replace(/(^|-)([a-z])/g,(_,prefix,letter) => letter.toUpperCase())
   ));
+  for (const match of tags.matchAll(/import \{ (El[A-Z]\w*) \} from "element-plus"/g)) seen.add(match[1]);
   const interactive = new Map([["ElLoading","v-loading"],["ElMessage","ElMessage"],["ElNotification","ElNotification"],["ElPopoverDirective","v-popover"]]);
   const internal = new Set(["ElPopper"]);
   const hidden = new Set(["ElCollapseTransition", "ElWatermark"]);
@@ -82,6 +83,10 @@ export function writeGalleryData(root,catalog,samples,productAssets) {
   const out = path.join(root,"src/views/foundations/data.ts");
   const literal = value => JSON.stringify(value,null,2).replaceAll("<","\\u003c");
   const guides = [...readProductAssetGuides(productAssets, { includeExamples: true })];
+  for (const [, guide] of guides) {
+    const entry = catalog.find(item => item.id === guide.assetId);
+    if (entry) guide.contract = { dependencies: entry.dependencies, events: entry.events, slots: entry.slots, variants: entry.variants };
+  }
   const sampleDirectory = path.join(root, "src/views/controls");
   const samplePrefix = "scripts/gallery/template/src/views/controls/";
   const primaryGuides = guides.filter(([, guide]) => !guide.parent);

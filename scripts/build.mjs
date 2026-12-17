@@ -599,6 +599,14 @@ if (iconColorWarnings.length) {
 const iconsMod = modules.find((m) => m.label === ICONS_MODULE);
 const allow = project.icons?.include || [];
 if (!Array.isArray(allow) || allow.some(id => typeof id !== "string")) throw new Error("icons.include must be an array of HOTA icon IDs");
+// Only the shipped module owns these defaults. Application-level dynamic bindings still require explicit IDs.
+for (const asset of project.installedAssets ?? []) {
+  for (const file of asset.files) {
+    if (!file.icons?.length || !dynamicIconUses.has(file.path)) continue;
+    for (const id of file.icons) recordIconRef(id, file.path);
+    dynamicIconUses.delete(file.path);
+  }
+}
 if (iconLibrary.entries && dynamicIconUses.size && !allow.length) {
   throw new Error("HOTA dynamic icons require explicit project.icons.include: " + [...dynamicIconUses].join(", "));
 }
