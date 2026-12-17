@@ -270,8 +270,8 @@
         "expanded"
       ],
       "dependencies": [
-        "form-block",
         "button-actions",
+        "form-block",
         "tag"
       ],
       "files": [
@@ -368,11 +368,11 @@
         "completed"
       ],
       "dependencies": [
-        "second-level-page",
-        "card-block",
-        "section-card",
         "button-actions",
-        "read-only-form"
+        "card-block",
+        "read-only-form",
+        "second-level-page",
+        "section-card"
       ],
       "files": [
         {
@@ -413,10 +413,10 @@
         "collapsed"
       ],
       "dependencies": [
-        "header-block",
         "aside-block",
-        "page-header",
-        "card-block"
+        "card-block",
+        "header-block",
+        "page-header"
       ],
       "files": [
         {
@@ -457,8 +457,8 @@
         "collapsed"
       ],
       "dependencies": [
-        "first-level-page",
-        "card-block"
+        "card-block",
+        "first-level-page"
       ],
       "files": [
         {
@@ -657,9 +657,9 @@
         "open"
       ],
       "dependencies": [
+        "button-actions",
         "drawer",
         "read-only-form",
-        "button-actions",
         "table"
       ],
       "files": [
@@ -771,13 +771,14 @@
       "slots": [],
       "states": [],
       "dependencies": [
-        "section-card",
         "button-actions",
-        "form-block",
         "collapsible-menu",
+        "form-block",
+        "pagination",
+        "read-only-form",
         "search-input",
-        "table",
-        "pagination"
+        "section-card",
+        "table"
       ],
       "files": [
         {
@@ -829,7 +830,8 @@
       ],
       "states": [],
       "dependencies": [
-        "card-block"
+        "card-block",
+        "section-card"
       ],
       "files": [
         {
@@ -943,6 +945,595 @@
       ],
       "version": "0.1.0",
       "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "form",
+      "kind": "component",
+      "description": "表单",
+      "component": "HotaForm",
+      "props": [
+        "size",
+        "disabled",
+        "model",
+        "rules",
+        "labelPosition",
+        "requireAsteriskPosition",
+        "labelWidth",
+        "labelSuffix",
+        "inline",
+        "inlineMessage",
+        "statusIcon",
+        "showMessage",
+        "validateOnRuleChange",
+        "hideRequiredAsterisk",
+        "scrollToError",
+        "scrollIntoViewOptions"
+      ],
+      "events": [
+        "validate"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/form/index.ts",
+          "target": "src/components/form/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "select",
+      "kind": "component",
+      "description": "选择器",
+      "component": "HotaSelect",
+      "props": [
+        "name",
+        "id",
+        "modelValue",
+        "autocomplete",
+        "automaticDropdown",
+        "size",
+        "effect",
+        "disabled",
+        "clearable",
+        "filterable",
+        "allowCreate",
+        "loading",
+        "popperClass",
+        "popperStyle",
+        "popperOptions",
+        "remote",
+        "debounce",
+        "loadingText",
+        "noMatchText",
+        "noDataText",
+        "remoteMethod",
+        "filterMethod",
+        "multiple",
+        "multipleLimit",
+        "placeholder",
+        "defaultFirstOption",
+        "reserveKeyword",
+        "valueKey",
+        "collapseTags",
+        "collapseTagsTooltip",
+        "maxCollapseTags",
+        "teleported",
+        "persistent",
+        "clearIcon",
+        "fitInputWidth",
+        "suffixIcon",
+        "tagType",
+        "tagEffect",
+        "validateEvent",
+        "remoteShowSuffix",
+        "showArrow",
+        "offset",
+        "placement",
+        "fallbackPlacements",
+        "tabindex",
+        "appendTo",
+        "options",
+        "props",
+        "emptyValues",
+        "valueOnClear",
+        "ariaLabel",
+        "borderless",
+        "allLabel"
+      ],
+      "events": [
+        "update:modelValue",
+        "change",
+        "remove-tag",
+        "clear",
+        "visible-change",
+        "focus",
+        "blur",
+        "popup-scroll"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [
+        "single",
+        "borderless",
+        "multiple"
+      ],
+      "dependencies": [
+        "tag"
+      ],
+      "files": [
+        {
+          "source": "assets/reusable/select/index.vue",
+          "target": "src/components/select/index.vue"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "variants": [
+        "single",
+        "borderless",
+        "multiple"
+      ]
+    },
+    {
+      "id": "button",
+      "kind": "component",
+      "description": "按钮",
+      "component": "HotaButton",
+      "props": [
+        "size",
+        "disabled",
+        "type",
+        "icon",
+        "nativeType",
+        "loading",
+        "loadingIcon",
+        "plain",
+        "text",
+        "link",
+        "bg",
+        "autofocus",
+        "round",
+        "circle",
+        "color",
+        "dark",
+        "autoInsertSpace",
+        "tag"
+      ],
+      "events": [
+        "click"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/button/index.ts",
+          "target": "src/components/button/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "dropdown",
+      "kind": "component",
+      "description": "下拉菜单",
+      "component": "HotaDropdown",
+      "props": [
+        "trigger",
+        "triggerKeys",
+        "virtualTriggering",
+        "virtualRef",
+        "effect",
+        "type",
+        "placement",
+        "popperOptions",
+        "id",
+        "size",
+        "splitButton",
+        "hideOnClick",
+        "loop",
+        "showArrow",
+        "showTimeout",
+        "hideTimeout",
+        "tabindex",
+        "maxHeight",
+        "popperClass",
+        "popperStyle",
+        "disabled",
+        "role",
+        "buttonProps",
+        "teleported",
+        "appendTo",
+        "persistent"
+      ],
+      "events": [
+        "visible-change",
+        "click",
+        "command"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/dropdown/index.ts",
+          "target": "src/components/dropdown/index.ts"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "steps",
+      "kind": "component",
+      "description": "步骤条",
+      "component": "HotaSteps",
+      "props": [
+        "space",
+        "active",
+        "direction",
+        "alignCenter",
+        "simple",
+        "finishStatus",
+        "processStatus",
+        "items"
+      ],
+      "events": [
+        "change"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [
+        "process",
+        "success",
+        "error"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/steps/index.vue",
+          "target": "src/components/steps/index.vue"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "variants": [
+        "process",
+        "success",
+        "error"
+      ]
+    },
+    {
+      "id": "menu",
+      "kind": "component",
+      "description": "菜单",
+      "component": "HotaMenu",
+      "props": [
+        "mode",
+        "defaultActive",
+        "defaultOpeneds",
+        "uniqueOpened",
+        "router",
+        "menuTrigger",
+        "collapse",
+        "backgroundColor",
+        "textColor",
+        "activeTextColor",
+        "closeOnClickOutside",
+        "collapseTransition",
+        "ellipsis",
+        "popperOffset",
+        "ellipsisIcon",
+        "popperEffect",
+        "popperClass",
+        "popperStyle",
+        "showTimeout",
+        "hideTimeout",
+        "persistent",
+        "modelValue",
+        "items",
+        "collapsed",
+        "showIcon",
+        "opened"
+      ],
+      "events": [
+        "close",
+        "open",
+        "select",
+        "update:modelValue"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [
+        "expanded",
+        "collapsed"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/menu/index.vue",
+          "target": "src/components/menu/index.vue"
+        },
+        {
+          "source": "assets/reusable/menu/nodes.vue",
+          "target": "src/components/menu/nodes.vue"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "variants": [
+        "expanded",
+        "collapsed"
+      ]
+    },
+    {
+      "id": "tabs",
+      "kind": "component",
+      "description": "标签页",
+      "component": "HotaTabs",
+      "props": [
+        "type",
+        "closable",
+        "addable",
+        "modelValue",
+        "defaultValue",
+        "editable",
+        "tabPosition",
+        "beforeLeave",
+        "stretch",
+        "tabindex",
+        "variant"
+      ],
+      "events": [
+        "update:modelValue",
+        "tabClick",
+        "tabChange",
+        "edit",
+        "tabRemove",
+        "tabAdd"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [
+        "text",
+        "card"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/tabs/index.vue",
+          "target": "src/components/tabs/index.vue"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "variants": [
+        "text",
+        "card"
+      ]
+    },
+    {
+      "id": "dialog",
+      "kind": "component",
+      "description": "对话框",
+      "component": "HotaDialog",
+      "props": [
+        "center",
+        "alignCenter",
+        "closeIcon",
+        "draggable",
+        "overflow",
+        "fullscreen",
+        "headerClass",
+        "bodyClass",
+        "footerClass",
+        "showClose",
+        "title",
+        "ariaLevel",
+        "appendToBody",
+        "appendTo",
+        "beforeClose",
+        "destroyOnClose",
+        "closeOnClickModal",
+        "closeOnPressEscape",
+        "lockScroll",
+        "modal",
+        "modalPenetrable",
+        "openDelay",
+        "closeDelay",
+        "top",
+        "modelValue",
+        "modalClass",
+        "width",
+        "zIndex",
+        "trapFocus",
+        "headerAriaLevel",
+        "transition",
+        "primaryAction",
+        "status",
+        "cancelLabel",
+        "closeLabel"
+      ],
+      "events": [
+        "open",
+        "opened",
+        "close",
+        "closed",
+        "update:modelValue",
+        "openAutoFocus",
+        "closeAutoFocus",
+        "action"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "dependencies": [
+        "button-actions"
+      ],
+      "files": [
+        {
+          "source": "assets/reusable/dialog/index.vue",
+          "target": "src/components/dialog/index.vue"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "variants": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    {
+      "id": "statistic",
+      "kind": "component",
+      "description": "统计数据",
+      "component": "HotaStatistic",
+      "props": [
+        "decimalSeparator",
+        "groupSeparator",
+        "precision",
+        "formatter",
+        "value",
+        "prefix",
+        "suffix",
+        "title",
+        "valueStyle",
+        "variant",
+        "period",
+        "periodOptions",
+        "icon",
+        "iconTone",
+        "unit",
+        "suffixText"
+      ],
+      "events": [
+        "update:period"
+      ],
+      "slots": [
+        "default"
+      ],
+      "states": [
+        "vertical",
+        "vertical-icon",
+        "vertical-filter",
+        "inline"
+      ],
+      "dependencies": [
+        "select"
+      ],
+      "files": [
+        {
+          "source": "assets/reusable/statistic/index.vue",
+          "target": "src/components/statistic/index.vue"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "variants": [
+        "vertical",
+        "vertical-icon",
+        "vertical-filter",
+        "inline"
+      ]
+    },
+    {
+      "id": "tree",
+      "kind": "component",
+      "description": "树形控件",
+      "component": "HotaTree",
+      "props": [
+        "data",
+        "emptyText",
+        "renderAfterExpand",
+        "nodeKey",
+        "checkStrictly",
+        "defaultExpandAll",
+        "expandOnClickNode",
+        "checkOnClickNode",
+        "checkOnClickLeaf",
+        "checkDescendants",
+        "autoExpandParent",
+        "defaultCheckedKeys",
+        "defaultExpandedKeys",
+        "currentNodeKey",
+        "renderContent",
+        "showCheckbox",
+        "draggable",
+        "allowDrag",
+        "allowDrop",
+        "props",
+        "lazy",
+        "highlightCurrent",
+        "load",
+        "filterNodeMethod",
+        "accordion",
+        "indent",
+        "icon",
+        "modelValue",
+        "selectionMode",
+        "showLine",
+        "showIcon",
+        "editable"
+      ],
+      "events": [
+        "check-change",
+        "current-change",
+        "node-click",
+        "node-contextmenu",
+        "node-collapse",
+        "node-expand",
+        "check",
+        "node-drag-start",
+        "node-drag-end",
+        "node-drop",
+        "node-drag-leave",
+        "node-drag-enter",
+        "node-drag-over",
+        "edit",
+        "delete",
+        "update:modelValue"
+      ],
+      "slots": [],
+      "states": [
+        "single",
+        "radio",
+        "multiple"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/tree/index.vue",
+          "target": "src/components/tree/index.vue"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "variants": [
+        "single",
+        "radio",
+        "multiple"
+      ]
     }
   ]
 }

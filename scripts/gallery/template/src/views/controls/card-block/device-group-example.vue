@@ -1,7 +1,7 @@
 <template>
   <DeviceGroupCard editable @edit="editGroup" @delete="deleteGroup" :static-groups="staticGroups" :dynamic-groups="dynamicGroups"
     :selected-id="selectedId" @create="openGroupEditor" @select="$emit('select', $event)" />
-  <AssetDialog v-model="actionOpen" :title="deleting ? '删除分组' : '编辑分组'"
+  <HotaDialog v-model="actionOpen" :title="deleting ? '删除分组' : '编辑分组'"
     :status="deleting ? 'error' : undefined"
     :primary-action="deleting ? { id: 'delete', label: '删除', type: 'danger' } : { id: 'save', label: '保存', disabled: !!nameError }"
     @action="$event === 'cancel' ? (actionOpen = false) : saveAction()">
@@ -14,8 +14,8 @@
         <el-input v-model="draftDescription" type="textarea" :rows="3" maxlength="200" show-word-limit placeholder="请输入描述" />
       </el-form-item>
     </el-form>
-  </AssetDialog>
-  <AssetDialog v-model="groupEditorOpen" :title="groupType === 'static' ? '新建静态分组' : '新建动态分组'"
+  </HotaDialog>
+  <HotaDialog v-model="groupEditorOpen" :title="groupType === 'static' ? '新建静态分组' : '新建动态分组'"
     :primary-action="{ id: 'save', label: '创建', disabled: !canCreateGroup }"
     @action="handleGroupEditorAction">
     <div class="gallery-stack">
@@ -27,11 +27,11 @@
         <el-option v-for="rule in groupRules" :key="rule.id" :label="rule.label" :value="rule.id" />
       </el-select>
     </div>
-  </AssetDialog>
+  </HotaDialog>
 </template>
 
 <script lang="ts">
-import AssetDialog from "../dialog/asset-dialog.vue";
+import HotaDialog from "../../../components/dialog/index.vue";
 import { computed, onMounted, ref } from "vue";
 import { groupRules } from "../../../api/group-devices.ts";
 import type { GroupRule } from "../../../api/group-devices.ts";
@@ -39,7 +39,7 @@ import DeviceGroupCard from "../../../components/card-block/device-group-card.vu
 
 export default {
   name: "GalleryDeviceGroupExample",
-  components: { AssetDialog, DeviceGroupCard },
+  components: { HotaDialog, DeviceGroupCard },
   props: { selectedId: String },
   emits: ["select", "static-groups"],
   setup(props, { emit }) {

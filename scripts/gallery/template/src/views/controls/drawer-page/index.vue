@@ -35,7 +35,7 @@
           v-model="drawerOpen" :device-name="selectedDevice.name" v-bind="deviceDetails"
           :groups="selectedGroups" @action="openDeviceAction" />
 
-        <AssetDialog v-model="deviceActionOpen" append-to-body
+        <HotaDialog v-model="deviceActionOpen" append-to-body
           :title="deviceAction === 'delete' ? '删除设备' : '加入分组'" :status="deviceAction === 'delete' ? 'error' : undefined"
           :primary-action="{ id: 'confirm', type: deviceAction === 'delete' ? 'danger' : 'primary', label: deviceAction === 'delete' ? '删除' : '加入', disabled: deviceAction !== 'delete' && !selectedGroupName }"
           @action="applyDeviceAction">
@@ -44,14 +44,14 @@
             <el-option v-for="group in availableGroups" :key="group.name" :label="group.name" :value="group.name"
               :disabled="selectedGroups.some(item => item.name === group.name)" />
           </el-select>
-        </AssetDialog>
+        </HotaDialog>
       </template>
     </DrawerPage>
   </section>
 </template>
 
 <script lang="ts">
-import AssetDialog from "../dialog/asset-dialog.vue";
+import HotaDialog from "../../../components/dialog/index.vue";
 import { computed, ref } from "vue";
 import { Icon } from "../../../../assets/shared/icon.js";
 import { sampleRecords } from "../../../api/preview.ts";
@@ -64,7 +64,7 @@ import DeviceTableCard from "../../../components/card-block/device-table-card.vu
 
 export default {
   name: "GalleryDrawerPageSample",
-  components: { AssetDialog,
+  components: { HotaDialog,
     Icon, DrawerPage, CardGroup, DeviceDetailDrawer, SectionCard, DeviceStatistic, DeviceTableCard,
   },
   setup() {

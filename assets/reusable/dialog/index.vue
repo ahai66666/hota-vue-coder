@@ -11,19 +11,19 @@
     </template>
     <slot />
     <template #footer>
-      <ButtonActions size="large" :primary-action="primaryAction || { id: 'close', label: '关闭' }"
-        :secondary-actions="primaryAction ? [{ id: 'cancel', label: '取消' }] : []"
-        @action="primaryAction ? $emit('action', $event) : $emit('update:modelValue', false)" />
+      <slot name="footer"><ButtonActions size="large" :primary-action="primaryAction || { id: 'close', label: closeLabel }"
+        :secondary-actions="primaryAction ? [{ id: 'cancel', label: cancelLabel }] : []"
+        @action="primaryAction ? $emit('action', $event) : $emit('update:modelValue', false)" /></slot>
     </template>
   </el-dialog>
 </template>
 
 <script lang="ts">
-import { Icon } from "../../../../assets/shared/icon.js";
-import ButtonActions from "../../../components/button-actions/index.vue";
+import { Icon } from "../../../assets/shared/icon.js";
+import ButtonActions from "../button-actions/index.vue";
 
 export default {
-  name: "AssetDialog",
+  name: "HotaDialog",
   inheritAttrs: false,
   components: { Icon, ButtonActions },
   props: {
@@ -32,6 +32,8 @@ export default {
     size: { type: String, default: "small" },
     status: String,
     primaryAction: Object,
+    cancelLabel: { type: String, default: "取消" },
+    closeLabel: { type: String, default: "关闭" },
   },
   emits: ["update:modelValue", "action"],
   setup() {

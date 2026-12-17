@@ -2,12 +2,20 @@
   "id": "statistic",
   "name": "统计数据",
   "english": "Statistic",
-  "keywords": ["展示在线设备总数", "单个带单位指标", "纵向统计（无图标）", "纵向统计（带图标）", "纵向统计（带图标和筛选）", "按时间筛选统计值", "横向统计"],
+  "keywords": [
+    "展示在线设备总数",
+    "单个带单位指标",
+    "纵向统计（无图标）",
+    "纵向统计（带图标）",
+    "纵向统计（带图标和筛选）",
+    "按时间筛选统计值",
+    "横向统计"
+  ],
   "when": "展示一个通用数值和单位，或通过标题后的单选器切换单个指标的统计范围。设备首页的只读状态计数选设备统计卡片，点击指标筛选同页表格选设备统计页签。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。 装饰图标从 assets/shared/icon.js 导入 DecorativeIcon。",
-  "api": "Statistic 的 title / value 用于设置标题和值，suffix 用于设置单位。",
+  "use": "装配 statistic，从 src/components/statistic/index.vue 默认导入 HotaStatistic。",
+  "api": "variant 可选 vertical、vertical-icon、vertical-filter、inline。title、value、unit 指定标题、数值与单位。icon、icon-tone 配置图标。筛选时 period-options 传字符串列表，v-model:period 绑定周期，suffix-text 配置后缀。",
   "language": "vue",
-  "example": "<el-statistic title=\"在线设备\" :value=\"onlineCount\" suffix=\"台\" />\n<el-statistic title=\"在线设备\" :value=\"onlineCount\" suffix=\"台\">\n  <template #prefix>\n    <DecorativeIcon class=\"hota-statistic-icon\" size=\"large\" tone=\"blue\">\n      <svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" fill=\"currentColor\">\n        <path fill-rule=\"evenodd\" d=\"M5 3a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5Zm1 3h2v2H6V6Zm-1 7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5Zm1 3h2v2H6v-2Z\" />\n      </svg>\n    </DecorativeIcon>\n  </template>\n</el-statistic>\n<el-statistic class=\"hota-statistic-inline\" title=\"在线设备\" :value=\"onlineCount\" />\n<el-statistic :value=\"peaks[period]\" suffix=\"台\">\n  <template #prefix>\n    <DecorativeIcon class=\"hota-statistic-icon\" size=\"large\" tone=\"blue\">\n      <Icon name=\"server-filled\" size=\"100%\" />\n    </DecorativeIcon>\n  </template>\n  <template #title>\n    <span class=\"hota-statistic-filter\">\n      <span>在线设备（</span>\n      <el-select v-model=\"period\" class=\"hota-select--borderless\" aria-label=\"在线设备统计周期\">\n        <el-option v-for=\"(_, label) in peaks\" :key=\"label\" :label=\"label\" :value=\"label\" />\n      </el-select>\n      <span>峰值）</span>\n    </span>\n  </template>\n</el-statistic>",
+  "example": "<HotaStatistic variant=\"vertical-icon\" title=\"在线设备\" :value=\"online\" unit=\"台\" />\n<HotaStatistic variant=\"vertical-filter\" title=\"在线设备\" :value=\"peaks[period]\" unit=\"台\" v-model:period=\"period\" :period-options=\"Object.keys(peaks)\" />",
   "source": "scripts/gallery/template/src/views/controls/statistic/index.vue",
   "preview": "#controls/statistic",
   "elementPlus": "2.13.1",
@@ -66,6 +74,11 @@
   ],
   "implementation": {
     "runtime": "ElStatistic",
-    "style": "scripts/preview/assets/style/element/statistic.css"
-  }
+    "style": "scripts/preview/assets/style/element/statistic.css",
+    "source": "assets/reusable/statistic/index.vue"
+  },
+  "assetId": "statistic",
+  "assetSources": [
+    "assets/reusable/statistic/index.vue"
+  ]
 }

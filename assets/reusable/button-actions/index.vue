@@ -7,7 +7,7 @@
       :disabled="action.disabled"
       @click="$emit('action', action.id)"
     >{{ action.label }}</el-button>
-    <el-button v-if="primaryAction" :type="primaryAction.type ?? 'primary'" :size="size" :disabled="primaryAction.disabled" @click="$emit('action', primaryAction.id)">
+    <el-button v-if="primaryAction" :type="primaryAction.type ?? 'primary'" :size="size" :loading="primaryAction.loading" :disabled="primaryAction.disabled" @click="$emit('action', primaryAction.id)">
       {{ primaryAction.label }}
     </el-button>
   </div>
@@ -22,6 +22,7 @@ type ButtonAction = {
   id: string;
   label: string;
   disabled?: boolean;
+  loading?: boolean;
 };
 
 export default {

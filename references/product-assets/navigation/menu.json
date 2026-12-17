@@ -11,10 +11,10 @@
     "侧栏菜单"
   ],
   "when": "用户在应用的模块或页面之间导航，例如从设备管理切到运维报表。页面中的同级内容切换用 Tabs，侧栏容器用 Aside Block。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。 导航图标从 assets/shared/icon.js 导入 Icon。",
-  "api": "mode：方向；default-active：默认高亮项；@select：接收所选 index。 collapse 控制纵向菜单折叠。",
+  "use": "装配 menu，从 src/components/menu/index.vue 默认导入 HotaMenu。",
+  "api": "items 为 { id, label, icon?, disabled?, children? } 数组，id 使用字符串。一级使用线性图标。v-model 绑定选中 ID，opened 传初始展开 ID 列表，collapsed 控制侧栏折叠，show-icon 控制一级图标。select 事件负责业务跳转。",
   "language": "vue",
-  "example": "<el-menu :collapse=\"menuCollapsed\" :collapse-transition=\"false\" aria-label=\"设备菜单\" :default-openeds=\"['devices', 'inventory']\">\n  <el-sub-menu index=\"devices\">\n    <template #title>\n      <Icon v-if=\"menuCollapsed || showPrimaryMenuIcons\" class=\"hota-menu-leading-icon\" name=\"server\" size=\"1rem\" />\n      <span>设备管理</span>\n    </template>\n    <el-sub-menu index=\"inventory\">\n      <template #title>设备资源</template>\n      <el-menu-item index=\"设备列表\">设备列表</el-menu-item>\n      <el-menu-item index=\"设备分组\">设备分组</el-menu-item>\n    </el-sub-menu>\n    <el-menu-item index=\"设备告警\">设备告警</el-menu-item>\n  </el-sub-menu>\n  <el-sub-menu index=\"reports\">\n    <template #title>\n      <Icon v-if=\"menuCollapsed || showPrimaryMenuIcons\" class=\"hota-menu-leading-icon\" name=\"file-chart-column\" size=\"1rem\" />\n      <span>运维报表</span>\n    </template>\n    <el-menu-item index=\"运行报告\">运行报告</el-menu-item>\n  </el-sub-menu>\n  <el-menu-item index=\"系统设置\">\n    <Icon v-if=\"menuCollapsed || showPrimaryMenuIcons\" class=\"hota-menu-leading-icon\" name=\"settings\" size=\"1rem\" />\n    <template #title>系统设置</template>\n  </el-menu-item>\n</el-menu>",
+  "example": "<HotaMenu v-model=\"active\" :items=\"items\" :collapsed=\"collapsed\" :opened=\"opened\" @select=\"navigate\" />",
   "source": "scripts/gallery/template/src/views/controls/menu/index.vue",
   "preview": "#controls/menu",
   "elementPlus": "2.13.1",
@@ -90,6 +90,12 @@
   "setup": "showPrimaryMenuIcons 为 true 时使用有图标变体，为 false 时隐藏整组一级菜单的前置图标。 menuCollapsed 控制折叠状态，折叠时显示一级图标。",
   "implementation": {
     "runtime": "ElMenu / ElSubMenu / ElMenuItem",
-    "style": "scripts/preview/assets/style/element/menu.css"
-  }
+    "style": "scripts/preview/assets/style/element/menu.css",
+    "source": "assets/reusable/menu/index.vue"
+  },
+  "assetId": "menu",
+  "assetSources": [
+    "assets/reusable/menu/index.vue",
+    "assets/reusable/menu/nodes.vue"
+  ]
 }

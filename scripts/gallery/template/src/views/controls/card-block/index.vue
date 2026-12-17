@@ -67,10 +67,10 @@
               @action="(type, name) => handleStackedLegendAction(example.id, type, name)" />
           </TitledCard>
         </div>
-        <AssetDialog v-model="versionListOpen" title="全部版本" size="medium">
+        <HotaDialog v-model="versionListOpen" title="全部版本" size="medium">
           <HotaDataTable :data="versions"
             :columns="[{ key: 'name', title: '版本' }, { key: 'value', title: '设备数量（台）' }]" />
-        </AssetDialog>
+        </HotaDialog>
         <DeviceGroupExample />
         <DeviceTableCard title="设备列表" :records="sampleRecords" :selectable="false" :show-toolbar="false">
           <template #actions>
@@ -116,7 +116,7 @@
             <AdvancedFilter v-model="deviceFilters" :fields="fields" @save="saveDeviceFilters" />
           </template>
         </DeviceTableCard>
-        <AssetDialog v-model="deviceBatchOpen" :title="deviceBatchTitle" :status="deviceBatchAction === 'delete' ? 'error' : undefined"
+        <HotaDialog v-model="deviceBatchOpen" :title="deviceBatchTitle" :status="deviceBatchAction === 'delete' ? 'error' : undefined"
           :primary-action="deviceBatchConfirm"
           @action="handleDeviceBatchAction">
           <p v-if="deviceBatchAction === 'delete'">确定删除选中的 {{ deviceBatchIds.length }} 台设备？</p>
@@ -130,7 +130,7 @@
               </el-select>
             </el-form-item>
           </el-form>
-        </AssetDialog>
+        </HotaDialog>
       </section>
       <section v-if="!example" class="gallery-card-example" aria-labelledby="untitled-card-four">
         <h3 id="untitled-card-four">卡片四 · 步骤条</h3>
@@ -148,7 +148,7 @@
 </template>
 
 <script lang="ts">
-import AssetDialog from "../dialog/asset-dialog.vue";
+import HotaDialog from "../../../components/dialog/index.vue";
 import { computed, ref, toRaw } from "vue";
 import { ElMessage } from "element-plus";
 import AdvancedFilter from "../../../components/advanced-filter/index.vue";
@@ -173,7 +173,7 @@ import TitledCard from "../../../components/card-block/titled-card.vue";
 
 export default {
   name: "GalleryCardBlockSample",
-  components: { AssetDialog, AdvancedFilter, ButtonActions, Chart, ChartBottomLegend, CircularChartRight, DeviceGroupExample, DeviceInfoCard, DeviceRecordDrawer, DeviceStatistic, DeviceTableCard, HotaDataTable, Icon, SectionCard, StepsCard, TabbedDeviceTableCard, TitledCard },
+  components: { HotaDialog, AdvancedFilter, ButtonActions, Chart, ChartBottomLegend, CircularChartRight, DeviceGroupExample, DeviceInfoCard, DeviceRecordDrawer, DeviceStatistic, DeviceTableCard, HotaDataTable, Icon, SectionCard, StepsCard, TabbedDeviceTableCard, TitledCard },
   props: { variant: String, example: String },
   setup() {
     const selectable = ref(true);

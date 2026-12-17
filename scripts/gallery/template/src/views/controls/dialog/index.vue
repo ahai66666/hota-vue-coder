@@ -16,12 +16,12 @@
         </el-button>
       </div>
     </section>
-    <AssetDialog v-model="dialog" :title="dialogExample.title" :status="dialogExample.type"
+    <HotaDialog v-model="dialog" :title="dialogExample.title" :status="dialogExample.type"
       :primary-action="{ id: 'confirm', label: '确认' }"
       @action="dialog = false">
       <p>{{ dialogExample.message }}</p>
-    </AssetDialog>
-    <AssetDialog v-model="customDialog" title="编辑设备" :size="customSize"
+    </HotaDialog>
+    <HotaDialog v-model="customDialog" title="编辑设备" :size="customSize"
       :primary-action="{ id: 'save', label: '保存', disabled: !draftDeviceName.trim() }"
       @action="handleCustomDialogAction">
       <el-form label-position="top" @submit.prevent="handleCustomDialogAction('save')">
@@ -29,17 +29,17 @@
           <el-input v-model="draftDeviceName" />
         </el-form-item>
       </el-form>
-    </AssetDialog>
+    </HotaDialog>
   </section>
 </template>
 
 <script lang="ts">
-import AssetDialog from "./asset-dialog.vue";
+import HotaDialog from "../../../components/dialog/index.vue";
 import { ref } from "vue";
 
 export default {
   name: "GalleryDialogSample",
-  components: { AssetDialog },
+  components: { HotaDialog },
   setup() {
     const dialog = ref(false);
     const dialogExamples = [

@@ -11,46 +11,10 @@
       <el-switch v-model="showTreeLines" aria-label="显示层级连线" />
       <span>显示层级连线</span>
     </div>
-    <el-tree ref="treeView" :data="tree" node-key="id" :default-expanded-keys="expandedTreeKeys" :indent="24"
-      :show-checkbox="treeSelectionMode === 'multiple'" :highlight-current="treeSelectionMode === 'single'"
-      :current-node-key="treeCurrentKey" @node-click="treeCurrentKey = $event.id"
-      :expand-on-click-node="treeSelectionMode === 'multiple'"
-      class="hota-selectable-tree" :class="{ 'hota-tree-with-lines': showTreeLines }">
-      <template #default="{ node }">
-        <span v-if="showTreeLines" class="hota-tree-node-lines" aria-hidden="true" :style="{ '--hota-tree-level': node.level }">
-          <span v-if="node.level > 1" class="hota-tree-node-lines__branch"></span>
-          <span v-if="node.expanded && !node.isLeaf" class="hota-tree-node-lines__stem"></span>
-        </span>
-        <el-radio
-          v-if="treeSelectionMode === 'radio'"
-          v-model="treeCurrentKey"
-          class="hota-tree-node-radio"
-          name="hota-gallery-tree-node"
-          :value="node.key"
-          :label="node.label"
-          @click.stop
-          @keydown.stop
-        />
-        <span class="hota-tree-node-label">
-          <Icon v-if="showTreeIcons" class="hota-tree-node-label__icon" name="folder" size="var(--size_level8)" />
-          <span class="hota-tree-node-name" :title="node.data.description || node.label">{{ node.label }}</span>
-        </span>
-        <span v-if="treeSelectionMode === 'single'" class="hota-tree-more" @click.stop @keydown.stop>
-          <el-dropdown trigger="click" placement="bottom-end" @command="openAction(node.data, $event)">
-            <el-button text size="small" class="hota-icon-button" :aria-label="node.label + '更多操作'" title="更多操作">
-              <Icon name="ellipsis" size="1rem" />
-            </el-button>
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item command="edit">编辑</el-dropdown-item>
-                <el-dropdown-item command="delete">删除</el-dropdown-item>
-              </el-dropdown-menu>
-            </template>
-          </el-dropdown>
-        </span>
-      </template>
-    </el-tree>
-    <AssetDialog v-model="visible" :title="deleting ? '删除节点' : '编辑节点'" :status="deleting ? 'error' : undefined"
+    <HotaTree ref="treeView" v-model="treeCurrentKey" :data="tree" :default-expanded-keys="expandedTreeKeys"
+      :selection-mode="treeSelectionMode" :show-icon="showTreeIcons" :show-line="showTreeLines" editable
+      @edit="openAction($event, 'edit')" @delete="openAction($event, 'delete')" />
+    <HotaDialog v-model="visible" :title="deleting ? '删除节点' : '编辑节点'" :status="deleting ? 'error' : undefined"
       :primary-action="deleting ? { id: 'delete', label: '删除', type: 'danger' } : { id: 'save', label: '保存', disabled: !name.trim() }"
       @action="$event === 'cancel' ? (visible = false) : confirm()">
       <p v-if="deleting">确定删除「{{ name }}」{{ descendants ? '及其下属的 ' + descendants + ' 个节点' : '' }}？删除后无法恢复。</p>
@@ -62,20 +26,20 @@
           <el-input v-model="description" type="textarea" :rows="3" maxlength="200" show-word-limit placeholder="请输入描述" />
         </el-form-item>
       </el-form>
-    </AssetDialog>
+    </HotaDialog>
   </section>
 </template>
 
 <script lang="ts">
-import AssetDialog from "../dialog/asset-dialog.vue";
+import HotaDialog from "../../../components/dialog/index.vue";
 import { ref } from "vue";
-import { Icon } from "../../../../assets/shared/icon.js";
+import HotaTree from "../../../components/tree/index.vue";
 
 type TreeRow = { id: string; label: string; description?: string; children?: TreeRow[] };
 
 export default {
   name: "GalleryTreeSample",
-  components: { AssetDialog, Icon },
+  components: { HotaDialog, HotaTree },
   setup() {
     const radio = ref("标准");
     const treeSites = [

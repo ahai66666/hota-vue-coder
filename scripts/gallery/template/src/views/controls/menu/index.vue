@@ -7,42 +7,20 @@
       <el-switch :model-value="menuCollapsed" aria-label="折叠菜单" @update:model-value="setMenuCollapsed" />
       <span>折叠菜单</span>
     </div>
-    <el-menu class="hota-menu-motion" :class="{ 'hota-menu-motion--rail': menuCollapsed }" :collapse="iconRail" :collapse-transition="false" aria-label="设备菜单" :default-openeds="['devices', 'inventory']" @select="menu = $event">
-      <el-sub-menu index="devices">
-        <template #title>
-          <Icon v-if="iconRail || showPrimaryMenuIcons" class="hota-menu-leading-icon" name="server" size="1rem" />
-          <span class="hota-menu-motion__label">设备管理</span>
-        </template>
-        <el-sub-menu index="inventory">
-          <template #title>设备资源</template>
-          <el-menu-item index="设备列表">设备列表</el-menu-item>
-          <el-menu-item index="设备分组">设备分组</el-menu-item>
-        </el-sub-menu>
-        <el-menu-item index="设备告警">设备告警</el-menu-item>
-      </el-sub-menu>
-      <el-sub-menu index="reports">
-        <template #title>
-          <Icon v-if="iconRail || showPrimaryMenuIcons" class="hota-menu-leading-icon" name="file-chart-column" size="1rem" />
-          <span class="hota-menu-motion__label">运维报表</span>
-        </template>
-        <el-menu-item index="运行报告">运行报告</el-menu-item>
-      </el-sub-menu>
-      <el-menu-item index="系统设置">
-        <Icon v-if="iconRail || showPrimaryMenuIcons" class="hota-menu-leading-icon" name="settings" size="1rem" />
-        <template #title><span class="hota-menu-motion__label">系统设置</span></template>
-      </el-menu-item>
-    </el-menu>
+    <HotaMenu v-model="menu" :items="items" :opened="['devices', 'inventory']" :show-icon="showPrimaryMenuIcons"
+      class="hota-menu-motion" :class="{ 'hota-menu-motion--rail': menuCollapsed }" :collapsed="iconRail" aria-label="设备菜单" />
     <p class="gallery-note" aria-live="polite">{{ menu }}</p>
   </section>
 </template>
 
 <script lang="ts">
 import { onUnmounted, ref } from "vue";
-import { Icon } from "../../../../assets/shared/icon.js";
+import { items } from "../menu/items.ts";
+import HotaMenu from "../../../components/menu/index.vue";
 
 export default {
   name: "GalleryMenuSample",
-  components: { Icon },
+  components: { HotaMenu },
   setup() {
     const menu = ref("");
     const showPrimaryMenuIcons = ref(true);
@@ -61,7 +39,7 @@ export default {
     }
 
     onUnmounted(() => clearTimeout(collapseTimer));
-    return { menu, showPrimaryMenuIcons, menuCollapsed, iconRail, setMenuCollapsed };
+    return { items, menu, showPrimaryMenuIcons, menuCollapsed, iconRail, setMenuCollapsed };
   },
 };
 </script>

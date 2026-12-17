@@ -66,7 +66,7 @@
       </CardGroupColumns>
     </div>
   </section>
-  <AssetDialog v-model="editorOpen" :title="editorTitle"
+  <HotaDialog v-model="editorOpen" :title="editorTitle"
     :primary-action="{ id: 'save', label: editorMode === 'import' ? '导入' : '添加', disabled: reading || !inputText.trim() || !!inputError }"
     @action="saveEditor">
     <el-form label-position="top" @submit.prevent>
@@ -83,8 +83,8 @@
         <p v-else>目标分组「{{ selectedGroup.label }}」</p>
       </template>
     </el-form>
-  </AssetDialog>
-  <AssetDialog v-model="actionOpen" :title="batch ? (deleting ? '批量删除' : '批量移动') : (deleting ? '删除设备' : '移动分组')"
+  </HotaDialog>
+  <HotaDialog v-model="actionOpen" :title="batch ? (deleting ? '批量删除' : '批量移动') : (deleting ? '删除设备' : '移动分组')"
     :status="deleting ? 'error' : undefined"
     :primary-action="deleting ? { id: 'delete', label: '删除', type: 'danger' } : { id: 'move', label: '移动', disabled: !destination }"
     @action="confirmRowAction">
@@ -95,7 +95,7 @@
           aria-label="目标静态分组" placeholder="请选择其他静态分组" style="width: 100%" />
       </el-form-item>
     </el-form>
-  </AssetDialog>
+  </HotaDialog>
   <DeviceRecordDrawer v-model="drawerOpen" :record="detailDevice" :groups="detailGroups" />
 </template>
 
@@ -115,13 +115,13 @@ import DeviceTableCard from "../../../components/card-block/device-table-card.vu
 import StatusTag from "../../../components/status-tag/index.vue";
 import TableActions from "../../../components/table/actions.vue";
 import HotaUpload from "../../../components/upload/index.vue";
-import AssetDialog from "../dialog/asset-dialog.vue";
+import HotaDialog from "../../../components/dialog/index.vue";
 import DeviceRecordDrawer from "../device-record-drawer.vue";
 
 export default {
   name: "GalleryCardGroupSample",
   props: { example: String },
-  components: { HotaUpload, AssetDialog, ButtonActions, CardGroup, CardGroupColumns, DeviceGroupExample, DeviceInfoCard, SectionCard, DeviceStatistic, DeviceTableCard,
+  components: { HotaUpload, HotaDialog, ButtonActions, CardGroup, CardGroupColumns, DeviceGroupExample, DeviceInfoCard, SectionCard, DeviceStatistic, DeviceTableCard,
     StatusTag, TableActions, DeviceRecordDrawer },
   setup() {
     const fillGroupHeight = ref(false);

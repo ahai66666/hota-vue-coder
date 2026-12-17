@@ -2,12 +2,17 @@
   "id": "tree",
   "name": "树形控件",
   "english": "Tree",
-  "keywords": ["展开目录树", "浏览设备分组层级", "编辑树节点", "删除分组节点"],
+  "keywords": [
+    "展开目录树",
+    "浏览设备分组层级",
+    "编辑树节点",
+    "删除分组节点"
+  ],
   "when": "用户在页面中持续浏览、展开或勾选层级节点，例如浏览设备分组树。作为表单里的收起式取值控件时用 Tree Select。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "data 传入树数据，node-key 指定稳定节点标识。show-checkbox 启用多选，highlight-current 高亮直接点击的单选节点。带单选框时，在 #default 插槽放入 ElRadio，用同一个值同步 current-node-key 和节点点击。",
+  "use": "装配 tree，从 src/components/tree/index.vue 默认导入 HotaTree。",
+  "api": "selectionMode 可选 single、radio、multiple。节点含 id、label、description、children。v-model 绑定当前节点 ID，多选监听 check。show-icon、show-line 控制图标与连线。editable 在直接单选时发出 edit、delete，传节点数据。由调用方用 HotaDialog 确认后更新数据。",
   "language": "vue",
-  "example": "<el-tree :data=\"nodes\" node-key=\"id\" :indent=\"24\"\n  class=\"hota-selectable-tree\" :show-checkbox=\"treeSelectionMode === 'multiple'\"\n  :highlight-current=\"treeSelectionMode === 'single'\" :expand-on-click-node=\"treeSelectionMode === 'multiple'\"\n  :current-node-key=\"treeCurrentKey\" @node-click=\"treeCurrentKey = $event.id\" :class=\"{ 'hota-tree-with-lines': showTreeLines }\">\n  <template #default=\"{ node }\">\n    <span v-if=\"showTreeLines\" class=\"hota-tree-node-lines\" aria-hidden=\"true\" :style=\"{ '--hota-tree-level': node.level }\">\n      <span v-if=\"node.level > 1\" class=\"hota-tree-node-lines__branch\"></span>\n      <span v-if=\"node.expanded && !node.isLeaf\" class=\"hota-tree-node-lines__stem\"></span>\n    </span>\n    <el-radio\n      v-if=\"treeSelectionMode === 'radio'\"\n      v-model=\"treeCurrentKey\"\n      class=\"hota-tree-node-radio\"\n      name=\"device-tree-node\"\n      :value=\"node.key\"\n      :label=\"node.label\"\n      @click.stop\n      @keydown.stop\n    />\n    <span class=\"hota-tree-node-label\">\n      <Icon v-if=\"showIcons\" class=\"hota-tree-node-label__icon\" name=\"folder\" size=\"var(--size_level8)\" />\n      <span>{{ node.label }}</span>\n    </span>\n  </template>\n</el-tree>",
+  "example": "<HotaTree v-model=\"selectedId\" :data=\"nodes\" selection-mode=\"single\" show-line editable @edit=\"editNode\" @delete=\"confirmDelete\" />",
   "source": "scripts/gallery/template/src/views/controls/tree/index.vue",
   "preview": "#controls/tree",
   "elementPlus": "2.13.1",
@@ -55,6 +60,11 @@
   "setup": "在 setup() 中用 ref 保存 treeSelectionMode 和 treeCurrentKey。模式为 single、radio 或 multiple。若同页有多棵树，各树使用独立的单选框 name 和选中值。",
   "implementation": {
     "runtime": "ElTree",
-    "style": "scripts/preview/assets/style/element/tree.css"
-  }
+    "style": "scripts/preview/assets/style/element/tree.css",
+    "source": "assets/reusable/tree/index.vue"
+  },
+  "assetId": "tree",
+  "assetSources": [
+    "assets/reusable/tree/index.vue"
+  ]
 }
