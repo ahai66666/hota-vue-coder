@@ -17,8 +17,26 @@ try {
     const ids=option("--assets").split(",");
     if(ids.some(id=>!id)||new Set(ids).size!==ids.length)throw new Error("Duplicate or empty asset ID");
     const selected=new Map();
-    function select(id) { if(selected.has(id))return; const asset=catalog.assets.find(item=>item.id===id); if(!asset)throw new Error("Unknown asset: "+id); if(asset.kind==="builtin")throw new Error(id+" is already included in project assets; import its shared module");selected.set(id,asset);for(const dep of asset.dependencies)select(dep); }
-    ids.forEach(select);
+    const visiting = new Set();
+    function select(id, pathIds = []) {
+      if (visiting.has(id)) throw new Error("ASSET_CYCLE: " + [...pathIds, id].join(" -> "));
+      if (selected.has(id)) return;
+      const asset = catalog.assets.find(item => item.id === id);
+      if (!asset) throw new Error("Unknown asset: " + id);
+      if (asset.kind === "builtin") {
+        if (!pathIds.length) throw new Error(id+" is already included in project assets; import its shared module");
+        return;
+      }
+      const installed = project.installedAssets.find(item => item.id === id);
+      if (installed && Number(installed.version.split(".")[0]) > Number(asset.version.split(".")[0])) {
+        throw new Error("ASSET_VERSION: refusing downgrade of " + id);
+      }
+      visiting.add(id);
+      for (const dep of asset.dependencies) select(dep, [...pathIds, id]);
+      visiting.delete(id);
+      selected.set(id,asset);
+    }
+    ids.forEach(id => select(id));
     if ((selected.has("header-block") || selected.has("card-block")) && !fs.existsSync(path.join(root,"assets/icons/catalog.json"))) {
       throw new Error("HOTA_ICON_SNAPSHOT_REQUIRED: initialize a HOTA 0.3+ project or deliberately migrate its icon runtime before updating these assets.");
     }

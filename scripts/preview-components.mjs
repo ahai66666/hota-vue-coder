@@ -26,7 +26,7 @@ if ((args.length && (args.length !== 2 || args[0] !== "--port")) || !Number.isIn
 const temp = mkdtempSync(path.join(tmpdir(), "hota-gallery-"));
 process.on("exit", () => rmSync(temp, { recursive: true, force: true }));
 const folders = [gallery, productAssets, path.join(scripts, "preview/assets"), path.join(skill,"assets")];
-const samples = new Set(["upload","pagination","icon","chart","ip-input","section-card","tag","status-tag","read-only-form","advanced-filter","search-input","form-field","content-state","button-actions","header-block","aside-block","card-block","card-group","form-block","page-header","collapsible-menu","device-detail-drawer","first-level-page","second-level-page","third-level-page","drawer-page","step-task"]);
+const samples = new Set();
 let revision = 0;
 let current;
 let lastAttempt = "";
@@ -63,7 +63,9 @@ async function buildGallery() {
   const next = path.join(temp, "build-" + nextRevision);
   try {
     const catalog = JSON.parse(readFileSync(catalogFile,"utf8")).assets;
-    const assets = catalog.filter(item => samples.has(item.id) && item.kind !== "builtin").map(item => item.id);
+    samples.clear();
+    for (const item of catalog) samples.add(item.id);
+    const assets = catalog.filter(item => item.kind !== "builtin").map(item => item.id);
     await run("init.mjs","--legacy-layout","--project-dir",next);
     if (assets.length) await run("copy-assets.mjs","--dir",next,"--assets",assets.join(","));
     cpSync(template, next, { recursive: true });
