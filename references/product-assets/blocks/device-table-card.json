@@ -52,7 +52,7 @@
     "需要混排批量操作与常驻入口时，用 #toolbar-actions 接收 selected 并渲染 Button Actions，仅禁用依赖勾选的操作。可通过 batch-actions 配置 1 至 4 个 { id, label, disabled? } 批量操作，使用 batch-action 接收 { action, ids } 并执行业务逻辑。默认提供状态操作。调用方提供设备数据，并通过 status-change 接收 { ids, status } 更新共享记录或提交服务。开启 link-names 后由调用方处理 name-click，决定跳转或打开抽屉。",
     "右侧操作列的 #row-actions 插槽使用 TableActions 图标按钮组，从 src/components/table/actions.vue 导入。图标 ID 写入 hota-project.json 的 icons.include；工具栏的批量操作继续使用 ButtonActions。",
     "表格复用 HotaDataTable。拖动分隔线只改变左侧列宽，横向溢出时右上角显示列设置。使用 columns 和 #cell 配置自定义业务列及内容。",
-    "initial-query 在挂载时恢复 keyword、scope、page、pageSize。query-change 同步已提交查询。filters 由调用方保留。preference-key 可选，按应用、用户、表格区分，记忆列宽、顺序与显隐。只在允许本地偏好时启用。",
+    "独立列表页默认省略 title 和标题区 actions。首次进入且没有已保存的分页偏好时省略 pageSize，传入 10 会关闭自动适配。initial-query 在挂载时恢复 keyword、scope、page、pageSize。query-change 同步已提交查询。filters 由调用方保留。preference-key 可选，按应用、用户、表格区分，记忆列宽、顺序与显隐。只在允许本地偏好时启用。",
     "batch-pending 防重复操作。工具栏不显示已选数量。多选表格勾选后在分页总数后追加「，已选择 N 条」，清空勾选后只显示总数。翻页清空勾选。筛选结果总数少于 10 条时隐藏右侧翻页、跳页和每页条数选择器，保留左侧总数和已选数。"
   ],
   "language": "vue",
