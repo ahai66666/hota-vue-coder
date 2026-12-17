@@ -7,18 +7,20 @@
       <p class="hota-upload-title">{{ title }}</p>
       <p v-if="description" class="hota-upload-description">{{ description }}</p>
     </template>
-    <el-button v-else size="large">{{ buttonLabel }}</el-button>
+    <HotaButton v-else size="large">{{ buttonLabel }}</HotaButton>
   </el-upload>
   <p v-if="error" class="hota-upload-error" role="alert">{{ error }}</p>
 </template>
 
 <script lang="ts">
+
+import HotaButton from "../button/index.ts";
 import { Icon } from "../../../assets/shared/icon.js";
 
 export default {
   name: "HotaUpload",
   inheritAttrs: false,
-  components: { Icon },
+  components: { HotaButton, Icon },
   props: {
     drag: Boolean,
     autoUpload: Boolean,

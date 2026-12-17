@@ -3,7 +3,7 @@
     <div v-if="$slots.breadcrumb" :id="titleId" class="hota-page-header__breadcrumb">
       <slot name="breadcrumb" />
     </div>
-    <el-text v-else :id="titleId" :tag="titleTag" class="hota-text-page-title">{{ title }}</el-text>
+    <HotaText v-else :id="titleId" :tag="titleTag" class="hota-text-page-title">{{ title }}</HotaText>
     <div v-if="!$slots.breadcrumb && ($slots.description || $slots.actions)" class="hota-page-header__trailing">
       <div v-if="$slots.description" class="hota-page-header__description"><slot name="description" /></div>
       <div v-if="$slots.actions" class="hota-page-header__actions"><slot name="actions" /></div>
@@ -12,7 +12,10 @@
 </template>
 
 <script lang="ts">
+
+import HotaText from "../text/index.ts";
 export default {
+  components: { HotaText },
   name: "PageHeader",
   props: {
     title: String,

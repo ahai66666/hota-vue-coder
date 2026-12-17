@@ -2,12 +2,15 @@
   "id": "tag",
   "name": "标签与可选标签",
   "english": "Tag / Check Tag",
-  "keywords": ["业务分类标签", "点击标签切换选中"],
+  "keywords": [
+    "业务分类标签",
+    "点击标签切换选中"
+  ],
   "when": "给对象添加可见分类，例如显示设备标签。需要点击标签切换选中状态时用 Check Tag，展示业务状态时用 Status Tag。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。 可关闭标签按资产 ID tag 复制，从 src/components/tag/closable-tag.vue 导入 ClosableTag。",
+  "use": "装配 tag，从 src/components/tag/ 的 index.vue、check.vue、closable-tag.vue 分别导入 HotaTag、HotaCheckTag、ClosableTag。",
   "api": "色卡标签使用 hota-tag，data-hota-tag-size 选择 small 或 mini，data-hota-tag-color 选择色系。可选标签使用 el-check-tag 搭配 hota-tag，尺寸支持 medium、small、mini，使用 v-model:checked 管理选中状态。 ClosableTag 使用 label 设置文字，disabled 时隐藏移除按钮，关闭时触发 close。",
   "language": "vue",
-  "example": "<el-tag class=\"hota-tag\" data-hota-tag-size=\"small\" data-hota-tag-color=\"mint\">在线</el-tag>\n<el-tag class=\"hota-tag\" data-hota-tag-size=\"mini\" data-hota-tag-color=\"mint\">在线</el-tag>\n<el-check-tag class=\"hota-tag\" data-hota-tag-size=\"medium\" v-model:checked=\"onlineOnly\">仅在线设备</el-check-tag>\n<ClosableTag v-for=\"label in labels\" :key=\"label\" :label=\"label\" @close=\"removeLabel(label)\" />",
+  "example": "<HotaTag scale=\"mini\" color-name=\"blue\">在线</HotaTag>\n<HotaCheckTag v-model:checked=\"checked\">设备</HotaCheckTag>\n<ClosableTag label=\"设备\" @close=\"remove\" />",
   "source": "scripts/gallery/template/src/views/controls/tag/index.vue",
   "tokens": [
     [
@@ -77,10 +80,12 @@
   "implementation": {
     "runtime": "ElTag / ElCheckTag",
     "style": "scripts/preview/assets/style/element/tag.css",
-    "source": "assets/reusable/tag/closable-tag.vue"
+    "source": "assets/reusable/tag/index.vue"
   },
   "assetId": "tag",
   "assetSources": [
-    "assets/reusable/tag/closable-tag.vue"
+    "assets/reusable/tag/closable-tag.vue",
+    "assets/reusable/tag/index.vue",
+    "assets/reusable/tag/check.vue"
   ]
 }

@@ -2,9 +2,9 @@
   <section class="gallery-box gallery-stack" data-component="advanced-filter">
     <div class="gallery-row">
       <label for="advanced-filter-field-count">字段数量</label>
-      <el-select id="advanced-filter-field-count" v-model="fieldCount" style="width: 96px">
+      <HotaSelect id="advanced-filter-field-count" v-model="fieldCount" style="width: 96px">
         <el-option v-for="count in fieldCounts" :key="count" :label="count + ' 个'" :value="count" />
-      </el-select>
+      </HotaSelect>
     </div>
     <AdvancedFilter v-model="applied" :fields="fields" @save="saveConditions" />
     <div aria-live="polite">
@@ -15,6 +15,8 @@
 </template>
 
 <script lang="ts">
+
+import HotaSelect from "../../../components/select/index.vue";
 import { computed, ref } from "vue";
 import AdvancedFilter from "../../../components/advanced-filter/index.vue";
 
@@ -22,7 +24,7 @@ type FilterValues = Record<string, string | number | (string | number)[] | null>
 
 export default {
   name: "GalleryAdvancedFilterSample",
-  components: { AdvancedFilter },
+  components: { HotaSelect, AdvancedFilter },
   setup() {
     const selectFields = [
       { id: "deviceType", label: "设备类型", values: ["网关", "交换机", "接入点"] },

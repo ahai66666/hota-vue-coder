@@ -1,9 +1,12 @@
 <template>
   <section class="gallery-box gallery-stack" data-component="empty">
-    <el-empty description="暂无设备记录" />
+    <HotaEmpty description="暂无设备记录" />
   </section>
 </template>
 
 <script lang="ts">
-export default { name: "GalleryEmptySample" };
+
+import HotaEmpty from "../../../components/empty/index.ts";
+export default {
+  components: { HotaEmpty }, name: "GalleryEmptySample" };
 </script>

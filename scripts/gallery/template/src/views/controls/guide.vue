@@ -39,14 +39,14 @@
       <summary>{{ info.language === 'ts' ? 'TypeScript 用法' : 'Vue 模板用法' }}</summary>
       <div class="gallery-guide-example">
         <pre><code>{{ info.example }}</code></pre>
-        <el-button size="small" @click="copyExample(info.example)">复制示例</el-button>
+        <HotaButton size="small" @click="copyExample(info.example)">复制示例</HotaButton>
         <span class="gallery-note" role="status">{{ copyStatus }}</span>
       </div>
       <details v-if="info.fullExample">
         <summary>完整示例</summary>
         <div class="gallery-guide-example">
           <pre><code>{{ info.fullExample }}</code></pre>
-          <el-button size="small" @click="copyExample(info.fullExample)">复制完整示例</el-button>
+          <HotaButton size="small" @click="copyExample(info.fullExample)">复制完整示例</HotaButton>
         </div>
       </details>
       <p v-if="info.setup" class="gallery-note">{{ info.setup }}</p>
@@ -62,9 +62,12 @@
 </template>
 
 <script lang="ts">
+
+import HotaButton from "../../components/button/index.ts";
 import { ref } from "vue";
 
 export default {
+  components: { HotaButton },
   props: { info: { type: Object, required: true }, variants: Array },
   setup() {
     const copyStatus = ref("");

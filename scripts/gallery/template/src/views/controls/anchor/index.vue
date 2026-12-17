@@ -2,11 +2,11 @@
   <section class="gallery-box gallery-stack" data-component="anchor">
     <div class="official-anchor-layout">
       <nav class="official-anchor-nav" aria-label="页面锚点">
-        <el-anchor container="#official-anchor-scroll" select-scroll-top
+        <HotaAnchor container="#official-anchor-scroll" select-scroll-top
           @click="event => event.preventDefault()">
           <el-anchor-link href="#official-anchor-start" title="设备概况" />
           <el-anchor-link href="#official-anchor-end" title="运行记录" />
-        </el-anchor>
+        </HotaAnchor>
       </nav>
       <div id="official-anchor-scroll" class="official-scroll-window" role="region" aria-label="设备详情内容" tabindex="0">
         <section class="official-anchor-section" aria-labelledby="official-anchor-start">
@@ -23,7 +23,10 @@
 </template>
 
 <script lang="ts">
+
+import HotaAnchor from "../../../components/anchor/index.ts";
 export default {
+  components: { HotaAnchor },
   name: "GalleryAnchorSample",
   setup() {
     return {  };

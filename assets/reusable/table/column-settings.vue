@@ -1,35 +1,39 @@
 <template>
   <div class="hota-table-settings" @click.stop>
     <span v-if="label">{{ label }}</span>
-    <el-popover v-if="showWhenFits || (overflow ?? hasHorizontalOverflow) || hidden.size > 0" placement="bottom-end" trigger="click" :width="208" :show-arrow="false" :popper-options="popperOptions" @hide="dragging = null">
+    <HotaPopover v-if="showWhenFits || (overflow ?? hasHorizontalOverflow) || hidden.size > 0" placement="bottom-end" trigger="click" :width="208" :show-arrow="false" :popper-options="popperOptions" @hide="dragging = null">
       <template #reference>
-        <el-button size="small" class="hota-icon-button" text aria-label="列设置" title="列设置">
+        <HotaButton size="small" class="hota-icon-button" text aria-label="列设置" title="列设置">
           <Icon name="settings" size="1rem" style="color: var(--color-text-secondary)" />
-        </el-button>
+        </HotaButton>
       </template>
       <ul class="hota-table-settings__list" aria-label="显示列">
         <li v-for="column in columns" :key="column.key"
           @dragover.prevent="dragOver(column.key, $event)" @drop.prevent="dragging = null">
-          <el-button size="small" text class="hota-icon-button hota-column-grip" draggable="true"
+          <HotaButton size="small" text class="hota-icon-button hota-column-grip" draggable="true"
             :aria-label="'移动' + column.title + '列'" title="拖动调整列顺序"
             @dragstart="startDrag(column.key, $event)" @dragend="dragging = null"
             @keydown.up.stop.prevent="moveBy(column.key, -1)" @keydown.down.stop.prevent="moveBy(column.key, 1)">
             <Icon name="grip-vertical" size="1rem" />
-          </el-button>
+          </HotaButton>
           <span>{{ column.title }}</span>
-          <el-switch size="small" :disabled="column.configurable === false || (!hidden.has(column.key) && columns.length - hidden.size <= 1)" :aria-label="column.title" :model-value="!hidden.has(column.key)"
+          <HotaSwitch size="small" :disabled="column.configurable === false || (!hidden.has(column.key) && columns.length - hidden.size <= 1)" :aria-label="column.title" :model-value="!hidden.has(column.key)"
             @change="$emit('toggle', column.key, $event)" />
         </li>
       </ul>
-    </el-popover>
+    </HotaPopover>
   </div>
 </template>
 
 <script lang="ts">
+
+import HotaButton from "../button/index.ts";
+import HotaSwitch from "../switch/index.ts";
+import HotaPopover from "../popover/index.ts";
 import { Icon } from "../../../assets/shared/icon.js";
 
 export default {
-  components: { Icon },
+  components: { HotaButton, HotaSwitch, HotaPopover, Icon },
   props: {
     columns: { type: Array, required: true },
     hidden: { type: Set, required: true },

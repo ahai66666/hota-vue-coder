@@ -8,16 +8,18 @@
       <dt class="hota-read-only-form__label">{{ field.label }}</dt>
       <dd class="hota-read-only-form__value" :class="{ 'hota-read-only-form__value--editable': field.editable }">
         <span>{{ field.value == null || field.value === "" ? emptyText : field.value }}</span>
-        <el-button
+        <HotaButton
           v-if="field.editable" class="hota-icon-button hota-read-only-form__edit" size="small" text
           :aria-label="'编辑' + field.label" @click="$emit('edit', field)"
-        ><Icon name="pencil" size="1rem" color="var(--color-text-secondary)" aria-hidden="true" /></el-button>
+        ><Icon name="pencil" size="1rem" color="var(--color-text-secondary)" aria-hidden="true" /></HotaButton>
       </dd>
     </div>
   </dl>
 </template>
 
 <script lang="ts">
+
+import HotaButton from "../button/index.ts";
 import type { PropType } from "vue";
 import { Icon } from "../../../assets/shared/icon.js";
 
@@ -30,7 +32,7 @@ type ReadOnlyField = {
 
 export default {
   name: "ReadOnlyForm",
-  components: { Icon },
+  components: { HotaButton, Icon },
   emits: ["edit"],
   props: {
     fields: { type: Array as PropType<readonly ReadOnlyField[]>, required: true },

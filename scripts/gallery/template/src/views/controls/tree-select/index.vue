@@ -1,13 +1,16 @@
 <template>
   <section class="gallery-box gallery-stack" data-component="tree-select">
-    <el-tree-select v-model="team" :data="regions" placeholder="从树中选择机房" clearable />
+    <HotaTreeSelect v-model="team" :data="regions" placeholder="从树中选择机房" clearable />
   </section>
 </template>
 
 <script lang="ts">
+
+import HotaTreeSelect from "../../../components/tree-select/index.ts";
 import { ref } from "vue";
 
 export default {
+  components: { HotaTreeSelect },
   name: "GalleryTreeSelectSample",
   setup() {
     const treeSites = [

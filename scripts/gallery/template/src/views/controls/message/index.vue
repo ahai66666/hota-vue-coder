@@ -1,16 +1,19 @@
 <template>
   <section class="gallery-box gallery-stack" data-component="message">
-    <el-button @click="showMessage">消息提示</el-button>
+    <HotaButton @click="showMessage">消息提示</HotaButton>
   </section>
 </template>
 
 <script lang="ts">
-import { ElMessage } from "element-plus";
+
+import HotaButton from "../../../components/button/index.ts";
+import HotaMessage from "../../../components/message/index.ts";
 
 export default {
+  components: { HotaButton },
   name: "GalleryMessageSample",
   setup() {
-    function showMessage() { ElMessage.success("已触发消息提示"); }
+    function showMessage() { HotaMessage.success("已触发消息提示"); }
     return { showMessage };
   },
 };

@@ -124,6 +124,14 @@
         {
           "source": "assets/reusable/tag/closable-tag.vue",
           "target": "src/components/tag/closable-tag.vue"
+        },
+        {
+          "source": "assets/reusable/tag/index.vue",
+          "target": "src/components/tag/index.vue"
+        },
+        {
+          "source": "assets/reusable/tag/check.vue",
+          "target": "src/components/tag/check.vue"
         }
       ],
       "version": "0.1.0",
@@ -236,7 +244,11 @@
       ],
       "slots": [],
       "states": [],
-      "dependencies": [],
+      "dependencies": [
+        "button",
+        "input",
+        "select"
+      ],
       "files": [
         {
           "source": "assets/reusable/search-input/index.vue",
@@ -271,8 +283,10 @@
       ],
       "dependencies": [
         "button-actions",
+        "date-picker",
         "form-block",
-        "tag"
+        "select",
+        "time-picker"
       ],
       "files": [
         {
@@ -302,7 +316,9 @@
         "empty-field",
         "editable-field"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "button"
+      ],
       "files": [
         {
           "source": "assets/reusable/read-only-form/index.vue",
@@ -564,7 +580,9 @@
         "actions"
       ],
       "states": [],
-      "dependencies": [],
+      "dependencies": [
+        "text"
+      ],
       "files": [
         {
           "source": "assets/reusable/page-header/index.vue",
@@ -736,7 +754,12 @@
       ],
       "slots": [],
       "states": [],
-      "dependencies": [],
+      "dependencies": [
+        "button",
+        "dropdown",
+        "popover",
+        "switch"
+      ],
       "files": [
         {
           "source": "assets/reusable/table/actions.vue",
@@ -936,7 +959,9 @@
         "normal",
         "disabled"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "button"
+      ],
       "files": [
         {
           "source": "assets/reusable/upload/index.vue",
@@ -1065,6 +1090,7 @@
         "multiple"
       ],
       "dependencies": [
+        "checkbox",
         "tag"
       ],
       "files": [
@@ -1520,7 +1546,11 @@
         "radio",
         "multiple"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "button",
+        "dropdown",
+        "radio"
+      ],
       "files": [
         {
           "source": "assets/reusable/tree/index.vue",
@@ -2365,7 +2395,9 @@
         "default"
       ],
       "states": [],
-      "dependencies": [],
+      "dependencies": [
+        "date-picker"
+      ],
       "files": [
         {
           "source": "assets/reusable/datetime-picker/index.vue",

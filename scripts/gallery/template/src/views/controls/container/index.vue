@@ -2,23 +2,26 @@
   <section class="gallery-box gallery-stack" data-component="container">
     <div v-for="layout in layoutExamples" :key="layout.label" class="gallery-stack">
       <h2>{{ layout.label }}</h2>
-      <el-container class="official-layout">
+      <HotaContainer class="official-layout">
         <el-header>页头 · Header</el-header>
-        <el-container class="official-layout__body">
+        <HotaContainer class="official-layout__body">
           <el-aside v-if="layout.hasSidebar">侧栏 · Aside</el-aside>
-          <el-container direction="vertical">
+          <HotaContainer direction="vertical">
             <el-main>内容区 · Main</el-main>
             <el-footer>页脚 · Footer</el-footer>
-          </el-container>
-        </el-container>
-      </el-container>
+          </HotaContainer>
+        </HotaContainer>
+      </HotaContainer>
     </div>
   </section>
 </template>
 
 <script lang="ts">
 
+import HotaContainer from "../../../components/container/index.ts";
+
 export default {
+  components: { HotaContainer },
   name: "GalleryContainerSample",
   setup() {
     const layoutExamples = [

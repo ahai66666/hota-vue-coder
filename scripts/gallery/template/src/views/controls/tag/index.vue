@@ -3,8 +3,8 @@
     <section v-for="size in ['small', 'mini']" :key="size" class="gallery-stack">
       <h2>{{ size === 'small' ? 'Small · 24px' : 'Mini · 20px' }}</h2>
       <div class="gallery-row">
-        <el-tag v-for="tag in tags" :key="tag.color" class="hota-tag"
-          :data-hota-tag-size="size" :data-hota-tag-color="tag.color">{{ tag.label }}</el-tag>
+        <HotaTag v-for="tag in tags" :key="tag.color" class="hota-tag"
+          :data-hota-tag-size="size" :data-hota-tag-color="tag.color">{{ tag.label }}</HotaTag>
       </div>
     </section>
     <section class="gallery-stack">
@@ -12,32 +12,34 @@
       <div class="gallery-row">
         <ClosableTag v-for="label in removableLabels" :key="label" :label="label"
           @close="removableLabels = removableLabels.filter(item => item !== label)" />
-        <el-button size="default" @click="removableLabels = [...initialLabels]">恢复示例</el-button>
+        <HotaButton size="default" @click="removableLabels = [...initialLabels]">恢复示例</HotaButton>
       </div>
     </section>
     <section class="gallery-stack">
       <h2>可选标签</h2>
       <div v-for="example in checkTagExamples" :key="example.size" class="gallery-row">
         <span>{{ example.label }}</span>
-        <el-check-tag v-for="option in example.options" :key="option.label" class="hota-tag"
+        <HotaCheckTag v-for="option in example.options" :key="option.label" class="hota-tag"
           :data-hota-tag-size="example.size" v-model:checked="option.checked"
-          role="button" tabindex="0" :aria-pressed="option.checked"
-          @keydown.enter.prevent="option.checked = !option.checked"
-          @keydown.space.prevent="option.checked = !option.checked">
+          >
           {{ option.label }}
-        </el-check-tag>
+        </HotaCheckTag>
       </div>
     </section>
   </section>
 </template>
 
 <script lang="ts">
+
+import HotaButton from "../../../components/button/index.ts";
+import HotaCheckTag from "../../../components/tag/check.vue";
+import HotaTag from "../../../components/tag/index.vue";
 import { reactive, ref } from "vue";
 import ClosableTag from "../../../components/tag/closable-tag.vue";
 
 export default {
   name: "GalleryTagSample",
-  components: { ClosableTag },
+  components: { HotaButton, HotaCheckTag, HotaTag, ClosableTag },
   setup() {
     const initialLabels = ["网关", "交换机"];
     const removableLabels = ref([...initialLabels]);

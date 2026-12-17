@@ -2,13 +2,13 @@
   <section class="gallery-box gallery-stack" data-component="tree">
     <div class="gallery-row">
       <el-radio-group v-model="treeSelectionMode" aria-label="树节点选择方式">
-        <el-radio value="single">直接点击单选</el-radio>
-        <el-radio value="radio">带单选框</el-radio>
-        <el-radio value="multiple">多选</el-radio>
+        <HotaRadio value="single">直接点击单选</HotaRadio>
+        <HotaRadio value="radio">带单选框</HotaRadio>
+        <HotaRadio value="multiple">多选</HotaRadio>
       </el-radio-group>
-      <el-switch v-model="showTreeIcons" aria-label="显示节点图标" />
+      <HotaSwitch v-model="showTreeIcons" aria-label="显示节点图标" />
       <span>显示节点图标</span>
-      <el-switch v-model="showTreeLines" aria-label="显示层级连线" />
+      <HotaSwitch v-model="showTreeLines" aria-label="显示层级连线" />
       <span>显示层级连线</span>
     </div>
     <HotaTree ref="treeView" v-model="treeCurrentKey" :data="tree" :default-expanded-keys="expandedTreeKeys"
@@ -18,19 +18,24 @@
       :primary-action="deleting ? { id: 'delete', label: '删除', type: 'danger' } : { id: 'save', label: '保存', disabled: !name.trim() }"
       @action="$event === 'cancel' ? (visible = false) : confirm()">
       <p v-if="deleting">确定删除「{{ name }}」{{ descendants ? '及其下属的 ' + descendants + ' 个节点' : '' }}？删除后无法恢复。</p>
-      <el-form v-else label-position="top" @submit.prevent="confirm">
+      <HotaForm v-else label-position="top" @submit.prevent="confirm">
         <el-form-item label="名称" required :error="name.trim() ? '' : '请输入节点名称'">
-          <el-input v-model="name" maxlength="64" placeholder="请输入节点名称" />
+          <HotaInput v-model="name" maxlength="64" placeholder="请输入节点名称" />
         </el-form-item>
         <el-form-item label="描述">
-          <el-input v-model="description" type="textarea" :rows="3" maxlength="200" show-word-limit placeholder="请输入描述" />
+          <HotaInput v-model="description" type="textarea" :rows="3" maxlength="200" show-word-limit placeholder="请输入描述" />
         </el-form-item>
-      </el-form>
+      </HotaForm>
     </HotaDialog>
   </section>
 </template>
 
 <script lang="ts">
+
+import HotaForm from "../../../components/form/index.ts";
+import HotaSwitch from "../../../components/switch/index.ts";
+import HotaInput from "../../../components/input/index.ts";
+import HotaRadio from "../../../components/radio/index.ts";
 import HotaDialog from "../../../components/dialog/index.vue";
 import { ref } from "vue";
 import HotaTree from "../../../components/tree/index.vue";
@@ -39,7 +44,7 @@ type TreeRow = { id: string; label: string; description?: string; children?: Tre
 
 export default {
   name: "GalleryTreeSample",
-  components: { HotaDialog, HotaTree },
+  components: { HotaForm, HotaSwitch, HotaInput, HotaRadio, HotaDialog, HotaTree },
   setup() {
     const radio = ref("标准");
     const treeSites = [

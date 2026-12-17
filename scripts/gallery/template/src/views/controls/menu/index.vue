@@ -1,10 +1,10 @@
 <template>
   <section class="gallery-box gallery-stack" data-component="menu">
     <div class="gallery-row">
-      <el-switch v-model="showPrimaryMenuIcons" :disabled="menuCollapsed"
+      <HotaSwitch v-model="showPrimaryMenuIcons" :disabled="menuCollapsed"
         aria-label="显示一级菜单图标" />
       <span>显示一级菜单图标</span>
-      <el-switch :model-value="menuCollapsed" aria-label="折叠菜单" @update:model-value="setMenuCollapsed" />
+      <HotaSwitch :model-value="menuCollapsed" aria-label="折叠菜单" @update:model-value="setMenuCollapsed" />
       <span>折叠菜单</span>
     </div>
     <HotaMenu v-model="menu" :items="items" :opened="['devices', 'inventory']" :show-icon="showPrimaryMenuIcons"
@@ -14,13 +14,15 @@
 </template>
 
 <script lang="ts">
+
+import HotaSwitch from "../../../components/switch/index.ts";
 import { onUnmounted, ref } from "vue";
 import { items } from "../menu/items.ts";
 import HotaMenu from "../../../components/menu/index.vue";
 
 export default {
   name: "GalleryMenuSample",
-  components: { HotaMenu },
+  components: { HotaSwitch, HotaMenu },
   setup() {
     const menu = ref("");
     const showPrimaryMenuIcons = ref(true);

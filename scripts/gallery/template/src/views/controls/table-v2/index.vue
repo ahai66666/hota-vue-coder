@@ -21,7 +21,7 @@
 <script lang="ts">
 import HotaDialog from "../../../components/dialog/index.vue";
 import { h, reactive } from "vue";
-import { ElCheckbox } from "element-plus";
+import HotaCheckbox from "../../../components/checkbox/index.ts";
 import HotaVirtualTable from "../../../components/table/virtual-table.vue";
 import TableActions from "../../../components/table/actions.vue";
 import { tableActions, useTableActionPreview } from "../table-action-preview.ts";
@@ -62,7 +62,7 @@ export default {
     };
     const selectionColumn = {
       key: "selection", auxiliary: true, width: 56, align: "center",
-      headerCellRenderer: () => h(ElCheckbox, {
+      headerCellRenderer: () => h(HotaCheckbox, {
         modelValue: selectedIds.size === virtualRows.length,
         indeterminate: selectedIds.size > 0 && selectedIds.size < virtualRows.length,
         ariaLabel: "全选设备",
@@ -71,7 +71,7 @@ export default {
           if (checked) virtualRows.forEach(row => selectedIds.add(row.id));
         },
       }),
-      cellRenderer: ({ rowData }: { rowData: VirtualRow }) => h(ElCheckbox, {
+      cellRenderer: ({ rowData }: { rowData: VirtualRow }) => h(HotaCheckbox, {
         modelValue: selectedIds.has(rowData.id),
         ariaLabel: "选择" + rowData.name,
         onChange: (checked: boolean) => {

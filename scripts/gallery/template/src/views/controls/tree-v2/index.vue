@@ -2,15 +2,15 @@
   <section class="gallery-box gallery-stack" data-component="tree-v2">
     <div class="gallery-row">
       <el-radio-group v-model="virtualTreeSelectionMode" aria-label="树节点选择方式">
-        <el-radio value="single">单选</el-radio>
-        <el-radio value="multiple">多选</el-radio>
+        <HotaRadio value="single">单选</HotaRadio>
+        <HotaRadio value="multiple">多选</HotaRadio>
       </el-radio-group>
-      <el-switch v-model="showVirtualTreeIcons" aria-label="显示节点图标" />
+      <HotaSwitch v-model="showVirtualTreeIcons" aria-label="显示节点图标" />
       <span>显示节点图标</span>
-      <el-switch v-model="showVirtualTreeLines" aria-label="显示层级连线" />
+      <HotaSwitch v-model="showVirtualTreeLines" aria-label="显示层级连线" />
       <span>显示层级连线</span>
     </div>
-    <el-tree-v2 :data="treeRows" :height="288" :item-size="36" :indent="24"
+    <HotaTreeV2 :data="treeRows" :height="288" :item-size="36" :indent="24"
       :default-expanded-keys="defaultVirtualTreeKeys" :show-checkbox="virtualTreeSelectionMode === 'multiple'"
       :highlight-current="virtualTreeSelectionMode === 'single'" :expand-on-click-node="virtualTreeSelectionMode === 'multiple'"
       class="hota-selectable-tree hota-virtual-tree" :class="{ 'hota-tree-with-lines': showVirtualTreeLines }"
@@ -28,17 +28,21 @@
           <span>{{ node.label }}</span>
         </span>
       </template>
-    </el-tree-v2>
+    </HotaTreeV2>
   </section>
 </template>
 
 <script lang="ts">
+
+import HotaSwitch from "../../../components/switch/index.ts";
+import HotaRadio from "../../../components/radio/index.ts";
+import HotaTreeV2 from "../../../components/tree-v2/index.ts";
 import { reactive, ref } from "vue";
 import { Icon } from "../../../../assets/shared/icon.js";
 
 export default {
   name: "GalleryTreeV2Sample",
-  components: { Icon },
+  components: { HotaSwitch, HotaRadio, HotaTreeV2, Icon },
   setup() {
     const treeRows = Array.from({ length: 35 }, (_, index) => {
       const rack = "rack-" + (index + 1);

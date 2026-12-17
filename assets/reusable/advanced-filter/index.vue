@@ -16,30 +16,14 @@
       <FormBlock v-model="draft" :fields="fields" label-position="top">
         <template #field="{ field, value, update }">
           <slot name="field" :field="field" :value="value" :update="update">
-            <el-date-picker v-if="field.type === 'date'" :model-value="value" type="date"
+            <HotaDatePicker v-if="field.type === 'date'" :model-value="value" type="date"
               value-format="YYYY-MM-DD" :editable="false" placeholder="请选择"
               placement="bottom-start" style="width: 100%" @update:model-value="update" />
-            <el-time-picker v-else-if="field.type === 'time'" :model-value="value" format="HH:mm"
+            <HotaTimePicker v-else-if="field.type === 'time'" :model-value="value" format="HH:mm"
               value-format="HH:mm" :editable="false" placeholder="请选择"
               style="width: 100%" @update:model-value="update" />
-            <el-select v-else :model-value="selectedOptions(value)" multiple clearable placeholder="请选择"
-              popper-class="hota-select-checklist" @update:model-value="update">
-              <template #tag="{ data, deleteTag, selectDisabled }">
-                <div v-for="option in data" :key="option.value" class="el-select__selected-item">
-                  <ClosableTag :label="option.currentLabel" :disabled="selectDisabled || option.isDisabled"
-                    @close="deleteTag($event, option)" />
-                </div>
-              </template>
-              <el-option v-for="option in field.options" :key="option.value"
-                :label="option.label" :value="option.value">
-                <span class="el-checkbox" aria-hidden="true">
-                  <span class="el-checkbox__input" :class="{ 'is-checked': selectedOptions(value).includes(option.value) }">
-                    <span class="el-checkbox__inner"></span>
-                  </span>
-                </span>
-                <span>{{ option.label }}</span>
-              </el-option>
-            </el-select>
+            <HotaSelect v-else :model-value="selectedOptions(value)" multiple clearable placeholder="请选择"
+              :options="field.options" @update:model-value="update" />
           </slot>
         </template>
       </FormBlock>
@@ -50,12 +34,15 @@
 </template>
 
 <script lang="ts">
+
+import HotaSelect from "../select/index.vue";
+import HotaDatePicker from "../date-picker/index.ts";
+import HotaTimePicker from "../time-picker/index.ts";
 import { computed, ref, useId, watch } from "vue";
 import type { PropType } from "vue";
 import { Icon } from "../../../assets/shared/icon.js";
 import ButtonActions from "../button-actions/index.vue";
 import FormBlock from "../form-block/index.vue";
-import ClosableTag from "../tag/closable-tag.vue";
 
 type FilterOption = string | number;
 type FilterValue = FilterOption | FilterOption[] | null;
@@ -69,7 +56,7 @@ type FilterField = {
 
 export default {
   name: "AdvancedFilter",
-  components: { ButtonActions, ClosableTag, FormBlock, Icon },
+  components: { HotaSelect, HotaDatePicker, HotaTimePicker, ButtonActions, FormBlock, Icon },
   props: {
     label: { type: String, default: "高级筛选" },
     fields: { type: Array as PropType<readonly FilterField[]>, required: true },

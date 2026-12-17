@@ -15,7 +15,7 @@
     </template>
     <template v-if="$slots.header || checklist" #header>
       <slot name="header">
-        <el-checkbox :model-value="all" :disabled="!enabled.length" :indeterminate="some && !all" @change="toggleAll">{{ allLabel }}</el-checkbox>
+        <HotaCheckbox :model-value="all" :disabled="!enabled.length" :indeterminate="some && !all" @change="toggleAll">{{ allLabel }}</HotaCheckbox>
       </slot>
     </template>
     <slot>
@@ -29,11 +29,13 @@
   </el-select>
 </template>
 <script lang="ts">
+
+import HotaCheckbox from "../checkbox/index.ts";
 import { computed, ref } from "vue";
 import ClosableTag from "../tag/closable-tag.vue";
 export default {
   name: "HotaSelect",
-  components: { ClosableTag },
+  components: { HotaCheckbox, ClosableTag },
   props: {
     modelValue: null, multiple: Boolean, borderless: Boolean, options: Array,
     allLabel: { type: String, default: "全部" },

@@ -1,14 +1,16 @@
 <template>
-  <section data-component="ip-input" class="gallery-box"><el-segmented v-model="addressType" :options="addresses" /><div class="gallery-scroll"><IpInput v-model="address" :type="addressType" /></div></section>
+  <section data-component="ip-input" class="gallery-box"><HotaSegmented v-model="addressType" :options="addresses" /><div class="gallery-scroll"><IpInput v-model="address" :type="addressType" /></div></section>
 </template>
 
 <script lang="ts">
+
+import HotaSegmented from "../../../components/segmented/index.ts";
 import { ref, watch } from "vue";
 import IpInput from "../../../../assets/shared/ip-input.js";
 
 export default {
   name: "GalleryIpInputSample",
-  components: { IpInput },
+  components: { HotaSegmented, IpInput },
   setup() {
     const addressType = ref("ipv4");
     const address = ref("192.168.1.1");

@@ -9,7 +9,7 @@
           <span v-if="node.level > 1" class="hota-tree-node-lines__branch"></span>
           <span v-if="node.expanded && !node.isLeaf" class="hota-tree-node-lines__stem"></span>
         </span>
-        <el-radio
+        <HotaRadio
           v-if="selectionMode === 'radio'"
           v-model="current"
           class="hota-tree-node-radio"
@@ -24,27 +24,31 @@
           <span class="hota-tree-node-name" :title="node.data.description || node.label">{{ node.label }}</span>
         </span>
         <span v-if="editable && selectionMode === 'single'" class="hota-tree-more" @click.stop @keydown.stop>
-          <el-dropdown trigger="click" placement="bottom-end" @command="$emit($event, node.data)">
-            <el-button text size="small" class="hota-icon-button" :aria-label="node.label + '更多操作'" title="更多操作">
+          <HotaDropdown trigger="click" placement="bottom-end" @command="$emit($event, node.data)">
+            <HotaButton text size="small" class="hota-icon-button" :aria-label="node.label + '更多操作'" title="更多操作">
               <Icon name="ellipsis" size="1rem" />
-            </el-button>
+            </HotaButton>
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item command="edit">编辑</el-dropdown-item>
                 <el-dropdown-item command="delete">删除</el-dropdown-item>
               </el-dropdown-menu>
             </template>
-          </el-dropdown>
+          </HotaDropdown>
         </span>
       </template>
     </el-tree>
 </template>
 <script lang="ts">
+
+import HotaButton from "../button/index.ts";
+import HotaDropdown from "../dropdown/index.ts";
+import HotaRadio from "../radio/index.ts";
 import { ref, computed, useId } from "vue";
 import { Icon } from "../../../assets/shared/icon.js";
 export default {
   name: "HotaTree",
-  components: { Icon },
+  components: { HotaButton, HotaDropdown, HotaRadio, Icon },
   props: {
     data: Array, nodeKey: { type: String, default: "id" }, modelValue: [String, Number],
     selectionMode: { type: String, default: "single" }, editable: Boolean,
