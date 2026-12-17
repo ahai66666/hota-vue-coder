@@ -28,8 +28,8 @@
       <template v-if="$slots.columns" #columns><slot name="columns" /></template>
       <template #cell="{ row, field }">
         <slot name="cell" :row="row" :field="field">
-          <el-link v-if="field.key === 'name' && linkNames" href="#device-details" :aria-label="`查看${row.name}详情`"
-            @click.prevent="$emit('name-click', row)">{{ row.name }}</el-link>
+          <HotaLink v-if="field.key === 'name' && linkNames" href="#device-details" :aria-label="`查看${row.name}详情`"
+            @click.prevent="$emit('name-click', row)">{{ row.name }}</HotaLink>
           <span v-else class="hota-table-cell-text">{{ row[field.key] }}</span>
         </slot>
       </template>
@@ -49,6 +49,8 @@
 </template>
 
 <script lang="ts">
+
+import HotaLink from "../link/index.ts";
 import { computed, ref, watch, onMounted, onBeforeUnmount } from "vue";
 import type { PropType } from "vue";
 import ButtonActions from "../button-actions/index.vue";
@@ -71,7 +73,7 @@ type DeviceRow = { id: string | number; name: string; location: string; status: 
 
 export default {
   name: "DeviceTableCard",
-  components: { HotaPagination, ButtonActions, SearchInput, SectionCard, HotaDataTable },
+  components: { HotaLink, HotaPagination, ButtonActions, SearchInput, SectionCard, HotaDataTable },
   props: {
     records: { type: Array as PropType<readonly DeviceRow[]>, required: true },
     columns: {

@@ -6,11 +6,11 @@
         <div class="gallery-card-device__content">
           <div class="gallery-card-device__heading">
             <h3 :id="titleId" class="gallery-card-device__title">
-              <el-link v-if="titleHref" class="hota-link-title" :href="titleHref">{{ name }}</el-link>
+              <HotaLink v-if="titleHref" class="hota-link-title" :href="titleHref">{{ name }}</HotaLink>
               <template v-else>{{ name }}</template>
             </h3>
-            <el-tag v-for="tag in tags.slice(0, 3)" :key="tag.id" class="hota-tag"
-              data-hota-tag-size="mini" :data-hota-tag-color="tag.color">{{ tag.label }}</el-tag>
+            <HotaTag v-for="tag in tags.slice(0, 3)" :key="tag.id" class="hota-tag"
+              data-hota-tag-size="mini" :data-hota-tag-color="tag.color">{{ tag.label }}</HotaTag>
           </div>
           <div v-if="description !== undefined" class="gallery-card-device__description-row">
             <p class="gallery-card-device__description" :title="description">{{ description }}</p>
@@ -36,6 +36,9 @@
 </template>
 
 <script lang="ts">
+
+import HotaLink from "../link/index.ts";
+import HotaTag from "../tag/index.vue";
 import { ref, useId, watch } from "vue";
 import type { PropType } from "vue";
 import { DecorativeIcon } from "../../../assets/shared/icon.js";
@@ -49,7 +52,7 @@ type DeviceField = { id: string; label: string; value?: string | number | null }
 
 export default {
   name: "DeviceInfoCard",
-  components: { CollapsibleMenu, DecorativeIcon, FormBlock, ReadOnlyForm, SectionCard },
+  components: { HotaLink, HotaTag, CollapsibleMenu, DecorativeIcon, FormBlock, ReadOnlyForm, SectionCard },
   props: {
     name: { type: String, required: true },
     titleHref: String,

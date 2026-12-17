@@ -1,19 +1,21 @@
 <template>
   <div class="hota-button-actions">
-    <el-button
+    <HotaButton
       v-for="action in secondaryActions"
       :key="action.id"
       :size="size"
       :disabled="action.disabled"
       @click="$emit('action', action.id)"
-    >{{ action.label }}</el-button>
-    <el-button v-if="primaryAction" :type="primaryAction.type ?? 'primary'" :size="size" :loading="primaryAction.loading" :disabled="primaryAction.disabled" @click="$emit('action', primaryAction.id)">
+    >{{ action.label }}</HotaButton>
+    <HotaButton v-if="primaryAction" :type="primaryAction.type ?? 'primary'" :size="size" :loading="primaryAction.loading" :disabled="primaryAction.disabled" @click="$emit('action', primaryAction.id)">
       {{ primaryAction.label }}
-    </el-button>
+    </HotaButton>
   </div>
 </template>
 
 <script lang="ts">
+
+import HotaButton from "../button/index.ts";
 import type { PropType } from "vue";
 
 type PrimaryButtonAction = ButtonAction & { type?: "primary" | "danger" };
@@ -26,6 +28,7 @@ type ButtonAction = {
 };
 
 export default {
+  components: { HotaButton },
   name: "ButtonActions",
   props: {
     size: String as PropType<"large" | "default" | "small">,

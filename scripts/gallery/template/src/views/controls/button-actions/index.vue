@@ -1,8 +1,8 @@
 <template>
   <section class="gallery-box gallery-stack" data-block="button-actions">
     <div class="gallery-row">
-      <el-segmented v-model="buttonActionSize" :options="buttonActionSizes" aria-label="按钮组尺寸" />
-      <el-segmented v-model="buttonActionMode" :options="buttonActionModes" aria-label="按钮组样式" />
+      <HotaSegmented v-model="buttonActionSize" :options="buttonActionSizes" aria-label="按钮组尺寸" />
+      <HotaSegmented v-model="buttonActionMode" :options="buttonActionModes" aria-label="按钮组样式" />
     </div>
     <section v-for="example in buttonActionExamples" :key="example.count">
       <h3>{{ example.count }} 个按钮</h3>
@@ -18,12 +18,14 @@
 </template>
 
 <script lang="ts">
+
+import HotaSegmented from "../../../components/segmented/index.ts";
 import { ref } from "vue";
 import ButtonActions from "../../../components/button-actions/index.vue";
 
 export default {
   name: "GalleryButtonActionsSample",
-  components: { ButtonActions },
+  components: { HotaSegmented, ButtonActions },
   setup() {
     const confirmAction = { id: "confirm", label: "确定" };
     const cancelAction = { id: "cancel", label: "取消" };

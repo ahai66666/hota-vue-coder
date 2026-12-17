@@ -609,7 +609,9 @@
         "enabled",
         "disabled"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "button"
+      ],
       "files": [
         {
           "source": "assets/reusable/button-actions/index.vue",
@@ -678,7 +680,9 @@
         "button-actions",
         "drawer",
         "read-only-form",
-        "table"
+        "table",
+        "tabs",
+        "tag"
       ],
       "files": [
         {
@@ -705,7 +709,10 @@
         "actions"
       ],
       "states": [],
-      "dependencies": [],
+      "dependencies": [
+        "button",
+        "dropdown"
+      ],
       "files": [
         {
           "source": "assets/reusable/header-block/index.vue",
@@ -732,7 +739,10 @@
         "expanded",
         "collapsed"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "button",
+        "menu"
+      ],
       "files": [
         {
           "source": "assets/reusable/aside-block/index.vue",
@@ -794,14 +804,22 @@
       "slots": [],
       "states": [],
       "dependencies": [
+        "button",
         "button-actions",
         "collapsible-menu",
+        "dropdown",
         "form-block",
+        "link",
         "pagination",
         "read-only-form",
         "search-input",
         "section-card",
-        "table"
+        "statistic",
+        "steps",
+        "table",
+        "tabs",
+        "tag",
+        "tree"
       ],
       "files": [
         {
@@ -854,7 +872,9 @@
       "states": [],
       "dependencies": [
         "card-block",
-        "section-card"
+        "scrollbar",
+        "section-card",
+        "tabs"
       ],
       "files": [
         {
@@ -890,6 +910,8 @@
         "readonly"
       ],
       "dependencies": [
+        "form",
+        "input",
         "read-only-form"
       ],
       "files": [

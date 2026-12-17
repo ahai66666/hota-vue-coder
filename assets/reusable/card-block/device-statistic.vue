@@ -1,19 +1,14 @@
 <template>
-  <el-statistic :title="title" :value="value" suffix="台">
-    <template #prefix>
-      <DecorativeIcon class="hota-statistic-icon" size="large" :tone="iconTone">
-        <Icon name="server-filled" size="100%" />
-      </DecorativeIcon>
-    </template>
-  </el-statistic>
+  <HotaStatistic variant="vertical-icon" :title="title" :value="value" unit="台" :icon-tone="iconTone" />
 </template>
 
 <script lang="ts">
-import { DecorativeIcon, Icon } from "../../../assets/shared/icon.js";
+
+import HotaStatistic from "../statistic/index.vue";
 
 export default {
+  components: { HotaStatistic },
   name: "DeviceStatistic",
-  components: { DecorativeIcon, Icon },
   props: {
     title: { type: String, default: "在线设备" },
     value: { type: Number, default: 128 },

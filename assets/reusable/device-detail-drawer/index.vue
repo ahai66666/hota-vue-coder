@@ -12,7 +12,7 @@
       </div>
     </header>
 
-    <el-tabs v-model="activeTab">
+    <HotaTabs v-model="activeTab">
       <el-tab-pane label="基础信息" name="basic">
         <div class="hota-device-detail-drawer__sections">
           <section>
@@ -27,10 +27,10 @@
             <h3>归属分组信息</h3>
             <HotaDataTable :data="groups" :columns="groupColumns" empty-text="尚未加入分组">
               <template #cell="{ row, field }">
-                <el-tag v-if="field.key === 'type'" class="hota-tag" data-hota-tag-size="mini"
+                <HotaTag v-if="field.key === 'type'" class="hota-tag" data-hota-tag-size="mini"
                   :data-hota-tag-color="row.type === 'static' ? 'blue' : 'purple'">
                   {{ row.type === "static" ? "静态组" : "动态组" }}
-                </el-tag>
+                </HotaTag>
                 <span v-else class="hota-table-cell-text">{{ row[field.key] }}</span>
               </template>
             </HotaDataTable>
@@ -47,7 +47,7 @@
       <el-tab-pane label="用户日志" name="user" lazy>
         <HotaDataTable :data="userLogs" :columns="userColumns" empty-text="暂无用户日志" />
       </el-tab-pane>
-    </el-tabs>
+    </HotaTabs>
     <template v-if="showActions" #footer>
       <ButtonActions size="large"
         :primary-action="{ id: 'join-group', label: '加入分组' }"
@@ -58,6 +58,9 @@
 </template>
 
 <script lang="ts">
+
+import HotaTabs from "../tabs/index.vue";
+import HotaTag from "../tag/index.vue";
 import { ref } from "vue";
 import type { PropType } from "vue";
 import { DecorativeIcon, Icon } from "../../../assets/shared/icon.js";
@@ -72,7 +75,7 @@ type DeviceLog = { time: string; action: string; result: string; user?: string }
 
 export default {
   name: "DeviceDetailDrawer",
-  components: { ButtonActions, DecorativeIcon, HotaDataTable, HotaDrawer, Icon, ReadOnlyForm },
+  components: { HotaTabs, HotaTag, ButtonActions, DecorativeIcon, HotaDataTable, HotaDrawer, Icon, ReadOnlyForm },
   props: {
     modelValue: Boolean,
     showActions: { type: Boolean, default: true },

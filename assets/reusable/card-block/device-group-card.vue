@@ -1,20 +1,20 @@
 <template>
   <TitledCard title="所有分组">
     <template #actions>
-      <el-button size="large" class="hota-icon-button" text aria-label="新建" title="新建"
+      <HotaButton size="large" class="hota-icon-button" text aria-label="新建" title="新建"
         @click="$emit('create', activeType)">
         <Icon name="plus" size="1rem" aria-hidden="true" />
-      </el-button>
+      </HotaButton>
     </template>
     <div class="hota-device-group-card">
       <div class="hota-device-group-card__filters">
         <SearchInput v-model="keyword" placeholder="搜索分组" label="搜索分组"
           @search="appliedKeyword = $event" @clear="appliedKeyword = ''" />
-        <el-dropdown trigger="click" placement="bottom-end" @command="region = $event">
-          <el-button size="large" class="hota-icon-button" aria-label="按区域筛选分组"
+        <HotaDropdown trigger="click" placement="bottom-end" @command="region = $event">
+          <HotaButton size="large" class="hota-icon-button" aria-label="按区域筛选分组"
             :title="region ? '当前区域：' + region : '按区域筛选分组'">
             <Icon name="funnel" size="1rem" aria-hidden="true" />
-          </el-button>
+          </HotaButton>
           <template #dropdown>
             <el-dropdown-menu>
               <el-dropdown-item v-for="option in regionOptions" :key="option.value" :command="option.value"
@@ -25,42 +25,26 @@
               </el-dropdown-item>
             </el-dropdown-menu>
           </template>
-        </el-dropdown>
+        </HotaDropdown>
       </div>
-      <el-tabs v-model="activeType" tab-position="top">
+      <HotaTabs v-model="activeType" tab-position="top">
         <el-tab-pane v-for="tab in groupTypes" :key="tab.id" :label="tab.label" :name="tab.id" lazy>
-          <el-tree v-if="activeType === tab.id" :key="treeKey" :data="visibleGroups" node-key="id"
-            :current-node-key="selectedId"
-            :indent="24" default-expand-all highlight-current :expand-on-click-node="false"
-            class="hota-selectable-tree" :aria-label="tab.label" empty-text="未找到匹配分组"
-            @node-click="$emit('select', $event)">
-            <template #default="{ node }">
-              <span class="hota-tree-node-label">
-                <Icon class="hota-tree-node-label__icon" name="folder" size="var(--size_level8)" aria-hidden="true" />
-                <span class="hota-tree-node-name" :title="node.data.description || node.label">{{ node.label }}</span>
-              </span>
-              <span v-if="editable" class="hota-tree-more" @click.stop @keydown.stop>
-                <el-dropdown trigger="click" placement="bottom-end" @command="$emit($event, node.data.id, activeType)">
-                  <el-button text size="small" class="hota-icon-button" :aria-label="node.label + '更多操作'" title="更多操作">
-                    <Icon name="ellipsis" size="1rem" />
-                  </el-button>
-                  <template #dropdown>
-                    <el-dropdown-menu>
-                      <el-dropdown-item command="edit">编辑</el-dropdown-item>
-                      <el-dropdown-item command="delete">删除</el-dropdown-item>
-                    </el-dropdown-menu>
-                  </template>
-                </el-dropdown>
-              </span>
-            </template>
-          </el-tree>
+          <HotaTree v-if="activeType === tab.id" :key="treeKey" :data="visibleGroups"
+            :model-value="selectedId" default-expand-all :editable="editable"
+            :aria-label="tab.label" empty-text="未找到匹配分组" @node-click="$emit('select', $event)"
+            @edit="$emit('edit', $event.id, activeType)" @delete="$emit('delete', $event.id, activeType)" />
         </el-tab-pane>
-      </el-tabs>
+      </HotaTabs>
     </div>
   </TitledCard>
 </template>
 
 <script lang="ts">
+
+import HotaButton from "../button/index.ts";
+import HotaDropdown from "../dropdown/index.ts";
+import HotaTabs from "../tabs/index.vue";
+import HotaTree from "../tree/index.vue";
 import { computed, ref } from "vue";
 import type { PropType } from "vue";
 import { Icon } from "../../../assets/shared/icon.js";
@@ -81,7 +65,7 @@ function filterBranch(node: GroupNode, term: string): GroupNode | undefined {
 
 export default {
   name: "DeviceGroupCard",
-  components: { Icon, SearchInput, TitledCard },
+  components: { HotaButton, HotaDropdown, HotaTabs, HotaTree, Icon, SearchInput, TitledCard },
   props: {
     selectedId: String,
     editable: Boolean,

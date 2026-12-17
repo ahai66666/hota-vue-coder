@@ -3,21 +3,24 @@
     :style="{ '--form-block-columns': readonly ? 4 : labelPosition === 'left' ? 1 : Math.max(1, Math.min(fields.length, 4)) }">
     <ReadOnlyForm v-if="readonly" class="hota-form-block__fields"
       :fields="fields" :label-position="labelPosition" />
-    <el-form v-else class="hota-form-block__fields" :model="modelValue" :label-position="labelPosition"
+    <HotaForm v-else class="hota-form-block__fields" :model="modelValue" :label-position="labelPosition"
       :class="{ 'hota-form--wide-label-gap': labelPosition === 'left' }"
       :label-width="labelPosition === 'left' ? 'auto' : undefined" @submit.prevent>
       <el-form-item v-for="field in fields" :key="field.id" :label="field.label" :prop="field.id"
         :rules="field.required ? requiredRule : undefined" :error="field.error">
         <slot name="field" :field="field" :value="modelValue[field.id]"
           :update="value => updateField(field.id, value)">
-          <el-input :model-value="modelValue[field.id] ?? ''" @update:model-value="updateField(field.id, $event)" />
+          <HotaInput :model-value="modelValue[field.id] ?? ''" @update:model-value="updateField(field.id, $event)" />
         </slot>
       </el-form-item>
-    </el-form>
+    </HotaForm>
   </div>
 </template>
 
 <script lang="ts">
+
+import HotaForm from "../form/index.ts";
+import HotaInput from "../input/index.ts";
 import type { PropType } from "vue";
 import ReadOnlyForm from "../read-only-form/index.vue";
 
@@ -34,7 +37,7 @@ type FormValues = Record<string, FormValue>;
 
 export default {
   name: "FormBlock",
-  components: { ReadOnlyForm },
+  components: { HotaForm, HotaInput, ReadOnlyForm },
   props: {
     fields: { type: Array as PropType<readonly Field[]>, required: true },
     modelValue: { type: Object as PropType<FormValues>, default: () => ({}) },

@@ -1,6 +1,6 @@
 <template>
   <section class="gallery-box gallery-stack" data-block="form-block">
-    <el-segmented v-model="mode" :options="modes" aria-label="表单组合布局" />
+    <HotaSegmented v-model="mode" :options="modes" aria-label="表单组合布局" />
     <section v-for="sample in samples" :key="sample.id" :aria-labelledby="sample.id">
       <h2 :id="sample.id">{{ sample.label }}</h2>
       <FormBlock v-model="sample.values" :fields="sample.fields"
@@ -10,12 +10,14 @@
 </template>
 
 <script lang="ts">
+
+import HotaSegmented from "../../../components/segmented/index.ts";
 import { reactive, ref } from "vue";
 import FormBlock from "../../../components/form-block/index.vue";
 
 export default {
   name: "GalleryFormBlockSample",
-  components: { FormBlock },
+  components: { HotaSegmented, FormBlock },
   setup() {
     const mode = ref("edit-top");
     const modes = [

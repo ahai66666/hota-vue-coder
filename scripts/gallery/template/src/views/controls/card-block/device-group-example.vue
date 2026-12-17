@@ -6,31 +6,35 @@
     :primary-action="deleting ? { id: 'delete', label: '删除', type: 'danger' } : { id: 'save', label: '保存', disabled: !!nameError }"
     @action="$event === 'cancel' ? (actionOpen = false) : saveAction()">
     <p v-if="deleting">确定删除「{{ draftName }}」{{ childCount ? '及其下属的 ' + childCount + ' 个子分组' : '' }}？设备将保留，分组删除后无法恢复。</p>
-    <el-form v-else label-position="top" @submit.prevent="saveAction">
+    <HotaForm v-else label-position="top" @submit.prevent="saveAction">
       <el-form-item label="分组名称" required :error="nameError">
-        <el-input v-model="draftName" maxlength="64" placeholder="请输入分组名称" />
+        <HotaInput v-model="draftName" maxlength="64" placeholder="请输入分组名称" />
       </el-form-item>
       <el-form-item label="描述">
-        <el-input v-model="draftDescription" type="textarea" :rows="3" maxlength="200" show-word-limit placeholder="请输入描述" />
+        <HotaInput v-model="draftDescription" type="textarea" :rows="3" maxlength="200" show-word-limit placeholder="请输入描述" />
       </el-form-item>
-    </el-form>
+    </HotaForm>
   </HotaDialog>
   <HotaDialog v-model="groupEditorOpen" :title="groupType === 'static' ? '新建静态分组' : '新建动态分组'"
     :primary-action="{ id: 'save', label: '创建', disabled: !canCreateGroup }"
     @action="handleGroupEditorAction">
     <div class="gallery-stack">
-      <el-input v-model="groupName" placeholder="请输入分组名称" aria-label="分组名称" />
-      <el-select v-model="groupRegion" aria-label="所属区域">
+      <HotaInput v-model="groupName" placeholder="请输入分组名称" aria-label="分组名称" />
+      <HotaSelect v-model="groupRegion" aria-label="所属区域">
         <el-option v-for="region in groupRegions" :key="region" :label="region" :value="region" />
-      </el-select>
-      <el-select v-if="groupType === 'dynamic'" v-model="groupRule" placeholder="请选择匹配规则" aria-label="动态分组规则">
+      </HotaSelect>
+      <HotaSelect v-if="groupType === 'dynamic'" v-model="groupRule" placeholder="请选择匹配规则" aria-label="动态分组规则">
         <el-option v-for="rule in groupRules" :key="rule.id" :label="rule.label" :value="rule.id" />
-      </el-select>
+      </HotaSelect>
     </div>
   </HotaDialog>
 </template>
 
 <script lang="ts">
+
+import HotaForm from "../../../components/form/index.ts";
+import HotaSelect from "../../../components/select/index.vue";
+import HotaInput from "../../../components/input/index.ts";
 import HotaDialog from "../../../components/dialog/index.vue";
 import { computed, onMounted, ref } from "vue";
 import { groupRules } from "../../../api/group-devices.ts";
@@ -39,7 +43,7 @@ import DeviceGroupCard from "../../../components/card-block/device-group-card.vu
 
 export default {
   name: "GalleryDeviceGroupExample",
-  components: { HotaDialog, DeviceGroupCard },
+  components: { HotaForm, HotaSelect, HotaInput, HotaDialog, DeviceGroupCard },
   props: { selectedId: String },
   emits: ["select", "static-groups"],
   setup(props, { emit }) {

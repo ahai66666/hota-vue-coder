@@ -1,5 +1,5 @@
 <template>
-  <el-tabs :model-value="modelValue" class="hota-card-tabs" stretch @update:model-value="$emit('update:modelValue', $event)">
+  <HotaTabs :model-value="modelValue" variant="card" @update:model-value="$emit('update:modelValue', $event)">
     <el-tab-pane v-for="tab in tabs" :key="tab.id" :name="tab.id" :label="tab.label" lazy>
       <template #label>
         <slot name="tab" :tab="tab">
@@ -8,10 +8,12 @@
       </template>
       <slot :tab="tab" />
     </el-tab-pane>
-  </el-tabs>
+  </HotaTabs>
 </template>
 
 <script lang="ts">
+
+import HotaTabs from "../tabs/index.vue";
 import type { PropType } from "vue";
 import SectionCard from "../section-card/index.vue";
 
@@ -19,7 +21,7 @@ type CardTab = { id: string; label: string };
 
 export default {
   name: "CardGroup",
-  components: { SectionCard },
+  components: { HotaTabs, SectionCard },
   props: {
     modelValue: { type: String, required: true },
     tabs: { type: Array as PropType<readonly CardTab[]>, required: true },

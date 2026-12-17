@@ -1,29 +1,32 @@
 <template>
-  <el-scrollbar class="hota-card-group-columns" view-class="hota-card-group-columns__layout"
+  <HotaScrollbar class="hota-card-group-columns" view-class="hota-card-group-columns__layout"
     :class="{ 'hota-card-group-columns--fill': fillHeight }"
     :always="activeScrollbar === 'group'" :data-scrolling="activeScrollbar === 'group' || undefined"
     @scroll="showScrollbar('group')" @pointerleave="hideScrollbar('group')">
-    <el-scrollbar class="hota-card-group-columns__column hota-card-group-columns__column--left"
+    <HotaScrollbar class="hota-card-group-columns__column hota-card-group-columns__column--left"
       view-class="hota-card-group-columns__stack hota-card-group-columns__stack--left"
       :always="activeScrollbar === 'left'" :data-scrolling="activeScrollbar === 'left' || undefined"
       @scroll="showScrollbar('left')" @pointerleave="hideScrollbar('left')">
       <slot name="left" />
-    </el-scrollbar>
-    <el-scrollbar class="hota-card-group-columns__column" view-class="hota-card-group-columns__stack"
+    </HotaScrollbar>
+    <HotaScrollbar class="hota-card-group-columns__column" view-class="hota-card-group-columns__stack"
       :always="activeScrollbar === 'right'" :data-scrolling="activeScrollbar === 'right' || undefined"
       @scroll="showScrollbar('right')" @pointerleave="hideScrollbar('right')">
       <slot name="right-top" />
       <slot name="right-bottom" />
-    </el-scrollbar>
-  </el-scrollbar>
+    </HotaScrollbar>
+  </HotaScrollbar>
 </template>
 
 <script lang="ts">
+
+import HotaScrollbar from "../scrollbar/index.ts";
 import { onBeforeUnmount, ref, watch } from "vue";
 
 type ScrollRegion = "group" | "left" | "right";
 
 export default {
+  components: { HotaScrollbar },
   name: "CardGroupColumns",
   props: { fillHeight: Boolean },
   setup(props) {
