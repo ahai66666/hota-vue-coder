@@ -365,11 +365,15 @@
         "steps",
         "active",
         "nextDisabled",
-        "submitLabel"
+        "submitLabel",
+        "menuItems",
+        "activeMenu",
+        "openedMenus"
       ],
       "events": [
         "update:active",
-        "submit"
+        "submit",
+        "menu-select"
       ],
       "slots": [
         "logo",
@@ -407,12 +411,16 @@
         "title",
         "titleTag",
         "collapsed",
-        "accountName"
+        "accountName",
+        "menuItems",
+        "activeMenu",
+        "openedMenus"
       ],
       "events": [
         "update:collapsed",
         "account-click",
-        "account-command"
+        "account-command",
+        "menu-select"
       ],
       "slots": [
         "logo",
@@ -452,12 +460,16 @@
         "titleTag",
         "collapsed",
         "accountName",
-        "deviceOverview"
+        "deviceOverview",
+        "menuItems",
+        "activeMenu",
+        "openedMenus"
       ],
       "events": [
         "update:collapsed",
         "account-click",
-        "account-command"
+        "account-command",
+        "menu-select"
       ],
       "slots": [
         "logo",
@@ -494,12 +506,16 @@
         "titleTag",
         "collapsed",
         "accountName",
-        "deviceOverview"
+        "deviceOverview",
+        "menuItems",
+        "activeMenu",
+        "openedMenus"
       ],
       "events": [
         "update:collapsed",
         "account-click",
-        "account-command"
+        "account-command",
+        "menu-select"
       ],
       "slots": [
         "logo",
@@ -533,12 +549,16 @@
         "title",
         "titleTag",
         "collapsed",
-        "accountName"
+        "accountName",
+        "menuItems",
+        "activeMenu",
+        "openedMenus"
       ],
       "events": [
         "update:collapsed",
         "account-click",
-        "account-command"
+        "account-command",
+        "menu-select"
       ],
       "slots": [
         "logo",

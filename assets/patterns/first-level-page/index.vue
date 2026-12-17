@@ -6,8 +6,8 @@
       <template v-if="$slots['header-actions']" #actions><slot name="header-actions" /></template>
     </HeaderBlock>
     <div class="hota-first-level-page__body" :class="{ 'hota-first-level-page__body--collapsed': collapsed, 'hota-first-level-page__body--with-footer': $slots['main-footer'] }">
-      <AsideBlock class="hota-first-level-page__aside" :collapsed="collapsed" @update:collapsed="$emit('update:collapsed', $event)">
-        <template #default="scope"><slot name="navigation" v-bind="scope" /></template>
+      <AsideBlock :items="menuItems" :active="activeMenu" :opened="openedMenus" @select="$emit('menu-select', $event)" class="hota-first-level-page__aside" :collapsed="collapsed" @update:collapsed="$emit('update:collapsed', $event)">
+        <template v-if="$slots.navigation" #default="scope"><slot name="navigation" v-bind="scope" /></template>
       </AsideBlock>
       <section class="hota-first-level-page__main" :aria-labelledby="titleId">
         <PageHeader class="hota-first-level-page__heading" :title="title" :title-tag="titleTag" :title-id="titleId">
@@ -36,12 +36,13 @@ export default {
   name: "FirstLevelPage",
   components: { HeaderBlock, AsideBlock, PageHeader },
   props: {
+    menuItems: Array, activeMenu: String, openedMenus: Array,
     title: { type: String, required: true },
     titleTag: { type: String, default: "h1" },
     collapsed: Boolean,
     accountName: String,
   },
-  emits: ["update:collapsed", "account-click", "account-command"],
+  emits: ["menu-select", "update:collapsed", "account-click", "account-command"],
   setup() {
     return { titleId: useId() };
   },

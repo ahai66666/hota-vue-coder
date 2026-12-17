@@ -31,7 +31,7 @@
   ],
   "when": "用于从应用主导航直接进入的首页或列表页，例如设备概览、运维报表和设备列表。页面共用品牌页头、常驻侧栏和独立的主内容滚动区。",
   "use": "按资产 ID first-level-page 复制，从 src/views/first-level-page/index.vue 导入并注册。",
-  "api": "title 为页面标题，title-tag 默认 h1。v-model:collapsed 控制侧栏折叠。主导航直达页用 title 和 #title-actions 配置标题与新增等动作。提供 #breadcrumb 会切换为仅显示面包屑的标题栏，描述和右侧操作都不会渲染。带面包屑的页面可把业务操作放到正文卡片的操作区。",
+  "api": "title 为页面标题，title-tag 默认 h1。v-model:collapsed 控制侧栏折叠。主导航直达页用 title 和 #title-actions 配置标题与新增等动作。提供 #breadcrumb 会切换为仅显示面包屑的标题栏，描述和右侧操作都不会渲染。带面包屑的页面可把业务操作放到正文卡片的操作区。 通过 menu-items、active-menu、opened-menus 配置标准侧栏，menu-select 回传菜单 ID。需要自定义导航时使用 #navigation。",
   "parts": [
     "导航统一使用 Menu（el-menu）。一级入口使用 16px 线性 Icon 并设置 hota-menu-leading-icon，图文相距 8px。二三级只放文字和必要箭头。以菜单左边为基准，有图标时文字起点依次为 32、44、56px，无图标时为 8、20、32px。每级只增加 12px，不手动补空格或 padding。",
     "首页默认使用有标题的 Block 卡片。若要求并列展示只读设备指标，按 device-statistic-card 装配 TitledCard statistics 和 DeviceStatistic。",

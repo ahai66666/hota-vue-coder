@@ -3,21 +3,21 @@
     <DrawerPage v-model:collapsed="collapsed" title="设备列表"
       account-name="管理员" class="gallery-drawer-page" @account-click="showAccount = !showAccount">
       <template #navigation="{ collapsed: isCollapsed }">
-        <el-menu :collapse="isCollapsed" :collapse-transition="false" default-active="devices" aria-label="二级页面导航">
+        <HotaMenu :collapsed="isCollapsed" model-value="devices" aria-label="二级页面导航">
           <el-menu-item index="devices">
             <Icon name="server" class="hota-menu-leading-icon" size="var(--size_level8)" />
             <template #title>设备列表</template>
           </el-menu-item>
-        </el-menu>
+        </HotaMenu>
       </template>
       <template #breadcrumb>
-        <el-breadcrumb separator="/">
+        <HotaBreadcrumb separator="/">
           <el-breadcrumb-item><a href="#patterns/first-level-page">设备概览</a></el-breadcrumb-item>
           <el-breadcrumb-item>设备列表</el-breadcrumb-item>
-        </el-breadcrumb>
+        </HotaBreadcrumb>
       </template>
 
-      <el-alert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
+      <HotaAlert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
       <CardGroup v-model="activePageTab" :tabs="tabs">
         <template #tab="{ tab }">
           <SectionCard class="hota-section--flat hota-card-tabs__label">
@@ -40,10 +40,10 @@
           :primary-action="{ id: 'confirm', type: deviceAction === 'delete' ? 'danger' : 'primary', label: deviceAction === 'delete' ? '删除' : '加入', disabled: deviceAction !== 'delete' && !selectedGroupName }"
           @action="applyDeviceAction">
           <p v-if="deviceAction === 'delete'">确认从示例列表删除「{{ selectedDevice?.name }}」？</p>
-          <el-select v-else v-model="selectedGroupName" placeholder="请选择分组" aria-label="选择分组">
+          <HotaSelect v-else v-model="selectedGroupName" placeholder="请选择分组" aria-label="选择分组">
             <el-option v-for="group in availableGroups" :key="group.name" :label="group.name" :value="group.name"
               :disabled="selectedGroups.some(item => item.name === group.name)" />
-          </el-select>
+          </HotaSelect>
         </HotaDialog>
       </template>
     </DrawerPage>
@@ -51,6 +51,11 @@
 </template>
 
 <script lang="ts">
+
+import HotaSelect from "../../../components/select/index.vue";
+import HotaMenu from "../../../components/menu/index.vue";
+import HotaBreadcrumb from "../../../components/breadcrumb/index.ts";
+import HotaAlert from "../../../components/alert/index.ts";
 import HotaDialog from "../../../components/dialog/index.vue";
 import { computed, ref } from "vue";
 import { Icon } from "../../../../assets/shared/icon.js";
@@ -64,7 +69,7 @@ import DeviceTableCard from "../../../components/card-block/device-table-card.vu
 
 export default {
   name: "GalleryDrawerPageSample",
-  components: { HotaDialog,
+  components: { HotaSelect, HotaMenu, HotaBreadcrumb, HotaAlert, HotaDialog,
     Icon, DrawerPage, CardGroup, DeviceDetailDrawer, SectionCard, DeviceStatistic, DeviceTableCard,
   },
   setup() {

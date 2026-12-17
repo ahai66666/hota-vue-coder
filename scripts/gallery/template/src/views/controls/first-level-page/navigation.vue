@@ -1,37 +1,17 @@
 <template>
-  <el-menu :key="collapsed ? 'rail' : 'full'" :collapse="collapsed" :collapse-transition="false" aria-label="主导航"
-    :default-active="active" :default-openeds="opened" @open="rememberOpen" @close="rememberClose" @select="navigate">
-    <el-menu-item index="设备概览">
-      <Icon class="hota-menu-leading-icon" name="house" size="var(--size_level8)" />
-      <template #title>设备概览</template>
-    </el-menu-item>
-    <el-sub-menu index="management">
-      <template #title>
-        <Icon class="hota-menu-leading-icon" name="server" size="var(--size_level8)" />
-        <span>设备管理</span>
-      </template>
-      <el-menu-item index="设备列表">设备列表</el-menu-item>
-      <el-menu-item index="设备详情">设备详情</el-menu-item>
-      <el-sub-menu index="favorites">
-        <template #title>常用设备</template>
-        <el-menu-item v-for="device in devices" :key="device.id" :index="device.id">{{ device.name }}</el-menu-item>
-      </el-sub-menu>
-    </el-sub-menu>
-    <el-menu-item index="运维报表">
-      <Icon class="hota-menu-leading-icon" name="file-chart-column" size="var(--size_level8)" />
-      <template #title>运维报表</template>
-    </el-menu-item>
-  </el-menu>
+  <HotaMenu :key="collapsed ? 'rail' : 'full'" :collapsed="collapsed" aria-label="主导航"
+    :model-value="active" :opened="opened" :items="items" @open="rememberOpen" @close="rememberClose" @select="navigate" />
 </template>
 
 <script lang="ts">
+
+import HotaMenu from "../../../components/menu/index.vue";
 import { ref } from "vue";
-import { Icon } from "../../../../assets/shared/icon.js";
 import { getOverviewDevices } from "../../../api/preview.ts";
 
 export default {
+  components: { HotaMenu },
   name: "GalleryPatternMenu",
-  components: { Icon },
   props: { collapsed: Boolean, active: String },
   setup(props) {
     const opened = ref(["management", "favorites"]);
@@ -52,7 +32,15 @@ export default {
         window.location.hash = "#patterns/first-level-page" + query;
       }
     }
-    return { devices, navigate, opened, rememberOpen, rememberClose };
+    const items = [
+      { id: "设备概览", label: "设备概览", icon: "house" },
+      { id: "management", label: "设备管理", icon: "server", children: [
+        { id: "设备列表", label: "设备列表" }, { id: "设备详情", label: "设备详情" },
+        { id: "favorites", label: "常用设备", children: devices.map(device => ({ id: device.id, label: device.name })) },
+      ] },
+      { id: "运维报表", label: "运维报表", icon: "file-chart-column" },
+    ];
+    return { items, navigate, opened, rememberOpen, rememberClose };
   },
 };
 </script>

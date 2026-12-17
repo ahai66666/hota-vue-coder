@@ -3,52 +3,60 @@
     title="创建升级任务" account-name="管理员" submit-label="确认创建"
     :next-disabled="busy || !name.trim() || (active > 0 && !version)" @submit="submit">
     <template #navigation="{ collapsed: rail }">
-      <el-menu :collapse="rail" :collapse-transition="false" default-active="groups">
+      <HotaMenu :collapsed="rail" model-value="groups">
         <el-menu-item index="groups" @click="back">
           <Icon name="server" class="hota-menu-leading-icon" size="var(--size_level8)" />
           <template #title>设备分组</template>
         </el-menu-item>
-      </el-menu>
+      </HotaMenu>
     </template>
     <template #breadcrumb>
-      <el-breadcrumb separator="/">
+      <HotaBreadcrumb separator="/">
         <el-breadcrumb-item><a href="#blocks/card-group" @click.prevent="back">设备分组</a></el-breadcrumb-item>
         <el-breadcrumb-item>创建升级任务</el-breadcrumb-item>
-      </el-breadcrumb>
+      </HotaBreadcrumb>
     </template>
     <template #default="{ step }">
       <TitledCard :title="step.title">
-        <el-form v-if="active < 2" label-position="left" label-width="auto" class="hota-form--wide-label-gap" @submit.prevent>
+        <HotaForm v-if="active < 2" label-position="left" label-width="auto" class="hota-form--wide-label-gap" @submit.prevent>
           <template v-if="active === 0">
             <el-form-item label="任务名称" required>
-              <el-input v-model="name" maxlength="64" style="width: min(100%, 360px)" />
+              <HotaInput v-model="name" maxlength="64" style="width: min(100%, 360px)" />
             </el-form-item>
             <el-form-item label="所属分组">{{ group }}</el-form-item>
             <el-form-item label="升级设备">{{ device }}</el-form-item>
           </template>
           <template v-else>
             <el-form-item label="目标版本" required>
-              <el-select v-model="version" placeholder="请选择目标版本" class="gallery-field-control">
+              <HotaSelect v-model="version" placeholder="请选择目标版本" class="gallery-field-control">
                 <el-option v-for="v in versions" :key="v" :value="v" :label="v" />
-              </el-select>
+              </HotaSelect>
             </el-form-item>
             <el-form-item label="执行时间">创建后立即执行</el-form-item>
           </template>
-        </el-form>
+        </HotaForm>
         <ReadOnlyForm v-else :fields="fields" />
-        <el-alert v-if="error" type="error" :title="error" :closable="false" />
+        <HotaAlert v-if="error" type="error" :title="error" :closable="false" />
       </TitledCard>
     </template>
     <template #completed>
       <div class="gallery-stack">
-        <el-alert type="success" title="升级任务已创建" :description="device + ' 正在升级至 ' + version" show-icon :closable="false" />
-        <div><el-button type="primary" @click="back">返回设备分组</el-button></div>
+        <HotaAlert type="success" title="升级任务已创建" :description="device + ' 正在升级至 ' + version" show-icon :closable="false" />
+        <div><HotaButton type="primary" @click="back">返回设备分组</HotaButton></div>
       </div>
     </template>
   </StepTask>
 </template>
 
 <script lang="ts">
+
+import HotaForm from "../../../components/form/index.ts";
+import HotaSelect from "../../../components/select/index.vue";
+import HotaButton from "../../../components/button/index.ts";
+import HotaMenu from "../../../components/menu/index.vue";
+import HotaInput from "../../../components/input/index.ts";
+import HotaBreadcrumb from "../../../components/breadcrumb/index.ts";
+import HotaAlert from "../../../components/alert/index.ts";
 import { computed, ref, onUnmounted } from "vue";
 import { Icon } from "../../../../assets/shared/icon.js";
 import StepTask from "../../step-task/index.vue";
@@ -57,7 +65,7 @@ import ReadOnlyForm from "../../../components/read-only-form/index.vue";
 
 export default {
   name: "UpgradeTask",
-  components: { Icon, StepTask, TitledCard, ReadOnlyForm },
+  components: { HotaForm, HotaSelect, HotaButton, HotaMenu, HotaInput, HotaBreadcrumb, HotaAlert, Icon, StepTask, TitledCard, ReadOnlyForm },
   setup() {
     document.title = "创建升级任务 · HOTA Server";
     const params = new URLSearchParams(window.location.search);

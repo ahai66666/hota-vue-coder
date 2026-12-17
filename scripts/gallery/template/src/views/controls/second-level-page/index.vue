@@ -7,19 +7,22 @@
         <PatternMenu :collapsed="isCollapsed" active="设备详情" />
       </template>
       <template #breadcrumb>
-        <el-breadcrumb separator="/">
+        <HotaBreadcrumb separator="/">
           <el-breadcrumb-item><a href="#patterns/first-level-page">设备概览</a></el-breadcrumb-item>
           <el-breadcrumb-item>设备详情</el-breadcrumb-item>
-        </el-breadcrumb>
+        </HotaBreadcrumb>
       </template>
 
       <TabbedDeviceTableCard v-model="activeDeviceTab" :tabs="deviceStatusTabs" />
-      <el-alert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
+      <HotaAlert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
     </SecondLevelPage>
   </section>
 </template>
 
 <script lang="ts">
+
+import HotaBreadcrumb from "../../../components/breadcrumb/index.ts";
+import HotaAlert from "../../../components/alert/index.ts";
 import { ref } from "vue";
 import PatternMenu from "../first-level-page/navigation.vue";
 import SecondLevelPage from "../../second-level-page/index.vue";
@@ -28,7 +31,7 @@ import TabbedDeviceTableCard from "../../../components/card-block/tabbed-device-
 
 export default {
   name: "GallerySecondLevelPageSample",
-  components: { PatternMenu, SecondLevelPage, TabbedDeviceTableCard },
+  components: { HotaBreadcrumb, HotaAlert, PatternMenu, SecondLevelPage, TabbedDeviceTableCard },
   setup() {
     const collapsed = ref(false);
     const showAccount = ref(false);
