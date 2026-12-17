@@ -4,10 +4,10 @@
   "english": "Upload",
   "keywords": ["工单上传附件", "管理待上传文件列表"],
   "when": "用户选择、上传、查看或移除本次附件，例如为工单添加日志文件。业务字段解析、行级校验和保存由调用方处理。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "v-model:file-list 管理文件列表。drag 开启拖拽，multiple 支持多文件，accept 提示系统文件选择器可选格式。auto-upload 控制选完是否立即上传，action 指定上传地址。可用 before-upload 校验文件。",
+  "use": "装配 upload，从 src/components/upload/index.vue 导入 HotaUpload。",
+  "api": "v-model:file-list 管理文件列表。drag 开启拖拽，multiple 支持多文件，accept 提示系统文件选择器可选格式。auto-upload 控制选完是否立即上传，action 指定上传地址。可用 before-upload 校验文件。 默认不自动上传。description 传格式说明，error 传校验错误。",
   "language": "vue",
-  "example": "<el-upload v-model:file-list=\"files\" :auto-upload=\"false\">\n<el-button size=\"large\">选择文件</el-button></el-upload>\n\n<el-upload\n  v-model:file-list=\"dropFiles\"\n  class=\"hota-upload-dropzone\"\n  drag\n  multiple\n  accept=\".pdf,.png,.jpg,.jpeg\"\n  :auto-upload=\"false\"\n>\n  <div class=\"hota-upload-illustration\" aria-hidden=\"true\">\n    <Icon name=\"file-up\" size=\"var(--size_level14)\" />\n  </div>\n  <p class=\"hota-upload-title\">将文件拖入此处或点击导入</p>\n  <p class=\"hota-upload-description\">支持 PDF、PNG、JPG 和 JPEG，可一次导入多个文件。</p>\n</el-upload>",
+  "example": "<HotaUpload v-model:file-list=\"files\" />\n<HotaUpload v-model:file-list=\"dropFiles\" drag multiple accept=\".pdf,.png\" description=\"支持 PDF 和 PNG\" />",
   "source": "scripts/gallery/template/src/views/controls/upload/index.vue",
   "preview": "#controls/upload",
   "elementPlus": "2.13.1",
@@ -41,7 +41,10 @@
     "点击虚线框，或聚焦后按 Enter 或空格，打开系统文件选择器。将文件拖入虚线框也可加入文件列表。",
     "副标题应与实际支持的格式一致。预览用本地文件列表演示。接入业务时配置 action 或 http-request，并在上传前校验文件。"
   ],
+  "assetId": "upload",
+  "assetSources": ["assets/reusable/upload/index.vue"],
   "implementation": {
+    "source": "assets/reusable/upload/index.vue",
     "runtime": "ElUpload",
     "style": "scripts/preview/assets/style/element/upload.css"
   }

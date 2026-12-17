@@ -14,6 +14,12 @@ metadata:
 - 只要任务要求使用 HOTA 资产，即使输入是 HTML，或用户说「给个网页 / 能打开的 Demo」，默认也交付 HOTA Vue 源码；index.hotal.html 是构建结果，不是设计实现入口。缺少 Node 时报告阻塞，不静默改成静态 HTML。只有用户明确改成纯 HTML 且接受不复用 Vue 资产时，才另走非 HOTA 交付。
 - 指定已有 HOTA 项目时，从项目的 hota-project.json、src/App.vue（旧工程为 app.vue） 和已装配资产开始；没有目标项目才初始化。指定的是已有生产 Vue 工程时，沿用该工程的运行和验收方式，不强行套用离线脚手架，也不把离线构建当成生产验收。
 
+## 资产复用顺序
+
+页面使用 Pattern，业务内容通过插槽组合标准 Block，Block 直接引用标准 Component。先查 references/asset-catalog.json 的 dependencies 和 files，已有的子资产随父资产装配，避免重复渲染。展台示例只参考调用方式，不复制内部模板或样式。
+- 带标题卡片使用 TitledCard，设备表格使用 DeviceTableCard（内置 HotaDataTable 和 HotaPagination）。独立分页使用 HotaPagination，按钮和拖拽上传使用 HotaUpload。
+- 业务层传数据、文案、事件和插槽，只控制外层布局。保留组件默认列宽、内边距和交互状态，避免用深层选择器覆盖。无对应资产时才组合基础控件，通用差异在共享组件提供可选参数。
+
 ## 选择任务路径
 
 - **文字新页面**：确定主要任务、内容层级与信息密度，再编码。只补足实现该任务所需的控件与演示数据；不固定要求每页有筛选、统计卡片或 20 条记录。

@@ -71,15 +71,9 @@
     @action="saveEditor">
     <el-form label-position="top" @submit.prevent>
       <el-form-item v-if="editorMode === 'import'" label="您可以通过导入本地分组文件快速实现线上建立组" style="margin-bottom: 0">
-        <el-upload v-model:file-list="files" class="hota-upload-dropzone" style="width: 100%"
-          drag accept=".txt,.csv" :auto-upload="false" :on-change="readNames" :on-remove="clearFile">
-          <div class="hota-upload-illustration" aria-hidden="true">
-            <Icon name="file-up" size="var(--size_level14)" />
-          </div>
-          <p class="hota-upload-title">将文件拖入此处或点击导入</p>
-          <p class="hota-upload-description">支持单列 CSV 或 TXT，每行一个设备名称</p>
-        </el-upload>
-        <p v-if="fileError || inputError" class="hota-upload-error" role="alert">{{ fileError || inputError }}</p>
+        <HotaUpload v-model:file-list="files" drag accept=".txt,.csv" style="width: 100%"
+          :on-change="readNames" :on-remove="clearFile" :error="fileError || inputError"
+          description="支持单列 CSV 或 TXT，每行一个设备名称" />
       </el-form-item>
       <template v-else>
         <el-form-item label="设备名称" :error="inputError">
@@ -120,14 +114,14 @@ import DeviceStatistic from "../../../components/card-block/device-statistic.vue
 import DeviceTableCard from "../../../components/card-block/device-table-card.vue";
 import StatusTag from "../../../components/status-tag/index.vue";
 import TableActions from "../../../components/table/actions.vue";
-import { Icon } from "../../../../assets/shared/icon.js";
+import HotaUpload from "../../../components/upload/index.vue";
 import AssetDialog from "../dialog/asset-dialog.vue";
 import DeviceRecordDrawer from "../device-record-drawer.vue";
 
 export default {
   name: "GalleryCardGroupSample",
   props: { example: String },
-  components: { Icon, AssetDialog, ButtonActions, CardGroup, CardGroupColumns, DeviceGroupExample, DeviceInfoCard, SectionCard, DeviceStatistic, DeviceTableCard,
+  components: { HotaUpload, AssetDialog, ButtonActions, CardGroup, CardGroupColumns, DeviceGroupExample, DeviceInfoCard, SectionCard, DeviceStatistic, DeviceTableCard,
     StatusTag, TableActions, DeviceRecordDrawer },
   setup() {
     const fillGroupHeight = ref(false);

@@ -18,7 +18,7 @@
 | 分步填写多个字段、逐步校验并确认 | StepTask 管理流程，FormBlock 管理编辑字段，ReadOnlyForm 展示确认数据。填写和确认步骤使用有标题的 Card Block（TitledCard），每张卡片以内容主题命名。表单和确认页使用同一份草稿。完成结果使用无标题卡片。 |
 | 主导航直达的一级页面 | 首页默认使用有标题的 Block 卡片，列表页默认使用无标题的 Block 卡片。 |
 | 首页进入普通子页 | 用 SecondLevelPage 和两级面包屑。列表按查询需求选择表格，只有独立详情才需要设备说明首卡。 |
-| 二级或三级独立详情页 | 按面包屑层级选 SecondLevelPage 或 ThirdLevelPage。此卡片规则仅适用于二级、三级独立详情页。首卡固定使用 Card Block「无标题」的卡片二 · 设备说明（DeviceInfoCard，传入 description）。下方按业务主题组合一张或多张有标题的 Block，可用普通有标题表格、带页签表格、图表卡片或表格与图表混排。带页签表格以页签栏作为标题区。 二级页在默认插槽放首卡。三级页通过 device-overview 配置内置首卡，默认插槽追加后续卡片。 |
+| 二级或三级独立详情页 | 按面包屑层级选 SecondLevelPage 或 ThirdLevelPage。传 deviceOverview 由页面渲染首卡，默认插槽只放下方内容。此卡片规则仅适用于二级、三级独立详情页。首卡固定使用 Card Block「无标题」的卡片二 · 设备说明（DeviceInfoCard，传入 description）。下方按业务主题组合一张或多张有标题的 Block，可用普通有标题表格、带页签表格、图表卡片或表格与图表混排。带页签表格以页签栏作为标题区。 二级页在默认插槽放首卡。三级页通过 device-overview 配置内置首卡，默认插槽追加后续卡片。 |
 | 查询、翻页并临时查阅一条记录 | 用抽屉式页面（drawer-page）组合列表和抽屉。列表区用设备表格卡片或相应变体，设备详情用 Device Detail Drawer Block。关闭抽屉保留列表状态。 |
 
 ## 组合示例

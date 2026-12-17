@@ -1,14 +1,16 @@
 <template>
   <section class="gallery-box gallery-stack" data-component="pagination">
-    <el-pagination v-model:current-page="page" v-model:page-size="pageSize" class="hota-pagination"
-      :total="total" :page-sizes="[10, 20, 30]" layout="total, ->, prev, pager, next, jumper, sizes" />
+    <HotaPagination v-model:current-page="page" v-model:page-size="pageSize" :total="total" />
   </section>
 </template>
 
 <script lang="ts">
 import { ref } from "vue";
 
+import HotaPagination from "../../../components/pagination/index.vue";
+
 export default {
+  components: { HotaPagination },
   name: "GalleryPaginationSample",
   setup() {
     const page = ref(1);

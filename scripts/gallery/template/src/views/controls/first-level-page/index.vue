@@ -22,9 +22,9 @@
           <DeviceStatistic title="维护中" :value="counts.maintenance" icon-tone="orange" />
           <DeviceStatistic title="离线设备" :value="counts.offline" icon-tone="red" />
         </TitledCard>
-        <SectionCard title="设备信息" class="hota-section--flat">
+        <TitledCard title="设备信息">
           <FormBlock :fields="deviceFields" readonly />
-        </SectionCard>
+        </TitledCard>
         <TitledCard title="机房设备分布">
           <HotaDataTable :data="regions" :columns="regionColumns" row-key="location" />
         </TitledCard>
@@ -32,9 +32,9 @@
       </template>
       <DeviceTableCard v-else-if="activePage === '设备列表'" :records="listRecords" :selectable="false"
         :initial-query="listQuery" @query-change="listQuery = $event" />
-      <SectionCard v-else title="运行报告" class="hota-section--flat">
+      <TitledCard v-else title="运行报告">
         <p>本周已完成 {{ completedUpgrades }} 台设备升级。</p>
-      </SectionCard>
+      </TitledCard>
     </FirstLevelPage>
   </section>
 </template>
@@ -45,7 +45,6 @@ import TitledCard from "../../../components/card-block/titled-card.vue";
 import { computed, ref } from "vue";
 import PatternMenu from "../first-level-page/navigation.vue";
 import FirstLevelPage from "../../first-level-page/index.vue";
-import SectionCard from "../../../components/section-card/index.vue";
 import FormBlock from "../../../components/form-block/index.vue";
 import { sampleRecords } from "../../../api/preview.ts";
 import DeviceTableCard from "../../../components/card-block/device-table-card.vue";
@@ -53,7 +52,7 @@ import DeviceStatistic from "../../../components/card-block/device-statistic.vue
 
 export default {
   name: "GalleryFirstLevelPageSample",
-  components: { HotaDataTable, TitledCard, FirstLevelPage, SectionCard, FormBlock, DeviceStatistic, DeviceTableCard, PatternMenu },
+  components: { HotaDataTable, TitledCard, FirstLevelPage, FormBlock, DeviceStatistic, DeviceTableCard, PatternMenu },
   props: { view: String },
   setup(props) {
     const activePage = computed(() => props.view === "list" ? "设备列表" : props.view === "report" ? "运维报表" : "设备概览");

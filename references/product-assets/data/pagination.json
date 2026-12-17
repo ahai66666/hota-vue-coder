@@ -4,10 +4,10 @@
   "english": "Pagination",
   "keywords": ["跳到指定页码", "切换每页条数", "翻到下一页"],
   "when": "列表或表格按页加载，需要切换页码、跳页或改变每页条数。把页码与页大小传给同一列表查询。",
-  "use": "HOTA 项目已全局注册 Element Plus 标签，模板中直接使用。",
-  "api": "v-model:current-page 与 v-model:page-size 分别绑定页码和每页条数。total 传入全部记录的条数，page-sizes 提供 10、20、30 三档。",
+  "use": "装配 pagination，从 src/components/pagination/index.vue 导入 HotaPagination。",
+  "api": "v-model:current-page 与 v-model:page-size 分别绑定页码和每页条数。total 传入全部记录的条数，page-sizes 提供 10、20、30 三档。 selected-count 传已选条数，selection-summary 可定制摘要。",
   "language": "vue",
-  "example": "<el-pagination\n  v-model:current-page=\"page\"\n  v-model:page-size=\"pageSize\"\n  class=\"hota-pagination\"\n  :total=\"total\"\n  :page-sizes=\"[10, 20, 30]\"\n  layout=\"total, ->, prev, pager, next, jumper, sizes\"\n/>",
+  "example": "<HotaPagination v-model:current-page=\"page\" v-model:page-size=\"pageSize\" :total=\"total\" :selected-count=\"selected.length\" />",
   "source": "scripts/gallery/template/src/views/controls/pagination/index.vue",
   "preview": "#controls/pagination",
   "elementPlus": "2.13.1",
@@ -37,7 +37,10 @@
       "「下一页」按钮与「跳至」区域的间距，16px"
     ]
   ],
+  "assetId": "pagination",
+  "assetSources": ["assets/reusable/pagination/index.vue"],
   "implementation": {
+    "source": "assets/reusable/pagination/index.vue",
     "runtime": "ElPagination",
     "style": "scripts/preview/assets/style/element/pagination.css"
   },

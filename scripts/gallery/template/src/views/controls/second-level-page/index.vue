@@ -1,6 +1,7 @@
 <template>
   <section class="gallery-stack" data-pattern="second-level-page">
-    <SecondLevelPage v-model:collapsed="collapsed" title="设备详情" class="gallery-first-level-page"
+    <SecondLevelPage v-model:collapsed="collapsed" title="设备详情"
+      :device-overview="{ name: device.name, description: device.description, fields: deviceFields }" class="gallery-first-level-page"
       @account-click="showAccount = !showAccount">
       <template #navigation="{ collapsed: isCollapsed }">
         <PatternMenu :collapsed="isCollapsed" active="设备详情" />
@@ -12,7 +13,6 @@
         </el-breadcrumb>
       </template>
 
-      <DeviceInfoCard :name="device.name" :description="device.description" :fields="deviceFields" />
       <TabbedDeviceTableCard v-model="activeDeviceTab" :tabs="deviceStatusTabs" />
       <el-alert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
     </SecondLevelPage>
@@ -24,12 +24,11 @@ import { ref } from "vue";
 import PatternMenu from "../first-level-page/navigation.vue";
 import SecondLevelPage from "../../second-level-page/index.vue";
 import { deviceStatusTabs, getOverviewDevices } from "../../../api/preview.ts";
-import DeviceInfoCard from "../../../components/card-block/device-info-card.vue";
 import TabbedDeviceTableCard from "../../../components/card-block/tabbed-device-table-card.vue";
 
 export default {
   name: "GallerySecondLevelPageSample",
-  components: { PatternMenu, SecondLevelPage, DeviceInfoCard, TabbedDeviceTableCard },
+  components: { PatternMenu, SecondLevelPage, TabbedDeviceTableCard },
   setup() {
     const collapsed = ref(false);
     const showAccount = ref(false);

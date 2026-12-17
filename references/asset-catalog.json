@@ -435,7 +435,8 @@
         "title",
         "titleTag",
         "collapsed",
-        "accountName"
+        "accountName",
+        "deviceOverview"
       ],
       "events": [
         "update:collapsed",
@@ -448,14 +449,16 @@
         "navigation(collapsed)",
         "breadcrumb",
         "default",
-        "main-footer"
+        "main-footer",
+        "device-actions"
       ],
       "states": [
         "expanded",
         "collapsed"
       ],
       "dependencies": [
-        "first-level-page"
+        "first-level-page",
+        "card-block"
       ],
       "files": [
         {
@@ -495,8 +498,7 @@
         "collapsed"
       ],
       "dependencies": [
-        "first-level-page",
-        "card-block"
+        "second-level-page"
       ],
       "files": [
         {
@@ -774,7 +776,8 @@
         "form-block",
         "collapsible-menu",
         "search-input",
-        "table"
+        "table",
+        "pagination"
       ],
       "files": [
         {
@@ -868,6 +871,74 @@
         {
           "source": "assets/reusable/form-block/index.vue",
           "target": "src/components/form-block/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "pagination",
+      "kind": "component",
+      "description": "分页、总数与已选条数",
+      "props": [
+        "currentPage",
+        "pageSize",
+        "total",
+        "selectedCount"
+      ],
+      "events": [
+        "update:currentPage",
+        "update:pageSize"
+      ],
+      "slots": [
+        "selection-summary"
+      ],
+      "states": [
+        "normal",
+        "disabled"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/pagination/index.vue",
+          "target": "src/components/pagination/index.vue"
+        }
+      ],
+      "version": "0.1.0",
+      "compatibility": "hota-vue-coder@0.1; Vue 3.5 / Element Plus 2.13.1; plain CSS + explicit setup TS"
+    },
+    {
+      "id": "upload",
+      "kind": "component",
+      "description": "按钮和拖拽上传",
+      "props": [
+        "fileList",
+        "drag",
+        "multiple",
+        "accept",
+        "autoUpload",
+        "buttonLabel",
+        "title",
+        "description",
+        "error",
+        "onChange",
+        "onRemove",
+        "limit",
+        "action"
+      ],
+      "events": [
+        "update:fileList"
+      ],
+      "slots": [],
+      "states": [
+        "normal",
+        "disabled"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "assets/reusable/upload/index.vue",
+          "target": "src/components/upload/index.vue"
         }
       ],
       "version": "0.1.0",

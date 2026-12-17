@@ -1,36 +1,20 @@
 <template>
-  <FirstLevelPage v-bind="$attrs">
-    <template v-for="name in Object.keys($slots).filter(name => name !== 'default' && name !== 'device-actions')" :key="name" #[name]="scope">
+  <SecondLevelPage v-bind="$attrs" :device-overview="deviceOverview">
+    <template v-for="(_, name) in $slots" :key="name" #[name]="scope">
       <slot :name="name" v-bind="scope || {}" />
     </template>
-    <template #default>
-      <DeviceInfoCard :name="deviceOverview.name" :description="deviceOverview.description"
-        :tags="deviceOverview.tags" :fields="deviceOverview.fields">
-        <template v-if="$slots['device-actions']" #actions><slot name="device-actions" /></template>
-      </DeviceInfoCard>
-      <slot />
-    </template>
-  </FirstLevelPage>
+  </SecondLevelPage>
 </template>
 
 <script lang="ts">
-import type { PropType } from "vue";
-import DeviceInfoCard from "../../components/card-block/device-info-card.vue";
-import FirstLevelPage from "../first-level-page/index.vue";
-
-type DeviceOverview = {
-  name: string;
-  description: string;
-  tags?: readonly { id: string; label: string; color: string }[];
-  fields?: readonly { id: string; label: string; value?: string | number | null }[];
-};
+import SecondLevelPage from "../second-level-page/index.vue";
 
 export default {
   name: "ThirdLevelPage",
-  components: { DeviceInfoCard, FirstLevelPage },
+  components: { SecondLevelPage },
   inheritAttrs: false,
   props: {
-    deviceOverview: { type: Object as PropType<DeviceOverview>, required: true },
+    deviceOverview: { ...SecondLevelPage.props.deviceOverview, required: true },
   },
 };
 </script>

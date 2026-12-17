@@ -21,7 +21,7 @@
     </div>
 
     <HotaDataTable ref="table" :key="multipleSelection" :data="pageRows" :columns="tableColumns" :preference-key="preferenceKey" @sort-change="changeSort" row-key="id"
-      :leading="multipleSelection ? 'selection' : undefined" :action-width="96"
+      :leading="multipleSelection ? 'selection' : undefined"
       empty-text="未找到匹配设备" :highlight-current-row="singleSelect"
       @current-change="singleSelect && $emit('current-change', $event)"
       @selection-change="selectedRows = $event">
@@ -38,12 +38,12 @@
     </HotaDataTable>
 
     <template #footer>
-      <el-pagination v-model:current-page="page" :page-size="pageSize" @update:page-size="choosePageSize" class="hota-pagination"
-        :total="filteredRows.length" :page-sizes="[10, 20, 30]" :layout="filteredRows.length < 10 ? 'total, slot' : 'total, slot, ->, prev, pager, next, jumper, sizes'">
-        <span v-if="multipleSelection && selectedRows.length" class="gallery-card-selection" role="status">
-          <slot name="selection-summary" :count="selectedRows.length">，已选择 {{ selectedRows.length }} 条</slot>
-        </span>
-      </el-pagination>
+      <HotaPagination v-model:current-page="page" :page-size="pageSize" @update:page-size="choosePageSize"
+        :total="filteredRows.length" :selected-count="multipleSelection ? selectedRows.length : 0">
+        <template v-if="$slots['selection-summary']" #selection-summary="scope">
+          <slot name="selection-summary" v-bind="scope" />
+        </template>
+      </HotaPagination>
     </template>
   </SectionCard>
 </template>
@@ -54,6 +54,7 @@ import type { PropType } from "vue";
 import ButtonActions from "../button-actions/index.vue";
 import SearchInput from "../search-input/index.vue";
 import SectionCard from "../section-card/index.vue";
+import HotaPagination from "../pagination/index.vue";
 import HotaDataTable from "../table/index.vue";
 
 type BatchAction = { id: string; label: string; disabled?: boolean };
@@ -70,7 +71,7 @@ type DeviceRow = { id: string | number; name: string; location: string; status: 
 
 export default {
   name: "DeviceTableCard",
-  components: { ButtonActions, SearchInput, SectionCard, HotaDataTable },
+  components: { HotaPagination, ButtonActions, SearchInput, SectionCard, HotaDataTable },
   props: {
     records: { type: Array as PropType<readonly DeviceRow[]>, required: true },
     columns: {
@@ -351,8 +352,5 @@ export default {
     flex: 1 1 12rem;
     min-inline-size: 0;
   }
-}
-.el-pagination.hota-pagination > .gallery-card-selection {
-  margin-inline-start: calc(-1 * var(--spacing-2));
 }
 </style>
