@@ -16,6 +16,7 @@
   "example": "<HotaDialog v-model=\"visible\" title=\"删除设备\" status=\"error\" :primary-action=\"{ id: 'delete', label: '删除', type: 'danger' }\" @action=\"handleAction\">确认删除该设备？</HotaDialog>",
   "source": "scripts/gallery/template/src/views/controls/dialog/index.vue",
   "parts": [
+    "默认页脚内置 ButtonActions。改文案、危险态、禁用或加载状态直接配置公开属性，保留默认页脚。#footer 会替换整个按钮组，仅在需要额外操作时使用，并用 ButtonActions size=\"large\" 统一排列，禁止并排拼接多个 HotaButton。",
     "状态对话框分别使用 dialog-info、dialog-success、dialog-warning 与 dialog-error。关闭使用 Dialog 自带按钮。",
     "消息使用蓝底白色 i，成功使用绿底白色对号，告警使用黄底三角形与白色感叹号，错误使用红底圆形与白色叉号。",
     "两类对话框底部的 Button Actions 均使用大尺寸按钮，高度 32px。次要按钮在左，主要按钮排在最右侧。",
@@ -102,7 +103,7 @@
   ],
   "preview": "#controls/dialog",
   "elementPlus": "2.13.1",
-  "setup": "按资产 ID button-actions 装配 ButtonActions。准备 dialog 与 dialogExample，后者包含 type、symbol、title、message。type 支持 info、success、warning 和 error。 自定义内容示例需要 customDialog、draftDeviceName 与 handleCustomDialogAction，分别控制显示状态、表单字段与保存、取消操作。",
+  "setup": "装配 dialog 时自动带入 ButtonActions。默认插槽放正文或表单。只需关闭时省略 primary-action，用 close-label 设置文案。确认类传 primary-action，按 @action 返回的 cancel 或主操作 ID 分派，取消或提交成功时关闭。",
   "implementation": {
     "runtime": "ElDialog",
     "style": "scripts/preview/assets/style/element/dialog.css",

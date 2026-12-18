@@ -297,6 +297,7 @@
         "date-picker",
         "form-block",
         "select",
+        "tag",
         "time-picker"
       ],
       "files": [
@@ -1276,7 +1277,8 @@
         "command"
       ],
       "slots": [
-        "default"
+        "default",
+        "dropdown"
       ],
       "states": [],
       "dependencies": [],
@@ -1284,10 +1286,22 @@
         {
           "source": "assets/reusable/dropdown/index.ts",
           "target": "src/components/dropdown/index.ts"
+        },
+        {
+          "source": "assets/reusable/dropdown/item.vue",
+          "target": "src/components/dropdown/item.vue",
+          "icons": [
+            "download",
+            "copy"
+          ]
         }
       ],
-      "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "version": "1.1.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "variants": [
+        "text",
+        "icon"
+      ]
     },
     {
       "id": "steps",

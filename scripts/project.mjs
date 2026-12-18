@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-export const SKILL_VERSION = "1.0.0";
+export const SKILL_VERSION = "1.1.0";
 export const previewName = project => project.layout === "src" ? "index.hotal.html" : "index.page.html";
 export const libraryDir = project => project.layout === "src" ? "public/library" : "assets/library";
 export const hash = data => crypto.createHash("sha256").update(data).digest("hex");

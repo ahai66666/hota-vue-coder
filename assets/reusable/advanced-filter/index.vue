@@ -35,6 +35,7 @@
 
 <script lang="ts">
 
+import ClosableTag from "../tag/closable-tag.vue";
 import HotaSelect from "../select/index.vue";
 import HotaDatePicker from "../date-picker/index.ts";
 import HotaTimePicker from "../time-picker/index.ts";
@@ -56,7 +57,7 @@ type FilterField = {
 
 export default {
   name: "AdvancedFilter",
-  components: { HotaSelect, HotaDatePicker, HotaTimePicker, ButtonActions, FormBlock, Icon },
+  components: { ClosableTag, HotaSelect, HotaDatePicker, HotaTimePicker, ButtonActions, FormBlock, Icon },
   props: {
     label: { type: String, default: "高级筛选" },
     fields: { type: Array as PropType<readonly FilterField[]>, required: true },

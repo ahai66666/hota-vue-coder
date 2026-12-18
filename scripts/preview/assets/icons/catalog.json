@@ -819,6 +819,26 @@
       "category": "操作",
       "kind": "lucide",
       "usage": "用于表格行操作中的删除。"
+    },
+    {
+      "id": "download",
+      "label": "导出",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "下载"
+      ],
+      "usage": "用于导出操作。"
+    },
+    {
+      "id": "copy",
+      "label": "复制",
+      "category": "操作",
+      "kind": "lucide",
+      "aliases": [
+        "复制内容"
+      ],
+      "usage": "用于复制操作。"
     }
   ]
 }

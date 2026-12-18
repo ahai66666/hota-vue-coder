@@ -2,7 +2,7 @@
 name: hota-vue-coder
 description: 在 HOTA 项目中根据文字、PRD、截图或 HTML 生成或修改页面。从 HOTA 资产库装配页面 Pattern、业务 Block 和组件，交付 Vue 3 + Element Plus / TypeScript 源码及离线预览；不用手写 HTML 代替 Vue 源码。
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # HOTA Vue Coder
@@ -22,7 +22,8 @@ metadata:
 
 先匹配整页和业务区，再查对应的变体和公开接口。直接导入装配后的 .vue 或 .ts 默认导出并在 components 注册，服务在业务函数中调用。复合控件的配套子标签（如 el-option、el-form-item）沿用原生接口。已注册的独立资产不要用裸标签重写。确认框使用 HotaDialog，树的 edit、delete 事件由业务层接线，删除必须确认。
 - 使用 query-assets.mjs 查询单项的 entry、dependencies 和调用示例。仅复制本次需要的顶层资产，copy-assets 自动补齐依赖。避免把整个注册表或展台源码加载到上下文。
-- 标准能力不够时，依次考虑现有变体、插槽、基础控件组合。记录缺失能力后才新增局部实现，保留原项目定制。
+- **优先使用标准组合的公开接口。** 先查父组件的内置结构、变体、属性和事件。能满足需求时必须保留默认结构，禁止用插槽重拼，禁止用局部样式补间距。插槽只补充业务内容或承载接口无法表达的差异，内部仍优先复用标准组合。没有适用组合时才用基础控件，记录缺失能力并保留原项目定制。
+- HotaDialog 内置 ButtonActions。关闭用 close-label，取消加主操作用 primary-action、cancel-label 和 @action。禁止在 #footer 并排写多个 HotaButton。确需额外操作时在 #footer 使用 ButtonActions size="large"。
 
 菜单、统计、行操作、弹窗随装配登记常用图标。自定义图标 ID 先查图标库，再加入 hota-project.json 的 icons.include，其他动态 Icon 也必须登记。
 
