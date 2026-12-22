@@ -1,5 +1,9 @@
 // 词典（zh-cn）：扁平 key，命名 msg.{页面}.{分类}.{语义}
 export default {
+  "msg.hota.ui.cancel": "取消",
+  "msg.hota.ui.close": "关闭",
+  "msg.hota.ui.all": "全部",
+  "msg.hota.ui.selected": "，已选择 {count} 条",
   'msg.demo.app.title': '演示工作台',
   'msg.demo.app.themeLight': '浅色',
   'msg.demo.app.themeDark': '深色',

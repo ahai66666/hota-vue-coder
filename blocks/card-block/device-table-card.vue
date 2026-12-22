@@ -39,7 +39,7 @@
 
     <template #footer>
       <HotaPagination v-model:current-page="page" :page-size="pageSize" @update:page-size="choosePageSize"
-        :total="filteredRows.length" :selected-count="multipleSelection ? selectedRows.length : 0">
+        :total="totalRows" :selected-count="multipleSelection ? selectedRows.length : 0">
         <template v-if="$slots['selection-summary']" #selection-summary="scope">
           <slot name="selection-summary" v-bind="scope" />
         </template>
@@ -74,6 +74,9 @@ export default {
   name: "DeviceTableCard",
   components: { HotaPagination, ButtonActions, SearchInput, SectionCard, HotaDataTable },
   props: {
+    total: Number,
+    filterOptions: Object,
+    formatOption: Function,
     records: { type: Array as PropType<readonly DeviceRow[]>, required: true },
     columns: {
       type: Array as PropType<readonly DeviceColumn[]>,
@@ -169,12 +172,13 @@ export default {
       sort.value = { prop, order };
     }
     const filterFields = computed(() => props.columns.filter(c => c.filterable).map(({ key, title }) => {
+      if (props.filterOptions?.[key]) return {id:key,label:title,options:props.filterOptions[key]};
       const values = new Set<string | number>();
       for (const row of rows.value) {
         const value = row[key];
         if (typeof value === "number" || (typeof value === "string" && value !== "")) values.add(value);
       }
-      return { id: key, label: title, options: [...values].map(value => ({ label: String(value), value })) };
+      return { id: key, label: title, options: [...values].map(value => ({ label: props.formatOption?.(key,value) ?? String(value), value })) };
     }));
     const searchScopes = computed(() => [
       { value: "all", label: "全部" },
@@ -187,11 +191,13 @@ export default {
       if (!scopes.some(s => s.value === searchScope.value)) searchScope.value = "all";
       if (!scopes.some(s => s.value === search.value.scope)) search.value = { ...search.value, scope: "all" };
     });
-    watch([search, page, pageSize], () => {
-      emit("query-change", { ...search.value, page: page.value, pageSize: pageSize.value });
-    });
-
+    const remote = computed(() => props.total != null);
+    watch([sort, pageSize, () => props.filters], resetPage, {deep:true});
+    watch([search, page, pageSize, sort, () => props.filters], () => {
+      emit("query-change", { ...search.value, page: page.value, pageSize: pageSize.value, sort: {...sort.value}, filters: {...props.filters} });
+    }, {deep:true, flush:"post", immediate:remote.value});
     const filteredRows = computed(() => {
+      if (remote.value) return rows.value;
       const { keyword, scope } = search.value;
       const fields = scope === "all" ? searchScopes.value.slice(1).map(s => s.value) : [scope];
       const active = props.columns.filter(c => c.filterable && props.filters[c.key]?.length);
@@ -218,7 +224,9 @@ export default {
       return result;
     });
 
+    const totalRows = computed(() => props.total ?? filteredRows.value.length);
     const pageRows = computed(() => {
+      if (remote.value) return rows.value;
       const start = (page.value - 1) * pageSize.value;
       return filteredRows.value.slice(start, start + pageSize.value);
     });
@@ -228,7 +236,7 @@ export default {
       { id: "maintenance", label: "设为维护中" },
       { id: "online", label: "设为在线" },
     ];
-    const secondaryActions = computed(() => (props.batchActions ?? defaultBatchActions).map(action => ({
+    const secondaryActions = computed(() => (props.batchActions ?? (remote.value ? [] : defaultBatchActions)).map(action => ({
       ...action, disabled: props.batchPending || action.disabled || selectedRows.value.length === 0,
     })));
 
@@ -239,11 +247,11 @@ export default {
     // A stable rowFilter can read reactive criteria without changing identity.
     let awaitingRecords = props.records.length === 0 && page.value > 1;
     watch([filteredRows, pageSize], () => {
-      if (!awaitingRecords) resetPage();
+      if (!remote.value && !awaitingRecords) resetPage();
       if (props.records.length) awaitingRecords = false;
     });
-    watch(() => filteredRows.value.length, total => {
-      if (total) page.value = Math.min(page.value, Math.ceil(total / pageSize.value));
+    watch(totalRows, total => {
+      page.value = Math.min(page.value, Math.max(1, Math.ceil(total / pageSize.value)));
     }, { immediate: true });
     watch([page, multipleSelection], clearSelection);
 
@@ -284,7 +292,7 @@ export default {
     }
 
     return {
-      card, choosePageSize, table, tableColumns, filterFields, changeSort, selectedRows, page, pageSize, keyword, searchScopes, searchScope, filteredRows, pageRows,
+      card, choosePageSize, table, tableColumns, filterFields, changeSort, selectedRows, page, pageSize, keyword, searchScopes, searchScope, totalRows, pageRows,
       multipleSelection, secondaryActions, applySearch, clearSearch, applyBatchAction,
     };
   },

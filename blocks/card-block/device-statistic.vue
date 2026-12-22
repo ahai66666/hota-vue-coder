@@ -10,8 +10,8 @@ export default {
   components: { HotaStatistic },
   name: "DeviceStatistic",
   props: {
-    title: { type: String, default: "在线设备" },
-    value: { type: Number, default: 128 },
+    title: { type: String, required: true },
+    value: { type: Number, required: true },
     iconTone: { type: String, default: "blue" },
   },
 };

@@ -53,6 +53,16 @@ const installedApps = new WeakSet()
 export function installI18n(app) {
   if (!installedApps.has(app)) {
     app.use(i18n)
+    app.provide('hotaLabels', {
+      get all() { return translate('msg.hota.ui.all') },
+      get cancel() { return translate('msg.hota.ui.cancel') },
+      get close() { return translate('msg.hota.ui.close') },
+      selected: count => translate('msg.hota.ui.selected', {count})
+    })
     installedApps.add(app)
   }
+}
+
+export function translate(key, params) {
+  return i18n.global.t(key, params || {})
 }

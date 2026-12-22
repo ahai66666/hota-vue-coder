@@ -2,7 +2,7 @@
 name: hota-vue-coder
 description: 按需求、截图或 PRD 生成和修改 HOTA Vue 3 + Element Plus 页面，按需复用 HOTA Pattern、Block 和组件，交付 Vue 源码和可双击的 index.hotal.html。
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # HOTA Vue Coder
@@ -27,6 +27,10 @@ metadata:
 4. 对每个业务动作运行 node scripts/query-assets.mjs "业务短语"，仅打开匹配的 JSON，说明选中资产的用途、内置能力和业务层负责的事件。先选 Pattern，再选 Block，最后补组件。装配用 node scripts/copy-assets.mjs --dir "<工程>" --assets drawer-page,device-table-card --check，确认后去掉 --check。使用具体说明 id 或 src/... 单文件路径。保留已有定制。直接控件按 Element Plus 导入，不生成纯转发文件。
 5. 完成页面后，新增或变更图标时运行 node scripts/fetch-icons.mjs --dir "<工程>"。使用 @element-plus/icons-vue 的静态命名导入。内网探测 IconPlus，命中后保存 .light.svg 和 .dark.svg 到 src/assets/icons 并接线。外网不可达或未命中使用 Element Plus。保留已缓存的双主题图标。支持 --base-url 和 --timeout。品牌图片单独保留。
 6. 运行 node scripts/build.mjs --dir "<工程>"。自动安全清理未修改且无引用的 starter，执行 Vue SFC 编译、模块与导出、Less、Token、资源检查并刷新源码映射。读取最后的 RESULT，修复错误后再交付实际 HTML_PATH。构建不证明浏览器运行或类型检查通过。交付整个目录时可用 node scripts/package.mjs --dir "<工程>"。
+
+## 交付给研发
+
+先找实际使用的最浅页面骨架。主导航页面内由业务组件打开抽屉时可用 FirstLevelPage，仅页面需要 drawer 插槽时选 DrawerPage。已有资产优先用 props、事件和插槽配置。同一公共组件保持跨项目一致。交付前按[复用与数据边界](references/code-rules.md#研发交接)复核一次。
 
 ## 工程组织
 

@@ -14,7 +14,7 @@
             :aria-label="'移动' + column.title + '列'" title="拖动调整列顺序"
             @dragstart="startDrag(column.key, $event)" @dragend="dragging = null"
             @keydown.up.stop.prevent="moveBy(column.key, -1)" @keydown.down.stop.prevent="moveBy(column.key, 1)">
-            <Icon name="grip-vertical" size="1rem" />
+            <span class="hota-column-grip__dots" aria-hidden="true" />
           </el-button>
           <span>{{ column.title }}</span>
           <el-switch size="small" :disabled="column.configurable === false || (!hidden.has(column.key) && columns.length - hidden.size <= 1)" :aria-label="column.title" :model-value="!hidden.has(column.key)"
@@ -91,3 +91,13 @@ export default {
   },
 };
 </script>
+
+<style>
+.hota-column-grip__dots {
+  display: inline-block;
+  width: 0.5rem;
+  height: 1rem;
+  background: radial-gradient(circle, currentColor 1px, transparent 1.25px) 0 0 / 50% 25%;
+  pointer-events: none;
+}
+</style>

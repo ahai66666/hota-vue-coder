@@ -1,5 +1,9 @@
 // 词典（en）：与 zh-cn.js 保持同一 key 集
 export default {
+  "msg.hota.ui.cancel": "Cancel",
+  "msg.hota.ui.close": "Close",
+  "msg.hota.ui.all": "All",
+  "msg.hota.ui.selected": ", {count} selected",
   'msg.demo.app.title': 'Demo Workbench',
   'msg.demo.app.themeLight': 'Light',
   'msg.demo.app.themeDark': 'Dark',

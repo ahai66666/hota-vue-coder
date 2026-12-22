@@ -11,8 +11,8 @@
     </template>
     <slot />
     <template #footer>
-      <slot name="footer"><ButtonActions size="large" :primary-action="primaryAction || { id: 'close', label: closeLabel }"
-        :secondary-actions="primaryAction ? [{ id: 'cancel', label: cancelLabel }] : []"
+      <slot name="footer"><ButtonActions size="large" :primary-action="primaryAction || { id: 'close', label: closeLabel ?? hotaLabels.close ?? '关闭' }"
+        :secondary-actions="primaryAction ? [{ id: 'cancel', label: cancelLabel ?? hotaLabels.cancel ?? '取消' }] : []"
         @action="primaryAction ? $emit('action', $event) : $emit('update:modelValue', false)" /></slot>
     </template>
   </el-dialog>
@@ -24,6 +24,7 @@ import ButtonActions from "../button-actions/index.vue";
 
 export default {
   name: "HotaDialog",
+  inject: { hotaLabels: { default: () => ({}) } },
   inheritAttrs: false,
   components: { Icon, ButtonActions },
   props: {
@@ -32,8 +33,8 @@ export default {
     size: { type: String, default: "small" },
     status: String,
     primaryAction: Object,
-    cancelLabel: { type: String, default: "取消" },
-    closeLabel: { type: String, default: "关闭" },
+    cancelLabel: { type: String, default: undefined },
+    closeLabel: { type: String, default: undefined },
   },
   emits: ["update:modelValue", "action"],
   setup() {

@@ -39,3 +39,10 @@ export async function getRecords(query: Query) {
 ## 交付自查
 检查本页适用项即可：职责、重复结构、状态归属、服务/mock、交互反馈、加载与竞态、焦点与名称、字体/滚动、清理及需求还原。
 不得把静态检查、模拟 DOM、浏览器和真实服务验收混为一谈。明确未做的相关验证。
+
+## 研发交接
+
+- 保留有独立设计约束、键盘行为、复杂交互或复用价值的组件。仅传固定属性的包装直接使用底层组件。统计卡默认选 statistic 并传 variant="vertical-icon" 和单位，已有 DeviceStatistic 兼容保留。共享弹窗可统一提交和错误处理，复杂表单或文件读取独立维护。按职责判断，不设数量、行数指标。
+- 公共组件不导入页面服务、业务词典或模拟记录。先传 props 或具名插槽。Select、Dialog、Pagination 可统一注入 hotaLabels，提供 all、cancel、close 文本和 selected(count) 函数。未提供时保留中文默认值。通用词条用独立的 msg.hota.*，业务状态与规则由调用端格式化。
+- 服务返回展示模型，如分类的 count 与 rows，列表的 records 与 total。演示记录生成、持久化和成员计算留在服务或 mock。设备表格默认本地分页。接口已分页时传 total、records、filterOptions，监听 query-change 的 keyword、scope、filters、sort、page、pageSize。接口模式首次自动发出查询，不重复切片。
+- 用具名计算属性解释按钮状态和标题，保持模板短小。沿用可用的格式化工具。交付前检查空值、取消、失败、翻页与跨页返回，移除无用导入和会误导使用者的样例值。说明接入接口需要替换的函数。
