@@ -1,0 +1,1331 @@
+[
+  {
+    "id": "aside-block",
+    "name": "侧栏",
+    "english": "Aside",
+    "keywords": [
+      "左侧导航收起",
+      "可折叠侧栏",
+      "常驻左侧导航",
+      "折叠主导航"
+    ],
+    "preview": "#blocks/aside-block",
+    "when": "应用有常驻侧栏并允许折叠导航，例如在设备管理与运维报表之间往返。",
+    "api": "底部按钮切换 v-model:collapsed。默认插槽提供 collapsed 状态，绑定到 Menu 的 collapse。由页面布局确定左侧导航区域的高度和折叠宽度。Grid 或 Flex 布局可让 AsideBlock 拉伸填满导航区域，也可在父容器高度明确时使用 block-size: 100%。导航区滚动时操作区留在底部。 items、active、opened 配置内置 HotaMenu，select 返回选中项 ID。默认插槽可替换导航。",
+    "path": "blocks/aside-block.json"
+  },
+  {
+    "id": "button-actions",
+    "name": "按钮组",
+    "english": "Button Actions",
+    "keywords": [
+      "弹窗底部操作组",
+      "保存与取消",
+      "一组批量按钮"
+    ],
+    "preview": "#blocks/button-actions",
+    "when": "一个区域需要排列 1 至 4 个同一任务的操作，例如保存与取消、确认删除，或选中表格行后批量处理。",
+    "api": "primary-action 为可选的主要操作。提供时，secondary-actions 可省略或传入最多 3 个次要操作。省略 primary-action 时，secondary-actions 传入全部 1 至 4 个操作。操作字段为 id、label 和可选的 disabled。主要操作可用 type: danger 表示删除确认。size 统一设置组内按钮尺寸，支持 large（32px）、default（28px）和 small（24px）。组内按钮复用 Button 组件规范：大、中尺寸左右内边距 12px，最小宽度 88px；小尺寸左右内边距各 8px，宽度随文案变化，无固定最小宽度。在对话框底部使用 large。action 事件返回点击项的 id，由调用方处理业务。",
+    "path": "blocks/button-actions.json"
+  },
+  {
+    "id": "card-block",
+    "name": "卡片",
+    "english": "Card",
+    "keywords": [
+      "设备卡片组合",
+      "图表卡片",
+      "设备信息卡",
+      "步骤条卡片"
+    ],
+    "preview": "#blocks/card-block",
+    "when": "需要单张设备信息、说明、表格、图表或步骤条卡片，并希望沿用现有字段排列和操作区。",
+    "api": "TitledCard 接收 title，默认插槽放正文，#actions 配置标题栏右侧操作。DeviceGroupCard 接收 static-groups、dynamic-groups；StepsCard 接收 steps 和 active。 有标题的多指标区启用 TitledCard 的 statistics 属性，示例见 device-statistic-card。",
+    "path": "blocks/card-block.json"
+  },
+  {
+    "id": "card-group",
+    "name": "卡片组合",
+    "english": "Card Group",
+    "keywords": [
+      "上方统计下方表格",
+      "多个卡片联动",
+      "左侧分组右侧列表"
+    ],
+    "preview": "#blocks/card-group",
+    "when": "多个区块要联动同一批业务数据。例如顶部「全部」及各类型的计数卡片筛选下方同一张表格，或左侧分组树联动右侧说明和列表。",
+    "api": "CardGroup 接收 tabs、v-model，提供 #tab 和默认插槽。CardGroupColumns 提供 #left、#right-top、#right-bottom 三个布局插槽，可用 fill-height 填充固定高度的父容器。两个组件分别从 src/components/card-group/index.vue 和 columns.vue 导入。",
+    "path": "blocks/card-group.json"
+  },
+  {
+    "id": "device-description-card",
+    "name": "设备说明",
+    "english": "Device Description Card",
+    "keywords": [
+      "展开设备说明",
+      "从设备卡片进入详情",
+      "设备说明展开",
+      "设备详情顶部概览"
+    ],
+    "preview": "#blocks/card-block/untitled/device-description-card",
+    "when": "已知当前设备，需要展示名称、概要及可展开的只读信息，例如在详情页顶部查看设备说明。",
+    "api": "使用 DeviceInfoCard，传入 name 和 description。tags 配置可选标签，fields 配置只读字段，#actions 放右上角操作。collapsible 默认开启。",
+    "path": "blocks/device-description-card.json"
+  },
+  {
+    "id": "device-detail-drawer",
+    "name": "抽屉场景 · 设备详情",
+    "english": "Device Detail Drawer",
+    "keywords": [
+      "查看单台设备的详情",
+      "点击设备行查看详情",
+      "列表打开详情抽屉",
+      "查看设备日志",
+      "保留列表筛选",
+      "列表保留筛选查看详情",
+      "从行打开设备日志"
+    ],
+    "preview": "#blocks/device-detail-drawer",
+    "when": "用户在列表、分组或页签里临时查看单条设备的基本信息、分组或日志，并需要回到原列表继续操作。",
+    "api": "v-model 控制抽屉显隐，device-name、serial-number、system-version 配置概览，status-fields 和 fields 分别传入设备状态和设备信息，groups、upgrade-logs、user-logs、remark 配置分组、日志和备注。action 事件返回 delete 或 join-group，由调用方处理。",
+    "path": "blocks/device-detail-drawer.json"
+  },
+  {
+    "id": "device-group-columns",
+    "name": "设备分组",
+    "english": "Device Group",
+    "keywords": [
+      "左树右表",
+      "移动分组",
+      "选分组看组内设备",
+      "按分组筛选设备",
+      "动态分组",
+      "静态分组",
+      "分组树",
+      "左侧树右侧详情和表格",
+      "分组规则筛选设备"
+    ],
+    "preview": "#blocks/card-group/device-group-columns",
+    "when": "用户先从左树选持久分组，再查看组内说明和设备列表，也适用于按规则计算成员的动态分组。",
+    "api": "#left 放 DeviceGroupCard，#right-top 放组内说明，#right-bottom 放 DeviceTableCard。树根节点提供 id、label、region；子节点提供 id、label 和可选 children。树卡的 select 事件返回所选节点。 fill-height 用于填充有明确高度的父容器。",
+    "path": "blocks/device-group-columns.json"
+  },
+  {
+    "id": "device-statistic-card",
+    "name": "设备统计卡片",
+    "english": "Device Statistic Card",
+    "keywords": [
+      "设备概览统计",
+      "设备状态总览",
+      "设备统计卡片",
+      "设备总数与在线离线数量",
+      "只读设备指标",
+      "首页只读统计",
+      "首页设备统计",
+      "设备状态数量汇总"
+    ],
+    "preview": "#blocks/card-block/titled/device-statistic-card",
+    "when": "设备管理首页或设备概览需要并列展示设备总数、在线、维护中、离线等只读数量。每项由彩色设备图标、数值、台数单位和标签组成。",
+    "api": "title 是指标标签，value 是数值，icon-tone 支持 blue、green、orange、red。组件自带彩色设备图标和「台」单位。 TitledCard 开启 statistics 后按可用宽度等分排列，间距 16px，窄屏自动换行。",
+    "path": "blocks/device-statistic-card.json"
+  },
+  {
+    "id": "device-statistic-tabs",
+    "name": "设备统计页签",
+    "english": "Device Statistic Tabs",
+    "keywords": [
+      "统计卡片切换表格",
+      "点数量卡片筛选列表",
+      "分类数量联动",
+      "多类型筛选表格",
+      "全部和各类型卡片",
+      "上面是数据下面是表格",
+      "统计卡片页签",
+      "总数卡片和分类卡片",
+      "按数量卡片查看明细",
+      "点击统计卡片筛选表格",
+      "按状态数量切换列表"
+    ],
+    "preview": "#blocks/card-group/device-statistic-tabs",
+    "when": "同一张表格有多种分类，且用户先看数量再钻取。顶部一张「全部」卡片和每类一张数量卡片，下方复用同一张表格。",
+    "api": "tabs 的每项至少提供 id 和 label，v-model 初值为某个已登记的 id。#tab 用 SectionCard 包装 DeviceStatistic 展示分类和数量，默认插槽将该分类的 records 交给 DeviceTableCard。status-change 返回 { ids, status }。",
+    "path": "blocks/device-statistic-tabs.json"
+  },
+  {
+    "id": "device-table-card",
+    "name": "设备表格",
+    "english": "Device Table Card",
+    "keywords": [
+      "批量删除",
+      "批量备注",
+      "批量加入分组",
+      "查询分页",
+      "设备查询",
+      "批量操作",
+      "查询列表并批量处理",
+      "筛选分页批量删除",
+      "筛选后批量处理",
+      "设备列表查询分页"
+    ],
+    "preview": "#blocks/card-block/untitled/device-table-card",
+    "when": "页面工作集中在一张设备或同类实体列表，包含关键词、条件筛选、翻页、勾选或批量操作。",
+    "api": "records 必传，每行包含 id、name、location、status。title 和 #actions 配置标题区。show-toolbar 控制搜索和批量操作区。selectable 默认开启，single-select 开启行单选。columns 定义业务列，#cell 定制单元格，#row-actions 启用右侧固定操作列，#operation-header 可改表头。 列支持 searchable（默认开）、filterable（默认关）、sortable（默认关，整组结果排序后分页）、resizable 和 configurable（默认开，分别控制列宽与显隐）。",
+    "path": "blocks/device-table-card.json"
+  },
+  {
+    "id": "form-block",
+    "name": "表单组合",
+    "english": "Form Block",
+    "keywords": [
+      "组合表单字段",
+      "只读详情字段",
+      "编辑设备字段",
+      "设备字段编辑",
+      "一组配置项",
+      "只读信息组"
+    ],
+    "preview": "#blocks/form-block",
+    "when": "一组同一对象的字段需要一起编辑或只读展示，例如设备基本信息、一个配置区段。",
+    "api": "fields 提供 id 和 label。只读字段可提供 value。编辑字段可提供 required 标记和 error 校验文案。v-model 保存输入。#field 接收 field、value、update，可接下拉、数字或分段地址输入。readonly 开启只读，label-position 设置 top（上下）或 left（左右）。",
+    "path": "blocks/form-block.json"
+  },
+  {
+    "id": "header-block",
+    "name": "页头",
+    "english": "Header",
+    "keywords": [
+      "顶部品牌与账号",
+      "应用页头",
+      "应用顶部账号入口",
+      "顶部品牌栏"
+    ],
+    "preview": "#blocks/header-block",
+    "when": "应用级页头需要统一展示品牌与账号入口，并在页面切换时保留。",
+    "api": "左侧默认显示 Logo 图片与 HOTA Server，可用 logo 插槽自定义。右侧账号入口复用 Button 的超大尺寸无描边图标按钮。点击头像打开 Dropdown，显示「密码管理」和「退出登录」。account-name 设置悬停提示和无障碍名称中的账号名。选择菜单项时触发 account-command，值为 password-management 或 logout，由应用接入对应操作。点击头像时触发 account-click。actions 插槽可覆盖默认内容。",
+    "path": "blocks/header-block.json"
+  },
+  {
+    "id": "tabbed-device-table-card",
+    "name": "设备表格 · 带页签",
+    "english": "Tabbed Device Table Card",
+    "keywords": [
+      "文字页签切换表格",
+      "页签下的设备列表",
+      "文字页签切换列表",
+      "按待处理已完成切换表格"
+    ],
+    "preview": "#blocks/card-block/titled/tabbed-device-table-card",
+    "when": "卡片以文字页签作为标题区，切换同一结构表格的互斥分类视图，例如全部、待处理、已完成。每个分类沿用相同列结构。",
+    "api": "tabs 必传，每项包含 id、label、records；记录含 id、name、location、status。v-model 绑定当前页签 ID。current-change 接收页签 ID 和当前行。可选 selectable 启用复选框与批量操作。开启 link-names 后，名称链接发出 name-click(row, tabId)，可打开对应设备抽屉。",
+    "path": "blocks/tabbed-device-table-card.json"
+  },
+  {
+    "id": "untitled-statistic-card",
+    "name": "无标题统计卡片",
+    "english": "Untitled Statistic Card",
+    "keywords": [
+      "图标数值标题统计卡片",
+      "无标题统计卡片",
+      "列表页单项统计卡片"
+    ],
+    "preview": "#blocks/card-block/untitled/untitled-statistic-card",
+    "when": "页面已交代业务主题，需要用一张无标题卡片展示一个只读指标，例如在线设备数量。卡片内部使用 Statistic 的「纵向统计（带图标）」样式，左侧为图标，右侧上方为数值、下方为指标名称。",
+    "api": "DeviceStatistic 的 title 是指标名称，value 是数值，icon-tone 控制图标底色。设备指标自带「台」单位。SectionCard 使用 hota-section--flat，省略 title。",
+    "path": "blocks/untitled-statistic-card.json"
+  },
+  {
+    "id": "button",
+    "name": "按钮",
+    "english": "Button",
+    "keywords": [
+      "提交表单",
+      "保存配置",
+      "删除用危险按钮"
+    ],
+    "preview": "#controls/button",
+    "when": "用户需要触发明确动作，例如保存配置、提交表单或确认删除。删除用危险样式，多个同任务操作放入 Button Actions。",
+    "api": "size 支持大（large，32px）、中（default，28px）和小（small，24px）。大、中尺寸按钮最小宽度为 88px。省略 size 时使用中尺寸。type=\"primary\" 为主要按钮，默认外观为次要按钮。无底图标按钮使用 text 与 hota-icon-button。超大尺寸仅适用于无描边图标按钮，额外添加 hota-icon-button--xl，点击热区为 40 × 40px，Icon 使用 --size_level10，图标为 20 × 20px。有边框图标按钮仅使用 hota-icon-button，复用次要按钮的外观和交互。图文按钮使用 text 与 hota-icon-text-button，悬停和按下背景与无底图标按钮一致。禁用时保留原有的 type、plain、text 和样式类，并添加 disabled，使用该按钮类型对应的禁用外观。loading 用于加载状态。",
+    "path": "components/basic/button.json"
+  },
+  {
+    "id": "config-provider",
+    "name": "全局配置",
+    "english": "Config Provider",
+    "keywords": [
+      "组件统一切换语言",
+      "统一组件默认尺寸"
+    ],
+    "preview": "#controls/config-provider",
+    "when": "一个页面或局部区域的 Element Plus 控件要统一跟随当前语言或尺寸，例如让分页和日期控件同步切换中文与英文。",
+    "api": "locale 设置组件自带文案的语言，size 设置支持尺寸的子组件的默认大小。",
+    "path": "components/basic/config-provider.json"
+  },
+  {
+    "id": "container",
+    "name": "布局容器",
+    "english": "Container",
+    "keywords": [
+      "组合页头主区页脚",
+      "通用布局容器"
+    ],
+    "preview": "#controls/container",
+    "when": "页面要划分页头、主内容、侧栏或页脚等结构区域，例如独立报表页按需省略侧栏。需要完整 HOTA 导航和滚动边界时选对应页面 Pattern。",
+    "api": "ElHeader、ElAside、ElMain、ElFooter 声明布局区域。默认渲染 ElAside。无侧栏时 Main 和 Footer 填满内容宽度。",
+    "path": "components/basic/container.json"
+  },
+  {
+    "id": "grid",
+    "name": "栅格布局",
+    "english": "Layout",
+    "keywords": [
+      "三张卡片同排",
+      "响应式栅格排列"
+    ],
+    "preview": "#controls/grid",
+    "when": "多个内容区需要按列比例在一行对齐或在窄窗口换行，例如一排三张指标卡。用户需要拖动改变面板宽度时用 Splitter。",
+    "api": "span：占用列数；xs / sm / md：响应式列宽。HOTA 栅格外层使用 hota-grid-content，ElRow 使用 hota-grid-row。",
+    "path": "components/basic/grid.json"
+  },
+  {
+    "id": "icon",
+    "name": "图标",
+    "english": "Icon",
+    "keywords": [
+      "搜索设置图标",
+      "操作图标",
+      "装饰图标"
+    ],
+    "preview": "#controls/icon",
+    "when": "搜索、设置、展开等动作需要图形提示，或内容需要视觉识别。独立可点击图标用带可访问名称的图标按钮。",
+    "api": "Icon 使用 name 指定 HOTA 图标库登记的 ID，size 和 stroke-width 控制尺寸和描边。DecorativeIcon 使用 size 选择 small 或 large，tone 选择色阶，默认是库内 folder-filled；需要其他面型图形时在插槽引用已登记的 Icon。",
+    "path": "components/basic/icon.json"
+  },
+  {
+    "id": "link",
+    "name": "链接",
+    "english": "Link",
+    "keywords": [
+      "打开外部文档",
+      "文字链接到详情"
+    ],
+    "preview": "#controls/link",
+    "when": "点击文字后导航到另一页面、详情地址或外部文档，例如从设备名称进入设备详情。提交或删除这类直接触发的操作用 Button。",
+    "api": "href 设置目标地址，type 设置视觉强调，disabled 设置禁用状态。标题链接使用 hota-link-title。右侧图标可选，需要时放在链接内容槽的文字后面。",
+    "path": "components/basic/link.json"
+  },
+  {
+    "id": "scrollbar",
+    "name": "滚动条",
+    "english": "Scrollbar",
+    "keywords": [
+      "固定高度局部滚动",
+      "抽屉正文滚动"
+    ],
+    "preview": "#controls/scrollbar",
+    "when": "侧栏、抽屉正文或固定高度卡片的内容超过容器高度时，允许在该区域内滚动。滚动区由外层高度或限高明确约束。",
+    "api": "height / max-height：定义可滚动区域；@scroll：读取滚动位置。",
+    "path": "components/basic/scrollbar.json"
+  },
+  {
+    "id": "section-card",
+    "name": "内容卡片",
+    "english": "Section Card",
+    "keywords": [
+      "给一组内容加卡片容器",
+      "自定义内容卡片"
+    ],
+    "preview": "#controls/section-card",
+    "when": "需要一个视觉容器承载同一主题的内容，例如把自定义图表和说明放在一张卡片里。有明确主题时加标题，已有设备信息或表格结构时优先选 Card 的对应变体。",
+    "api": "title 和 subtitle 设置可选标题与副标题。#header 自定义左上标题区域，#actions 配置右上内容，例如 Link、Text 或 Select，默认插槽放正文，#footer 放可选页脚。",
+    "path": "components/basic/section-card.json"
+  },
+  {
+    "id": "space",
+    "name": "间距",
+    "english": "Space",
+    "keywords": [
+      "标签等距排列",
+      "组内元素等距"
+    ],
+    "preview": "#controls/space",
+    "when": "一组按钮、标签或状态项需要保持统一间距，例如筛选标签依次排列。区块分栏用 Layout，标准业务动作组用 Button Actions。",
+    "api": "direction 决定方向，默认横排；vertical 表示竖排。wrap 允许横排换行。size 可指定组件内置间距或像素数。按 HOTA 规范排间距时，直接用 CSS gap 引用 Token。",
+    "path": "components/basic/space.json"
+  },
+  {
+    "id": "splitter",
+    "name": "分隔面板",
+    "english": "Splitter",
+    "keywords": [
+      "拖动分隔线调整面板宽度",
+      "左右面板可调宽"
+    ],
+    "preview": "#controls/splitter",
+    "when": "用户需要拖动两个面板之间的分隔条，例如改变左侧目录与右侧正文的宽度。固定比例排列用 Layout。",
+    "api": "layout：排列方向；面板的 size / min / max：尺寸与边界。",
+    "path": "components/basic/splitter.json"
+  },
+  {
+    "id": "text",
+    "name": "文本",
+    "english": "Text",
+    "keywords": [
+      "长标题省略",
+      "说明文字样式"
+    ],
+    "preview": "#controls/text",
+    "when": "页面标题、区块标题、说明或短状态文字需要统一字号、字重及语义颜色，例如让超长标题保持一行。",
+    "api": "页面级标题使用 hota-text-page-title，区块标题使用 hota-text-heading，说明文字使用 hota-text-description。tag 按页面层级选择标题标签。type 设置语义颜色，size 指定可选尺寸，truncated 控制溢出省略。",
+    "path": "components/basic/text.json"
+  },
+  {
+    "id": "avatar",
+    "name": "头像",
+    "english": "Avatar",
+    "keywords": [
+      "显示处理人头像",
+      "成员列表头像"
+    ],
+    "preview": "#controls/avatar",
+    "when": "评论、账号区或成员列表需要用头像识别人员、组织或设备，例如显示处理人头像。需要计数时在头像外组合 Badge。",
+    "api": "src：图片来源；size：头像尺寸，默认 24 × 24px；默认插槽可作文字占位。",
+    "path": "components/data/avatar.json"
+  },
+  {
+    "id": "badge",
+    "name": "徽章",
+    "english": "Badge",
+    "keywords": [
+      "消息入口显示未读数",
+      "按钮右上角数量",
+      "红点提醒"
+    ],
+    "preview": "#controls/badge",
+    "when": "在已有图标或控件上附加数量或提示点，例如消息入口显示未读数。独立业务指标用 Statistic，业务状态用 Status Tag。",
+    "api": "value：内容；max：显示上限；is-dot：仅显示圆点。",
+    "path": "components/data/badge.json"
+  },
+  {
+    "id": "carousel",
+    "name": "走马灯",
+    "english": "Carousel",
+    "keywords": [
+      "轮播公告图片",
+      "轮换同位置内容"
+    ],
+    "preview": "#controls/carousel",
+    "when": "多张图片或同位置的内容需要轮换浏览，例如轮播一组公告封面。用户明确选择业务内容面板时用 Tabs。",
+    "api": "height：展示区域高度；autoplay：是否自动播放；@change：切换时回调。 arrow=\"hover\"：悬停轮播区时显示切换箭头。",
+    "path": "components/data/carousel.json"
+  },
+  {
+    "id": "chart",
+    "name": "图表",
+    "english": "Chart",
+    "keywords": [
+      "看近七天告警趋势",
+      "看分类构成",
+      "比较指标变化"
+    ],
+    "preview": "#controls/chart",
+    "when": "用户需要比较分布、趋势或构成，例如查看近七天告警量变化。只有一个当前值时用 Statistic。",
+    "api": "option：ECharts 配置；容器需有明确高度。",
+    "path": "components/data/chart.json"
+  },
+  {
+    "id": "collapse",
+    "name": "折叠面板",
+    "english": "Collapse",
+    "keywords": [
+      "展开常见问题",
+      "多段分组折叠"
+    ],
+    "preview": "#controls/collapse",
+    "when": "页面有一组可展开查看的内容段落，在收起时仍显示每段标题，例如按主题展开常见问题。单个行内文字触发展开可用 Collapsible Menu。",
+    "api": "v-model：展开项；accordion：一次只展开一项；子项使用 name 标识。",
+    "path": "components/data/collapse.json"
+  },
+  {
+    "id": "content-state",
+    "name": "内容状态",
+    "english": "Content State",
+    "keywords": [
+      "加载失败重试",
+      "查询无结果",
+      "没有权限",
+      "内容区加载空态与异常",
+      "表格加载失败重试"
+    ],
+    "preview": "#controls/content-state",
+    "when": "同一内容区需要在加载、查询无结果或出错等状态之间切换，并提供清筛选或重试等对应操作。",
+    "api": "state：当前状态；action-label：操作文案；@action：执行业务动作。",
+    "path": "components/data/content-state.json"
+  },
+  {
+    "id": "empty",
+    "name": "空状态",
+    "english": "Empty",
+    "keywords": [
+      "还没有设备记录",
+      "空列表插画"
+    ],
+    "preview": "#controls/empty",
+    "when": "一次读取已结束但没有记录或内容，需要显示空状态插画和说明，例如首次进入一个没有设备的分组。请求失败时用 Content State 表达异常。",
+    "api": "description：空态说明；默认插槽可以放后续操作。",
+    "path": "components/data/empty.json"
+  },
+  {
+    "id": "image",
+    "name": "图片与查看器",
+    "english": "Image / Image Viewer",
+    "keywords": [
+      "点击照片查看大图",
+      "预览图片细节"
+    ],
+    "preview": "#controls/image",
+    "when": "显示图片，并允许用户打开大图查看，例如查看设备照片细节。选择新文件交给 Upload。",
+    "api": "src：图片地址；fit：填充方式；preview-src-list：预览图片列表。",
+    "path": "components/data/image.json"
+  },
+  {
+    "id": "pagination",
+    "name": "分页",
+    "english": "Pagination",
+    "keywords": [
+      "跳到指定页码",
+      "切换每页条数",
+      "翻到下一页"
+    ],
+    "preview": "#controls/pagination",
+    "when": "列表或表格按页加载，需要切换页码、跳页或改变每页条数。把页码与页大小传给同一列表查询。",
+    "api": "v-model:current-page 与 v-model:page-size 分别绑定页码和每页条数。total 传入全部记录的条数，page-sizes 提供 10、20、30 三档。 selected-count 传已选条数，selection-summary 可定制摘要。",
+    "path": "components/data/pagination.json"
+  },
+  {
+    "id": "segmented",
+    "name": "分段控件",
+    "english": "Segmented",
+    "keywords": [
+      "列表卡片视图切换",
+      "切换互斥显示模式"
+    ],
+    "preview": "#controls/segmented",
+    "when": "在同一个工作区域里用少量短选项切换互斥模式，例如把同一批资源在列表与卡片视图之间切换。内容面板各自独立时用 Tabs。",
+    "api": "v-model：当前值；options：候选项；size：尺寸。 disabled 禁用整组。单项可在 options 中设置 disabled: true。",
+    "path": "components/data/segmented.json"
+  },
+  {
+    "id": "skeleton",
+    "name": "骨架屏",
+    "english": "Skeleton",
+    "keywords": [
+      "首次加载列表占位",
+      "内容结构加载占位"
+    ],
+    "preview": "#controls/skeleton",
+    "when": "首次加载且已知内容的大致结构时，先展示占位形状，例如为即将出现的列表行预留空间。等待当前区域操作结束时可用 Loading。",
+    "api": "loading：是否显示骨架；animated：是否显示动画；#template：自定义骨架。",
+    "path": "components/data/skeleton.json"
+  },
+  {
+    "id": "statistic",
+    "name": "统计数据",
+    "english": "Statistic",
+    "keywords": [
+      "展示在线设备总数",
+      "单个带单位指标",
+      "纵向统计（无图标）",
+      "纵向统计（带图标）",
+      "纵向统计（带图标和筛选）",
+      "按时间筛选统计值",
+      "横向统计"
+    ],
+    "preview": "#controls/statistic",
+    "when": "展示一个通用数值和单位，或通过标题后的单选器切换单个指标的统计范围。设备首页的只读状态计数选设备统计卡片，点击指标筛选同页表格选设备统计页签。",
+    "api": "variant 可选 vertical、vertical-icon、vertical-filter、inline。title、value、unit 指定标题、数值与单位。icon、icon-tone 配置图标。筛选时 period-options 传字符串列表，v-model:period 绑定周期，suffix-text 配置后缀。",
+    "path": "components/data/statistic.json"
+  },
+  {
+    "id": "status-tag",
+    "name": "状态标签",
+    "english": "Status Tag",
+    "keywords": [
+      "在线离线状态标记",
+      "状态圆点加文字"
+    ],
+    "preview": "#controls/status-tag",
+    "when": "用文字和语义圆点标记对象的业务状态，例如在线、离线和维护中。自由分类或可选标签用 Tag 或 Check Tag。",
+    "api": "text 提供状态文案，tone 设置圆点的语义色。",
+    "path": "components/data/status-tag.json"
+  },
+  {
+    "id": "table-v2",
+    "name": "虚拟化表格",
+    "english": "Virtualized Table",
+    "keywords": [
+      "大数据量列表",
+      "虚拟滚动",
+      "虚拟表格",
+      "大量记录连续滚动",
+      "只渲染可见表格行"
+    ],
+    "preview": "#controls/table-v2",
+    "when": "单个表格在滚动区中要连续浏览大量记录，需要虚拟渲染可见行。常规分页或每页行数较少时先用 Table。",
+    "api": "data / columns：行和列结构；width / height：视口尺寸。header-height / row-height：传入 --size_level20 对应的数值 40。",
+    "path": "components/data/table-v2.json"
+  },
+  {
+    "id": "table",
+    "name": "表格",
+    "english": "Table",
+    "keywords": [
+      "普通数据列表",
+      "拖动列宽",
+      "列设置",
+      "按表头排序",
+      "表格截断",
+      "普通分页表格",
+      "结构化列表排序"
+    ],
+    "preview": "#controls/table",
+    "when": "用稳定列结构浏览多条业务记录，例如普通设备列表需要排序、勾选、调整列宽或行操作。还需要搜索、筛选、分页及批量操作的完整区块时用设备表格卡片。",
+    "api": "data 传入行数据；columns 每项提供 key、title 和可选的 minWidth、width、sortable、sortOrders、resizable、configurable；leading 传 index 或 selection，省略时无辅助列。#cell 可定制业务单元格，#row-actions 可添加固定在右侧的操作列。原生表格事件继续支持，包括 selection-change、current-change 和 sort-change。",
+    "path": "components/data/table.json"
+  },
+  {
+    "id": "tag",
+    "name": "标签与可选标签",
+    "english": "Tag / Check Tag",
+    "keywords": [
+      "业务分类标签",
+      "点击标签切换选中"
+    ],
+    "preview": "#controls/tag",
+    "when": "给对象添加可见分类，例如显示设备标签。需要点击标签切换选中状态时用 Check Tag，展示业务状态时用 Status Tag。",
+    "api": "色卡标签使用 hota-tag，data-hota-tag-size 选择 small 或 mini，data-hota-tag-color 选择色系。可选标签使用 el-check-tag 搭配 hota-tag，尺寸支持 medium、small、mini，使用 v-model:checked 管理选中状态。 ClosableTag 使用 label 设置文字，disabled 时隐藏移除按钮，关闭时触发 close。",
+    "path": "components/data/tag.json"
+  },
+  {
+    "id": "timeline",
+    "name": "时间线",
+    "english": "Timeline",
+    "keywords": [
+      "按时间看处理记录",
+      "按时间追溯事件"
+    ],
+    "preview": "#controls/timeline",
+    "when": "按发生时间追溯已经发生或陆续记录的事件，例如设备上线、告警和处理日志。预先定义的任务阶段用 Steps。",
+    "api": "任务时间线使用 hota-task-timeline。节点用 data-task-state 设置 completed、current 或 pending，timestamp 接收补充信息文本，可填写时间或描述。小尺寸追加 hota-task-timeline--small 类。",
+    "path": "components/data/timeline.json"
+  },
+  {
+    "id": "tree-v2",
+    "name": "虚拟化树形控件",
+    "english": "Virtualized Tree",
+    "keywords": [
+      "大量层级节点虚拟滚动",
+      "超长组织树"
+    ],
+    "preview": "#controls/tree-v2",
+    "when": "持续展开和滚动大量层级节点，需要虚拟渲染当前区域可见节点，例如大型组织目录。常规分组浏览用 Tree。",
+    "api": "data 和 props 设置树数据及字段映射，height 设置可视区域高度。item-size 设为 36，indent 设为 24，采用普通树的节点规格。",
+    "path": "components/data/tree-v2.json"
+  },
+  {
+    "id": "tree",
+    "name": "树形控件",
+    "english": "Tree",
+    "keywords": [
+      "展开目录树",
+      "浏览设备分组层级",
+      "编辑树节点",
+      "删除分组节点"
+    ],
+    "preview": "#controls/tree",
+    "when": "用户在页面中持续浏览、展开或勾选层级节点，例如浏览设备分组树。作为表单里的收起式取值控件时用 Tree Select。",
+    "api": "selectionMode 可选 single、radio、multiple。节点含 id、label、description、children。v-model 绑定当前节点 ID，多选监听 check。show-icon、show-line 控制图标与连线。editable 在直接单选时发出 edit、delete，传节点数据。由调用方用 HotaDialog 确认后更新数据。",
+    "path": "components/data/tree.json"
+  },
+  {
+    "id": "alert",
+    "name": "警告提示",
+    "english": "Alert",
+    "keywords": [
+      "页面持续显示警告",
+      "列表顶部保留告警"
+    ],
+    "preview": "#controls/alert",
+    "when": "某个状态需要留在页面或区域里供用户持续查看，例如设备列表长期显示服务异常提示。操作后短暂反馈用 Message。",
+    "api": "title：提示内容；type：提示类型；closable：是否显示右侧关闭按钮，可配置。",
+    "path": "components/feedback/alert.json"
+  },
+  {
+    "id": "dialog",
+    "name": "对话框",
+    "english": "Dialog",
+    "keywords": [
+      "确认删除",
+      "危险操作确认",
+      "弹窗编辑",
+      "确认批量删除",
+      "少量字段弹窗编辑"
+    ],
+    "preview": "#controls/dialog",
+    "when": "操作前需要集中确认或编辑，例如确认删除已选设备或修改少量字段。通用侧边详情用 Drawer，设备详情用对应 Block。",
+    "api": "v-model 控制显隐。size 可选 small、medium、large。status 可选 info、success、warning、error。primary-action 传 id、label、type、disabled、loading。action 回传按钮 id 或 cancel，由调用方保存或取消并关闭。可配置 cancel-label 和 close-label。",
+    "path": "components/feedback/dialog.json"
+  },
+  {
+    "id": "drawer",
+    "name": "抽屉",
+    "english": "Drawer",
+    "keywords": [
+      "侧边弹出",
+      "从右侧打开通用详情",
+      "侧边编辑表单"
+    ],
+    "preview": "#controls/drawer",
+    "when": "从页面侧边临时查看通用详情或填写表单，关闭后继续原页面。例如查看订单资料。设备概览、基础信息与日志的组合用设备详情抽屉。",
+    "api": "v-model 控制显示状态，title 设置标题。抽屉默认从右侧打开，宽度为 640px，窄屏时以视口宽度为上限。",
+    "path": "components/feedback/drawer.json"
+  },
+  {
+    "id": "loading",
+    "name": "加载遮罩",
+    "english": "Loading",
+    "keywords": [
+      "表格刷新时显示加载遮罩",
+      "保留原内容等待提交"
+    ],
+    "preview": "#controls/loading",
+    "when": "已经有内容的区域正在刷新或提交，需要用遮罩提示等待，例如设备表格切换查询后加载新数据。首次加载并且结构可预期时可用 Skeleton。",
+    "api": "active 控制遮罩，text 为加载文案。已有容器可直接使用内置 v-loading 指令。",
+    "path": "components/feedback/loading.json"
+  },
+  {
+    "id": "message",
+    "name": "消息提示",
+    "english": "Message",
+    "keywords": [
+      "保存成功短提示",
+      "复制失败轻提示"
+    ],
+    "preview": "#controls/message",
+    "when": "用户刚完成操作，需要简短即时反馈，例如保存成功或复制失败。与当前操作无关、需要额外关注的事件用 Notification。",
+    "api": "ElMessage 的类型方法：按 success、warning、error 等显示对应提示。",
+    "path": "components/feedback/message.json"
+  },
+  {
+    "id": "notification",
+    "name": "通知",
+    "english": "Notification",
+    "keywords": [
+      "后台任务完成通知",
+      "新告警弹出通知"
+    ],
+    "preview": "#controls/notification",
+    "when": "独立事件需要吸引注意并带标题和说明，例如后台任务完成或出现一条新告警。即时操作反馈用 Message。",
+    "api": "ElNotification() 的 title / message：通知标题和正文；type：语义状态。",
+    "path": "components/feedback/notification.json"
+  },
+  {
+    "id": "popover",
+    "name": "气泡弹出框",
+    "english": "Popover",
+    "keywords": [
+      "点击图标看补充信息",
+      "锚定到按钮的轻量弹层"
+    ],
+    "preview": "#controls/popover",
+    "when": "在触发控件旁展示一小段结构化信息或轻量操作，例如点击帮助图标查看两行规则。悬停时只解释一个图标用 Tooltip。",
+    "api": "trigger 使用 click，点击触发控件打开气泡。placement 支持 top、bottom、left、right。effect 为 light（白底黑字）或 dark（黑底白字）。width 设为 max-content 时，气泡按内容宽度收缩。",
+    "path": "components/feedback/popover.json"
+  },
+  {
+    "id": "tooltip",
+    "name": "文字提示",
+    "english": "Tooltip",
+    "keywords": [
+      "悬停解释图标",
+      "悬停显示完整文本"
+    ],
+    "preview": "#controls/tooltip",
+    "when": "用户悬停或键盘聚焦时需要知道短文案，例如只显示图标的操作名称或被截断文本的完整值。需要点击或编辑的内容用 Popover。",
+    "api": "content 设置提示内容，trigger 使用 hover 和 focus。placement 支持 top、bottom、left、right。effect 使用 light（白底深字）或 dark（黑底白字）。popper-class 设为 hota-tooltip 以应用气泡样式。 offset 设为 4，使气泡边缘距触发控件 4px。",
+    "path": "components/feedback/tooltip.json"
+  },
+  {
+    "id": "tour",
+    "name": "漫游式引导",
+    "english": "Tour",
+    "keywords": [
+      "新手逐步高亮界面",
+      "新功能操作引导"
+    ],
+    "preview": "#controls/tour",
+    "when": "首次使用或功能更新后，需要依次高亮真实控件并说明如何操作。向导需要采集表单并提交时用 Step-by-step Task。",
+    "api": "v-model：显示状态；el-tour-step 的 target / title：定位目标和说明。",
+    "path": "components/feedback/tour.json"
+  },
+  {
+    "id": "advanced-filter",
+    "name": "高级筛选",
+    "english": "Advanced Filter",
+    "keywords": [
+      "按区域筛选设备",
+      "按状态筛选",
+      "多条件查询",
+      "多条件筛选",
+      "筛选标签",
+      "组合筛选",
+      "确认后应用筛选",
+      "删除筛选标签恢复结果"
+    ],
+    "preview": "#controls/advanced-filter",
+    "when": "一个列表需要按多个字段组合查询，例如同时按设备类型、区域和状态筛选。先修改草稿，确认后应用并显示可移除的已选条件。",
+    "api": "fields 按顺序配置 { id, label, type?, options? }。type 支持 select、date、time，默认使用多选下拉选择器。多选字段返回数组，日期和时间保持单值。下拉选项使用 { label, value }，日期和时间仅通过面板选择。展台可切换 2 至 8 项。v-model 保存已应用条件，defaults 配置重置值，label 配置入口文案。#field 接收 field、value、update，可自定义控件。",
+    "path": "components/forms/advanced-filter.json"
+  },
+  {
+    "id": "autocomplete",
+    "name": "自动补全输入框",
+    "english": "Autocomplete",
+    "keywords": [
+      "自由输入并联想",
+      "输入历史名称建议"
+    ],
+    "preview": "#controls/autocomplete",
+    "when": "用户可自由输入，但输入过程中可从相似值中采纳建议，例如录入名称时显示历史名称。必须从已有值中选时用 Select。",
+    "api": "v-model：输入文本；fetch-suggestions：提供建议；@select：接收点选的建议项。",
+    "path": "components/forms/autocomplete.json"
+  },
+  {
+    "id": "cascader-panel",
+    "name": "级联选择器面板",
+    "english": "Cascader Panel",
+    "keywords": [
+      "页面内常驻级联面板",
+      "平铺逐级选路径"
+    ],
+    "preview": "#controls/cascader-panel",
+    "when": "用户需要直接在页面或已有容器中逐级选择路径，例如浏览区域、机房和机柜的相邻层级。需要表单中的可收起入口时用 Cascader。",
+    "api": "v-model：选中值；options：层级选项；@change：接收选中值变化。 props.multiple：启用多选，v-model 返回多条选中路径。#default 可定制节点内容。",
+    "path": "components/forms/cascader-panel.json"
+  },
+  {
+    "id": "cascader",
+    "name": "级联选择器",
+    "english": "Cascader",
+    "keywords": [
+      "先选区域再选机房",
+      "逐级选择父子路径"
+    ],
+    "preview": "#controls/cascader",
+    "when": "用户在表单中沿父子路径选择，例如先选区域再选机房。需要在可展开的树里直接选节点时用 Tree Select。",
+    "api": "v-model / options：选择值和由 value、label、children 组成的选项树；filterable：启用搜索；@change：接收变更，默认返回所选路径。",
+    "path": "components/forms/cascader.json"
+  },
+  {
+    "id": "checkbox",
+    "name": "多选框",
+    "english": "Checkbox",
+    "keywords": [
+      "同时勾选多个设备类型",
+      "确认勾选同意"
+    ],
+    "preview": "#controls/checkbox",
+    "when": "多个选项可独立且同时选中，例如配置允许的设备类型。勾选代表本次选择，设置项需要切换即生效时用 Switch。",
+    "api": "单个 ElCheckbox 的 v-model 是布尔值。成组时用 ElCheckboxGroup 绑定选中值数组，每项通过 value 提供选项值。indeterminate 表示部分选中。",
+    "path": "components/forms/checkbox.json"
+  },
+  {
+    "id": "date-panel",
+    "name": "日期选择器面板",
+    "english": "Date Picker Panel",
+    "keywords": [
+      "页面内常驻日历",
+      "点日历筛选日期"
+    ],
+    "preview": "#controls/date-panel",
+    "when": "日期本身就是当前区域的操作对象，需要日历始终显示，例如侧栏选某一天后更新下面的事件。表单内可收起的日期入口用 Date Picker。",
+    "api": "v-model：日期选择值。",
+    "path": "components/forms/date-panel.json"
+  },
+  {
+    "id": "date-picker",
+    "name": "日期选择器",
+    "english": "Date Picker",
+    "keywords": [
+      "查询告警日期范围",
+      "选择起止日期"
+    ],
+    "preview": "#controls/date-picker",
+    "when": "在表单或筛选工具栏设定日历日期或起止日期，例如查询一段日期内发生的告警。选择具体日期加时分用 DateTime Picker。",
+    "api": "v-model：选择结果；type：如 date / daterange；value-format：设置绑定值的格式。 placement 设为 bottom-start，与输入框左侧对齐。下方空间不足时用 top-start。 单日和区间选择均可用 hota-date-picker--borderless 搭配 editable=false、clearable=false 和右侧 chevron-down 图标，点击触发区打开对应的日期面板。区间选择依次选择开始日期和结束日期。 有边框和无边框的日期区间均使用 range-separator=\"~\"。",
+    "path": "components/forms/date-picker.json"
+  },
+  {
+    "id": "datetime-picker",
+    "name": "日期时间选择器",
+    "english": "DateTime Picker",
+    "keywords": [
+      "选择某天的具体时刻",
+      "选择日期加时分"
+    ],
+    "preview": "#controls/datetime-picker",
+    "when": "一条业务记录同时需要日期和时刻，例如设置设备在某天 22:30 执行。只有日期或者每天固定时刻时分别用 Date Picker 或 Time Picker。",
+    "api": "使用 ElDatePicker；type 取 datetime 或 datetimerange；v-model 绑定结果。 placement 设为 bottom-start，与输入框左侧对齐。下方空间不足时用 top-start。",
+    "path": "components/forms/datetime-picker.json"
+  },
+  {
+    "id": "form-field",
+    "name": "表单字段",
+    "english": "Form Field",
+    "keywords": [
+      "自定义控件关联字段错误",
+      "单字段标签和帮助"
+    ],
+    "preview": "#controls/form-field",
+    "when": "一个自定义控件需要与标签、帮助文字及校验错误关联，例如为自定义分段输入补齐字段语义。成组字段提交由 Form 或 Form Block 承载。",
+    "api": "for-id 与 label 关联标签和控件。required 控制左侧必填星号，error 与 help 提供提示。默认插槽提供 inputId、errorId、invalid。",
+    "path": "components/forms/form-field.json"
+  },
+  {
+    "id": "form",
+    "name": "表单",
+    "english": "Form",
+    "keywords": [
+      "一组输入统一校验",
+      "填写后统一提交"
+    ],
+    "preview": "#controls/form",
+    "when": "业务需要采集并校验多项输入，例如填写设备信息并提交。简单单字段用对应控件，同一对象的一组可复用编辑或只读布局用 Form Block。",
+    "api": "label-position 设为 top 时，标签在上、输入框在下。设为 left 时，标签在左、输入框在右。label-width 设置左侧标签列宽。规则含 required: true 时，组件显示必填星号；选填项省略该规则。可用 #label 自定义标签内容。",
+    "path": "components/forms/form.json"
+  },
+  {
+    "id": "input-number",
+    "name": "数字输入框",
+    "english": "Input Number",
+    "keywords": [
+      "填写精确重试次数",
+      "步进调整数值"
+    ],
+    "preview": "#controls/input-number",
+    "when": "字段要求输入范围内的精确数值，例如超时秒数、重试次数并按步长加减。强调拖动或观察相对强弱时用 Slider。",
+    "api": "v-model：数值；min / max：范围；step：增减步长。",
+    "path": "components/forms/input-number.json"
+  },
+  {
+    "id": "input-tag",
+    "name": "标签输入框",
+    "english": "Input Tag",
+    "keywords": [
+      "自由输入多个标签",
+      "回车创建标签"
+    ],
+    "preview": "#controls/input-tag",
+    "when": "用户用输入创建并删除多个文本值，例如给设备录入自由标签。候选项必须来自已有清单时用多选 Select。",
+    "api": "v-model：字符串数组；placeholder：空白时的输入提示。 使用 #tag 的 value 和 index 渲染可关闭标签，按 Enter 新增，关闭时按索引移除。",
+    "path": "components/forms/input-tag.json"
+  },
+  {
+    "id": "input",
+    "name": "输入框",
+    "english": "Input",
+    "keywords": [
+      "填写巡检备注",
+      "输入密码或长描述"
+    ],
+    "preview": "#controls/input",
+    "when": "用户填写自由文本、长描述或密码，例如编辑巡检备注。提交关键词更新列表用 Search，边输入边给文字建议用 Autocomplete。",
+    "api": "v-model 绑定输入内容。type=\"textarea\" 用于多行输入，rows 设置初始行数。可编辑的多行框默认可拖动右下角调整宽高，disabled 用于禁用。单行框可用 clearable 添加清除入口。密码框使用 type=\"password\" 与 show-password。 单行输入可用 hota-input-with-unit 和 #append 连接 Select，输入内容与单位分别绑定。",
+    "path": "components/forms/input.json"
+  },
+  {
+    "id": "ip-input",
+    "name": "IP 地址输入",
+    "english": "IP Address Input",
+    "keywords": [
+      "录入设备管理IP",
+      "分段输入MAC地址"
+    ],
+    "preview": "#controls/ip-input",
+    "when": "网络配置需要按地址段录入 IPv4、IPv6 或 MAC，例如设置设备管理地址。纯展示已保存配置用 Read-only Form。",
+    "api": "v-model：地址；type：地址类型。",
+    "path": "components/forms/ip-input.json"
+  },
+  {
+    "id": "mention",
+    "name": "提及",
+    "english": "Mention",
+    "keywords": [
+      "评论中艾特同事",
+      "在文本里提及负责人"
+    ],
+    "preview": "#controls/mention",
+    "when": "用户写评论或说明时，通过 @ 插入一个人或其他被提及对象，例如在工单评论提醒值班人。整字段候选输入用 Autocomplete 或 Select。",
+    "api": "v-model：文本内容；options：候选项；@select：接收选中的候选项。",
+    "path": "components/forms/mention.json"
+  },
+  {
+    "id": "radio",
+    "name": "单选框",
+    "english": "Radio",
+    "keywords": [
+      "自动手动二选一",
+      "可见选项单选"
+    ],
+    "preview": "#controls/radio",
+    "when": "少量选项互斥且需要同时看清，例如选择自动或手动配置。候选较多或表单空间有限时用 Select。",
+    "api": "组的 v-model：选中值；单项的 value：对应值。",
+    "path": "components/forms/radio.json"
+  },
+  {
+    "id": "read-only-form",
+    "name": "只读表单",
+    "english": "Read-only Form",
+    "keywords": [
+      "查看已保存配置字段",
+      "标签和值只读展示"
+    ],
+    "preview": "#controls/read-only-form",
+    "when": "查看已保存的配置、申请或订单信息，需要稳定的字段名和值对齐且当前没有编辑行为。需要编辑时切换对应 Form 或 Form Block。",
+    "api": "fields 按展示顺序传入 { id, label, value, editable? }。字段设置 editable: true 时，值后显示铅笔图标。点击触发 edit 事件并传出对应字段，由调用方打开编辑界面和保存。label-position 设为 top 或 left。左右布局默认按标签文字定宽，传入 label-width 可统一标签列宽，empty-text 设置空值文案。",
+    "path": "components/forms/read-only-form.json"
+  },
+  {
+    "id": "search-input",
+    "name": "搜索",
+    "english": "Search",
+    "keywords": [
+      "关键词查询",
+      "按设备名称搜索",
+      "按设备代码搜索",
+      "清空搜索",
+      "名称模糊查询",
+      "指定搜索范围后查询",
+      "按关键词检索列表"
+    ],
+    "preview": "#controls/search-input",
+    "when": "用户输入名称、代码等关键词后提交查询，或先指定搜索范围。清空后恢复当前筛选条件下的结果。多个字段的组合条件用 Advanced Filter。",
+    "api": "v-model 绑定关键词，label 和 placeholder 设置可访问名称与占位提示。普通搜索框直接使用。复合搜索框传入 scopes（{ label, value } 数组）并用 v-model:scope 绑定当前范围。search 依次返回关键词和范围，clear 通知关键词已清空。",
+    "path": "components/forms/search-input.json"
+  },
+  {
+    "id": "select-v2",
+    "name": "虚拟化选择器",
+    "english": "Virtualized Select",
+    "keywords": [
+      "从大量候选设备下拉选择",
+      "长下拉列表虚拟渲染"
+    ],
+    "preview": "#controls/select-v2",
+    "when": "一个表单选择值来自数量很大的候选列表，例如从大量设备中选择目标，并需要在下拉区域中流畅滚动。常规数量的候选用 Select。",
+    "api": "v-model：选择值；options：选项数组；filterable：启用过滤。",
+    "path": "components/forms/select-v2.json"
+  },
+  {
+    "id": "select",
+    "name": "选择器",
+    "english": "Select",
+    "keywords": [
+      "下拉多选",
+      "多选选择器",
+      "从固定选项中选择",
+      "从固定列表选中状态",
+      "平铺候选项单选或多选"
+    ],
+    "preview": "#controls/select",
+    "when": "用户从已有的平铺选项中选一个或多个值，例如选择设备状态或类型。允许保留用户自由输入用 Autocomplete，按路径选择用 Cascader。",
+    "api": "v-model 绑定值。options 传 { label, value, disabled? } 数组。multiple 搭配 options 启用多选、全部及标签移除。borderless 开启无边框单选。可用默认插槽传入选项。",
+    "path": "components/forms/select.json"
+  },
+  {
+    "id": "slider",
+    "name": "滑块",
+    "english": "Slider",
+    "keywords": [
+      "拖动调节灵敏度",
+      "拖动调整缩放比例"
+    ],
+    "preview": "#controls/slider",
+    "when": "通过拖动快速调节有上下界的连续值，例如展示缩放级别或灵敏度。需要精确输入整数和步长时用 Input Number。",
+    "api": "v-model：数值；min / max：范围；step：步长。",
+    "path": "components/forms/slider.json"
+  },
+  {
+    "id": "switch",
+    "name": "开关",
+    "english": "Switch",
+    "keywords": [
+      "启用或停用巡检",
+      "单项设置切换即生效"
+    ],
+    "preview": "#controls/switch",
+    "when": "一个独立设置在开和关之间切换，例如启用定时巡检。勾选多项后随表单一起提交时用 Checkbox。",
+    "api": "v-model：开关值；disabled：禁止操作；@change：处理状态变化。",
+    "path": "components/forms/switch.json"
+  },
+  {
+    "id": "time-picker",
+    "name": "时间选择器",
+    "english": "Time Picker",
+    "keywords": [
+      "选择每天执行时刻",
+      "选择一天内的时段"
+    ],
+    "preview": "#controls/time-picker",
+    "when": "选择一天内的时刻或时段，例如每天 08:30 开始值班，或选择 09:00 至 18:00。任务绑定具体日期和时间时用 DateTime Picker。",
+    "api": "v-model：时间值；is-range：选范围；value-format：绑定值格式。",
+    "path": "components/forms/time-picker.json"
+  },
+  {
+    "id": "transfer",
+    "name": "穿梭框",
+    "english": "Transfer",
+    "keywords": [
+      "左右双栏分配成员",
+      "批量移入已选列表"
+    ],
+    "preview": "#controls/transfer",
+    "when": "需要在待选和已选两栏之间批量移动条目，例如给角色分配成员并复核已选集合。普通下拉多选用 Select。",
+    "api": "data：包含 key、label 的候选列表；v-model：右栏各条目的 key。 filterable：在两侧启用搜索；filter-placeholder：搜索提示；filter-method：可选的自定义筛选规则。",
+    "path": "components/forms/transfer.json"
+  },
+  {
+    "id": "tree-select",
+    "name": "树形选择器",
+    "english": "Tree Select",
+    "keywords": [
+      "下拉树选择组织节点",
+      "下拉树选择所属分组"
+    ],
+    "preview": "#controls/tree-select",
+    "when": "表单字段需要从可收起的树里直接选组织节点或分组节点。按父子路径逐列选择用 Cascader，页面中持续浏览用 Tree。",
+    "api": "data：树数据；v-model：选中值；node-key：节点标识字段。",
+    "path": "components/forms/tree-select.json"
+  },
+  {
+    "id": "upload",
+    "name": "上传器",
+    "english": "Upload",
+    "keywords": [
+      "工单上传附件",
+      "管理待上传文件列表"
+    ],
+    "preview": "#controls/upload",
+    "when": "用户选择、上传、查看或移除本次附件，例如为工单添加日志文件。业务字段解析、行级校验和保存由调用方处理。",
+    "api": "v-model:file-list 管理文件列表。drag 开启拖拽，multiple 支持多文件，accept 提示系统文件选择器可选格式。auto-upload 控制选完是否立即上传，action 指定上传地址。可用 before-upload 校验文件。 默认不自动上传。description 传格式说明，error 传校验错误。",
+    "path": "components/forms/upload.json"
+  },
+  {
+    "id": "anchor",
+    "name": "锚点",
+    "english": "Anchor",
+    "keywords": [
+      "页面目录跳到指定段落",
+      "长页面区块定位"
+    ],
+    "preview": "#controls/anchor",
+    "when": "当前长页面有多个标题区，需要点击目录滚动到某一段，例如跳到配置页的网络设置。跨页面返回上级用 Breadcrumb。",
+    "api": "el-anchor 的 container 指定右侧滚动容器，el-anchor-link 的 href 对应右侧段落的 ID。",
+    "path": "components/navigation/anchor.json"
+  },
+  {
+    "id": "breadcrumb",
+    "name": "面包屑",
+    "english": "Breadcrumb",
+    "keywords": [
+      "显示所在页面层级",
+      "面包屑返回上级"
+    ],
+    "preview": "#controls/breadcrumb",
+    "when": "用户需要知道当前页的层级并可回到上级，例如设备概览、设备列表、设备详情。整页结构交给对应页面 Pattern。",
+    "api": "separator：分隔符；el-breadcrumb-item 的 to：路由目标。",
+    "path": "components/navigation/breadcrumb.json"
+  },
+  {
+    "id": "collapsible-menu",
+    "name": "折叠菜单",
+    "english": "Collapsible Menu",
+    "keywords": [
+      "点击展开卡片说明",
+      "单个文字触发展开"
+    ],
+    "preview": "#controls/collapsible-menu",
+    "when": "一个短文字或箭头需要展开附近的链接或补充内容，例如点「展开」查看卡片说明。多段各自有标题时用 Collapse。",
+    "api": "label 设置触发文字，默认插槽放入折叠内容。初始为收起状态，可通过 v-model 控制展开状态。需要把内容放在其他位置时，传入 controls 指向内容区域的 ID，并通过 v-model 控制该区域的显示。",
+    "path": "components/navigation/collapsible-menu.json"
+  },
+  {
+    "id": "dropdown",
+    "name": "下拉菜单",
+    "english": "Dropdown",
+    "keywords": [
+      "行操作更多菜单",
+      "收纳复制和删除命令",
+      "带图标的下拉菜单",
+      "纯文字下拉菜单"
+    ],
+    "preview": "#controls/dropdown",
+    "when": "把多个可执行动作收进同一个触发器，例如表格行里的「更多」包含复制和删除。要给表单字段选值用 Select。",
+    "api": "trigger：展开方式；#dropdown：菜单内容；@command：接收被选中的操作。 默认与触发按钮左对齐，右侧空间不足时与触发按钮右对齐。下方空间不足时可向上展开。",
+    "path": "components/navigation/dropdown.json"
+  },
+  {
+    "id": "menu",
+    "name": "菜单",
+    "english": "Menu",
+    "keywords": [
+      "切换应用业务模块",
+      "常驻菜单导航",
+      "多级导航",
+      "二级菜单缩进",
+      "三级菜单",
+      "侧栏菜单"
+    ],
+    "preview": "#controls/menu",
+    "when": "用户在应用的模块或页面之间导航，例如从设备管理切到运维报表。页面中的同级内容切换用 Tabs，侧栏容器用 Aside Block。",
+    "api": "items 为 { id, label, icon?, disabled?, children? } 数组，id 使用字符串。一级使用线性图标。v-model 绑定选中 ID，opened 传初始展开 ID 列表，collapsed 控制侧栏折叠，show-icon 控制一级图标。select 事件负责业务跳转。",
+    "path": "components/navigation/menu.json"
+  },
+  {
+    "id": "page-header",
+    "name": "标题栏",
+    "english": "Page Header",
+    "keywords": [
+      "当前页面标题和新增",
+      "内容页标题栏"
+    ],
+    "preview": "#controls/page-header",
+    "when": "在当前内容页顶部呈现标题、面包屑或页面级操作，例如设备列表标题与新增操作。应用级品牌和账号入口用 Header Block。",
+    "api": "标题模式通过 title 设置标题，title-tag 默认 h1，#description 和 #actions 可独立配置。传入 #breadcrumb 即切换为面包屑模式，标题、描述和右侧操作不会渲染。需要业务按钮时在正文卡片的操作区放置。title-id 可关联内容区域。",
+    "path": "components/navigation/page-header.json"
+  },
+  {
+    "id": "steps",
+    "name": "步骤条",
+    "english": "Steps",
+    "keywords": [
+      "查看任务进度",
+      "只展示步骤",
+      "只展示阶段进度",
+      "安装阶段进度"
+    ],
+    "preview": "#controls/steps",
+    "when": "只需要展示预先定义的任务阶段及当前进度，例如查看安装进度。需要在每一步填写、校验并提交时用分步式任务 Pattern。",
+    "api": "items 传 { id, title, description? } 列表，active 从 0 开始。默认居中并在完成时显示成功状态。也可通过默认插槽传 el-step。",
+    "path": "components/navigation/steps.json"
+  },
+  {
+    "id": "tabs",
+    "name": "标签页",
+    "english": "Tabs",
+    "keywords": [
+      "文字页签",
+      "切换内容面板",
+      "详情概览日志切换",
+      "同级独立内容面板"
+    ],
+    "preview": "#controls/tabs",
+    "when": "同一页面出现多个同级内容面板，例如在设备详情内切换概览和日志。分类复用同一张设备表格时选文字页签表格 Block。",
+    "api": "v-model 绑定活动页签。variant 默认 text，card 使用无默认描边的卡片页签。默认插槽传 el-tab-pane，联动表格优先选择 card-group。",
+    "path": "components/navigation/tabs.json"
+  },
+  {
+    "id": "divider",
+    "name": "分割线",
+    "english": "Divider",
+    "keywords": [
+      "用细线分隔区段",
+      "分隔同级内容"
+    ],
+    "preview": "#controls/divider",
+    "when": "同一区域里需要用细线区隔相邻内容或动作组，例如区分表单配置段落。两个面板之间要可拖动时用 Splitter。",
+    "api": "direction：方向；content-position：带文字时的对齐位置。",
+    "path": "components/other/divider.json"
+  },
+  {
+    "id": "drawer-page",
+    "name": "抽屉式页面",
+    "english": "Drawer Page",
+    "keywords": [
+      "抽屉式页面",
+      "抽屉承载三级内容",
+      "列表详情抽屉保留上下文",
+      "关闭详情后保留列表状态"
+    ],
+    "preview": "#patterns/drawer-page",
+    "when": "在列表中打开某条记录的详情，关闭后继续在原页筛选、翻页或操作。",
+    "api": "默认插槽承载原页内容，#drawer 接收抽屉。调用方保存所选记录 ID 和抽屉显隐状态。点击记录时更新 ID 并打开抽屉，关闭时保留原页和列表状态。 通过 menu-items、active-menu、opened-menus 配置标准侧栏，menu-select 回传菜单 ID。需要自定义导航时使用 #navigation。",
+    "path": "patterns/drawer-page.json"
+  },
+  {
+    "id": "first-level-page",
+    "name": "一级页面",
+    "english": "First-level Page",
+    "keywords": [
+      "后台首页骨架",
+      "侧栏主页面",
+      "设备管理首页",
+      "从主导航直接进入模块",
+      "模块首页布局",
+      "主导航直达列表页"
+    ],
+    "preview": "#patterns/first-level-page",
+    "when": "用于从应用主导航直接进入的首页或列表页，例如设备概览、运维报表和设备列表。页面共用品牌页头、常驻侧栏和独立的主内容滚动区。",
+    "api": "title 为页面标题，title-tag 默认 h1。v-model:collapsed 控制侧栏折叠。主导航直达页用 title 和 #title-actions 配置标题与新增等动作。提供 #breadcrumb 会切换为仅显示面包屑的标题栏，描述和右侧操作都不会渲染。带面包屑的页面可把业务操作放到正文卡片的操作区。 通过 menu-items、active-menu、opened-menus 配置标准侧栏，menu-select 回传菜单 ID。需要自定义导航时使用 #navigation。",
+    "path": "patterns/first-level-page.json"
+  },
+  {
+    "id": "second-level-page",
+    "name": "二级页面",
+    "english": "Second-level Page",
+    "keywords": [
+      "二级面包屑",
+      "设备管理子页面",
+      "从模块首页进入子页面",
+      "两级面包屑页面",
+      "二级详情页",
+      "首页进入设备详情"
+    ],
+    "preview": "#patterns/second-level-page",
+    "when": "从模块首页进入一个独立子页面，例如设备概览打开设备列表或直接打开设备详情。用两级面包屑保留返回入口，正文装配该页的业务 Block。",
+    "api": "详情页传 deviceOverview（name、description、fields、tags），由页面内置设备说明首卡，#device-actions 放首卡操作。普通子页不传。通过 #breadcrumb 传入 Breadcrumb，第一项链接到一级页面，第二项显示当前页。v-model:collapsed 控制侧栏折叠。需要在当前页面展开更深层内容时，可在默认插槽组合 Drawer。 通过 menu-items、active-menu、opened-menus 配置标准侧栏，menu-select 回传菜单 ID。需要自定义导航时使用 #navigation。",
+    "path": "patterns/second-level-page.json"
+  },
+  {
+    "id": "step-task",
+    "name": "分步式任务",
+    "english": "Step-by-step Task",
+    "keywords": [
+      "分步配置",
+      "向导表单",
+      "下一步校验",
+      "分步提交",
+      "分阶段填写并校验后提交",
+      "逐步配置设备"
+    ],
+    "preview": "#patterns/step-task",
+    "when": "用户必须按顺序分阶段填写并校验，末步确认提交，例如依次填写设备信息、网络参数和确认配置。只展示阶段时用 Steps。",
+    "api": "steps 传入至少两项有序的 { id, title } 列表，v-model:active 绑定从 0 开始的当前索引。默认插槽接收 step 和 index，装配当前步骤所需的一张或多张有标题的 Card Block 卡片。用 next-disabled 控制前进按钮，submit-label 设置末步按钮文案。末步发出 submit，调用方提交成功后将 active 设为 steps.length，在无标题卡片中显示 #completed 插槽。 通过 menu-items、active-menu、opened-menus 配置标准侧栏，menu-select 回传菜单 ID。需要自定义导航时使用 #navigation。",
+    "path": "patterns/step-task.json"
+  },
+  {
+    "id": "third-level-page",
+    "name": "三级页面",
+    "english": "Third-level Page",
+    "keywords": [
+      "三级面包屑",
+      "从二级页面进入独立详情",
+      "三级面包屑独立详情页",
+      "三级详情页",
+      "二级列表进入设备详情"
+    ],
+    "preview": "#patterns/third-level-page",
+    "when": "从二级页面进入可独立访问的记录详情。用三级面包屑返回上级页面，并通过路由中的记录 ID 恢复刷新前的详情。",
+    "api": "独立页面沿用一级页面布局，通过 #breadcrumb 传入三级 Breadcrumb。device-overview 配置第一张卡片的 name、description、tags 和 fields，#device-actions 可配置卡片右侧操作，默认插槽承载后续卡片。 通过 menu-items、active-menu、opened-menus 配置标准侧栏，menu-select 回传菜单 ID。需要自定义导航时使用 #navigation。",
+    "path": "patterns/third-level-page.json"
+  }
+]

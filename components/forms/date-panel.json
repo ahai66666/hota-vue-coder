@@ -1,0 +1,22 @@
+{
+  "id": "date-panel",
+  "name": "日期选择器面板",
+  "english": "Date Picker Panel",
+  "keywords": [
+    "页面内常驻日历",
+    "点日历筛选日期"
+  ],
+  "when": "日期本身就是当前区域的操作对象，需要日历始终显示，例如侧栏选某一天后更新下面的事件。表单内可收起的日期入口用 Date Picker。",
+  "use": "Element Plus 已由项目全局注册，模板直接使用 <el-date-picker-panel>，无需复制本地包装组件。",
+  "api": "v-model：日期选择值。",
+  "language": "vue",
+  "example": "<el-date-picker-panel v-model=\"date\" />",
+  "source": "scripts/gallery/template/src/views/controls/date-panel/index.vue",
+  "preview": "#controls/date-panel",
+  "elementPlus": "2.13.1",
+  "implementation": {
+    "runtime": "ElDatePickerPanel",
+    "style": "scripts/preview/assets/style/element/date-picker.css"
+  },
+  "assetId": "date-panel"
+}

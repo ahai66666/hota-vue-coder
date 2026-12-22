@@ -1,0 +1,22 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import {listFiles,slash} from './project.mjs'
+const args=process.argv.slice(2)
+if(!args.includes('--dir'))throw Error('Use --dir project')
+const src=path.resolve(args[args.indexOf('--dir')+1],'src')
+const files=listFiles(src).map(f=>slash(path.relative(src,f)))
+const read=f=>fs.readFileSync(path.join(src,f),'utf8')
+const pages=files.filter(f=>/^pages\/[^/]+\/index\.vue$/.test(f))
+if(!pages.length)throw Error('Missing page entry')
+for(const file of files.filter(f=>/\.(vue|m?js)$/.test(f))){
+  if(!/(^|\/)api\//.test(file)&&/(?:from\s*|import\s*\(?\s*)['"][^'"]*\/mock\//.test(read(file)))throw Error('Direct mock access: '+file)
+  if(file.includes('/mock/')&&!file.endsWith('-data.js'))console.warn('Review mock name:',file)
+}
+if(files.some(f=>f.startsWith('i18n/'))){
+  const keys=lang=>[...read('i18n/locales/'+lang+'.js').matchAll(/['"](msg\.[\w.-]+)['"]\s*:/g)].map(m=>m[1]).sort()
+  const zh=keys('zh-cn'),en=keys('en')
+  if(!zh.length||new Set(zh).size!==zh.length||zh.join()!==en.join())throw Error('Check locale keys')
+  if(!read('main.js').includes('installI18n')||!read('App.vue').includes('installI18n'))throw Error('Missing locale setup')
+  console.log('Locale pairs:',zh.length)
+}
+console.log('Pages:',pages.join(', '))

@@ -96,7 +96,7 @@
       "dependencies": [],
       "files": [
         {
-          "source": "assets/reusable/section-card/index.vue",
+          "source": "components/section-card/index.vue",
           "target": "src/components/section-card/index.vue"
         }
       ],
@@ -123,15 +123,15 @@
       "dependencies": [],
       "files": [
         {
-          "source": "assets/reusable/tag/closable-tag.vue",
+          "source": "components/tag/closable-tag.vue",
           "target": "src/components/tag/closable-tag.vue"
         },
         {
-          "source": "assets/reusable/tag/index.vue",
+          "source": "components/tag/index.vue",
           "target": "src/components/tag/index.vue"
         },
         {
-          "source": "assets/reusable/tag/check.vue",
+          "source": "components/tag/check.vue",
           "target": "src/components/tag/check.vue"
         }
       ],
@@ -164,7 +164,7 @@
       "dependencies": [],
       "files": [
         {
-          "source": "assets/reusable/status-tag/index.vue",
+          "source": "components/status-tag/index.vue",
           "target": "src/components/status-tag/index.vue"
         }
       ],
@@ -197,7 +197,7 @@
       "dependencies": [],
       "files": [
         {
-          "source": "assets/reusable/content-state/index.vue",
+          "source": "components/content-state/index.vue",
           "target": "src/components/content-state/index.vue"
         }
       ],
@@ -227,7 +227,7 @@
       "dependencies": [],
       "files": [
         {
-          "source": "assets/reusable/form-field/index.vue",
+          "source": "components/form-field/index.vue",
           "target": "src/components/form-field/index.vue"
         }
       ],
@@ -261,7 +261,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/search-input/index.vue",
+          "source": "components/search-input/index.vue",
           "target": "src/components/search-input/index.vue"
         }
       ],
@@ -302,7 +302,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/advanced-filter/index.vue",
+          "source": "components/advanced-filter/index.vue",
           "target": "src/components/advanced-filter/index.vue"
         }
       ],
@@ -334,7 +334,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/read-only-form/index.vue",
+          "source": "components/read-only-form/index.vue",
           "target": "src/components/read-only-form/index.vue"
         }
       ],
@@ -364,7 +364,7 @@
       "dependencies": [],
       "files": [
         {
-          "source": "assets/reusable/collapsible-menu/index.vue",
+          "source": "components/collapsible-menu/index.vue",
           "target": "src/components/collapsible-menu/index.vue"
         }
       ],
@@ -411,7 +411,7 @@
       ],
       "files": [
         {
-          "source": "assets/patterns/step-task/index.vue",
+          "source": "patterns/step-task/index.vue",
           "target": "src/views/step-task/index.vue"
         }
       ],
@@ -460,7 +460,7 @@
       ],
       "files": [
         {
-          "source": "assets/patterns/first-level-page/index.vue",
+          "source": "patterns/first-level-page/index.vue",
           "target": "src/views/first-level-page/index.vue"
         }
       ],
@@ -507,7 +507,7 @@
       ],
       "files": [
         {
-          "source": "assets/patterns/second-level-page/index.vue",
+          "source": "patterns/second-level-page/index.vue",
           "target": "src/views/second-level-page/index.vue"
         }
       ],
@@ -552,7 +552,7 @@
       ],
       "files": [
         {
-          "source": "assets/patterns/third-level-page/index.vue",
+          "source": "patterns/third-level-page/index.vue",
           "target": "src/views/third-level-page/index.vue"
         }
       ],
@@ -596,7 +596,7 @@
       ],
       "files": [
         {
-          "source": "assets/patterns/drawer-page/index.vue",
+          "source": "patterns/drawer-page/index.vue",
           "target": "src/views/drawer-page/index.vue"
         }
       ],
@@ -625,7 +625,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/page-header/index.vue",
+          "source": "components/page-header/index.vue",
           "target": "src/components/page-header/index.vue"
         }
       ],
@@ -655,7 +655,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/button-actions/index.vue",
+          "source": "blocks/button-actions/index.vue",
           "target": "src/components/button-actions/index.vue"
         }
       ],
@@ -686,7 +686,7 @@
       "dependencies": [],
       "files": [
         {
-          "source": "assets/reusable/drawer/index.vue",
+          "source": "components/drawer/index.vue",
           "target": "src/components/drawer/index.vue"
         }
       ],
@@ -729,7 +729,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/device-detail-drawer/index.vue",
+          "source": "blocks/device-detail-drawer/index.vue",
           "target": "src/components/device-detail-drawer/index.vue"
         }
       ],
@@ -759,7 +759,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/header-block/index.vue",
+          "source": "blocks/header-block/index.vue",
           "target": "src/components/header-block/index.vue"
         }
       ],
@@ -794,7 +794,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/aside-block/index.vue",
+          "source": "blocks/aside-block/index.vue",
           "target": "src/components/aside-block/index.vue"
         }
       ],
@@ -822,7 +822,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/table/actions.vue",
+          "source": "components/table/actions.vue",
           "target": "src/components/table/actions.vue",
           "icons": [
             "file-text",
@@ -832,19 +832,19 @@
           ]
         },
         {
-          "source": "assets/reusable/table/column-resize.vue",
+          "source": "components/table/column-resize.vue",
           "target": "src/components/table/column-resize.vue"
         },
         {
-          "source": "assets/reusable/table/index.vue",
+          "source": "components/table/index.vue",
           "target": "src/components/table/index.vue"
         },
         {
-          "source": "assets/reusable/table/column-settings.vue",
+          "source": "components/table/column-settings.vue",
           "target": "src/components/table/column-settings.vue"
         },
         {
-          "source": "assets/reusable/table/virtual-table.vue",
+          "source": "components/table/virtual-table.vue",
           "target": "src/components/table/virtual-table.vue"
         }
       ],
@@ -880,31 +880,31 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/card-block/device-info-card.vue",
+          "source": "blocks/card-block/device-info-card.vue",
           "target": "src/components/card-block/device-info-card.vue"
         },
         {
-          "source": "assets/reusable/card-block/device-table-card.vue",
+          "source": "blocks/card-block/device-table-card.vue",
           "target": "src/components/card-block/device-table-card.vue"
         },
         {
-          "source": "assets/reusable/card-block/tabbed-device-table-card.vue",
+          "source": "blocks/card-block/tabbed-device-table-card.vue",
           "target": "src/components/card-block/tabbed-device-table-card.vue"
         },
         {
-          "source": "assets/reusable/card-block/device-statistic.vue",
+          "source": "blocks/card-block/device-statistic.vue",
           "target": "src/components/card-block/device-statistic.vue"
         },
         {
-          "source": "assets/reusable/card-block/titled-card.vue",
+          "source": "blocks/card-block/titled-card.vue",
           "target": "src/components/card-block/titled-card.vue"
         },
         {
-          "source": "assets/reusable/card-block/device-group-card.vue",
+          "source": "blocks/card-block/device-group-card.vue",
           "target": "src/components/card-block/device-group-card.vue"
         },
         {
-          "source": "assets/reusable/card-block/steps-card.vue",
+          "source": "blocks/card-block/steps-card.vue",
           "target": "src/components/card-block/steps-card.vue"
         }
       ],
@@ -936,11 +936,11 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/card-group/index.vue",
+          "source": "blocks/card-group/index.vue",
           "target": "src/components/card-group/index.vue"
         },
         {
-          "source": "assets/reusable/card-group/columns.vue",
+          "source": "blocks/card-group/columns.vue",
           "target": "src/components/card-group/columns.vue"
         }
       ],
@@ -975,7 +975,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/form-block/index.vue",
+          "source": "blocks/form-block/index.vue",
           "target": "src/components/form-block/index.vue"
         }
       ],
@@ -1007,7 +1007,7 @@
       "dependencies": [],
       "files": [
         {
-          "source": "assets/reusable/pagination/index.vue",
+          "source": "components/pagination/index.vue",
           "target": "src/components/pagination/index.vue"
         }
       ],
@@ -1047,7 +1047,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/upload/index.vue",
+          "source": "components/upload/index.vue",
           "target": "src/components/upload/index.vue"
         }
       ],
@@ -1057,9 +1057,9 @@
     },
     {
       "id": "form",
-      "kind": "component",
+      "kind": "builtin",
       "description": "表单",
-      "component": "HotaForm",
+      "component": "el-form",
       "props": [
         "size",
         "disabled",
@@ -1086,14 +1086,10 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/form/index.ts",
-          "target": "src/components/form/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-form"
     },
     {
       "id": "select",
@@ -1184,7 +1180,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/select/index.vue",
+          "source": "components/select/index.vue",
           "target": "src/components/select/index.vue"
         }
       ],
@@ -1198,9 +1194,9 @@
     },
     {
       "id": "button",
-      "kind": "component",
+      "kind": "builtin",
       "description": "按钮",
-      "component": "HotaButton",
+      "component": "el-button",
       "props": [
         "size",
         "disabled",
@@ -1229,20 +1225,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/button/index.ts",
-          "target": "src/components/button/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-button"
     },
     {
       "id": "dropdown",
       "kind": "component",
       "description": "下拉菜单",
-      "component": "HotaDropdown",
+      "component": "el-dropdown",
       "props": [
         "trigger",
         "triggerKeys",
@@ -1284,11 +1276,7 @@
       "dependencies": [],
       "files": [
         {
-          "source": "assets/reusable/dropdown/index.ts",
-          "target": "src/components/dropdown/index.ts"
-        },
-        {
-          "source": "assets/reusable/dropdown/item.vue",
+          "source": "components/dropdown/item.vue",
           "target": "src/components/dropdown/item.vue",
           "icons": [
             "download",
@@ -1301,7 +1289,8 @@
       "variants": [
         "text",
         "icon"
-      ]
+      ],
+      "runtimeTag": "el-dropdown"
     },
     {
       "id": "steps",
@@ -1332,7 +1321,7 @@
       "dependencies": [],
       "files": [
         {
-          "source": "assets/reusable/steps/index.vue",
+          "source": "components/steps/index.vue",
           "target": "src/components/steps/index.vue"
         }
       ],
@@ -1393,11 +1382,11 @@
       "dependencies": [],
       "files": [
         {
-          "source": "assets/reusable/menu/index.vue",
+          "source": "components/menu/index.vue",
           "target": "src/components/menu/index.vue"
         },
         {
-          "source": "assets/reusable/menu/nodes.vue",
+          "source": "components/menu/nodes.vue",
           "target": "src/components/menu/nodes.vue",
           "icons": [
             "house",
@@ -1450,7 +1439,7 @@
       "dependencies": [],
       "files": [
         {
-          "source": "assets/reusable/tabs/index.vue",
+          "source": "components/tabs/index.vue",
           "target": "src/components/tabs/index.vue"
         }
       ],
@@ -1527,7 +1516,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/dialog/index.vue",
+          "source": "components/dialog/index.vue",
           "target": "src/components/dialog/index.vue",
           "icons": [
             "dialog-info",
@@ -1585,7 +1574,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/statistic/index.vue",
+          "source": "components/statistic/index.vue",
           "target": "src/components/statistic/index.vue",
           "icons": [
             "server-filled"
@@ -1671,7 +1660,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/tree/index.vue",
+          "source": "components/tree/index.vue",
           "target": "src/components/tree/index.vue"
         }
       ],
@@ -1685,9 +1674,9 @@
     },
     {
       "id": "switch",
-      "kind": "component",
+      "kind": "builtin",
       "description": "开关",
-      "component": "HotaSwitch",
+      "component": "el-switch",
       "props": [
         "modelValue",
         "disabled",
@@ -1720,20 +1709,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/switch/index.ts",
-          "target": "src/components/switch/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-switch"
     },
     {
       "id": "input-tag",
-      "kind": "component",
+      "kind": "builtin",
       "description": "标签输入框",
-      "component": "HotaInputTag",
+      "component": "el-input-tag",
       "props": [
         "modelValue",
         "max",
@@ -1777,20 +1762,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/input-tag/index.ts",
-          "target": "src/components/input-tag/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-input-tag"
     },
     {
       "id": "input-number",
-      "kind": "component",
+      "kind": "builtin",
       "description": "数字输入框",
-      "component": "HotaInputNumber",
+      "component": "el-input-number",
       "props": [
         "id",
         "step",
@@ -1825,20 +1806,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/input-number/index.ts",
-          "target": "src/components/input-number/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-input-number"
     },
     {
       "id": "autocomplete",
-      "kind": "component",
+      "kind": "builtin",
       "description": "自动补全输入框",
-      "component": "HotaAutocomplete",
+      "component": "el-autocomplete",
       "props": [
         "id",
         "size",
@@ -1901,20 +1878,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/autocomplete/index.ts",
-          "target": "src/components/autocomplete/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-autocomplete"
     },
     {
       "id": "mention",
-      "kind": "component",
+      "kind": "builtin",
       "description": "提及",
-      "component": "HotaMention",
+      "component": "el-mention",
       "props": [
         "id",
         "size",
@@ -1977,20 +1950,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/mention/index.ts",
-          "target": "src/components/mention/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-mention"
     },
     {
       "id": "transfer",
-      "kind": "component",
+      "kind": "builtin",
       "description": "穿梭框",
-      "component": "HotaTransfer",
+      "component": "el-transfer",
       "props": [
         "data",
         "titles",
@@ -2018,20 +1987,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/transfer/index.ts",
-          "target": "src/components/transfer/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-transfer"
     },
     {
       "id": "cascader",
-      "kind": "component",
+      "kind": "builtin",
       "description": "级联选择器",
-      "component": "HotaCascader",
+      "component": "el-cascader",
       "props": [
         "modelValue",
         "options",
@@ -2082,20 +2047,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/cascader/index.ts",
-          "target": "src/components/cascader/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-cascader"
     },
     {
       "id": "input",
-      "kind": "component",
+      "kind": "builtin",
       "description": "输入框",
-      "component": "HotaInput",
+      "component": "el-input",
       "props": [
         "id",
         "size",
@@ -2149,20 +2110,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/input/index.ts",
-          "target": "src/components/input/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-input"
     },
     {
       "id": "slider",
-      "kind": "component",
+      "kind": "builtin",
       "description": "滑块",
-      "component": "HotaSlider",
+      "component": "el-slider",
       "props": [
         "modelValue",
         "id",
@@ -2200,20 +2157,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/slider/index.ts",
-          "target": "src/components/slider/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-slider"
     },
     {
       "id": "date-picker",
-      "kind": "component",
+      "kind": "builtin",
       "description": "日期选择器",
-      "component": "HotaDatePicker",
+      "component": "el-date-picker",
       "props": [
         "automaticDropdown",
         "id",
@@ -2269,20 +2222,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/date-picker/index.ts",
-          "target": "src/components/date-picker/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-date-picker"
     },
     {
       "id": "time-picker",
-      "kind": "component",
+      "kind": "builtin",
       "description": "时间选择器",
-      "component": "HotaTimePicker",
+      "component": "el-time-picker",
       "props": [
         "automaticDropdown",
         "id",
@@ -2338,20 +2287,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/time-picker/index.ts",
-          "target": "src/components/time-picker/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-time-picker"
     },
     {
       "id": "checkbox",
-      "kind": "component",
+      "kind": "builtin",
       "description": "多选框",
-      "component": "HotaCheckbox",
+      "component": "el-checkbox",
       "props": [
         "modelValue",
         "label",
@@ -2381,20 +2326,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/checkbox/index.ts",
-          "target": "src/components/checkbox/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-checkbox"
     },
     {
       "id": "cascader-panel",
-      "kind": "component",
+      "kind": "builtin",
       "description": "级联选择器面板",
-      "component": "HotaCascaderPanel",
+      "component": "el-cascader-panel",
       "props": [
         "modelValue",
         "options",
@@ -2413,20 +2354,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/cascader-panel/index.ts",
-          "target": "src/components/cascader-panel/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-cascader-panel"
     },
     {
       "id": "radio",
-      "kind": "component",
+      "kind": "builtin",
       "description": "单选框",
-      "component": "HotaRadio",
+      "component": "el-radio",
       "props": [
         "modelValue",
         "size",
@@ -2445,14 +2382,10 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/radio/index.ts",
-          "target": "src/components/radio/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-radio"
     },
     {
       "id": "datetime-picker",
@@ -2518,7 +2451,7 @@
       ],
       "files": [
         {
-          "source": "assets/reusable/datetime-picker/index.vue",
+          "source": "components/datetime-picker/index.vue",
           "target": "src/components/datetime-picker/index.vue"
         }
       ],
@@ -2527,9 +2460,9 @@
     },
     {
       "id": "tree-select",
-      "kind": "component",
+      "kind": "builtin",
       "description": "树形选择器",
-      "component": "HotaTreeSelect",
+      "component": "el-tree-select",
       "props": [
         "name",
         "id",
@@ -2616,20 +2549,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/tree-select/index.ts",
-          "target": "src/components/tree-select/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-tree-select"
     },
     {
       "id": "select-v2",
-      "kind": "component",
+      "kind": "builtin",
       "description": "虚拟化选择器",
-      "component": "HotaSelectV2",
+      "component": "el-select-v2",
       "props": [
         "allowCreate",
         "autocomplete",
@@ -2701,20 +2630,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/select-v2/index.ts",
-          "target": "src/components/select-v2/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-select-v2"
     },
     {
       "id": "date-panel",
-      "kind": "component",
+      "kind": "builtin",
       "description": "日期选择器面板",
-      "component": "HotaDatePickerPanel",
+      "component": "el-date-picker-panel",
       "props": [
         "valueFormat",
         "dateFormat",
@@ -2753,20 +2678,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/date-panel/index.ts",
-          "target": "src/components/date-panel/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-date-picker-panel"
     },
     {
       "id": "divider",
-      "kind": "component",
+      "kind": "builtin",
       "description": "分割线",
-      "component": "HotaDivider",
+      "component": "el-divider",
       "props": [
         "direction",
         "contentPosition",
@@ -2778,20 +2699,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/divider/index.ts",
-          "target": "src/components/divider/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-divider"
     },
     {
       "id": "config-provider",
-      "kind": "component",
+      "kind": "builtin",
       "description": "全局配置",
-      "component": "HotaConfigProvider",
+      "component": "el-config-provider",
       "props": [
         "a11y",
         "locale",
@@ -2814,20 +2731,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/config-provider/index.ts",
-          "target": "src/components/config-provider/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-config-provider"
     },
     {
       "id": "scrollbar",
-      "kind": "component",
+      "kind": "builtin",
       "description": "滚动条",
-      "component": "HotaScrollbar",
+      "component": "el-scrollbar",
       "props": [
         "distance",
         "height",
@@ -2856,20 +2769,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/scrollbar/index.ts",
-          "target": "src/components/scrollbar/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-scrollbar"
     },
     {
       "id": "space",
-      "kind": "component",
+      "kind": "builtin",
       "description": "间距",
-      "component": "HotaSpace",
+      "component": "el-space",
       "props": [
         "direction",
         "class",
@@ -2888,20 +2797,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/space/index.ts",
-          "target": "src/components/space/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-space"
     },
     {
       "id": "splitter",
-      "kind": "component",
+      "kind": "builtin",
       "description": "分隔面板",
-      "component": "HotaSplitter",
+      "component": "el-splitter",
       "props": [
         "layout",
         "lazy"
@@ -2917,20 +2822,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/splitter/index.ts",
-          "target": "src/components/splitter/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-splitter"
     },
     {
       "id": "container",
-      "kind": "component",
+      "kind": "builtin",
       "description": "布局容器",
-      "component": "HotaContainer",
+      "component": "el-container",
       "props": [
         "direction"
       ],
@@ -2940,20 +2841,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/container/index.ts",
-          "target": "src/components/container/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-container"
     },
     {
       "id": "grid",
-      "kind": "component",
+      "kind": "builtin",
       "description": "栅格布局",
-      "component": "HotaRow",
+      "component": "el-row",
       "props": [
         "tag",
         "gutter",
@@ -2966,20 +2863,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/grid/index.ts",
-          "target": "src/components/grid/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-row"
     },
     {
       "id": "link",
-      "kind": "component",
+      "kind": "builtin",
       "description": "链接",
-      "component": "HotaLink",
+      "component": "el-link",
       "props": [
         "type",
         "underline",
@@ -2996,20 +2889,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/link/index.ts",
-          "target": "src/components/link/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-link"
     },
     {
       "id": "text",
-      "kind": "component",
+      "kind": "builtin",
       "description": "文本",
-      "component": "HotaText",
+      "component": "el-text",
       "props": [
         "type",
         "size",
@@ -3023,20 +2912,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/text/index.ts",
-          "target": "src/components/text/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-text"
     },
     {
       "id": "anchor",
-      "kind": "component",
+      "kind": "builtin",
       "description": "锚点",
-      "component": "HotaAnchor",
+      "component": "el-anchor",
       "props": [
         "container",
         "offset",
@@ -3056,20 +2941,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/anchor/index.ts",
-          "target": "src/components/anchor/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-anchor"
     },
     {
       "id": "breadcrumb",
-      "kind": "component",
+      "kind": "builtin",
       "description": "面包屑",
-      "component": "HotaBreadcrumb",
+      "component": "el-breadcrumb",
       "props": [
         "separator",
         "separatorIcon"
@@ -3080,20 +2961,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/breadcrumb/index.ts",
-          "target": "src/components/breadcrumb/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-breadcrumb"
     },
     {
       "id": "loading",
-      "kind": "component",
+      "kind": "builtin",
       "description": "加载遮罩",
-      "component": "HotaLoading",
+      "component": "v-loading",
       "props": [
         "active",
         "text"
@@ -3104,20 +2981,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/loading/index.vue",
-          "target": "src/components/loading/index.vue"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeDirective": "v-loading"
     },
     {
       "id": "tour",
-      "kind": "component",
+      "kind": "builtin",
       "description": "漫游式引导",
-      "component": "HotaTour",
+      "component": "el-tour",
       "props": [
         "modelValue",
         "current",
@@ -3147,20 +3020,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/tour/index.ts",
-          "target": "src/components/tour/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-tour"
     },
     {
       "id": "tooltip",
-      "kind": "component",
+      "kind": "builtin",
       "description": "文字提示",
-      "component": "HotaTooltip",
+      "component": "el-tooltip",
       "props": [
         "role",
         "visible",
@@ -3228,20 +3097,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/tooltip/index.ts",
-          "target": "src/components/tooltip/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-tooltip"
     },
     {
       "id": "alert",
-      "kind": "component",
+      "kind": "builtin",
       "description": "警告提示",
-      "component": "HotaAlert",
+      "component": "el-alert",
       "props": [
         "title",
         "description",
@@ -3263,39 +3128,31 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/alert/index.ts",
-          "target": "src/components/alert/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-alert"
     },
     {
       "id": "notification",
-      "kind": "component",
+      "kind": "builtin",
       "description": "通知",
-      "component": "HotaNotification",
+      "component": "ElNotification",
       "props": [],
       "events": [],
       "slots": [],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/notification/index.ts",
-          "target": "src/components/notification/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeExport": "ElNotification"
     },
     {
       "id": "popover",
-      "kind": "component",
+      "kind": "builtin",
       "description": "气泡弹出框",
-      "component": "HotaPopover",
+      "component": "el-popover",
       "props": [
         "trigger",
         "triggerKeys",
@@ -3334,39 +3191,31 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/popover/index.ts",
-          "target": "src/components/popover/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-popover"
     },
     {
       "id": "message",
-      "kind": "component",
+      "kind": "builtin",
       "description": "消息提示",
-      "component": "HotaMessage",
+      "component": "ElMessage",
       "props": [],
       "events": [],
       "slots": [],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/message/index.ts",
-          "target": "src/components/message/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeExport": "ElMessage"
     },
     {
       "id": "empty",
-      "kind": "component",
+      "kind": "builtin",
       "description": "空状态",
-      "component": "HotaEmpty",
+      "component": "el-empty",
       "props": [
         "image",
         "imageSize",
@@ -3378,20 +3227,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/empty/index.ts",
-          "target": "src/components/empty/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-empty"
     },
     {
       "id": "segmented",
-      "kind": "component",
+      "kind": "builtin",
       "description": "分段控件",
-      "component": "HotaSegmented",
+      "component": "el-segmented",
       "props": [
         "direction",
         "options",
@@ -3414,20 +3259,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/segmented/index.ts",
-          "target": "src/components/segmented/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-segmented"
     },
     {
       "id": "tree-v2",
-      "kind": "component",
+      "kind": "builtin",
       "description": "虚拟化树形控件",
-      "component": "HotaTreeV2",
+      "component": "el-tree-v2",
       "props": [
         "data",
         "emptyText",
@@ -3465,20 +3306,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/tree-v2/index.ts",
-          "target": "src/components/tree-v2/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-tree-v2"
     },
     {
       "id": "collapse",
-      "kind": "component",
+      "kind": "builtin",
       "description": "折叠面板",
-      "component": "HotaCollapse",
+      "component": "el-collapse",
       "props": [
         "accordion",
         "modelValue",
@@ -3494,20 +3331,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/collapse/index.ts",
-          "target": "src/components/collapse/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-collapse"
     },
     {
       "id": "carousel",
-      "kind": "component",
+      "kind": "builtin",
       "description": "走马灯",
-      "component": "HotaCarousel",
+      "component": "el-carousel",
       "props": [
         "initialIndex",
         "height",
@@ -3531,20 +3364,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/carousel/index.ts",
-          "target": "src/components/carousel/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-carousel"
     },
     {
       "id": "timeline",
-      "kind": "component",
+      "kind": "builtin",
       "description": "时间线",
-      "component": "HotaTimeline",
+      "component": "el-timeline",
       "props": [
         "mode",
         "reverse"
@@ -3555,20 +3384,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/timeline/index.ts",
-          "target": "src/components/timeline/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-timeline"
     },
     {
       "id": "skeleton",
-      "kind": "component",
+      "kind": "builtin",
       "description": "骨架屏",
-      "component": "HotaSkeleton",
+      "component": "el-skeleton",
       "props": [
         "animated",
         "count",
@@ -3582,20 +3407,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/skeleton/index.ts",
-          "target": "src/components/skeleton/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-skeleton"
     },
     {
       "id": "avatar",
-      "kind": "component",
+      "kind": "builtin",
       "description": "头像",
-      "component": "HotaAvatar",
+      "component": "el-avatar",
       "props": [
         "size",
         "shape",
@@ -3613,20 +3434,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/avatar/index.ts",
-          "target": "src/components/avatar/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-avatar"
     },
     {
       "id": "image",
-      "kind": "component",
+      "kind": "builtin",
       "description": "图片与查看器",
-      "component": "HotaImage",
+      "component": "el-image",
       "props": [
         "hideOnClickModal",
         "src",
@@ -3659,20 +3476,16 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/image/index.ts",
-          "target": "src/components/image/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-image"
     },
     {
       "id": "badge",
-      "kind": "component",
+      "kind": "builtin",
       "description": "徽章",
-      "component": "HotaBadge",
+      "component": "el-badge",
       "props": [
         "value",
         "max",
@@ -3691,14 +3504,10 @@
       ],
       "states": [],
       "dependencies": [],
-      "files": [
-        {
-          "source": "assets/reusable/badge/index.ts",
-          "target": "src/components/badge/index.ts"
-        }
-      ],
+      "files": [],
       "version": "1.0.0",
-      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1",
+      "runtimeTag": "el-badge"
     }
   ]
 }

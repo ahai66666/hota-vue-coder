@@ -1,6 +1,6 @@
 # 从业务场景选资产
 
-按页面入口确定骨架，再按动作的结果选业务区。每个区域单独查一次。候选名称相近时检查 avoid，related 只提供备选和组合线索。按 [索引](components_index.md) 进入单项说明，用 guide.id 登记，用 assetId 装配。脚本返回的 path 相对 Skill 根目录。
+按页面入口确定骨架，再按动作的结果选业务区。每个区域单独查一次。候选名称相近时检查 avoid，related 只提供备选和组合线索。按 [索引](assets.md) 进入单项说明，新工程按单项 id 装配。只有旧版工程按 guide.id 登记、按 assetId 装配。脚本返回的 path 相对 Skill 根目录。
 
 | 入口与任务 | Pattern | 主要内容 |
 | --- | --- | --- |

@@ -1,0 +1,48 @@
+{
+  "id": "read-only-form",
+  "name": "只读表单",
+  "english": "Read-only Form",
+  "keywords": ["查看已保存配置字段", "标签和值只读展示"],
+  "when": "查看已保存的配置、申请或订单信息，需要稳定的字段名和值对齐且当前没有编辑行为。需要编辑时切换对应 Form 或 Form Block。",
+  "use": "按资产 ID read-only-form 复制，从项目 src/components/read-only-form/index.vue 导入并注册。",
+  "api": "fields 按展示顺序传入 { id, label, value, editable? }。字段设置 editable: true 时，值后显示铅笔图标。点击触发 edit 事件并传出对应字段，由调用方打开编辑界面和保存。label-position 设为 top 或 left。左右布局默认按标签文字定宽，传入 label-width 可统一标签列宽，empty-text 设置空值文案。",
+  "language": "vue",
+  "example": "<ReadOnlyForm :fields=\"fields\" @edit=\"editField\" />\n<ReadOnlyForm :fields=\"fields\" label-position=\"left\" @edit=\"editField\" />",
+  "setup": "在 setup() 返回 fields，例如 [{ id: \"name\", label: \"设备名称\", value: \"核心交换机 01\" }]。value 接收文本或数字，空值默认显示「—」。",
+  "source": "scripts/gallery/template/src/views/controls/read-only-form/index.vue",
+  "preview": "#controls/read-only-form",
+  "assetId": "read-only-form",
+  "assetSources": [
+    "components/read-only-form/index.vue"
+  ],
+  "scenarios": [
+    "上下布局为默认，用于查看已填写的申请或资料。",
+    "左右布局用于查看设备配置、商品配置或订单参数。和可编辑表单切换时可沿用字段顺序与标签列宽。",
+    "两种布局均可为单个字段添加编辑入口。字段值的高度由正文决定，铅笔图标紧跟文字并垂直居中。示例仅开放设备名称编辑，保存后同步更新两种布局。编辑弹窗底部复用大尺寸 Button Actions，取消在左、保存为右侧主按钮，按钮相隔 8px。"
+  ],
+  "tokens": [
+    [
+      "--font-body-2",
+      "字段标签和值"
+    ],
+    [
+      "--color-text-secondary",
+      "字段标签和编辑铅笔图标"
+    ],
+    [
+      "--color-text-primary",
+      "字段值"
+    ],
+    [
+      "--spacing-1",
+      "上下布局的标签与值间距，4px"
+    ],
+    [
+      "--spacing-4",
+      "字段之间的间距及左右布局的标签与值间距，16px"
+    ]
+  ],
+  "implementation": {
+    "source": "components/read-only-form/index.vue"
+  }
+}

@@ -1,16 +1,14 @@
 <template>
   <section class="gallery-box gallery-stack" data-component="cascader">
-    <HotaCascader v-model="region" :options="regions" placeholder="选择区域和机房" clearable /><code>{{ (region || []).join(' / ') }}</code>
+    <el-cascader v-model="region" :options="regions" placeholder="选择区域和机房" clearable /><code>{{ (region || []).join(' / ') }}</code>
   </section>
 </template>
 
 <script lang="ts">
 
-import HotaCascader from "../../../components/cascader/index.ts";
 import { ref } from "vue";
 
 export default {
-  components: { HotaCascader },
   name: "GalleryCascaderSample",
   setup() {
     const region = ref([]);

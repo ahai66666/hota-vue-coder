@@ -1,0 +1,65 @@
+{
+  "id": "form-block",
+  "name": "表单组合",
+  "english": "Form Block",
+  "keywords": [
+    "组合表单字段",
+    "只读详情字段",
+    "编辑设备字段",
+    "设备字段编辑",
+    "一组配置项",
+    "只读信息组"
+  ],
+  "avoid": [
+    {
+      "scene": "只展示任务阶段",
+      "use": "steps"
+    }
+  ],
+  "events": [
+    "update:modelValue → 更新同一份草稿，字段错误绑定对应 ID"
+  ],
+  "states": [
+    "只读",
+    "编辑",
+    "校验"
+  ],
+  "related": [
+    "read-only-form"
+  ],
+  "when": "一组同一对象的字段需要一起编辑或只读展示，例如设备基本信息、一个配置区段。",
+  "use": "按资产 ID form-block 复制，从 src/components/form-block/index.vue 导入。可编辑模式复用 Form，使用 ElForm、ElFormItem 和 ElInput。只读模式复用 ReadOnlyForm。",
+  "api": "fields 提供 id 和 label。只读字段可提供 value。编辑字段可提供 required 标记和 error 校验文案。v-model 保存输入。#field 接收 field、value、update，可接下拉、数字或分段地址输入。readonly 开启只读，label-position 设置 top（上下）或 left（左右）。",
+  "parts": [
+    "选型边界。单字段使用 Form Field。分步任务使用 StepTask 控制流程，每个编辑步骤内的成组字段交给 FormBlock。已有业务表单具备特殊校验或交互时可保留。",
+    "交互接线。编辑时由调用方保管草稿并计算校验状态，将字段错误传给对应字段的 error。自定义字段通过 update 写回同一份草稿。",
+    "上下布局指字段内部的标签在上、输入或值在下。可编辑左右布局每行一个字段，标签左对齐，沿用 Form 的 64px 标签间距，输入控件统一从标签列右侧开始，默认宽度为 224px，剩余空间留空。只读左右布局为标签居左、值居右。",
+    "宽度足够时，只读上下和只读左右布局统一使用四等分栅格，2 个或 3 个字段从左侧依次占用前 2 列或前 3 列，其余列留空；上下布局的标签在上、值在下，左右布局的标签居左、值居右。可编辑上下布局按字段数排列，每行最多 4 列。窄屏按容器宽度减少列数。"
+  ],
+  "tokens": [
+    [
+      "--spacing-4",
+      "字段列间距，16px"
+    ],
+    [
+      "--spacing-gutter",
+      "字段行间距，16px"
+    ],
+    [
+      "--spacing-11",
+      "可编辑左右布局的标签列与输入区间距，64px"
+    ]
+  ],
+  "language": "vue",
+  "example": "<FormBlock v-model=\"deviceValues\" :fields=\"fields\" />\n<FormBlock v-model=\"deviceValues\" :fields=\"fields\" label-position=\"left\" />\n<FormBlock :fields=\"fields\" readonly />\n<FormBlock :fields=\"fields\" readonly label-position=\"left\" />",
+  "source": "scripts/gallery/template/src/views/controls/form-block/index.vue",
+  "preview": "#blocks/form-block",
+  "assetId": "form-block",
+  "assetSources": [
+    "blocks/form-block/index.vue",
+    "components/read-only-form/index.vue"
+  ],
+  "implementation": {
+    "source": "blocks/form-block/index.vue"
+  }
+}

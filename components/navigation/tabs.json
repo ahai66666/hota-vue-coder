@@ -1,0 +1,54 @@
+{
+  "id": "tabs",
+  "name": "标签页",
+  "english": "Tabs",
+  "keywords": [
+    "文字页签",
+    "切换内容面板",
+    "详情概览日志切换",
+    "同级独立内容面板"
+  ],
+  "when": "同一页面出现多个同级内容面板，例如在设备详情内切换概览和日志。分类复用同一张设备表格时选文字页签表格 Block。",
+  "use": "装配 tabs，从 src/components/tabs/index.vue 默认导入 HotaTabs。",
+  "api": "v-model 绑定活动页签。variant 默认 text，card 使用无默认描边的卡片页签。默认插槽传 el-tab-pane，联动表格优先选择 card-group。",
+  "language": "vue",
+  "example": "<HotaTabs v-model=\"tab\">\n  <el-tab-pane name=\"overview\" label=\"概览\">设备运行概况</el-tab-pane>\n  <el-tab-pane name=\"detail\" label=\"详情\">查看设备连接状态和设置。</el-tab-pane>\n</HotaTabs>",
+  "source": "scripts/gallery/template/src/views/controls/tabs/index.vue",
+  "preview": "#controls/tabs",
+  "elementPlus": "2.13.1",
+  "tokens": [
+    [
+      "--spacing-6",
+      "默认横向标签页相邻标签文字之间的距离，24px"
+    ],
+    [
+      "--red-60",
+      "基础标签页选中项的指示线颜色"
+    ],
+    [
+      "--color-text-primary",
+      "选中标签的文字颜色"
+    ],
+    [
+      "--color-text-secondary",
+      "未选中标签的文字颜色（含悬停）"
+    ],
+    [
+      "--color-text-placeholder",
+      "禁用标签的三级文本色"
+    ]
+  ],
+  "implementation": {
+    "runtime": "ElTabs",
+    "style": "scripts/preview/assets/style/element/tabs.css",
+    "source": "components/tabs/index.vue"
+  },
+  "parts": [
+    "基础标签页用于在同层级内容面板间切换。",
+    "顶部统计卡片切换同一张表格的数据时，使用 Card Group 的设备统计页签（device-statistic-tabs）。"
+  ],
+  "assetId": "tabs",
+  "assetSources": [
+    "components/tabs/index.vue"
+  ]
+}

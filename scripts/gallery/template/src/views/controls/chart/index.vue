@@ -4,8 +4,8 @@
       <div class="gallery-row gallery-progress-heading">
         <h2>进度条</h2>
         <div class="gallery-row">
-          <HotaSegmented v-model="progressThickness" :options="progressThicknessOptions" aria-label="进度条粗细" />
-          <HotaSwitch v-model="showProgressTitles" active-text="显示进度标题" aria-label="显示进度标题" />
+          <el-segmented v-model="progressThickness" :options="progressThicknessOptions" aria-label="进度条粗细" />
+          <el-switch v-model="showProgressTitles" active-text="显示进度标题" aria-label="显示进度标题" />
         </div>
       </div>
       <Chart :option="chartProgressOption" style="height: 6rem" />
@@ -19,7 +19,7 @@
       >
         <div class="gallery-row gallery-chart-heading">
           <h2>{{ example.title }}</h2>
-          <HotaSegmented
+          <el-segmented
             v-if="example.trendSettings"
             v-model="example.trendSettings.seriesCount"
             :options="trendSeriesCountOptions"
@@ -28,12 +28,12 @@
         </div>
         <div v-if="example.settings" class="gallery-stack gallery-circular-chart-settings">
           <div class="gallery-row">
-            <HotaSegmented v-model="example.settings.layout" :options="circularChartLayouts" :aria-label="example.title + '布局'" />
-            <HotaSegmented v-model="example.settings.scenario" :options="circularChartScenarioOptions" aria-label="示例数据" />
+            <el-segmented v-model="example.settings.layout" :options="circularChartLayouts" :aria-label="example.title + '布局'" />
+            <el-segmented v-model="example.settings.scenario" :options="circularChartScenarioOptions" aria-label="示例数据" />
           </div>
           <div class="gallery-row">
-            <HotaSwitch v-if="example.centerSummary" v-model="showDoughnutUnit" active-text="显示单位" aria-label="显示单位" />
-            <HotaSwitch v-model="example.settings.showLegendValues" active-text="显示图例数值" aria-label="显示图例数值" />
+            <el-switch v-if="example.centerSummary" v-model="showDoughnutUnit" active-text="显示单位" aria-label="显示单位" />
+            <el-switch v-model="example.settings.showLegendValues" active-text="显示图例数值" aria-label="显示图例数值" />
           </div>
         </div>
         <p v-if="example.axisUnit" class="gallery-chart-axis-unit">单位：{{ example.axisUnit }}</p>
@@ -73,8 +73,6 @@
 
 <script lang="ts">
 
-import HotaSwitch from "../../../components/switch/index.ts";
-import HotaSegmented from "../../../components/segmented/index.ts";
 import { computed, reactive, ref } from "vue";
 import Chart from "../../../../assets/shared/chart.js";
 import ChartBottomLegend from "./chart-bottom-legend.vue";
@@ -83,7 +81,7 @@ import { addHorizontalBarSpacing, addPieSeparators, addVerticalStackSpacing, cha
 
 export default {
   name: "GalleryChartSample",
-  components: { HotaSwitch, HotaSegmented, Chart, ChartBottomLegend, CircularChartRight },
+  components: {Chart, ChartBottomLegend, CircularChartRight},
   setup() {
     const showProgressTitles = ref(true);
     const progressThickness = ref<4 | 8>(8);

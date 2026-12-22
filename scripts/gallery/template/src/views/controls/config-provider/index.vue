@@ -1,18 +1,16 @@
 <template>
   <section class="gallery-box gallery-stack" data-component="config-provider">
-    <HotaConfigProvider size="small">
+    <el-config-provider size="small">
       <div class="gallery-row">
-        <HotaButton type="primary">主要按钮</HotaButton>
-        <HotaButton>次要按钮</HotaButton>
+        <el-button type="primary">主要按钮</el-button>
+        <el-button>次要按钮</el-button>
       </div>
-    </HotaConfigProvider>
+    </el-config-provider>
   </section>
 </template>
 
 <script lang="ts">
 
-import HotaButton from "../../../components/button/index.ts";
-import HotaConfigProvider from "../../../components/config-provider/index.ts";
 export default {
-  components: { HotaButton, HotaConfigProvider }, name: "GalleryConfigProviderSample" };
+  name: "GalleryConfigProviderSample" };
 </script>

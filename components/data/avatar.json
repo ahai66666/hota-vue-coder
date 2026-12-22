@@ -1,0 +1,28 @@
+{
+  "id": "avatar",
+  "name": "头像",
+  "english": "Avatar",
+  "keywords": [
+    "显示处理人头像",
+    "成员列表头像"
+  ],
+  "when": "评论、账号区或成员列表需要用头像识别人员、组织或设备，例如显示处理人头像。需要计数时在头像外组合 Badge。",
+  "use": "Element Plus 已由项目全局注册，模板直接使用 <el-avatar>，无需复制本地包装组件。",
+  "api": "src：图片来源；size：头像尺寸，默认 24 × 24px；默认插槽可作文字占位。",
+  "language": "vue",
+  "example": "<el-avatar :src=\"avatarUrl\">王</el-avatar>",
+  "source": "scripts/gallery/template/src/views/controls/avatar/index.vue",
+  "preview": "#controls/avatar",
+  "elementPlus": "2.13.1",
+  "tokens": [
+    [
+      "--size_level12",
+      "头像默认宽度和高度，24px"
+    ]
+  ],
+  "implementation": {
+    "runtime": "ElAvatar",
+    "style": "scripts/preview/assets/style/element/avatar.css"
+  },
+  "assetId": "avatar"
+}

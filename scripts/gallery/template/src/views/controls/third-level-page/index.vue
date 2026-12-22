@@ -6,11 +6,11 @@
         <PatternMenu :collapsed="isCollapsed" :active="deviceOverview.id" />
       </template>
       <template #breadcrumb>
-        <HotaBreadcrumb separator="/">
+        <el-breadcrumb separator="/">
           <el-breadcrumb-item><a href="#patterns/first-level-page">设备概览</a></el-breadcrumb-item>
           <el-breadcrumb-item><a href="#patterns/drawer-page">设备列表</a></el-breadcrumb-item>
           <el-breadcrumb-item>设备详情</el-breadcrumb-item>
-        </HotaBreadcrumb>
+        </el-breadcrumb>
       </template>
 
       <template #device-actions>
@@ -21,15 +21,13 @@
         <Chart :option="statusChart" style="height: 12rem" />
       </TitledCard>
       <TabbedDeviceTableCard v-model="activeDeviceTab" :tabs="deviceStatusTabs" />
-      <HotaAlert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
+      <el-alert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
     </ThirdLevelPage>
   </section>
 </template>
 
 <script lang="ts">
 
-import HotaBreadcrumb from "../../../components/breadcrumb/index.ts";
-import HotaAlert from "../../../components/alert/index.ts";
 import { computed, ref } from "vue";
 import type { PropType } from "vue";
 import PatternMenu from "../first-level-page/navigation.vue";
@@ -42,7 +40,7 @@ import TitledCard from "../../../components/card-block/titled-card.vue";
 
 export default {
   name: "GalleryThirdLevelPageSample",
-  components: { HotaBreadcrumb, HotaAlert, PatternMenu, ThirdLevelPage, ButtonActions, Chart, TabbedDeviceTableCard, TitledCard },
+  components: {PatternMenu, ThirdLevelPage, ButtonActions, Chart, TabbedDeviceTableCard, TitledCard},
   props: { deviceRoute: Object as PropType<{ id?: string }> },
   setup(props) {
     const collapsed = ref(false);

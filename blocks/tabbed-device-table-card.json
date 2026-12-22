@@ -1,0 +1,50 @@
+{
+  "id": "tabbed-device-table-card",
+  "parent": "card-block",
+  "name": "设备表格 · 带页签",
+  "english": "Tabbed Device Table Card",
+  "keywords": [
+    "文字页签切换表格",
+    "页签下的设备列表",
+    "文字页签切换列表",
+    "按待处理已完成切换表格"
+  ],
+  "avoid": [
+    {
+      "scene": "点击分类数量筛选",
+      "use": "device-statistic-tabs"
+    }
+  ],
+  "events": [
+    "update:modelValue → 切换记录集",
+    "name-click(row, tabId) → 在当前分类查阅详情"
+  ],
+  "states": [
+    "当前分类",
+    "行高亮"
+  ],
+  "related": [
+    "device-table-card",
+    "device-detail-drawer"
+  ],
+  "when": "卡片以文字页签作为标题区，切换同一结构表格的互斥分类视图，例如全部、待处理、已完成。每个分类沿用相同列结构。",
+  "use": "按资产 ID card-block 装配，从项目 src/components/card-block/tabbed-device-table-card.vue 导入。",
+  "api": "tabs 必传，每项包含 id、label、records；记录含 id、name、location、status。v-model 绑定当前页签 ID。current-change 接收页签 ID 和当前行。可选 selectable 启用复选框与批量操作。开启 link-names 后，名称链接发出 name-click(row, tabId)，可打开对应设备抽屉。",
+  "parts": [
+    "有标题、无标题和带页签的分页表格均按内容定高，分页紧跟末行，由页面纵向滚动。默认每页 10 条，仅当表格卡片位于页面正文末尾，且按 10 条测得卡片底边至页面可视区底边的留白大于 200px 时，默认每页 20 条。留白恰好 200px 时仍为 10 条。优先保留手动选择或已恢复的每页条数。",
+    "选型边界。需要突出全量及分类数量用设备统计页签；多条件可同时生效时用 Advanced Filter。",
+    "交互接线。维护当前 tabId，以分类驱动记录。详情按行 ID 打开，关闭后保留原页签。",
+    "归入「有标题」卡片。顶部页签栏就是卡片标题区。放在二级或三级详情页时，位于设备说明首卡之后，可接在有标题的图表卡片下方。搜索、表格和分页沿用设备表格。",
+    "默认没有复选框和批量按钮，点击行高亮当前设备。开启 link-names 的展台示例可点击设备名称打开详情，关闭抽屉后保留页签和搜索。启用 selectable 后显示复选框及批量操作。",
+    "名称点击接收 (row, tabId)，按 row.id 加载详情。行高亮接收 (tabId, row)，避免重复打开。启用 selectable 时监听 status-change，按 ids 更新共享记录并重新计算各分类。"
+  ],
+  "language": "vue",
+  "example": "<TabbedDeviceTableCard v-model=\"activeDeviceTab\" :tabs=\"deviceTableTabs\" link-names\n  @name-click=\"openDevice\" @current-change=\"selectDevice\" />",
+  "source": "scripts/gallery/template/src/views/controls/card-block/index.vue",
+  "preview": "#blocks/card-block/titled/tabbed-device-table-card",
+  "assetId": "card-block",
+  "implementation": {
+    "source": "blocks/card-block/tabbed-device-table-card.vue"
+  },
+  "setup": "调用方提供各页签的数据，并将 activeDeviceTab 初始化为其中一个页签 ID。使用批量操作时，通过 status-change 接收 { ids, status } 并同步源数据。需要高级筛选插槽时使用 DeviceTableCard 装配。"
+}

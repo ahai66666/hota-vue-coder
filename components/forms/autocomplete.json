@@ -1,0 +1,59 @@
+{
+  "id": "autocomplete",
+  "name": "自动补全输入框",
+  "english": "Autocomplete",
+  "keywords": [
+    "自由输入并联想",
+    "输入历史名称建议"
+  ],
+  "when": "用户可自由输入，但输入过程中可从相似值中采纳建议，例如录入名称时显示历史名称。必须从已有值中选时用 Select。",
+  "use": "Element Plus 已由项目全局注册，模板直接使用 <el-autocomplete>，无需复制本地包装组件。",
+  "api": "v-model：输入文本；fetch-suggestions：提供建议；@select：接收点选的建议项。",
+  "language": "vue",
+  "example": "<el-autocomplete v-model=\"keyword\" :fetch-suggestions=\"suggest\" @select=\"pickSuggestion\" />",
+  "source": "scripts/gallery/template/src/views/controls/autocomplete/index.vue",
+  "parts": [
+    "建议项：用默认插槽定制建议项内容。",
+    "建议浮层：用 popper-class 添加实例类名。"
+  ],
+  "preview": "#controls/autocomplete",
+  "elementPlus": "2.13.1",
+  "tokens": [
+    [
+      "--input-height-default",
+      "默认单行控件高度，引用 --size_level16（32px）"
+    ],
+    [
+      "--radius-lg",
+      "建议面板圆角，8px"
+    ],
+    [
+      "--spacing-1",
+      "建议列表四边内间距，4px"
+    ],
+    [
+      "--spacing-0-5",
+      "相邻建议项的上下间距，2px"
+    ],
+    [
+      "--radius-base",
+      "建议项圆角，4px"
+    ],
+    [
+      "--spacing-2",
+      "建议项左右内间距，8px"
+    ],
+    [
+      "--menu-option-height",
+      "建议项高度，引用 --size_level18（36px）"
+    ],
+    [
+      "--font-body-2",
+      "建议项正文样式"
+    ]
+  ],
+  "implementation": {
+    "runtime": "ElAutocomplete"
+  },
+  "assetId": "autocomplete"
+}

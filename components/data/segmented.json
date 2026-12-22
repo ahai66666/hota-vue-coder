@@ -1,0 +1,64 @@
+{
+  "id": "segmented",
+  "name": "分段控件",
+  "english": "Segmented",
+  "keywords": [
+    "列表卡片视图切换",
+    "切换互斥显示模式"
+  ],
+  "when": "在同一个工作区域里用少量短选项切换互斥模式，例如把同一批资源在列表与卡片视图之间切换。内容面板各自独立时用 Tabs。",
+  "use": "Element Plus 已由项目全局注册，模板直接使用 <el-segmented>，无需复制本地包装组件。",
+  "api": "v-model：当前值；options：候选项；size：尺寸。 disabled 禁用整组。单项可在 options 中设置 disabled: true。",
+  "language": "vue",
+  "example": "<el-segmented v-model=\"view\" :options=\"['列表', '卡片']\" />\n\n<el-segmented model-value=\"卡片\" :options=\"['列表', '卡片', '详情']\" disabled />\n\n<el-segmented v-model=\"view\" :options=\"['列表', { label: '详情', value: '详情', disabled: true }]\" />",
+  "source": "scripts/gallery/template/src/views/controls/segmented/index.vue",
+  "tokens": [
+    [
+      "--radius-md",
+      "常规和大尺寸外框圆角"
+    ],
+    [
+      "--radius-base",
+      "选中项圆角"
+    ],
+    [
+      "--spacing-0-5",
+      "相邻分段子项的间距，2px"
+    ],
+    [
+      "--surface-accent-subtle",
+      "常规分段控件的底槽背景，--blue-60 以 5% 不透明度叠加"
+    ],
+    [
+      "--gray-0",
+      "可用选中项背景"
+    ],
+    [
+      "--gray-90",
+      "可用选中项在白底上的一级文本颜色"
+    ],
+    [
+      "--color-text-secondary",
+      "常规未选中项的二级文本颜色，随主题变化"
+    ],
+    [
+      "--gray-05",
+      "整组禁用时的底槽背景"
+    ],
+    [
+      "--gray-10",
+      "禁用选中项背景"
+    ],
+    [
+      "--gray-30",
+      "禁用项使用三级文本色，包含已选中的禁用项，#AEAEAE"
+    ]
+  ],
+  "preview": "#controls/segmented",
+  "elementPlus": "2.13.1",
+  "implementation": {
+    "runtime": "ElSegmented",
+    "style": "scripts/preview/assets/style/element/segmented.css"
+  },
+  "assetId": "segmented"
+}

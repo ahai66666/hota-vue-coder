@@ -1,0 +1,65 @@
+{
+  "id": "device-description-card",
+  "parent": "card-block",
+  "name": "设备说明",
+  "english": "Device Description Card",
+  "keywords": [
+    "展开设备说明",
+    "从设备卡片进入详情",
+    "设备说明展开",
+    "设备详情顶部概览"
+  ],
+  "avoid": [
+    {
+      "scene": "临时查看一行",
+      "use": "device-detail-drawer"
+    }
+  ],
+  "events": [
+    "点收起或展开 → 保持同一设备，上方操作携带当前 ID"
+  ],
+  "states": [
+    "默认展开",
+    "已收起"
+  ],
+  "related": [
+    "button-actions"
+  ],
+  "when": "已知当前设备，需要展示名称、概要及可展开的只读信息，例如在详情页顶部查看设备说明。",
+  "use": "按资产 ID card-block 装配，从项目 src/components/card-block/device-info-card.vue 导入。",
+  "api": "使用 DeviceInfoCard，传入 name 和 description。tags 配置可选标签，fields 配置只读字段，#actions 放右上角操作。collapsible 默认开启。",
+  "parts": [
+    "二级、三级独立详情页的首卡固定使用此无标题变体，设备名称属于卡片正文。下方使用有标题的业务卡片。",
+    "选型边界。仅对一行数据短暂查阅多项信息或日志时用设备详情抽屉；跨实体的只读平铺字段用 Form Block。",
+    "交互接线。展开与折叠保留设备身份；「查看详情」按同一个设备 ID 打开对应详情。",
+    "无标题设备说明卡片复用设备信息卡片。传入 description 后，下方显示单行描述，超出时显示省略号。标题使用一级文本色，描述使用 --font-body-2 和二级文本色。传入 fields 时，默认展开字段组并显示「收起」，用户可手动收起或再次展开。将 collapsible 设为 false 时，底部只读字段组直接显示。字段组的左侧内间距为 64px，与上方内容相隔 16px。示例一排显示 7 个字段，标签在上、值在下，空间不足时换行。",
+    "设备说明卡片通过 actions 插槽在右上方放置大尺寸 Button Actions，与上方内容顶对齐。示例使用一个主要按钮和一个次要按钮，也可只传入一个操作。"
+  ],
+  "language": "vue",
+  "example": "<DeviceInfoCard name=\"核心交换机 02\" description=\"部署于台北机房。\" :fields=\"deviceFields\" :collapsible=\"false\" />",
+  "source": "scripts/gallery/template/src/views/controls/card-block/index.vue",
+  "preview": "#blocks/card-block/untitled/device-description-card",
+  "assetId": "card-block",
+  "implementation": {
+    "source": "blocks/card-block/device-info-card.vue"
+  },
+  "setup": "不传 fields 时没有折叠入口。传入字段并将 collapsible 设为 false 后，字段直接展示。按钮组可按场景使用多个次要操作。",
+  "tokens": [
+    [
+      "--font-headline-5",
+      "设备信息卡片正文标题字体"
+    ],
+    [
+      "--font-body-2 / --color-text-secondary",
+      "设备说明卡片的描述字体和颜色"
+    ],
+    [
+      "--color-text-primary",
+      "设备说明卡片的标题颜色"
+    ],
+    [
+      "--size_level32",
+      "展开字段区的左侧内间距，64px"
+    ]
+  ]
+}

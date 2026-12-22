@@ -1,3 +1,4 @@
+import { guideFiles } from "../asset-directories.mjs";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -44,7 +45,7 @@ function officialInventory(root) {
 
 export function readProductAssetGuides(directory, { includeExamples = false } = {}) {
   const guides = new Map();
-  for (const file of listFiles(directory).filter(file => file.endsWith(".json"))) {
+  for (const file of guideFiles(directory)) {
     const guide = JSON.parse(readFileSync(file, "utf8"));
     const id = path.basename(file, ".json");
     if (guide.id !== id || guides.has(id)) {

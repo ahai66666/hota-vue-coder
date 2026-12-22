@@ -1,0 +1,22 @@
+{
+  "id": "breadcrumb",
+  "name": "面包屑",
+  "english": "Breadcrumb",
+  "keywords": [
+    "显示所在页面层级",
+    "面包屑返回上级"
+  ],
+  "when": "用户需要知道当前页的层级并可回到上级，例如设备概览、设备列表、设备详情。整页结构交给对应页面 Pattern。",
+  "use": "Element Plus 已由项目全局注册，模板直接使用 <el-breadcrumb>，无需复制本地包装组件。",
+  "api": "separator：分隔符；el-breadcrumb-item 的 to：路由目标。",
+  "language": "vue",
+  "example": "<el-breadcrumb separator=\"/\">\n<el-breadcrumb-item>设备管理</el-breadcrumb-item>\n<el-breadcrumb-item>设备详情</el-breadcrumb-item></el-breadcrumb>",
+  "source": "scripts/gallery/template/src/views/controls/breadcrumb/index.vue",
+  "preview": "#controls/breadcrumb",
+  "elementPlus": "2.13.1",
+  "implementation": {
+    "runtime": "ElBreadcrumb",
+    "style": "scripts/preview/assets/style/element/breadcrumb.css"
+  },
+  "assetId": "breadcrumb"
+}

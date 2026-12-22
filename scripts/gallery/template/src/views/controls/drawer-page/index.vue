@@ -11,13 +11,13 @@
         </HotaMenu>
       </template>
       <template #breadcrumb>
-        <HotaBreadcrumb separator="/">
+        <el-breadcrumb separator="/">
           <el-breadcrumb-item><a href="#patterns/first-level-page">设备概览</a></el-breadcrumb-item>
           <el-breadcrumb-item>设备列表</el-breadcrumb-item>
-        </HotaBreadcrumb>
+        </el-breadcrumb>
       </template>
 
-      <HotaAlert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
+      <el-alert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
       <CardGroup v-model="activePageTab" :tabs="tabs">
         <template #tab="{ tab }">
           <SectionCard class="hota-section--flat hota-card-tabs__label">
@@ -54,8 +54,6 @@
 
 import HotaSelect from "../../../components/select/index.vue";
 import HotaMenu from "../../../components/menu/index.vue";
-import HotaBreadcrumb from "../../../components/breadcrumb/index.ts";
-import HotaAlert from "../../../components/alert/index.ts";
 import HotaDialog from "../../../components/dialog/index.vue";
 import { computed, ref } from "vue";
 import { Icon } from "../../../../assets/shared/icon.js";
@@ -69,9 +67,7 @@ import DeviceTableCard from "../../../components/card-block/device-table-card.vu
 
 export default {
   name: "GalleryDrawerPageSample",
-  components: { HotaSelect, HotaMenu, HotaBreadcrumb, HotaAlert, HotaDialog,
-    Icon, DrawerPage, CardGroup, DeviceDetailDrawer, SectionCard, DeviceStatistic, DeviceTableCard,
-  },
+  components: {HotaSelect, HotaMenu, HotaDialog, Icon, DrawerPage, CardGroup, DeviceDetailDrawer, SectionCard, DeviceStatistic, DeviceTableCard},
   setup() {
     const collapsed = ref(false);
     const drawerOpen = ref(false);

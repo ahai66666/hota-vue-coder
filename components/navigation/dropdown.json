@@ -1,0 +1,31 @@
+{
+  "id": "dropdown",
+  "name": "下拉菜单",
+  "english": "Dropdown",
+  "keywords": [
+    "行操作更多菜单",
+    "收纳复制和删除命令",
+    "带图标的下拉菜单",
+    "纯文字下拉菜单"
+  ],
+  "when": "把多个可执行动作收进同一个触发器，例如表格行里的「更多」包含复制和删除。要给表单字段选值用 Select。",
+  "use": "模板直接使用 el-dropdown。需要 HOTA 图标菜单项时，从 src/components/dropdown/item.vue 导入 HotaDropdownItem。",
+  "api": "trigger：展开方式；#dropdown：菜单内容；@command：接收被选中的操作。 默认与触发按钮左对齐，右侧空间不足时与触发按钮右对齐。下方空间不足时可向上展开。",
+  "language": "vue",
+  "example": "<el-dropdown trigger=\"click\" placement=\"bottom-start\" :popper-options=\"{ modifiers: [{ name: 'flip', options: { fallbackPlacements: ['bottom-end', 'top-start', 'top-end'] } }] }\" @command=\"runAction\">\n<el-button>更多操作</el-button>\n<template #dropdown>\n<el-dropdown-menu>\n  <HotaDropdownItem command=\"export\" :icon=\"withIcons ? 'download' : undefined\">导出</HotaDropdownItem>\n  <HotaDropdownItem command=\"copy\" :icon=\"withIcons ? 'copy' : undefined\">复制</HotaDropdownItem>\n</el-dropdown-menu>\n</template>\n</el-dropdown>",
+  "source": "scripts/gallery/template/src/views/controls/dropdown/index.vue",
+  "preview": "#controls/dropdown",
+  "elementPlus": "2.13.1",
+  "implementation": {
+    "runtime": "ElDropdown"
+  },
+  "assetId": "dropdown",
+  "assetSources": [
+    "components/dropdown/item.vue"
+  ],
+  "parts": [
+    "下拉菜单（无图标）适合纯文字命令。省略菜单项的 icon，不占图标位置。",
+    "下拉菜单（带图标）在每个菜单项左侧传入 icon，使用 16px 线性图标，图文间距 8px。保留文字，整组风格一致。"
+  ],
+  "setup": "withIcons 为布尔值。runAction 接收 command。使用其他动态图标时在项目 icons.include 登记。"
+}

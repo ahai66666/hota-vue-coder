@@ -3,17 +3,17 @@
     <section class="gallery-stack" aria-labelledby="dialog-basic">
       <h2 id="dialog-basic">基础功能对话框</h2>
       <div class="gallery-row">
-        <HotaButton v-for="example in dialogExamples" :key="example.type" @click="openDialog(example)">
+        <el-button v-for="example in dialogExamples" :key="example.type" @click="openDialog(example)">
           {{ example.label }}
-        </HotaButton>
+        </el-button>
       </div>
     </section>
     <section class="gallery-stack" aria-labelledby="dialog-custom">
       <h2 id="dialog-custom">自定义内容对话框</h2>
       <div class="gallery-row">
-        <HotaButton v-for="size in customSizes" :key="size.id" @click="openCustomDialog(size.id)">
+        <el-button v-for="size in customSizes" :key="size.id" @click="openCustomDialog(size.id)">
           {{ size.label }}
-        </HotaButton>
+        </el-button>
       </div>
     </section>
     <HotaDialog v-model="dialog" :title="dialogExample.title" :status="dialogExample.type"
@@ -24,26 +24,23 @@
     <HotaDialog v-model="customDialog" title="编辑设备" :size="customSize"
       :primary-action="{ id: 'save', label: '保存', disabled: !draftDeviceName.trim() }"
       @action="handleCustomDialogAction">
-      <HotaForm label-position="top" @submit.prevent="handleCustomDialogAction('save')">
+      <el-form label-position="top" @submit.prevent="handleCustomDialogAction('save')">
         <el-form-item label="设备名称" style="margin-bottom: 0">
-          <HotaInput v-model="draftDeviceName" />
+          <el-input v-model="draftDeviceName" />
         </el-form-item>
-      </HotaForm>
+      </el-form>
     </HotaDialog>
   </section>
 </template>
 
 <script lang="ts">
 
-import HotaForm from "../../../components/form/index.ts";
-import HotaButton from "../../../components/button/index.ts";
-import HotaInput from "../../../components/input/index.ts";
 import HotaDialog from "../../../components/dialog/index.vue";
 import { ref } from "vue";
 
 export default {
   name: "GalleryDialogSample",
-  components: { HotaForm, HotaButton, HotaInput, HotaDialog },
+  components: {HotaDialog},
   setup() {
     const dialog = ref(false);
     const dialogExamples = [

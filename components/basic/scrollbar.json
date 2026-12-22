@@ -1,0 +1,31 @@
+{
+  "id": "scrollbar",
+  "name": "滚动条",
+  "english": "Scrollbar",
+  "keywords": [
+    "固定高度局部滚动",
+    "抽屉正文滚动"
+  ],
+  "when": "侧栏、抽屉正文或固定高度卡片的内容超过容器高度时，允许在该区域内滚动。滚动区由外层高度或限高明确约束。",
+  "use": "Element Plus 已由项目全局注册，模板直接使用 <el-scrollbar>，无需复制本地包装组件。",
+  "api": "height / max-height：定义可滚动区域；@scroll：读取滚动位置。",
+  "language": "vue",
+  "example": "<el-scrollbar max-height=\"12rem\"><p v-for=\"item in items\" :key=\"item.id\">{{ item.label }}</p></el-scrollbar>",
+  "source": "scripts/gallery/template/src/views/controls/scrollbar/index.vue",
+  "preview": "#controls/scrollbar",
+  "elementPlus": "2.13.1",
+  "implementation": {
+    "runtime": "ElScrollbar",
+    "style": "scripts/preview/assets/style/element/scrollbar.css"
+  },
+  "parts": [
+    "垂直滚动条显示时，轨道与滚动容器右边缘之间留出 2px。"
+  ],
+  "tokens": [
+    [
+      "--spacing-0-5",
+      "垂直滚动条距右边缘的留白，2px"
+    ]
+  ],
+  "assetId": "scrollbar"
+}

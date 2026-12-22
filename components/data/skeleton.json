@@ -1,0 +1,22 @@
+{
+  "id": "skeleton",
+  "name": "骨架屏",
+  "english": "Skeleton",
+  "keywords": [
+    "首次加载列表占位",
+    "内容结构加载占位"
+  ],
+  "when": "首次加载且已知内容的大致结构时，先展示占位形状，例如为即将出现的列表行预留空间。等待当前区域操作结束时可用 Loading。",
+  "use": "Element Plus 已由项目全局注册，模板直接使用 <el-skeleton>，无需复制本地包装组件。",
+  "api": "loading：是否显示骨架；animated：是否显示动画；#template：自定义骨架。",
+  "language": "vue",
+  "example": "<el-skeleton :loading=\"loading\" animated><p>{{ content }}</p></el-skeleton>",
+  "source": "scripts/gallery/template/src/views/controls/skeleton/index.vue",
+  "preview": "#controls/skeleton",
+  "elementPlus": "2.13.1",
+  "implementation": {
+    "runtime": "ElSkeleton",
+    "style": "scripts/preview/assets/style/element/skeleton.css"
+  },
+  "assetId": "skeleton"
+}

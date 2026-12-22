@@ -1,0 +1,51 @@
+{
+  "id": "upload",
+  "name": "上传器",
+  "english": "Upload",
+  "keywords": ["工单上传附件", "管理待上传文件列表"],
+  "when": "用户选择、上传、查看或移除本次附件，例如为工单添加日志文件。业务字段解析、行级校验和保存由调用方处理。",
+  "use": "装配 upload，从 src/components/upload/index.vue 导入 HotaUpload。",
+  "api": "v-model:file-list 管理文件列表。drag 开启拖拽，multiple 支持多文件，accept 提示系统文件选择器可选格式。auto-upload 控制选完是否立即上传，action 指定上传地址。可用 before-upload 校验文件。 默认不自动上传。description 传格式说明，error 传校验错误。",
+  "language": "vue",
+  "example": "<HotaUpload v-model:file-list=\"files\" />\n<HotaUpload v-model:file-list=\"dropFiles\" drag multiple accept=\".pdf,.png\" description=\"支持 PDF 和 PNG\" />",
+  "source": "scripts/gallery/template/src/views/controls/upload/index.vue",
+  "preview": "#controls/upload",
+  "elementPlus": "2.13.1",
+  "tokens": [
+    [
+      "--button-height-large",
+      "选择文件按钮高度，引用 --size_level16（32px）"
+    ],
+    [
+      "--outline",
+      "拖拽区域的虚线边框"
+    ],
+    [
+      "--radius-container",
+      "拖拽区域圆角"
+    ],
+    [
+      "--font-headline-1",
+      "主标题"
+    ],
+    [
+      "--font-body-1",
+      "文件格式说明"
+    ],
+    [
+      "--on-surface-variant",
+      "副标题的二级文本颜色"
+    ]
+  ],
+  "parts": [
+    "点击虚线框，或聚焦后按 Enter 或空格，打开系统文件选择器。将文件拖入虚线框也可加入文件列表。",
+    "副标题应与实际支持的格式一致。预览用本地文件列表演示。接入业务时配置 action 或 http-request，并在上传前校验文件。"
+  ],
+  "assetId": "upload",
+  "assetSources": ["components/upload/index.vue"],
+  "implementation": {
+    "source": "components/upload/index.vue",
+    "runtime": "ElUpload",
+    "style": "scripts/preview/assets/style/element/upload.css"
+  }
+}

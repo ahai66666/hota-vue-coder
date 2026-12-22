@@ -1,0 +1,116 @@
+{
+  "id": "dialog",
+  "name": "对话框",
+  "english": "Dialog",
+  "keywords": [
+    "确认删除",
+    "危险操作确认",
+    "弹窗编辑",
+    "确认批量删除",
+    "少量字段弹窗编辑"
+  ],
+  "when": "操作前需要集中确认或编辑，例如确认删除已选设备或修改少量字段。通用侧边详情用 Drawer，设备详情用对应 Block。",
+  "use": "装配 dialog，从 src/components/dialog/index.vue 默认导入 HotaDialog。",
+  "api": "v-model 控制显隐。size 可选 small、medium、large。status 可选 info、success、warning、error。primary-action 传 id、label、type、disabled、loading。action 回传按钮 id 或 cancel，由调用方保存或取消并关闭。可配置 cancel-label 和 close-label。",
+  "language": "vue",
+  "example": "<HotaDialog v-model=\"visible\" title=\"删除设备\" status=\"error\" :primary-action=\"{ id: 'delete', label: '删除', type: 'danger' }\" @action=\"handleAction\">确认删除该设备？</HotaDialog>",
+  "source": "scripts/gallery/template/src/views/controls/dialog/index.vue",
+  "parts": [
+    "默认页脚内置 ButtonActions。改文案、危险态、禁用或加载状态直接配置公开属性，保留默认页脚。#footer 会替换整个按钮组，仅在需要额外操作时使用，并用 ButtonActions size=\"large\" 统一排列，禁止并排拼接多个 el-button。",
+    "状态对话框分别使用 dialog-info、dialog-success、dialog-warning 与 dialog-error。关闭使用 Dialog 自带按钮。",
+    "消息使用蓝底白色 i，成功使用绿底白色对号，告警使用黄底三角形与白色感叹号，错误使用红底圆形与白色叉号。",
+    "两类对话框底部的 Button Actions 均使用大尺寸按钮，高度 32px。次要按钮在左，主要按钮排在最右侧。",
+    "状态图标、标题与关闭按钮在同一行垂直居中。带状态图标时，正文与标题左边缘对齐，距弹窗左边框 56px。",
+    "自定义内容对话框用分割线区隔标题栏、内容区与按钮区。标题栏与按钮区左右内边距 24px、上下内边距 16px，内容区上内边距 16px，左右及下内边距 24px。"
+  ],
+  "tokens": [
+    [
+      "--button-height-large",
+      "底部按钮组中的按钮高度，32px"
+    ],
+    [
+      "--radius-overlay",
+      "弹窗圆角"
+    ],
+    [
+      "--spacing-6",
+      "状态对话框四边、自定义内容区左右及底部、标题栏与按钮区左右内边距，24px"
+    ],
+    [
+      "--spacing-4",
+      "自定义对话框内容区顶部、标题栏与按钮区上下内边距，16px"
+    ],
+    [
+      "--divider",
+      "自定义对话框分割线颜色，引用 --gray-10"
+    ],
+    [
+      "--border-width-thin",
+      "自定义对话框分割线宽度，1px"
+    ],
+    [
+      "--color-text-primary",
+      "自定义对话框标题使用一级文本颜色"
+    ],
+    [
+      "--surface-container-highest",
+      "弹窗背景"
+    ],
+    [
+      "--size_level12",
+      "状态图标，24 × 24px"
+    ],
+    [
+      "--spacing-2",
+      "标题与状态图标间距，8px"
+    ],
+    [
+      "--info",
+      "消息图标底色"
+    ],
+    [
+      "--success",
+      "成功图标底色"
+    ],
+    [
+      "--warning",
+      "告警图标底色"
+    ],
+    [
+      "--error",
+      "错误图标底色"
+    ],
+    [
+      "--color-text-inverse",
+      "图标内部白色符号"
+    ],
+    [
+      "--size_level10",
+      "关闭图标，20 × 20px"
+    ],
+    [
+      "--spacing-5",
+      "标题行与正文的间距，20px"
+    ],
+    [
+      "--font-headline-3",
+      "标题字体"
+    ],
+    [
+      "--font-body-2",
+      "正文字体"
+    ]
+  ],
+  "preview": "#controls/dialog",
+  "elementPlus": "2.13.1",
+  "setup": "装配 dialog 时自动带入 ButtonActions。默认插槽放正文或表单。只需关闭时省略 primary-action，用 close-label 设置文案。确认类传 primary-action，按 @action 返回的 cancel 或主操作 ID 分派，取消或提交成功时关闭。",
+  "implementation": {
+    "runtime": "ElDialog",
+    "style": "scripts/preview/assets/style/element/dialog.css",
+    "source": "components/dialog/index.vue"
+  },
+  "assetId": "dialog",
+  "assetSources": [
+    "components/dialog/index.vue"
+  ]
+}

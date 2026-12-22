@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { assertNoLinks, listFiles } from "./project.mjs";
+import { guideFiles } from "./asset-directories.mjs";
+import { assertNoLinks } from "./project.mjs";
 
 const refs = fileURLToPath(new URL("../references/", import.meta.url));
 const fail = message => { throw new Error("HOTA_ASSET_PLAN: " + message); };
@@ -21,7 +22,7 @@ export function checkAssetPlan(root, project, modules, required) {
   try { plan = JSON.parse(readFileSync(file, "utf8")); } catch { fail("hota-asset-plan.json 不是有效的 JSON。"); }
   if (plan?.schemaVersion !== 1 || !Array.isArray(plan.items) || !plan.items.length) fail("需要 schemaVersion: 1 和非空 items。");
   const catalog = JSON.parse(readFileSync(resolve(refs, "asset-catalog.json"), "utf8")).assets;
-  const guides = new Map(listFiles(resolve(refs, "product-assets")).filter(p => p.endsWith(".json")).map(p => {
+  const guides = new Map(guideFiles().map(p => {
     const guide = JSON.parse(readFileSync(p, "utf8"));
     return [guide.id, guide];
   }));

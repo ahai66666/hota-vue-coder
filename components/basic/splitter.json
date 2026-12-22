@@ -1,0 +1,32 @@
+{
+  "id": "splitter",
+  "name": "分隔面板",
+  "english": "Splitter",
+  "keywords": [
+    "拖动分隔线调整面板宽度",
+    "左右面板可调宽"
+  ],
+  "when": "用户需要拖动两个面板之间的分隔条，例如改变左侧目录与右侧正文的宽度。固定比例排列用 Layout。",
+  "use": "Element Plus 已由项目全局注册，模板直接使用 <el-splitter>，无需复制本地包装组件。",
+  "api": "layout：排列方向；面板的 size / min / max：尺寸与边界。",
+  "language": "vue",
+  "example": "<el-splitter>\n<el-splitter-panel>列表</el-splitter-panel>\n<el-splitter-panel>详情</el-splitter-panel></el-splitter>",
+  "source": "scripts/gallery/template/src/views/controls/splitter/index.vue",
+  "preview": "#controls/splitter",
+  "elementPlus": "2.13.1",
+  "tokens": [
+    [
+      "--border-width-thin",
+      "可见分割线的线宽，当前为 1px"
+    ],
+    [
+      "--divider",
+      "分隔面板的可见分割线，引用 --gray-10"
+    ]
+  ],
+  "implementation": {
+    "runtime": "ElSplitter",
+    "style": "scripts/preview/assets/style/element/splitter.css"
+  },
+  "assetId": "splitter"
+}

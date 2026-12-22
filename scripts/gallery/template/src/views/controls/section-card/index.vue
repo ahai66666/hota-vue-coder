@@ -6,10 +6,10 @@
         <p class="gallery-note">右上角使用链接</p>
         <SectionCard data-component="section-card" title="设备概览">
           <template #actions>
-            <HotaLink class="hota-link-with-arrow" href="#controls/table">
+            <el-link class="hota-link-with-arrow" href="#controls/table">
               <span>查看详情</span>
               <Icon name="chevron-right" size="1rem" aria-hidden="true" />
-            </HotaLink>
+            </el-link>
           </template>
           <p>当前有 128 台在线设备。</p>
         </SectionCard>
@@ -18,7 +18,7 @@
         <p class="gallery-note">右上角使用文本</p>
         <SectionCard title="同步状态">
           <template #actions>
-            <HotaText type="info" class="hota-text-description">每小时同步</HotaText>
+            <el-text type="info" class="hota-text-description">每小时同步</el-text>
           </template>
           <p>最近一次同步已完成。</p>
         </SectionCard>
@@ -47,15 +47,13 @@
 <script lang="ts">
 
 import HotaSelect from "../../../components/select/index.vue";
-import HotaLink from "../../../components/link/index.ts";
-import HotaText from "../../../components/text/index.ts";
 import { ref } from "vue";
 import { Icon } from "../../../../assets/shared/icon.js";
 import SectionCard from "../../../components/section-card/index.vue";
 
 export default {
   name: "GallerySectionCardSample",
-  components: { HotaSelect, HotaLink, HotaText, Icon, SectionCard },
+  components: {HotaSelect, Icon, SectionCard},
   setup() {
     const regions = {
       all: { label: "全部区域", online: 128 },

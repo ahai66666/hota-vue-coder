@@ -15,7 +15,7 @@
     </div>
     <div v-if="!example || example === 'device-group-columns'" class="gallery-row">
       <h2 id="card-group-columns-title">设备分组</h2>
-      <HotaSwitch v-model="fillGroupHeight" active-text="固定高度" aria-label="固定高度" />
+      <el-switch v-model="fillGroupHeight" active-text="固定高度" aria-label="固定高度" />
     </div>
     <div v-if="!example || example === 'device-group-columns'" class="gallery-card-tabs-stage"
       :class="fillGroupHeight ? 'gallery-group-fixed' : 'gallery-group-auto'">
@@ -33,7 +33,7 @@
             </template>
           </DeviceInfoCard>
           <SectionCard v-else :title="selectedGroup.label" class="hota-section--flat">
-            <HotaEmpty description="该分组暂无设备" />
+            <el-empty description="该分组暂无设备" />
           </SectionCard>
         </template>
         <template #right-bottom>
@@ -69,7 +69,7 @@
   <HotaDialog v-model="editorOpen" :title="editorTitle"
     :primary-action="{ id: 'save', label: editorMode === 'import' ? '导入' : '添加', disabled: reading || !inputText.trim() || !!inputError }"
     @action="saveEditor">
-    <HotaForm label-position="top" @submit.prevent>
+    <el-form label-position="top" @submit.prevent>
       <el-form-item v-if="editorMode === 'import'" label="您可以通过导入本地分组文件快速实现线上建立组" style="margin-bottom: 0">
         <HotaUpload v-model:file-list="files" drag accept=".txt,.csv" style="width: 100%"
           :on-change="readNames" :on-remove="clearFile" :error="fileError || inputError"
@@ -77,37 +77,32 @@
       </el-form-item>
       <template v-else>
         <el-form-item label="设备名称" :error="inputError">
-          <HotaInput v-model="inputText" />
+          <el-input v-model="inputText" />
         </el-form-item>
         <p v-if="selectedGroup.id.startsWith('dynamic-')">设备将添加到{{ selectedGroup.region }}，符合规则后显示在当前动态分组。</p>
         <p v-else>目标分组「{{ selectedGroup.label }}」</p>
       </template>
-    </HotaForm>
+    </el-form>
   </HotaDialog>
   <HotaDialog v-model="actionOpen" :title="batch ? (deleting ? '批量删除' : '批量移动') : (deleting ? '删除设备' : '移动分组')"
     :status="deleting ? 'error' : undefined"
     :primary-action="deleting ? { id: 'delete', label: '删除', type: 'danger' } : { id: 'move', label: '移动', disabled: !destination }"
     @action="confirmRowAction">
     <p v-if="deleting">确定删除{{ subject }}？删除后无法恢复。</p>
-    <HotaForm v-else label-position="top" @submit.prevent>
+    <el-form v-else label-position="top" @submit.prevent>
       <el-form-item :label="'将' + subject + '移动至'" style="margin-bottom: 0">
-        <HotaTreeSelect v-model="targetId" :data="targets" node-key="id" check-strictly default-expand-all
+        <el-tree-select v-model="targetId" :data="targets" node-key="id" check-strictly default-expand-all
           aria-label="目标静态分组" placeholder="请选择其他静态分组" style="width: 100%" />
       </el-form-item>
-    </HotaForm>
+    </el-form>
   </HotaDialog>
   <DeviceRecordDrawer v-model="drawerOpen" :record="detailDevice" :groups="detailGroups" />
 </template>
 
 <script lang="ts">
+import { ElMessage } from "element-plus";
 
-import HotaForm from "../../../components/form/index.ts";
-import HotaSwitch from "../../../components/switch/index.ts";
-import HotaInput from "../../../components/input/index.ts";
-import HotaTreeSelect from "../../../components/tree-select/index.ts";
-import HotaEmpty from "../../../components/empty/index.ts";
 import { computed, ref, onUnmounted } from "vue";
-import HotaMessage from "../../../components/message/index.ts";
 import ButtonActions from "../../../components/button-actions/index.vue";
 import { devicesInGroup, groupDeviceRecords } from "../../../api/group-devices.ts";
 import type { GroupRule } from "../../../api/group-devices.ts";
@@ -127,8 +122,7 @@ import DeviceRecordDrawer from "../device-record-drawer.vue";
 export default {
   name: "GalleryCardGroupSample",
   props: { example: String },
-  components: { HotaForm, HotaSwitch, HotaInput, HotaTreeSelect, HotaEmpty, HotaUpload, HotaDialog, ButtonActions, CardGroup, CardGroupColumns, DeviceGroupExample, DeviceInfoCard, SectionCard, DeviceStatistic, DeviceTableCard,
-    StatusTag, TableActions, DeviceRecordDrawer },
+  components: {HotaUpload, HotaDialog, ButtonActions, CardGroup, CardGroupColumns, DeviceGroupExample, DeviceInfoCard, SectionCard, DeviceStatistic, DeviceTableCard, StatusTag, TableActions, DeviceRecordDrawer},
   setup() {
     const fillGroupHeight = ref(false);
     const activeTab = ref("online");
@@ -221,7 +215,7 @@ export default {
       pending.value = [...rows];
       deleting.value = action === "delete";
       targetId.value = undefined;
-      if (!deleting.value && !targets.value.length) return HotaMessage.info("请先创建其他静态分组");
+      if (!deleting.value && !targets.value.length) return ElMessage.info("请先创建其他静态分组");
       actionOpen.value = true;
     }
     function confirmRowAction(action: string) {
@@ -232,12 +226,12 @@ export default {
       }
       if (action === "delete") {
         records.value = records.value.filter(row => !ids.has(row.id));
-        HotaMessage.success("已删除" + subject.value);
+        ElMessage.success("已删除" + subject.value);
       } else if (action === "move") {
         const group = destination.value;
         if (!group) return;
         records.value = records.value.map(row => ids.has(row.id) ? { ...row, staticGroupId: group.id } : row);
-        HotaMessage.success("已移动至「" + group.label + "」");
+        ElMessage.success("已移动至「" + group.label + "」");
       }
       actionOpen.value = false;
     }
@@ -311,7 +305,7 @@ export default {
       url.searchParams.set("device", device.name);
       url.searchParams.set("group", group.label);
       const page = window.open(url.href, "_blank");
-      if (!page) return HotaMessage.error("请允许打开新标签页后重试");
+      if (!page) return ElMessage.error("请允许打开新标签页后重试");
       upgradePages.set(page, device.id);
     }
     const upgradePages = new Map<Window, number>();
@@ -346,7 +340,7 @@ export default {
         upgradeTask: undefined, upgradeStatus: "待升级", upgradeTone: "neutral", lastActiveAt: "",
       }));
       records.value = [...added, ...records.value];
-      HotaMessage.success("已添加 " + added.length + " 台设备");
+      ElMessage.success("已添加 " + added.length + " 台设备");
       editorOpen.value = false;
     }
 

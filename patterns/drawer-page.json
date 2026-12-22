@@ -1,0 +1,48 @@
+{
+  "id": "drawer-page",
+  "name": "抽屉式页面",
+  "english": "Drawer Page",
+  "keywords": [
+    "抽屉式页面",
+    "抽屉承载三级内容",
+    "列表详情抽屉保留上下文",
+    "关闭详情后保留列表状态"
+  ],
+  "avoid": [
+    {
+      "scene": "需要独立三级地址",
+      "use": "third-level-page"
+    }
+  ],
+  "events": [
+    "触发行 → 设置 ID 并打开 drawer 插槽",
+    "关闭 → 保持原查询位置"
+  ],
+  "states": [
+    "原页",
+    "原页及抽屉"
+  ],
+  "related": [
+    "device-table-card",
+    "device-detail-drawer"
+  ],
+  "when": "在列表中打开某条记录的详情，关闭后继续在原页筛选、翻页或操作。",
+  "use": "按资产 ID drawer-page 复制，从 src/views/drawer-page/index.vue 导入。设备详情同时装配 device-detail-drawer Block。",
+  "api": "默认插槽承载原页内容，#drawer 接收抽屉。调用方保存所选记录 ID 和抽屉显隐状态。点击记录时更新 ID 并打开抽屉，关闭时保留原页和列表状态。 通过 menu-items、active-menu、opened-menus 配置标准侧栏，menu-select 回传菜单 ID。需要自定义导航时使用 #navigation。",
+  "parts": [
+    "沿用 SecondLevelPage 的页头、侧栏和面包屑。打开抽屉时保持当前路由与底层页签、筛选和页码。",
+    "设备场景使用 Device Detail Drawer Block 承载概览、基础信息和日志。其他业务场景可使用 Drawer 组件承载对应内容。",
+    "示例从设备列表点击设备名称打开所选设备的详情。删除和加入分组只作用于示例数据。需要可分享或可刷新恢复的独立详情地址时选用三级页面。"
+  ],
+  "language": "vue",
+  "example": "<DrawerPage title=\"设备列表\">\n  <template #breadcrumb>…</template>\n  <DeviceTableCard :records=\"records\" link-names @name-click=\"openDeviceDetails\" />\n  <template #drawer>\n    <DeviceDetailDrawer v-if=\"selectedDevice\" :key=\"selectedDevice.id\"\n      v-model=\"drawerOpen\" v-bind=\"deviceDetails\" @action=\"handleDeviceAction\" />\n  </template>\n</DrawerPage>",
+  "source": "scripts/gallery/template/src/views/controls/drawer-page/index.vue",
+  "preview": "#patterns/drawer-page",
+  "assetId": "drawer-page",
+  "assetSources": [
+    "patterns/drawer-page/index.vue"
+  ],
+  "implementation": {
+    "source": "patterns/drawer-page/index.vue"
+  }
+}

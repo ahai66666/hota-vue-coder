@@ -3,13 +3,13 @@
     <section v-for="effect in popperEffects" :key="effect.value">
       <h2>{{ effect.label }}</h2>
       <div class="gallery-row">
-        <HotaTooltip
+        <el-tooltip
           v-for="placement in popperPlacements" :key="placement.value"
           :trigger="['hover', 'focus']" :effect="effect.value" :placement="placement.value"
           :offset="4" popper-class="hota-tooltip" content="复制设备名称"
         >
-          <HotaButton>{{ placement.label }}</HotaButton>
-        </HotaTooltip>
+          <el-button>{{ placement.label }}</el-button>
+        </el-tooltip>
       </div>
     </section>
   </section>
@@ -17,11 +17,8 @@
 
 <script lang="ts">
 
-import HotaButton from "../../../components/button/index.ts";
-import HotaTooltip from "../../../components/tooltip/index.ts";
 
 export default {
-  components: { HotaButton, HotaTooltip },
   name: "GalleryTooltipSample",
   setup() {
     const popperEffects = [

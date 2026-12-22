@@ -3,13 +3,13 @@
     <section class="gallery-stack" aria-labelledby="transfer-basic">
       <h2 id="transfer-basic">基本用法</h2>
       <div class="official-scroll">
-        <HotaTransfer v-model="transfer" :data="transferData" :titles="['可选设备', '已选设备']" />
+        <el-transfer v-model="transfer" :data="transferData" :titles="['可选设备', '已选设备']" />
       </div>
     </section>
     <section class="gallery-stack" aria-labelledby="transfer-filterable">
       <h2 id="transfer-filterable">带搜索的穿梭框</h2>
       <div class="official-scroll">
-        <HotaTransfer
+        <el-transfer
           v-model="filterableTransfer"
           :data="filterableTransferData"
           :titles="['可选设备', '已选设备']"
@@ -23,11 +23,9 @@
 
 <script lang="ts">
 
-import HotaTransfer from "../../../components/transfer/index.ts";
 import { ref } from "vue";
 
 export default {
-  components: { HotaTransfer },
   name: "GalleryTransferSample",
   setup() {
     const transfer = ref([2]);

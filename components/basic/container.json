@@ -1,0 +1,36 @@
+{
+  "id": "container",
+  "name": "布局容器",
+  "english": "Container",
+  "keywords": [
+    "组合页头主区页脚",
+    "通用布局容器"
+  ],
+  "when": "页面要划分页头、主内容、侧栏或页脚等结构区域，例如独立报表页按需省略侧栏。需要完整 HOTA 导航和滚动边界时选对应页面 Pattern。",
+  "use": "Element Plus 已由项目全局注册，模板直接使用 <el-container>，无需复制本地包装组件。",
+  "api": "ElHeader、ElAside、ElMain、ElFooter 声明布局区域。默认渲染 ElAside。无侧栏时 Main 和 Footer 填满内容宽度。",
+  "language": "vue",
+  "example": "<!-- 带侧栏（默认） -->\n<el-container>\n  <el-header>页头</el-header>\n  <el-container>\n    <el-aside>导航</el-aside>\n    <el-container direction=\"vertical\">\n      <el-main>内容区</el-main>\n      <el-footer>页脚</el-footer>\n    </el-container>\n  </el-container>\n</el-container>\n\n<!-- 无侧栏 -->\n<el-container direction=\"vertical\">\n  <el-header>页头</el-header>\n  <el-main>内容区</el-main>\n  <el-footer>页脚</el-footer>\n</el-container>",
+  "source": "scripts/gallery/template/src/views/controls/container/index.vue",
+  "tokens": [
+    [
+      "--layout-header-height",
+      "页头高度"
+    ],
+    [
+      "--spacing-inset",
+      "主区内边距"
+    ],
+    [
+      "--layout-side-nav-width",
+      "带侧栏时的侧栏宽度"
+    ]
+  ],
+  "preview": "#controls/container",
+  "elementPlus": "2.13.1",
+  "setup": "按页面需要选用其中一种结构。Footer 始终位于 Main 下方。",
+  "implementation": {
+    "runtime": "ElContainer"
+  },
+  "assetId": "container"
+}

@@ -45,14 +45,14 @@
       </template>
       <div class="gallery-guide-example">
         <pre><code>{{ info.example }}</code></pre>
-        <HotaButton size="small" @click="copyExample(info.example)">复制示例</HotaButton>
+        <el-button size="small" @click="copyExample(info.example)">复制示例</el-button>
         <span class="gallery-note" role="status">{{ copyStatus }}</span>
       </div>
       <details v-if="info.fullExample">
         <summary>完整示例</summary>
         <div class="gallery-guide-example">
           <pre><code>{{ info.fullExample }}</code></pre>
-          <HotaButton size="small" @click="copyExample(info.fullExample)">复制完整示例</HotaButton>
+          <el-button size="small" @click="copyExample(info.fullExample)">复制完整示例</el-button>
         </div>
       </details>
       <p v-if="info.setup" class="gallery-note">{{ info.setup }}</p>
@@ -69,11 +69,9 @@
 
 <script lang="ts">
 
-import HotaButton from "../../components/button/index.ts";
 import { ref } from "vue";
 
 export default {
-  components: { HotaButton },
   props: { info: { type: Object, required: true }, variants: Array },
   setup() {
     const copyStatus = ref("");

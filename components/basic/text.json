@@ -1,0 +1,40 @@
+{
+  "id": "text",
+  "name": "文本",
+  "english": "Text",
+  "keywords": [
+    "长标题省略",
+    "说明文字样式"
+  ],
+  "when": "页面标题、区块标题、说明或短状态文字需要统一字号、字重及语义颜色，例如让超长标题保持一行。",
+  "use": "Element Plus 已由项目全局注册，模板直接使用 <el-text>，无需复制本地包装组件。",
+  "api": "页面级标题使用 hota-text-page-title，区块标题使用 hota-text-heading，说明文字使用 hota-text-description。tag 按页面层级选择标题标签。type 设置语义颜色，size 指定可选尺寸，truncated 控制溢出省略。",
+  "language": "vue",
+  "example": "<el-text tag=\"h1\" class=\"hota-text-page-title\">页面级标题</el-text>\n<el-text tag=\"h2\" class=\"hota-text-heading\">标题文本</el-text>\n<el-text>普通文本</el-text>\n<el-text type=\"info\" class=\"hota-text-description\">最近更新</el-text>",
+  "source": "scripts/gallery/template/src/views/controls/text/index.vue",
+  "preview": "#controls/text",
+  "elementPlus": "2.13.1",
+  "tokens": [
+    [
+      "--font-headline-5",
+      "页面级标题"
+    ],
+    [
+      "--font-headline-3",
+      "标题文本"
+    ],
+    [
+      "--font-body-2",
+      "正文默认样式"
+    ],
+    [
+      "--font-body-1",
+      "说明文字"
+    ]
+  ],
+  "implementation": {
+    "runtime": "ElText",
+    "style": "scripts/preview/assets/style/element/text.css"
+  },
+  "assetId": "text"
+}

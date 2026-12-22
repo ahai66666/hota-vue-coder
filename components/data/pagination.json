@@ -1,0 +1,51 @@
+{
+  "id": "pagination",
+  "name": "分页",
+  "english": "Pagination",
+  "keywords": ["跳到指定页码", "切换每页条数", "翻到下一页"],
+  "when": "列表或表格按页加载，需要切换页码、跳页或改变每页条数。把页码与页大小传给同一列表查询。",
+  "use": "装配 pagination，从 src/components/pagination/index.vue 导入 HotaPagination。",
+  "api": "v-model:current-page 与 v-model:page-size 分别绑定页码和每页条数。total 传入全部记录的条数，page-sizes 提供 10、20、30 三档。 selected-count 传已选条数，selection-summary 可定制摘要。",
+  "language": "vue",
+  "example": "<HotaPagination v-model:current-page=\"page\" v-model:page-size=\"pageSize\" :total=\"total\" :selected-count=\"selected.length\" />",
+  "source": "scripts/gallery/template/src/views/controls/pagination/index.vue",
+  "preview": "#controls/pagination",
+  "elementPlus": "2.13.1",
+  "tokens": [
+    [
+      "--color-text-secondary",
+      "左侧总条数和已选条数的二级文本色"
+    ],
+    [
+      "--size_level14",
+      "数字页码热区和跳至输入框均为 28 × 28px，每页条数选择器高 28px"
+    ],
+    [
+      "--gray-05",
+      "当前选中页码的背景"
+    ],
+    [
+      "--gray-90",
+      "当前选中页码的文字颜色"
+    ],
+    [
+      "--size_level8",
+      "分页器左右箭头图标尺寸，16 × 16px"
+    ],
+    [
+      "--spacing-4",
+      "「下一页」按钮与「跳至」区域的间距，16px"
+    ]
+  ],
+  "assetId": "pagination",
+  "assetSources": ["components/pagination/index.vue"],
+  "implementation": {
+    "source": "components/pagination/index.vue",
+    "runtime": "ElPagination",
+    "style": "scripts/preview/assets/style/element/pagination.css"
+  },
+  "parts": [
+    "左侧显示总条数。当前查询结果总数少于 10 条时隐藏右侧全部控件，保留左侧总数和已选数。达到 10 条时，右侧依次排列上一页、数字页码、下一页、跳至页码输入框和每页条数选择器。总条数与分页区域左边缘对齐，左侧内边距为 0px。「下一页」按钮与「跳至」区域之间间隔 16px。",
+    "在「跳至」输入页码，按 Enter 或移开焦点后跳转。每页条数可选「10条/页」「20条/页」「30条/页」，选择器宽度随文案调整。"
+  ]
+}

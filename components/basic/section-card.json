@@ -1,0 +1,51 @@
+{
+  "id": "section-card",
+  "name": "内容卡片",
+  "english": "Section Card",
+  "keywords": [
+    "给一组内容加卡片容器",
+    "自定义内容卡片"
+  ],
+  "when": "需要一个视觉容器承载同一主题的内容，例如把自定义图表和说明放在一张卡片里。有明确主题时加标题，已有设备信息或表格结构时优先选 Card 的对应变体。",
+  "use": "按资产 ID section-card 复制，从项目 src/components/section-card/index.vue 导入并注册。",
+  "api": "title 和 subtitle 设置可选标题与副标题。#header 自定义左上标题区域，#actions 配置右上内容，例如 Link、Text 或 Select，默认插槽放正文，#footer 放可选页脚。",
+  "language": "vue",
+  "example": "<!-- 带标题 -->\n<SectionCard title=\"设备概览\">\n  <template #actions>\n    <el-link class=\"hota-link-with-arrow\" href=\"/devices\">\n      <span>查看详情</span>\n      <Icon name=\"chevron-right\" size=\"1rem\" aria-hidden=\"true\" />\n    </el-link>\n  </template>\n  <p>当前有 128 台在线设备。</p>\n</SectionCard>\n\n<!-- 右上角使用文本 -->\n<SectionCard title=\"同步状态\">\n  <template #actions>\n    <el-text type=\"info\" class=\"hota-text-description\">每小时同步</el-text>\n  </template>\n  <p>最近一次同步已完成。</p>\n</SectionCard>\n\n<!-- 右上角使用选择器 -->\n<SectionCard title=\"在线设备\">\n  <template #actions>\n    <HotaSelect v-model=\"region\" class=\"hota-select--borderless\" aria-label=\"部署区域\">\n      <el-option label=\"全部区域\" value=\"all\" />\n      <el-option label=\"台北机房\" value=\"taipei\" />\n    </HotaSelect>\n  </template>\n  <p>当前有 {{ onlineCount }} 台在线设备。</p>\n</SectionCard>\n\n<!-- 不带标题 -->\n<SectionCard>\n  <p>设备每小时自动同步一次运行状态。</p>\n</SectionCard>",
+  "source": "scripts/gallery/template/src/views/controls/section-card/index.vue",
+  "tokens": [
+    [
+      "--gray-0",
+      "卡片纯白背景"
+    ],
+    [
+      "--spacing-4",
+      "卡片四边内间距为 16px，标题区与正文区之间的间距为 16px"
+    ],
+    [
+      "--font-headline-3",
+      "左上标题"
+    ],
+    [
+      "--on-surface",
+      "一级文本颜色，白底使用 --gray-90"
+    ],
+    [
+      "--radius-container",
+      "外框圆角"
+    ]
+  ],
+  "preview": "#controls/section-card",
+  "assetId": "section-card",
+  "assetSources": [
+    "components/section-card/index.vue"
+  ],
+  "contract": "带标题时左上放标题、右上可用 #actions 放链接、文本或选择器。标题与右侧内容垂直居中对齐，正文放在默认插槽。纯内容容器只传默认插槽即可。两种卡片的四边内间距和背景一致。",
+  "setup": "在 #actions 中可放置带右箭头的 ElLink、用于状态说明的 ElText，或用于筛选正文的无边框 ElSelect。",
+  "implementation": {
+    "source": "components/section-card/index.vue"
+  },
+  "parts": [
+    "Section Card 提供卡片容器和插槽，统一背景、圆角、内边距及标题区与正文之间的间距。",
+    "需要跨页面复用的内容组合可登记为 Block，保留 Section Card 作为外层容器。"
+  ]
+}

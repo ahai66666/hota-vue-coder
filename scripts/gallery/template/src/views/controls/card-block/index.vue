@@ -16,7 +16,7 @@
           <TitledCard title="升级总进度">
             <CircularChartRight :example="upgradeProgress">
               <template #side>
-                <HotaTimeline class="hota-task-timeline hota-task-timeline--small gallery-upgrade-progress-timeline"
+                <el-timeline class="hota-task-timeline hota-task-timeline--small gallery-upgrade-progress-timeline"
                   aria-label="设备升级状态">
                   <el-timeline-item :timestamp="`成功 ${successful.value} 台 · 失败 ${failed.value} 台`" data-task-state="completed">
                     已完成
@@ -24,16 +24,16 @@
                   <el-timeline-item :timestamp="`设备总数 ${total} 台`" data-task-state="pending" hollow>
                     未开始
                   </el-timeline-item>
-                </HotaTimeline>
+                </el-timeline>
               </template>
             </CircularChartRight>
           </TitledCard>
           <TitledCard title="版本分布">
             <template #actions>
-              <HotaLink class="hota-link-with-arrow" href="#blocks/card-block/titled" @click.prevent="versionListOpen = true">
+              <el-link class="hota-link-with-arrow" href="#blocks/card-block/titled" @click.prevent="versionListOpen = true">
                 <span>查看全部</span>
                 <Icon name="chevron-right" size="1rem" aria-hidden="true" />
-              </HotaLink>
+              </el-link>
             </template>
             <div class="gallery-chart-frame">
               <Chart :option="versionChart.option" :style="{ height: versionChart.plotHeight }"
@@ -58,7 +58,7 @@
                   <el-option v-for="days in [7, 14, 30]" :key="days" :label="'最近 ' + days + ' 天'" :value="days" />
                 </HotaSelect>
               </template>
-              <HotaText v-else type="info" class="hota-text-description">近一周数据</HotaText>
+              <el-text v-else type="info" class="hota-text-description">近一周数据</el-text>
             </template>
             <p class="gallery-chart-axis-unit">单位：{{ example.axisUnit }}</p>
             <Chart class="gallery-chart" :option="example.option" @rendered="onStackedChartRendered(example.id, $event)" />
@@ -74,7 +74,7 @@
         <DeviceGroupExample />
         <DeviceTableCard title="设备列表" :records="sampleRecords" :selectable="false" :show-toolbar="false">
           <template #actions>
-            <HotaButton size="large" @click="openDevicePage('list')">查看全部</HotaButton>
+            <el-button size="large" @click="openDevicePage('list')">查看全部</el-button>
           </template>
         </DeviceTableCard>
       </template>
@@ -93,7 +93,7 @@
       </section>
       <section v-if="!example || example === 'device-description-card'" class="gallery-card-example" aria-labelledby="untitled-card-two">
         <h3 id="untitled-card-two">卡片二 · 设备说明</h3>
-        <HotaSwitch v-model="descriptionCollapsible" active-text="显示折叠按钮" aria-label="显示折叠按钮" />
+        <el-switch v-model="descriptionCollapsible" active-text="显示折叠按钮" aria-label="显示折叠按钮" />
         <DeviceInfoCard :name="descriptionDevice.name" :tags="deviceTags" :description="descriptionDevice.description" :fields="deviceDescriptionFields"
           :collapsible="descriptionCollapsible">
           <template #actions>
@@ -107,8 +107,8 @@
       <section v-if="!example || example === 'device-table-card'" class="gallery-card-example" aria-labelledby="untitled-card-three">
         <h3 id="untitled-card-three">卡片三 · 设备表格</h3>
         <el-radio-group v-model="selectable" aria-label="表格卡片配置">
-          <HotaRadio :value="true">带复选框</HotaRadio>
-          <HotaRadio :value="false">无复选框</HotaRadio>
+          <el-radio :value="true">带复选框</el-radio>
+          <el-radio :value="false">无复选框</el-radio>
         </el-radio-group>
         <DeviceTableCard :records="cardDevices" :columns="deviceColumns" :selectable="selectable"
           :filters="deviceFilters" preference-key="gallery.device-list" :batch-actions="deviceBatchActions" @batch-action="openDeviceBatch">
@@ -120,16 +120,16 @@
           :primary-action="deviceBatchConfirm"
           @action="handleDeviceBatchAction">
           <p v-if="deviceBatchAction === 'delete'">确定删除选中的 {{ deviceBatchIds.length }} 台设备？</p>
-          <HotaForm v-else label-position="top" @submit.prevent="confirmDeviceBatch">
+          <el-form v-else label-position="top" @submit.prevent="confirmDeviceBatch">
             <el-form-item v-if="deviceBatchAction === 'remark'" label="备注">
-              <HotaInput v-model="deviceBatchValue" type="textarea" :rows="3" placeholder="请输入备注" />
+              <el-input v-model="deviceBatchValue" type="textarea" :rows="3" placeholder="请输入备注" />
             </el-form-item>
             <el-form-item v-else label="目标分组">
               <HotaSelect v-model="deviceBatchValue" placeholder="请选择分组" style="width: 100%">
                 <el-option v-for="group in deviceGroups" :key="group" :label="group" :value="group" />
               </HotaSelect>
             </el-form-item>
-          </HotaForm>
+          </el-form>
         </HotaDialog>
       </section>
       <section v-if="!example" class="gallery-card-example" aria-labelledby="untitled-card-four">
@@ -148,19 +148,11 @@
 </template>
 
 <script lang="ts">
+import { ElMessage } from "element-plus";
 
-import HotaForm from "../../../components/form/index.ts";
 import HotaSelect from "../../../components/select/index.vue";
-import HotaButton from "../../../components/button/index.ts";
-import HotaSwitch from "../../../components/switch/index.ts";
-import HotaInput from "../../../components/input/index.ts";
-import HotaRadio from "../../../components/radio/index.ts";
-import HotaLink from "../../../components/link/index.ts";
-import HotaText from "../../../components/text/index.ts";
-import HotaTimeline from "../../../components/timeline/index.ts";
 import HotaDialog from "../../../components/dialog/index.vue";
 import { computed, ref, toRaw } from "vue";
-import HotaMessage from "../../../components/message/index.ts";
 import AdvancedFilter from "../../../components/advanced-filter/index.vue";
 import Chart from "../../../../assets/shared/chart.js";
 import { Icon } from "../../../../assets/shared/icon.js";
@@ -183,7 +175,7 @@ import TitledCard from "../../../components/card-block/titled-card.vue";
 
 export default {
   name: "GalleryCardBlockSample",
-  components: { HotaForm, HotaSelect, HotaButton, HotaSwitch, HotaInput, HotaRadio, HotaLink, HotaText, HotaTimeline, HotaDialog, AdvancedFilter, ButtonActions, Chart, ChartBottomLegend, CircularChartRight, DeviceGroupExample, DeviceInfoCard, DeviceRecordDrawer, DeviceStatistic, DeviceTableCard, HotaDataTable, Icon, SectionCard, StepsCard, TabbedDeviceTableCard, TitledCard },
+  components: {HotaSelect, HotaDialog, AdvancedFilter, ButtonActions, Chart, ChartBottomLegend, CircularChartRight, DeviceGroupExample, DeviceInfoCard, DeviceRecordDrawer, DeviceStatistic, DeviceTableCard, HotaDataTable, Icon, SectionCard, StepsCard, TabbedDeviceTableCard, TitledCard},
   props: { variant: String, example: String },
   setup() {
     const selectable = ref(true);
@@ -245,9 +237,9 @@ export default {
     function saveDeviceFilters(values: typeof deviceFilters.value) {
       try {
         localStorage.setItem("hota-card-table-saved-filters", JSON.stringify(values));
-        HotaMessage.success("筛选条件已保存到此浏览器");
+        ElMessage.success("筛选条件已保存到此浏览器");
       } catch {
-        HotaMessage.error("筛选条件保存失败");
+        ElMessage.error("筛选条件保存失败");
       }
     }
     const activeDeviceTab = ref("all");

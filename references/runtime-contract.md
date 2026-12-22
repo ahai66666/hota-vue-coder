@@ -4,7 +4,7 @@
 - 新版项目从 `src/App.vue` 装配页面，标准 Vue 入口为 `src/main.js`。业务 SFC 可用 JavaScript 或 `lang="ts"`，使用 Options API 或显式 setup()。旧工程沿用根目录 app.vue。
 - 一个 template、至多一个 script；支持多个纯 CSS style。禁止 script setup、scoped、Less、CSS modules 与 template/style 其他属性。
 - 原生类型擦除只支持可擦除 TS（interface/type/annotation/generics/as/import type 等），不做类型检查；enum、namespace、参数属性、decorator 等不支持。
-- 模板表达式是 JavaScript，不写 TS 断言。模板组件必须 components 注册；Element Plus el-* 已全局注册，命令式 API 才导入。
+- HOTA 自有模板组件需在 components 注册；Element Plus 的 el-* 已由项目全局注册，可直接使用。仅命令式 API 才从 element-plus 显式导入。
 - Vue 插槽 template 可正常嵌套。不要把块闭合标签作为脚本字符串塞进 SFC 块中。
 
 ## 模块

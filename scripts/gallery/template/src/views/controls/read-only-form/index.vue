@@ -11,21 +11,20 @@
     <HotaDialog v-model="editing" title="编辑设备名称"
       :primary-action="{ id: 'save', label: '保存', disabled: !draftName.trim() }"
       @action="handleEditAction">
-      <HotaInput v-model="draftName" aria-label="设备名称" @keydown.enter="saveName" />
+      <el-input v-model="draftName" aria-label="设备名称" @keydown.enter="saveName" />
     </HotaDialog>
   </section>
 </template>
 
 <script lang="ts">
 
-import HotaInput from "../../../components/input/index.ts";
 import HotaDialog from "../../../components/dialog/index.vue";
 import { ref } from "vue";
 import ReadOnlyForm from "../../../components/read-only-form/index.vue";
 
 export default {
   name: "GalleryReadOnlyFormSample",
-  components: { HotaInput, HotaDialog, ReadOnlyForm },
+  components: {HotaDialog, ReadOnlyForm},
   setup() {
     const readOnlyFields = ref([
       { id: "name", label: "设备名称", value: "核心交换机 01", editable: true },

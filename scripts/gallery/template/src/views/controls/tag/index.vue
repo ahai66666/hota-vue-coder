@@ -12,7 +12,7 @@
       <div class="gallery-row">
         <ClosableTag v-for="label in removableLabels" :key="label" :label="label"
           @close="removableLabels = removableLabels.filter(item => item !== label)" />
-        <HotaButton size="default" @click="removableLabels = [...initialLabels]">恢复示例</HotaButton>
+        <el-button size="default" @click="removableLabels = [...initialLabels]">恢复示例</el-button>
       </div>
     </section>
     <section class="gallery-stack">
@@ -31,7 +31,6 @@
 
 <script lang="ts">
 
-import HotaButton from "../../../components/button/index.ts";
 import HotaCheckTag from "../../../components/tag/check.vue";
 import HotaTag from "../../../components/tag/index.vue";
 import { reactive, ref } from "vue";
@@ -39,7 +38,7 @@ import ClosableTag from "../../../components/tag/closable-tag.vue";
 
 export default {
   name: "GalleryTagSample",
-  components: { HotaButton, HotaCheckTag, HotaTag, ClosableTag },
+  components: {HotaCheckTag, HotaTag, ClosableTag},
   setup() {
     const initialLabels = ["网关", "交换机"];
     const removableLabels = ref([...initialLabels]);

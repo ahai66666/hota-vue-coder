@@ -1,0 +1,52 @@
+{
+  "id": "cascader-panel",
+  "name": "级联选择器面板",
+  "english": "Cascader Panel",
+  "keywords": [
+    "页面内常驻级联面板",
+    "平铺逐级选路径"
+  ],
+  "when": "用户需要直接在页面或已有容器中逐级选择路径，例如浏览区域、机房和机柜的相邻层级。需要表单中的可收起入口时用 Cascader。",
+  "use": "Element Plus 已由项目全局注册，模板直接使用 <el-cascader-panel>，无需复制本地包装组件。",
+  "api": "v-model：选中值；options：层级选项；@change：接收选中值变化。 props.multiple：启用多选，v-model 返回多条选中路径。#default 可定制节点内容。",
+  "language": "vue",
+  "example": "<el-cascader-panel v-model=\"region\" :options=\"regions\" />\n\n<el-cascader-panel\n  v-model=\"selectedRegions\"\n  :options=\"regions\"\n  :props=\"{ multiple: true }\"\n/>",
+  "source": "scripts/gallery/template/src/views/controls/cascader-panel/index.vue",
+  "preview": "#controls/cascader-panel",
+  "elementPlus": "2.13.1",
+  "tokens": [
+    [
+      "--spacing-1",
+      "每列菜单列表的四边内间距，当前为 4px"
+    ],
+    [
+      "--radius-lg",
+      "级联面板和列菜单的圆角，当前为 8px"
+    ],
+    [
+      "--radius-base",
+      "菜单选项的圆角，当前为 4px"
+    ],
+    [
+      "--spacing-2",
+      "选项左右内间距，以及左侧复选框或右侧图标与文字之间的 Gap，当前为 8px"
+    ],
+    [
+      "--cascader-option-height",
+      "菜单选项固定高度，与自动补全共用 --menu-option-height（36px）"
+    ],
+    [
+      "--spacing-0-5",
+      "同列相邻选项的上下间距，当前为 2px"
+    ]
+  ],
+  "parts": [
+    "单选使用行尾的状态位置，选中后在文字右侧显示对号。",
+    "多选使用行首的状态位置，在文字左侧显示 Checkbox，复选框与文字垂直居中，支持勾选多个子项。"
+  ],
+  "implementation": {
+    "runtime": "ElCascaderPanel",
+    "style": "scripts/preview/assets/style/element/cascader.css"
+  },
+  "assetId": "cascader-panel"
+}

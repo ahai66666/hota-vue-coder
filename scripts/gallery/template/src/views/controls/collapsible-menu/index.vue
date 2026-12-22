@@ -2,8 +2,8 @@
   <section class="gallery-box" data-component="collapsible-menu">
     <CollapsibleMenu label="设备管理">
       <ul class="gallery-stack gallery-collapsible-menu__links">
-        <li><HotaLink href="#patterns/second-level-page">设备列表</HotaLink></li>
-        <li><HotaLink href="#blocks/card-group">设备分组</HotaLink></li>
+        <li><el-link href="#patterns/second-level-page">设备列表</el-link></li>
+        <li><el-link href="#blocks/card-group">设备分组</el-link></li>
       </ul>
     </CollapsibleMenu>
   </section>
@@ -11,12 +11,11 @@
 
 <script lang="ts">
 
-import HotaLink from "../../../components/link/index.ts";
 import CollapsibleMenu from "../../../components/collapsible-menu/index.vue";
 
 export default {
   name: "GalleryCollapsibleMenuSample",
-  components: { HotaLink, CollapsibleMenu },
+  components: {CollapsibleMenu},
 };
 </script>
 

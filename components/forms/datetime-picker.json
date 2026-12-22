@@ -1,0 +1,51 @@
+{
+  "id": "datetime-picker",
+  "name": "日期时间选择器",
+  "english": "DateTime Picker",
+  "keywords": [
+    "选择某天的具体时刻",
+    "选择日期加时分"
+  ],
+  "when": "一条业务记录同时需要日期和时刻，例如设置设备在某天 22:30 执行。只有日期或者每天固定时刻时分别用 Date Picker 或 Time Picker。",
+  "use": "装配 datetime-picker，从 src/components/datetime-picker/index.vue 默认导入 HotaDateTimePicker。",
+  "api": "使用 ElDatePicker；type 取 datetime 或 datetimerange；v-model 绑定结果。 placement 设为 bottom-start，与输入框左侧对齐。下方空间不足时用 top-start。",
+  "language": "vue",
+  "example": "<HotaDateTimePicker v-model=\"dateTime\" type=\"datetime\" placement=\"bottom-start\" :fallback-placements=\"['top-start']\" placeholder=\"选择日期和时间\" />",
+  "source": "scripts/gallery/template/src/views/controls/datetime-picker/index.vue",
+  "preview": "#controls/datetime-picker",
+  "elementPlus": "2.13.1",
+  "tokens": [
+    [
+      "--input-height-default",
+      "默认单行控件高度，引用 --size_level16（32px）"
+    ],
+    [
+      "--radius-base",
+      "日期时间范围起点和终点的四角圆角，4px"
+    ],
+    [
+      "--button-height-small",
+      "面板底部按钮高度，24px"
+    ],
+    [
+      "--spacing-2",
+      "底部按钮之间的间距及按钮组的上下内边距，均为 8px"
+    ],
+    [
+      "--gray-05",
+      "日历中未选为单日或区间端点的当前日期背景"
+    ]
+  ],
+  "implementation": {
+    "runtime": "ElDatePicker · datetime / datetimerange",
+    "style": "scripts/preview/assets/style/element/date-picker.css",
+    "source": "components/datetime-picker/index.vue"
+  },
+  "parts": [
+    "日期时间范围面板底部使用小尺寸双按钮组。清空为次要按钮，确定为主按钮。"
+  ],
+  "assetId": "datetime-picker",
+  "assetSources": [
+    "components/datetime-picker/index.vue"
+  ]
+}

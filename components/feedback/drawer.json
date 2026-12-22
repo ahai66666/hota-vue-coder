@@ -1,0 +1,55 @@
+{
+  "id": "drawer",
+  "name": "抽屉",
+  "english": "Drawer",
+  "keywords": ["侧边弹出", "从右侧打开通用详情", "侧边编辑表单"],
+  "when": "从页面侧边临时查看通用详情或填写表单，关闭后继续原页面。例如查看订单资料。设备概览、基础信息与日志的组合用设备详情抽屉。",
+  "use": "按资产 ID drawer 复制，从项目 src/components/drawer/index.vue 导入 HotaDrawer。",
+  "api": "v-model 控制显示状态，title 设置标题。抽屉默认从右侧打开，宽度为 640px，窄屏时以视口宽度为上限。",
+  "language": "vue",
+  "example": "<HotaDrawer v-model=\"drawer\" title=\"通知详情\">\n  <p>设备已完成状态同步。</p>\n  <template #footer>\n    <ButtonActions\n      :primary-action=\"{ id: 'confirm', label: '确认' }\"\n      :secondary-actions=\"[{ id: 'cancel', label: '取消' }]\"\n      @action=\"drawer = false\"\n    />\n  </template>\n</HotaDrawer>",
+  "source": "scripts/gallery/template/src/views/controls/drawer/index.vue",
+  "parts": [
+    "#header 自定义页头，标题行与正文之间留 24px。",
+    "#footer 放置操作按钮，复用 ButtonActions，按钮组位于抽屉右下角，主要按钮在最右。正文滚动时操作区留在底部。"
+  ],
+  "tokens": [
+    [
+      "--surface-container-highest",
+      "抽屉背景"
+    ],
+    [
+      "--spacing-6",
+      "左右内边距及标题与正文间距，24px"
+    ],
+    [
+      "--spacing-4",
+      "抽屉上下内边距，16px"
+    ],
+    [
+      "--font-headline-3",
+      "抽屉标题字体"
+    ],
+    [
+      "--color-text-primary",
+      "抽屉标题颜色"
+    ],
+    [
+      "--size_level10",
+      "关闭按钮和图标，20 × 20px"
+    ],
+    [
+      "--color-text-secondary",
+      "关闭按钮颜色"
+    ]
+  ],
+  "preview": "#controls/drawer",
+  "assetId": "drawer",
+  "assetSources": ["components/drawer/index.vue"],
+  "elementPlus": "2.13.1",
+  "setup": "按资产 ID button-actions 装配 ButtonActions，在 setup() 中准备 drawer 控制显示。",
+  "implementation": {
+    "runtime": "ElDrawer",
+    "source": "components/drawer/index.vue"
+  }
+}

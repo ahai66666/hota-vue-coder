@@ -1,17 +1,14 @@
 <template>
   <section class="gallery-box gallery-stack" data-component="image">
-    <div class="gallery-row"><HotaImage class="official-image" src="./assets/uploads/image.jpg" fit="cover" alt="组件示例图片" :preview-src-list="imageUrls" /><HotaButton @click="imageOpen = true">打开图片查看器</HotaButton></div><el-image-viewer v-if="imageOpen" :url-list="imageUrls" @close="imageOpen = false" />
+    <div class="gallery-row"><el-image class="official-image" src="./assets/uploads/image.jpg" fit="cover" alt="组件示例图片" :preview-src-list="imageUrls" /><el-button @click="imageOpen = true">打开图片查看器</el-button></div><el-image-viewer v-if="imageOpen" :url-list="imageUrls" @close="imageOpen = false" />
   </section>
 </template>
 
 <script lang="ts">
 
-import HotaButton from "../../../components/button/index.ts";
-import HotaImage from "../../../components/image/index.ts";
 import { ref } from "vue";
 
 export default {
-  components: { HotaButton, HotaImage },
   name: "GalleryImageSample",
   setup() {
     const imageOpen = ref(false);

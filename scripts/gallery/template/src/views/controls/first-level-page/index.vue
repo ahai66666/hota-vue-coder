@@ -1,8 +1,8 @@
 <template>
   <section class="gallery-stack" data-pattern="first-level-page">
     <div class="gallery-row">
-      <HotaSwitch v-model="showTitleDescription" active-text="显示标题描述" aria-label="显示标题描述" />
-      <HotaSwitch v-model="showTitleButton" active-text="显示标题右侧按钮" aria-label="显示标题右侧按钮" />
+      <el-switch v-model="showTitleDescription" active-text="显示标题描述" aria-label="显示标题描述" />
+      <el-switch v-model="showTitleButton" active-text="显示标题右侧按钮" aria-label="显示标题右侧按钮" />
     </div>
     <FirstLevelPage v-model:collapsed="collapsed" :title="activePage" title-tag="h2" class="gallery-first-level-page" :class="{ 'gallery-first-level-page--list': view === 'list' }"
       account-name="管理员" @account-click="showAccount = !showAccount">
@@ -11,10 +11,10 @@
       </template>
       <template v-if="showTitleDescription" #title-description>演示数据</template>
       <template v-if="showTitleButton" #title-actions>
-        <HotaButton size="large" @click="refreshCards">刷新</HotaButton>
+        <el-button size="large" @click="refreshCards">刷新</el-button>
       </template>
 
-      <HotaAlert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
+      <el-alert v-if="showAccount" title="当前账号：管理员" type="info" :closable="false" />
       <template v-if="activePage === '设备概览'">
         <TitledCard title="设备统计" statistics>
           <DeviceStatistic title="设备总数" :value="listRecords.length" icon-tone="blue" />
@@ -41,9 +41,6 @@
 
 <script lang="ts">
 
-import HotaButton from "../../../components/button/index.ts";
-import HotaSwitch from "../../../components/switch/index.ts";
-import HotaAlert from "../../../components/alert/index.ts";
 import HotaDataTable from "../../../components/table/index.vue";
 import TitledCard from "../../../components/card-block/titled-card.vue";
 import { computed, ref } from "vue";
@@ -56,7 +53,7 @@ import DeviceStatistic from "../../../components/card-block/device-statistic.vue
 
 export default {
   name: "GalleryFirstLevelPageSample",
-  components: { HotaButton, HotaSwitch, HotaAlert, HotaDataTable, TitledCard, FirstLevelPage, FormBlock, DeviceStatistic, DeviceTableCard, PatternMenu },
+  components: {HotaDataTable, TitledCard, FirstLevelPage, FormBlock, DeviceStatistic, DeviceTableCard, PatternMenu},
   props: { view: String },
   setup(props) {
     const activePage = computed(() => props.view === "list" ? "设备列表" : props.view === "report" ? "运维报表" : "设备概览");

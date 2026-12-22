@@ -10,22 +10,24 @@ import { listFiles } from "./project.mjs";
 import { readIconLibrary } from "./icon-library.mjs";
 import { writeGalleryData } from "./gallery/data.mjs";
 
+import { assetDirectories as productAssets } from "./asset-directories.mjs";
+
 ensureEnvironment();
 const scripts = path.dirname(fileURLToPath(import.meta.url));
 const skill = path.dirname(scripts);
 const gallery = path.join(scripts, "gallery");
 const template = path.join(gallery, "template");
 const catalogFile = path.join(skill, "references/asset-catalog.json");
-const productAssets = path.join(skill, "references/product-assets");
 const args = process.argv.slice(2);
-const port = args.length ? Number(args[1]) : 4173;
-if ((args.length && (args.length !== 2 || args[0] !== "--port")) || !Number.isInteger(port) || port < 1024 || port > 65535) {
-  throw new Error("Usage: node preview-components.mjs [--port 1024-65535]");
+const check = args.length === 1 && args[0] === "--check";
+const port = !check && args.length ? Number(args[1]) : 4173;
+if ((!check && args.length && (args.length !== 2 || args[0] !== "--port")) || !Number.isInteger(port) || port < 1024 || port > 65535) {
+  throw new Error("Usage: node preview-components.mjs [--port 1024-65535 | --check]");
 }
 
 const temp = mkdtempSync(path.join(tmpdir(), "hota-gallery-"));
 process.on("exit", () => rmSync(temp, { recursive: true, force: true }));
-const folders = [gallery, productAssets, path.join(scripts, "preview/assets"), path.join(skill,"assets")];
+const folders = [gallery, ...productAssets, path.join(scripts, "preview/assets")];
 const samples = new Set();
 let revision = 0;
 let current;
@@ -152,7 +154,8 @@ server.on("error", error => {
   console.error(error.code === "EADDRINUSE" ? "Preview port " + port + " is in use. Choose another with --port." : error.message);
   process.exitCode = 1;
 });
-server.listen(port,"127.0.0.1", () => {
+if (check) await buildGallery();
+else server.listen(port,"127.0.0.1", () => {
   console.log("HOTA component preview: http://127.0.0.1:" + port + "/");
   void refresh();
   timer = setInterval(refresh,1000);

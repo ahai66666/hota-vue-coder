@@ -12,16 +12,16 @@
         </HotaMenu>
       </template>
       <template #breadcrumb>
-        <HotaBreadcrumb separator="/">
+        <el-breadcrumb separator="/">
           <el-breadcrumb-item><a href="#patterns/first-level-page">设备概览</a></el-breadcrumb-item>
           <el-breadcrumb-item>设备配置</el-breadcrumb-item>
-        </HotaBreadcrumb>
+        </el-breadcrumb>
       </template>
       <template #default="{ step }">
         <TitledCard :title="step.title">
-          <HotaForm v-if="step.id === 'device'" label-position="left" label-width="auto" class="hota-form--wide-label-gap" @submit.prevent>
+          <el-form v-if="step.id === 'device'" label-position="left" label-width="auto" class="hota-form--wide-label-gap" @submit.prevent>
             <el-form-item label="设备名称" required>
-              <HotaInput v-model="deviceName" class="gallery-field-control" placeholder="请输入设备名称" />
+              <el-input v-model="deviceName" class="gallery-field-control" placeholder="请输入设备名称" />
             </el-form-item>
             <el-form-item label="部署区域" required>
               <HotaSelect v-model="region" class="gallery-field-control" placeholder="请选择部署区域">
@@ -29,8 +29,8 @@
                 <el-option label="新竹机房" value="新竹机房" />
               </HotaSelect>
             </el-form-item>
-          </HotaForm>
-          <HotaForm v-else-if="step.id === 'network'" label-position="left" label-width="auto" class="hota-form--wide-label-gap" @submit.prevent>
+          </el-form>
+          <el-form v-else-if="step.id === 'network'" label-position="left" label-width="auto" class="hota-form--wide-label-gap" @submit.prevent>
             <el-form-item label="网络模式" required>
               <HotaSelect v-model="networkMode" class="gallery-field-control" placeholder="请选择网络模式">
                 <el-option label="自动分配" value="自动分配" />
@@ -38,16 +38,16 @@
               </HotaSelect>
             </el-form-item>
             <el-form-item v-if="networkMode === '手动配置'" label="管理地址" required :error="addressError">
-              <HotaInput v-model="address" class="gallery-field-control" placeholder="例如 192.168.1.10" />
+              <el-input v-model="address" class="gallery-field-control" placeholder="例如 192.168.1.10" />
             </el-form-item>
-          </HotaForm>
+          </el-form>
           <ReadOnlyForm v-else :fields="reviewFields" />
         </TitledCard>
       </template>
       <template #completed>
         <div class="gallery-stack">
-          <HotaAlert title="示例配置已提交" type="success" show-icon :closable="false" />
-          <div class="gallery-row"><HotaButton @click="restart">重新配置</HotaButton></div>
+          <el-alert title="示例配置已提交" type="success" show-icon :closable="false" />
+          <div class="gallery-row"><el-button @click="restart">重新配置</el-button></div>
         </div>
       </template>
     </StepTask>
@@ -56,13 +56,8 @@
 
 <script lang="ts">
 
-import HotaForm from "../../../components/form/index.ts";
 import HotaSelect from "../../../components/select/index.vue";
-import HotaButton from "../../../components/button/index.ts";
 import HotaMenu from "../../../components/menu/index.vue";
-import HotaInput from "../../../components/input/index.ts";
-import HotaBreadcrumb from "../../../components/breadcrumb/index.ts";
-import HotaAlert from "../../../components/alert/index.ts";
 import { computed, ref } from "vue";
 import { Icon } from "../../../../assets/shared/icon.js";
 import TitledCard from "../../../components/card-block/titled-card.vue";
@@ -71,7 +66,7 @@ import StepTask from "../../step-task/index.vue";
 
 export default {
   name: "GalleryStepTaskSample",
-  components: { HotaForm, HotaSelect, HotaButton, HotaMenu, HotaInput, HotaBreadcrumb, HotaAlert, Icon, ReadOnlyForm, StepTask, TitledCard },
+  components: {HotaSelect, HotaMenu, Icon, ReadOnlyForm, StepTask, TitledCard},
   setup() {
     const steps = [
       { id: "device", title: "设备信息" },

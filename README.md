@@ -4,42 +4,12 @@ HOTA 的 Vue 3、Element Plus 和 TypeScript 设计资产库，提供组件、�
 
 ## 仓库目录
 
-```text
-hota-vue-coder/
-|-- SKILL.md                 AI 使用入口，说明选型、装配、构建和交付流程
-|-- agents/
-|   `-- openai.yaml          技能展示名称和简介
-|-- references/
-|   |-- assets.md            资产总入口
-|   |-- product-assets/      分类索引和单项使用说明
-|   |   |-- basic/           基础与布局
-|   |   |-- forms/           表单与选择
-|   |   |-- data/            数据展示
-|   |   |-- navigation/      导航
-|   |   |-- feedback/        反馈与引导
-|   |   |-- other/           其他组件
-|   |   |-- blocks/          Block 说明和可独立选用的变体
-|   |   `-- patterns/        Pattern 说明
-|   |-- asset-catalog.json   装配清单，登记资产 ID、依赖与复制路径
-|   |-- asset-selection.md  选型方法、组合示例与构建检查
-|   |-- design_system.md    Token 和组件外观规则
-|   |-- components_index.md  按用途定位组件、Block 和 Pattern
-|   |-- icon-library.md     图标使用与维护规则
-|   `-- runtime-contract.md 项目运行范围和约束
-|-- assets/
-|   |-- reusable/            HOTA 自有组件和 Block 的 Vue 源码
-|   `-- patterns/            页面骨架与流程的 Vue 源码
-`-- scripts/
-    |-- preview/assets/      随项目复制的 Token、样式、图标和本地运行库
-    |-- gallery/template/    组件预览站的导航、页面和交互示例
-    |-- tests/               维护测试与浏览器验证示例
-    |-- init.mjs             初始化独立项目
-    |-- copy-assets.mjs      装配所选资产及其依赖
-    |-- build.mjs            构建离线入口并检查源码引用
-    |-- verify-build.mjs     检查构建产物与模拟挂载
-    |-- package.mjs          生成可交接的离线目录
-    `-- preview-components.mjs  启动本地组件预览
-```
+- [components/](references/components_index.md) 基础控件、分类说明与 HOTA 自有实现
+- [blocks/](references/blocks_index.md) 业务组合、变体和源码
+- [patterns/](references/patterns_index.md) 页面骨架、流程和源码
+- [references/](references/assets.md) 用途索引、设计与工程规范
+- [scripts/](scripts/) 检索、装配、构建和组件展台
+- agents/ 宿主展示元数据
 
 ## 从哪里找一个资产
 
@@ -47,13 +17,17 @@ hota-vue-coder/
 
 | 想找什么 | 使用说明 | 源码在哪 |
 | --- | --- | --- |
-| 按钮、表格、选择器等基础组件 | [总目录](references/assets.md)下对应分类的索引与单项 JSON | 标准组件使用项目注册的 Element Plus 标签。HOTA 自有组件在 [assets/reusable/](assets/reusable/)，公共样式在 [scripts/preview/assets/style/](scripts/preview/assets/style/) |
-| Card Group、Form Block、Header、Aside 等业务组合 | [Block 分类索引](references/product-assets/blocks/index.md) | [assets/reusable/](assets/reusable/) 下的对应目录，例如 [card-group/](assets/reusable/card-group/) |
-| 一级、二级、三级页面和分步式任务 | [Pattern 分类索引](references/product-assets/patterns/index.md) | [assets/patterns/](assets/patterns/) 下的对应目录，例如 [first-level-page/](assets/patterns/first-level-page/) |
+| 按钮、表格、选择器等基础组件 | [总目录](references/assets.md)下对应分类的索引与单项 JSON | 标准组件使用项目注册的 Element Plus 标签。HOTA 自有组件在 [components/](components/)，公共样式在 [scripts/preview/assets/style/](scripts/preview/assets/style/) |
+| Card Group、Form Block、Header、Aside 等业务组合 | [Block 分类索引](blocks/index.md) | [blocks/](blocks/) 下的对应目录，例如 [card-group/](blocks/card-group/) |
+| 一级、二级、三级页面和分步式任务 | [Pattern 分类索引](patterns/index.md) | [patterns/](patterns/) 下的对应目录，例如 [first-level-page/](patterns/first-level-page/) |
 | 图标名称、使用场景和可引用 ID | [图标使用规则](references/icon-library.md) | [图标登记表](scripts/preview/assets/icons/catalog.json)、同目录素材和[共享 Icon 源码](scripts/preview/assets/shared/icon.js) |
 | 预览站里的交互示例 | 单项 JSON 的 `preview` 是预览路由，`source` 指向示例文件 | [scripts/gallery/template/src/views/controls/](scripts/gallery/template/src/views/controls/) |
 
-以「一级页面 + 设备统计页签」为例，分别查阅 [一级页面说明](references/product-assets/patterns/first-level-page.json)和[设备统计页签说明](references/product-assets/blocks/device-statistic-tabs.json)。装配时使用 `first-level-page,card-group`。其中 `device-statistic-tabs` 是变体的说明 ID，`card-group` 是它的装配 ID。完整接线见 [组合示例](references/asset-selection.md#组合示例)。
+以「一级页面 + 设备统计页签」为例，分别查阅 [一级页面说明](patterns/first-level-page.json)和[设备统计页签说明](blocks/device-statistic-tabs.json)。新工程装配时使用 `first-level-page,device-statistic-tabs`。旧版兼容工程使用 `first-level-page,card-group`，详见 [组合示例](references/asset-selection.md#组合示例)。
+
+## 维护验证
+
+更新单项说明后运行 `node scripts/index-guides.mjs`。用 `node --test scripts/tests/product-assets.test.mjs` 校验选型入口和资产说明，再用 `node scripts/preview-components.mjs --check` 构建展台并检查挂载，无需启动服务器。
 
 ## 打开预览
 
@@ -67,7 +41,9 @@ node scripts/preview-components.mjs
 
 在其他 AI 工具中安装时，请用新安装的完整目录运行以上脚本，并打开终端打印的地址。预览由该进程启动时所在的 Skill 版本构建。如果旧预览仍占用 4173，可以用 `node scripts/preview-components.mjs --port 4187` 单独启动，再打开 `http://127.0.0.1:4187/#icon-library`。
 
-## 装配后的项目目录
+## 旧版兼容工程目录
+
+新工程按 [SKILL.md](SKILL.md) 交付。
 
 装配后的项目使用自己的资源副本。业务 Vue 文件从项目目录导入组件和视图。
 
