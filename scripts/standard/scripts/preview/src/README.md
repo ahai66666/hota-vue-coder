@@ -1,6 +1,6 @@
 # 页面交付件（src/）
 
-本目录即生成产物，可直接拷入任何 Vue 3 + Element Plus 2.13.5 工程。
+本目录即生成产物，可直接拷入任何 Vue 3 + Element Plus 2.13.1 工程。
 以下目录、路由及接口名称是通用示例，接入时使用实际业务路径；生成页面时无需逐页改写本说明。
 
 ## 目录结构
@@ -23,7 +23,7 @@ src/
 
 ## 接入步骤
 
-1. 安装依赖（若工程尚未安装）：`npm i vue element-plus@2.13.5 @element-plus/icons-vue dayjs`。
+1. 安装依赖（若工程尚未安装）：`npm i vue element-plus@2.13.1 @element-plus/icons-vue dayjs`。
    组件使用 Less 时安装 less。
    页面含图表（`vue-echarts`）时另装：`npm i echarts vue-echarts`。
    启用国际化时另装：`npm i vue-i18n@^9.14`。

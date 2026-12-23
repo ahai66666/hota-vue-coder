@@ -9,8 +9,13 @@ const read=f=>fs.readFileSync(path.join(src,f),'utf8')
 const pages=files.filter(f=>/^pages\/[^/]+\/index\.vue$/.test(f))
 if(!pages.length)throw Error('Missing page entry')
 for(const file of files.filter(f=>/\.(vue|m?js)$/.test(f))){
-  if(!/(^|\/)api\//.test(file)&&/(?:from\s*|import\s*\(?\s*)['"][^'"]*\/mock\//.test(read(file)))throw Error('Direct mock access: '+file)
+  const content=read(file)
+  if(!/(^|\/)api\//.test(file)&&/(?:from\s*|import\s*\(?\s*)['"][^'"]*\/mock\//.test(content))throw Error('Direct mock access: '+file)
   if(file.includes('/mock/')&&!file.endsWith('-data.js'))console.warn('Review mock name:',file)
+  if(/^components\/(Hota|AdvancedFilter|AsideBlock|ButtonActions|CollapsibleMenu|FormBlock|HeaderBlock|PageHeader|ReadOnlyForm|SearchInput|SectionCard|StatusTag|table\/|tag\/|menu\/|card-block\/|card-group\/)/.test(file)){
+    const bizKeys=[...content.matchAll(/msg\.(?!hota\.)[\w.-]+/g)].map(m=>m[0])
+    if(bizKeys.length)console.warn('Shared component uses business i18n key:',file,bizKeys[0])
+  }
 }
 if(files.some(f=>f.startsWith('i18n/'))){
   const keys=lang=>[...read('i18n/locales/'+lang+'.js').matchAll(/['"](msg\.[\w.-]+)['"]\s*:/g)].map(m=>m[1]).sort()

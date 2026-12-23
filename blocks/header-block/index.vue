@@ -12,13 +12,12 @@
       <slot name="actions">
         <el-dropdown trigger="click" placement="bottom-end" @command="$emit('account-command', $event)">
           <el-button text class="hota-icon-button hota-icon-button--xl hota-header-block__account"
-            :aria-label="'账号管理：' + accountName" :title="accountName" @click="$emit('account-click')">
+            :aria-label="(hotaLabels.accountManagement ?? '账号管理：') + resolvedAccountName" :title="resolvedAccountName" @click="$emit('account-click')">
             <Icon name="circle-user-round" size="var(--size_level10)" :stroke-width="1.5" aria-hidden="true" />
           </el-button>
           <template #dropdown>
             <el-dropdown-menu>
-              <el-dropdown-item command="password-management">密码管理</el-dropdown-item>
-              <el-dropdown-item command="logout">退出登录</el-dropdown-item>
+              <el-dropdown-item v-for="item in resolvedAccountItems" :key="item.command" :command="item.command">{{ item.label }}</el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
@@ -29,13 +28,32 @@
 
 <script lang="ts">
 
+import type { PropType } from "vue";
 import { Icon } from "../../../assets/shared/icon.js";
+
+type AccountMenuItem = { command: string; label: string };
 
 export default {
   name: "HeaderBlock",
+  inject: { hotaLabels: { default: () => ({}) } },
   components: { Icon },
-  props: { accountName: { type: String, default: "管理员" } },
+  props: {
+    accountName: { type: String, default: undefined },
+    accountItems: { type: Array as PropType<readonly AccountMenuItem[]>, default: undefined },
+  },
   emits: ["account-click", "account-command"],
+  computed: {
+    resolvedAccountName() {
+      return this.accountName ?? this.hotaLabels.administrator ?? "管理员";
+    },
+    resolvedAccountItems() {
+      if (this.accountItems?.length) return this.accountItems;
+      return [
+        { command: "password-management", label: this.hotaLabels.passwordManagement ?? "密码管理" },
+        { command: "logout", label: this.hotaLabels.logout ?? "退出登录" },
+      ];
+    },
+  },
 };
 </script>
 

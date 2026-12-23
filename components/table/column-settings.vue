@@ -1,17 +1,17 @@
 <template>
   <div class="hota-table-settings" @click.stop>
-    <span v-if="label">{{ label }}</span>
+    <span v-if="resolvedLabel">{{ resolvedLabel }}</span>
     <el-popover v-if="showWhenFits || (overflow ?? hasHorizontalOverflow) || hidden.size > 0" placement="bottom-end" trigger="click" :width="208" :show-arrow="false" :popper-options="popperOptions" @hide="dragging = null">
       <template #reference>
-        <el-button size="small" class="hota-icon-button" text aria-label="列设置" title="列设置">
+        <el-button size="small" class="hota-icon-button" text :aria-label="hotaLabels.columnSettings ?? '列设置'" :title="hotaLabels.columnSettings ?? '列设置'">
           <Icon name="settings" size="1rem" style="color: var(--color-text-secondary)" />
         </el-button>
       </template>
-      <ul class="hota-table-settings__list" aria-label="显示列">
+      <ul class="hota-table-settings__list" :aria-label="hotaLabels.visibleColumns ?? '显示列'">
         <li v-for="column in columns" :key="column.key"
           @dragover.prevent="dragOver(column.key, $event)" @drop.prevent="dragging = null">
           <el-button size="small" text class="hota-icon-button hota-column-grip" draggable="true"
-            :aria-label="'移动' + column.title + '列'" title="拖动调整列顺序"
+            :aria-label="hotaLabels.moveColumn ? hotaLabels.moveColumn(column.title) : '移动' + column.title + '列'" :title="hotaLabels.dragReorder ?? '拖动调整列顺序'"
             @dragstart="startDrag(column.key, $event)" @dragend="dragging = null"
             @keydown.up.stop.prevent="moveBy(column.key, -1)" @keydown.down.stop.prevent="moveBy(column.key, 1)">
             <span class="hota-column-grip__dots" aria-hidden="true" />
@@ -30,16 +30,22 @@
 import { Icon } from "../../../assets/shared/icon.js";
 
 export default {
+  inject: { hotaLabels: { default: () => ({}) } },
   components: { Icon },
   props: {
     columns: { type: Array, required: true },
     hidden: { type: Set, required: true },
-    label: { type: String, default: "操作" },
+    label: { type: String, default: undefined },
     showWhenFits: Boolean,
     overflow: { type: Boolean, default: undefined },
     tableElement: { type: Object, default: undefined },
   },
   emits: ["toggle", "move"],
+  computed: {
+    resolvedLabel() {
+      return this.label ?? this.hotaLabels.operation ?? "操作";
+    },
+  },
   data: () => ({
     dragging: null as string | null,
     hasHorizontalOverflow: false,

@@ -1,5 +1,9 @@
 <template>
-  <section class="hota-section" :aria-label="title || undefined">
+  <div v-if="embedded" class="hota-embedded-content">
+    <div><slot /></div>
+    <slot name="footer" />
+  </div>
+  <section v-else class="hota-section" :aria-label="title || undefined">
     <header v-if="title || $slots.header || $slots.actions" class="hota-section__header">
       <slot name="header"><div><h2 class="hota-section__title">{{ title }}</h2><p v-if="subtitle" class="hota-section__subtitle">{{ subtitle }}</p></div></slot>
       <div v-if="$slots.actions" class="hota-section__actions"><slot name="actions" /></div>
@@ -9,9 +13,15 @@
   </section>
 </template>
 <script lang="ts">
-export default { name: "SectionCard", props: { title: { type: String, default: "" }, subtitle: { type: String, default: "" } } };
+export default { name: "SectionCard", props: { embedded: Boolean, title: { type: String, default: "" }, subtitle: { type: String, default: "" } } };
 </script>
 <style>
+.hota-embedded-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-2);
+}
+
 .hota-section {
   display: grid;
   gap: var(--spacing-4);

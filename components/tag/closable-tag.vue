@@ -2,7 +2,7 @@
   <el-tag type="info" effect="light" size="small" disable-transitions class="hota-closable-tag">
     <span class="hota-closable-tag__label">{{ label }}</span>
     <button v-if="!disabled" type="button" class="hota-closable-tag__close"
-      :aria-label="'移除' + label" @click.stop="$emit('close', $event)">
+      :aria-label="(hotaLabels.remove ?? '移除') + label" @click.stop="$emit('close', $event)">
       <Icon name="x" size="var(--size_level6)" aria-hidden="true" />
     </button>
   </el-tag>
@@ -13,6 +13,7 @@ import { Icon } from "../../../assets/shared/icon.js";
 
 export default {
   name: "ClosableTag",
+  inject: { hotaLabels: { default: () => ({}) } },
   components: { Icon },
   props: {
     label: { type: String, required: true },

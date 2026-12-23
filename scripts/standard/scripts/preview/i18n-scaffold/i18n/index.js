@@ -49,16 +49,105 @@ export function getLocale() {
 
 export default i18n
 
+const HOTA_LABEL_KEYS = [
+  'all',
+  'cancel',
+  'close',
+  'confirm',
+  'reset',
+  'edit',
+  'delete',
+  'remove',
+  'expand',
+  'collapse',
+  'advancedFilter',
+  'selectedFilters',
+  'selectPlaceholder',
+  'filterActions',
+  'saveFilter',
+  'searchScope',
+  'search',
+  'keywordSearch',
+  'searchPlaceholder',
+  'index',
+  'checkbox',
+  'operation',
+  'moreActions',
+  'columnSettings',
+  'visibleColumns',
+  'dragReorder',
+  'uploadDropHint',
+  'uploadSelectHint',
+  'periodSuffix',
+  'peak',
+  'expandNav',
+  'collapseNav',
+  'accountManagement',
+  'passwordManagement',
+  'logout',
+  'administrator',
+  'tableCard',
+  'tableSearch',
+  'batchActions',
+  'noData',
+  'deviceDetails',
+  'serialNumberPrefix',
+  'systemVersionPrefix',
+  'basicInfo',
+  'deviceStatus',
+  'deviceInfo',
+  'groupMembership',
+  'noGroups',
+  'staticGroup',
+  'dynamicGroup',
+  'remarks',
+  'upgradeLogs',
+  'noUpgradeLogs',
+  'userLogs',
+  'noUserLogs',
+  'joinGroup',
+  'groupNameCol',
+  'groupTypeCol',
+  'groupLevelCol',
+  'joinedAtCol',
+  'timeCol',
+  'versionCol',
+  'resultCol',
+  'userCol',
+  'stateInitial',
+  'stateLoading',
+  'stateFiltered',
+  'stateError',
+  'stateForbidden',
+  'taskProgress',
+  'taskCompleted',
+  'taskActions',
+  'nextStep',
+  'prevStep',
+  'submit',
+]
+
+function createHotaLabels() {
+  const labels = {
+    selected: (count) => translate('msg.hota.ui.selected', { count }),
+    resizeColumn: (title) => translate('msg.hota.ui.resizeColumn', { title }),
+    moveColumn: (title) => translate('msg.hota.ui.moveColumn', { title }),
+    viewDetail: (name) => translate('msg.hota.ui.viewDetail', { name }),
+  }
+  for (const key of HOTA_LABEL_KEYS) {
+    Object.defineProperty(labels, key, {
+      enumerable: true,
+      get: () => translate(`msg.hota.ui.${key}`),
+    })
+  }
+  return labels
+}
+
 const installedApps = new WeakSet()
 export function installI18n(app) {
   if (!installedApps.has(app)) {
     app.use(i18n)
-    app.provide('hotaLabels', {
-      get all() { return translate('msg.hota.ui.all') },
-      get cancel() { return translate('msg.hota.ui.cancel') },
-      get close() { return translate('msg.hota.ui.close') },
-      selected: count => translate('msg.hota.ui.selected', {count})
-    })
+    app.provide('hotaLabels', createHotaLabels())
     installedApps.add(app)
   }
 }

@@ -15,7 +15,7 @@
           <div v-if="description !== undefined" class="gallery-card-device__description-row">
             <p class="gallery-card-device__description" :title="description">{{ description }}</p>
             <CollapsibleMenu v-if="collapsible && fields.length" v-model="detailsExpanded"
-              :label="detailsExpanded ? '收起' : '展开'" :controls="detailsId" />
+              :label="detailsExpanded ? (hotaLabels.collapse ?? '收起') : (hotaLabels.expand ?? '展开')" :controls="detailsId" />
           </div>
           <FormBlock v-else :fields="fields" readonly label-position="left" />
         </div>
@@ -51,6 +51,7 @@ type DeviceField = { id: string; label: string; value?: string | number | null }
 
 export default {
   name: "DeviceInfoCard",
+  inject: { hotaLabels: { default: () => ({}) } },
   components: { HotaTag, CollapsibleMenu, DecorativeIcon, FormBlock, ReadOnlyForm, SectionCard },
   props: {
     name: { type: String, required: true },

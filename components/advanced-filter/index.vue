@@ -2,32 +2,32 @@
   <div class="hota-advanced-filter">
     <button ref="trigger" type="button" class="hota-advanced-filter__trigger"
       :aria-expanded="expanded" :aria-controls="panelId" @click="toggle" @keydown.esc="close">
-      <span class="hota-advanced-filter__trigger-label">{{ label }}</span>
+      <span class="hota-advanced-filter__trigger-label">{{ resolvedLabel }}</span>
       <Icon class="hota-advanced-filter__arrow" name="chevron-down" size="1rem" aria-hidden="true" />
     </button>
     <div v-if="!expanded && selectedFields.length" class="hota-advanced-filter__summary"
-      role="group" aria-label="已选筛选条件">
+      role="group" :aria-label="hotaLabels.selectedFilters ?? '已选筛选条件'">
       <ClosableTag v-for="field in selectedFields" :key="field.key" :label="field.label"
         @close="removeSelection(field.id, field.value)" />
     </div>
 
-    <div v-show="expanded" :id="panelId" role="group" :aria-label="label"
+    <div v-show="expanded" :id="panelId" role="group" :aria-label="resolvedLabel"
       class="hota-advanced-filter__panel" @keydown.esc="close">
       <FormBlock v-model="draft" :fields="fields" label-position="top">
         <template #field="{ field, value, update }">
           <slot name="field" :field="field" :value="value" :update="update">
             <el-date-picker v-if="field.type === 'date'" :model-value="value" type="date"
-              value-format="YYYY-MM-DD" :editable="false" placeholder="请选择"
+              value-format="YYYY-MM-DD" :editable="false" :placeholder="selectPlaceholder"
               placement="bottom-start" style="width: 100%" @update:model-value="update" />
             <el-time-picker v-else-if="field.type === 'time'" :model-value="value" format="HH:mm"
-              value-format="HH:mm" :editable="false" placeholder="请选择"
+              value-format="HH:mm" :editable="false" :placeholder="selectPlaceholder"
               style="width: 100%" @update:model-value="update" />
-            <HotaSelect v-else :model-value="selectedOptions(value)" multiple clearable placeholder="请选择"
+            <HotaSelect v-else :model-value="selectedOptions(value)" multiple clearable :placeholder="selectPlaceholder"
               :options="field.options" @update:model-value="update" />
           </slot>
         </template>
       </FormBlock>
-      <ButtonActions size="large" role="group" aria-label="筛选操作"
+      <ButtonActions size="large" role="group" :aria-label="hotaLabels.filterActions ?? '筛选操作'"
         :primary-action="primaryAction" :secondary-actions="secondaryActions" @action="handleAction" />
     </div>
   </div>
@@ -37,7 +37,7 @@
 
 import ClosableTag from "../tag/closable-tag.vue";
 import HotaSelect from "../select/index.vue";
-import { computed, ref, useId, watch } from "vue";
+import { computed, inject, ref, useId, watch } from "vue";
 import type { PropType } from "vue";
 import { Icon } from "../../../assets/shared/icon.js";
 import ButtonActions from "../button-actions/index.vue";
@@ -57,17 +57,20 @@ export default {
   name: "AdvancedFilter",
   components: { ClosableTag, HotaSelect, ButtonActions, FormBlock, Icon },
   props: {
-    label: { type: String, default: "高级筛选" },
+    label: { type: String, default: undefined },
     fields: { type: Array as PropType<readonly FilterField[]>, required: true },
     modelValue: { type: Object as PropType<FilterValues | null>, default: () => ({}) },
     defaults: { type: Object as PropType<FilterValues>, default: () => ({}) },
   },
   emits: ["update:modelValue", "apply", "save", "reset"],
   setup(props, { emit }) {
+    const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
     const panelId = useId();
     const trigger = ref<HTMLButtonElement | null>(null);
     const expanded = ref(false);
     const draft = ref<FilterValues>({ ...props.modelValue });
+    const resolvedLabel = computed(() => props.label ?? hotaLabels.advancedFilter ?? "高级筛选");
+    const selectPlaceholder = computed(() => hotaLabels.selectPlaceholder ?? "请选择");
     function selectedOptions(value: FilterValue | undefined) {
       if (Array.isArray(value)) return value;
       return value == null || value === "" ? [] : [value];
@@ -83,11 +86,11 @@ export default {
     watch(() => props.modelValue, value => {
       draft.value = { ...value };
     }, { deep: true });
-    const primaryAction = { id: "apply", label: "确定" };
-    const secondaryActions = [
-      { id: "save", label: "保存筛选条件" },
-      { id: "reset", label: "重置" },
-    ];
+    const primaryAction = computed(() => ({ id: "apply", label: hotaLabels.confirm ?? "确定" }));
+    const secondaryActions = computed(() => [
+      { id: "save", label: hotaLabels.saveFilter ?? "保存筛选条件" },
+      { id: "reset", label: hotaLabels.reset ?? "重置" },
+    ]);
 
     function configuredValues(values: FilterValues | null) {
       return Object.fromEntries(props.fields.map(({ id, type }) => {
@@ -141,7 +144,7 @@ export default {
       }
     }
 
-    return { panelId, trigger, expanded, draft, selectedFields, primaryAction, secondaryActions, toggle, close, selectedOptions, removeSelection, handleAction };
+    return { hotaLabels, resolvedLabel, selectPlaceholder, panelId, trigger, expanded, draft, selectedFields, primaryAction, secondaryActions, toggle, close, selectedOptions, removeSelection, handleAction };
   },
 };
 </script>

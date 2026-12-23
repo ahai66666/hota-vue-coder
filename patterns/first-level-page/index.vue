@@ -1,6 +1,6 @@
 <template>
   <div class="hota-first-level-page">
-    <HeaderBlock :account-name="accountName" @account-click="$emit('account-click')"
+    <HeaderBlock :account-name="accountName" :account-items="accountItems" @account-click="$emit('account-click')"
       @account-command="$emit('account-command', $event)">
       <template v-if="$slots.logo" #logo><slot name="logo" /></template>
       <template v-if="$slots['header-actions']" #actions><slot name="header-actions" /></template>
@@ -41,6 +41,7 @@ export default {
     titleTag: { type: String, default: "h1" },
     collapsed: Boolean,
     accountName: String,
+    accountItems: Array,
   },
   emits: ["menu-select", "update:collapsed", "account-click", "account-command"],
   setup() {

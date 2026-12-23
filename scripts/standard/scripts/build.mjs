@@ -44,6 +44,7 @@ async function build(){
   for(const name of runtimeFiles)try{vm.runInContext(fs.readFileSync(path.join(root,'public/library',name),'utf8'),context,{timeout:5000});}catch(e){fail('Runtime '+name+': '+e.message);}
   const packageObjects={'vue':context.Vue,'element-plus':context.ElementPlus,'@element-plus/icons-vue':context.ElementPlusIconsVue,'dayjs':context.dayjs,'echarts':context.echarts,'vue-i18n':context.VueI18n,'vue-echarts':context.VueECharts,'element-plus/es/locale/lang/zh-cn':context.ElementPlusLocaleZhCn,'element-plus/es/locale/lang/en':context.ElementPlusLocaleEn};
   for(const [name,obj]of Object.entries(packageObjects))if(!obj)fail('Runtime module global missing: '+name);
+  if(context.ElementPlus?.version&&context.ElementPlus.version!=='2.13.1')fail('Expected Element Plus 2.13.1, found '+context.ElementPlus.version);
   const packageExports=new Map(Object.entries(packageObjects).map(([name,obj])=>[name,new Set(Object.keys(obj||{}))]));
   for(const name of ['element-plus','dayjs','vue-echarts','element-plus/es/locale/lang/zh-cn','element-plus/es/locale/lang/en'])packageExports.get(name).add('default');
   const runtimeSources={},records=new Map(),tokenTexts=[],defined=new Set(),epVars=new Set();

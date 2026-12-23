@@ -25,13 +25,13 @@
         </span>
         <span v-if="editable && selectionMode === 'single'" class="hota-tree-more" @click.stop @keydown.stop>
           <el-dropdown trigger="click" placement="bottom-end" @command="$emit($event, node.data)">
-            <el-button text size="small" class="hota-icon-button" :aria-label="node.label + '更多操作'" title="更多操作">
+            <el-button text size="small" class="hota-icon-button" :aria-label="node.label + (hotaLabels.moreActions ?? '更多操作')" :title="hotaLabels.moreActions ?? '更多操作'">
               <Icon name="ellipsis" size="1rem" />
             </el-button>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item command="edit">编辑</el-dropdown-item>
-                <el-dropdown-item command="delete">删除</el-dropdown-item>
+                <el-dropdown-item command="edit">{{ hotaLabels.edit ?? '编辑' }}</el-dropdown-item>
+                <el-dropdown-item command="delete">{{ hotaLabels.delete ?? '删除' }}</el-dropdown-item>
               </el-dropdown-menu>
             </template>
           </el-dropdown>
@@ -45,6 +45,7 @@ import { ref, computed, useId } from "vue";
 import { Icon } from "../../../assets/shared/icon.js";
 export default {
   name: "HotaTree",
+  inject: { hotaLabels: { default: () => ({}) } },
   components: { Icon },
   props: {
     data: Array, nodeKey: { type: String, default: "id" }, modelValue: [String, Number],

@@ -1,12 +1,13 @@
 <template>
-  <SectionCard ref="card" class="hota-section--flat gallery-card-table" :title="title" :aria-label="title || '设备表格卡片'">
+  <SectionCard ref="card" :embedded="embedded" class="gallery-card-table" :class="{ 'hota-section--flat': !embedded }"
+    :title="title" :aria-label="title || (hotaLabels.tableCard ?? '设备表格卡片')">
     <template v-if="$slots.actions" #actions>
       <slot name="actions" />
     </template>
     <div v-if="showToolbar" class="gallery-card-table-toolbar"
       :class="{ 'gallery-card-table-toolbar--with-filter': $slots['advanced-filter'] }">
       <SearchInput v-model="keyword" v-model:scope="searchScope" :scopes="searchScopes"
-        label="设备搜索" @search="applySearch" @clear="clearSearch" />
+        :label="searchLabel ?? hotaLabels.tableSearch ?? '设备搜索'" @search="applySearch" @clear="clearSearch" />
 
       <div v-if="$slots['advanced-filter']" class="gallery-card-table-toolbar__filter">
         <slot name="advanced-filter" :fields="filterFields" />
@@ -15,20 +16,21 @@
       <slot v-if="$slots['toolbar-actions']" name="toolbar-actions" :selected="selectedRows" />
       <div v-else-if="multipleSelection && secondaryActions.length" class="gallery-card-table-actions">
         <ButtonActions role="group" :aria-busy="batchPending"
-          aria-label="批量操作" size="large" :secondary-actions="secondaryActions"
+          :aria-label="hotaLabels.batchActions ?? '批量操作'" size="large" :secondary-actions="secondaryActions"
           @action="applyBatchAction" />
       </div>
     </div>
 
-    <HotaDataTable ref="table" :key="multipleSelection" :data="pageRows" :columns="tableColumns" :preference-key="preferenceKey" @sort-change="changeSort" row-key="id"
+    <HotaDataTable ref="table" :hide-column-settings="hideColumnSettings" :key="multipleSelection" :data="pageRows" :columns="tableColumns" :preference-key="preferenceKey" @sort-change="changeSort" row-key="id"
       :leading="multipleSelection ? 'selection' : undefined"
-      empty-text="未找到匹配设备" :highlight-current-row="singleSelect"
+      :empty-text="emptyText ?? hotaLabels.noData ?? '未找到匹配设备'" :highlight-current-row="singleSelect"
       @current-change="singleSelect && $emit('current-change', $event)"
       @selection-change="selectedRows = $event">
       <template v-if="$slots.columns" #columns><slot name="columns" /></template>
       <template #cell="{ row, field }">
         <slot name="cell" :row="row" :field="field">
-          <el-link v-if="field.key === 'name' && linkNames" href="#device-details" :aria-label="`查看${row.name}详情`"
+          <el-link v-if="field.key === 'name' && linkNames" href="#device-details"
+            :aria-label="hotaLabels.viewDetail ? hotaLabels.viewDetail(row.name) : `查看${row.name}详情`"
             @click.prevent="$emit('name-click', row)">{{ row.name }}</el-link>
           <span v-else class="hota-table-cell-text">{{ row[field.key] }}</span>
         </slot>
@@ -50,7 +52,7 @@
 
 <script lang="ts">
 
-import { computed, ref, watch, onMounted, onBeforeUnmount } from "vue";
+import { computed, inject, ref, watch, onMounted, onBeforeUnmount } from "vue";
 import type { PropType } from "vue";
 import ButtonActions from "../button-actions/index.vue";
 import SearchInput from "../search-input/index.vue";
@@ -74,6 +76,10 @@ export default {
   name: "DeviceTableCard",
   components: { HotaPagination, ButtonActions, SearchInput, SectionCard, HotaDataTable },
   props: {
+    embedded: Boolean,
+    hideColumnSettings: Boolean,
+    emptyText: String,
+    searchLabel: String,
     total: Number,
     filterOptions: Object,
     formatOption: Function,
@@ -98,11 +104,13 @@ export default {
     batchActions: Array as PropType<readonly BatchAction[]>,
     rowFilter: Function as PropType<(row: DeviceRow) => boolean>,
   },
-  emits: ["query-change", "status-change", "batch-action", "name-click", "current-change"],
+  emits: ["selection-change", "query-change", "status-change", "batch-action", "name-click", "current-change"],
   setup(props, { emit }) {
+    const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
     const multipleSelection = computed(() => props.selectable && !props.singleSelect);
     const rows = ref(props.records.map(row => ({ ...row })));
     const selectedRows = ref<DeviceRow[]>([]);
+    watch(selectedRows, value => emit("selection-change", value));
     const table = ref<{ clearSelection: () => void } | null>(null);
     const initial = props.initialQuery;
     const requestedPage = initial?.page ?? 1;
@@ -181,7 +189,7 @@ export default {
       return { id: key, label: title, options: [...values].map(value => ({ label: props.formatOption?.(key,value) ?? String(value), value })) };
     }));
     const searchScopes = computed(() => [
-      { value: "all", label: "全部" },
+      { value: "all", label: hotaLabels.all ?? "全部" },
       ...props.columns.filter(column => column.key !== "all" && column.searchable !== false)
         .map(column => ({ value: column.key, label: column.title })),
     ]);
@@ -292,7 +300,7 @@ export default {
     }
 
     return {
-      card, choosePageSize, table, tableColumns, filterFields, changeSort, selectedRows, page, pageSize, keyword, searchScopes, searchScope, totalRows, pageRows,
+      hotaLabels, card, choosePageSize, table, tableColumns, filterFields, changeSort, selectedRows, page, pageSize, keyword, searchScopes, searchScope, totalRows, pageRows,
       multipleSelection, secondaryActions, applySearch, clearSearch, applyBatchAction,
     };
   },
@@ -334,6 +342,7 @@ export default {
   width: min(100%, 280px);
 }
 
+.hota-embedded-content.gallery-card-table,
 .hota-section.gallery-card-table {
   container: hota-table-card / inline-size;
   row-gap: var(--spacing-2);

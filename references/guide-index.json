@@ -148,7 +148,7 @@
     ],
     "preview": "#blocks/card-group/device-statistic-tabs",
     "when": "同一张表格有多种分类，且用户先看数量再钻取。顶部一张「全部」卡片和每类一张数量卡片，下方复用同一张表格。",
-    "api": "tabs 的每项至少提供 id 和 label，v-model 初值为某个已登记的 id。#tab 用 SectionCard 包装 DeviceStatistic 展示分类和数量，默认插槽将该分类的 records 交给 DeviceTableCard。status-change 返回 { ids, status }。",
+    "api": "由服务提供 tabs，每项包含 id、label、iconTone、count、records。统计值独立于当页条数。按需装配 statistic、section-card 和 device-table-card。",
     "path": "blocks/device-statistic-tabs.json"
   },
   {
@@ -169,7 +169,7 @@
     ],
     "preview": "#blocks/card-block/untitled/device-table-card",
     "when": "页面工作集中在一张设备或同类实体列表，包含关键词、条件筛选、翻页、勾选或批量操作。",
-    "api": "records 必传，每行包含 id、name、location、status。title 和 #actions 配置标题区。show-toolbar 控制搜索和批量操作区。selectable 默认开启，single-select 开启行单选。columns 定义业务列，#cell 定制单元格，#row-actions 启用右侧固定操作列，#operation-header 可改表头。 列支持 searchable（默认开）、filterable（默认关）、sortable（默认关，整组结果排序后分页）、resizable 和 configurable（默认开，分别控制列宽与显隐）。",
+    "api": "records 必传，每行包含 id、name、location、status。title 和 #actions 配置标题区。embedded 开启弹窗/抽屉内嵌无外框模式，hide-column-settings 隐藏列设置按钮，empty-text / search-label 可覆盖默认空态与搜索无障碍文案。show-toolbar 控制搜索和批量操作区。selectable 默认开启，single-select 开启行单选，selection-change 同步当前勾选行。columns 定义业务列，#cell 定制单元格，#row-actions 启用右侧固定操作列，#operation-header 可改表头。 列支持 searchable（默认开）、filterable（默认关）、sortable（默认关，整组结果排序后分页）、resizable 和 configurable（默认开，分别控制列宽与显隐）。 接口分页传 total、当前页 records 与按列键提供的 filterOptions（每项为 label、value）。首次及查询变化时监听 query-change 获取 keyword、scope、filters、sort、page、pageSize。传入 batchActions 配置实际操作。",
     "path": "blocks/device-table-card.json"
   },
   {
@@ -201,7 +201,7 @@
     ],
     "preview": "#blocks/header-block",
     "when": "应用级页头需要统一展示品牌与账号入口，并在页面切换时保留。",
-    "api": "左侧默认显示 Logo 图片与 HOTA Server，可用 logo 插槽自定义。右侧账号入口复用 Button 的超大尺寸无描边图标按钮。点击头像打开 Dropdown，显示「密码管理」和「退出登录」。account-name 设置悬停提示和无障碍名称中的账号名。选择菜单项时触发 account-command，值为 password-management 或 logout，由应用接入对应操作。点击头像时触发 account-click。actions 插槽可覆盖默认内容。",
+    "api": "左侧默认显示 Logo 图片与 HOTA Server，可用 logo 插槽自定义。右侧账号入口复用 Button 的超大尺寸无描边图标按钮。点击头像打开 Dropdown，默认显示「密码管理」和「退出登录」，可通过 account-items（{ command, label }[]）自定义菜单项（如双语项目增加切换语言）。account-name 设置悬停提示和无障碍名称中的账号名。选择菜单项时触发 account-command，由应用接入对应操作。点击头像时触发 account-click。actions 插槽可覆盖默认内容。",
     "path": "blocks/header-block.json"
   },
   {
@@ -336,7 +336,7 @@
     ],
     "preview": "#controls/section-card",
     "when": "需要一个视觉容器承载同一主题的内容，例如把自定义图表和说明放在一张卡片里。有明确主题时加标题，已有设备信息或表格结构时优先选 Card 的对应变体。",
-    "api": "title 和 subtitle 设置可选标题与副标题。#header 自定义左上标题区域，#actions 配置右上内容，例如 Link、Text 或 Select，默认插槽放正文，#footer 放可选页脚。",
+    "api": "title 和 subtitle 设置可选标题与副标题，embedded 开启内嵌无外框模式（用于弹窗/抽屉内）。#header 自定义左上标题区域，#actions 配置右上内容，例如 Link、Text 或 Select，默认插槽放正文，#footer 放可选页脚。",
     "path": "components/basic/section-card.json"
   },
   {

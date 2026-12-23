@@ -30,7 +30,7 @@ metadata:
 
 ## 交付给研发
 
-先找实际使用的最浅页面骨架。主导航页面内由业务组件打开抽屉时可用 FirstLevelPage，仅页面需要 drawer 插槽时选 DrawerPage。已有资产优先用 props、事件和插槽配置。同一公共组件保持跨项目一致。交付前按[复用与数据边界](references/code-rules.md#研发交接)复核一次。
+先选实际使用的最浅页面骨架（主导航内由业务打开抽屉用 `FirstLevelPage`，仅页面需 `drawer` 插槽时选 `DrawerPage`）。公共组件保持跨项目源码一致：禁止修改装配后的 HOTA 公共组件源码，双语由 `installI18n` 注入 `hotaLabels` 统一驱动，业务差异通过 Props、Events、Slots 传入。按业务职责拆分独立弹窗与业务区块，避免单一“上帝弹窗”承载多项无关业务。服务层负责模拟数据生成、分页筛选、统计与成员计算并返回展示模型，页面不拉取全量表做本地计算。交付前按[研发交接](references/code-rules.md#研发交接)复核一次。
 
 ## 工程组织
 

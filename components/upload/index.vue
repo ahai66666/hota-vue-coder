@@ -4,10 +4,10 @@
       <div class="hota-upload-illustration" aria-hidden="true">
         <Icon name="file-up" size="var(--size_level14)" />
       </div>
-      <p class="hota-upload-title">{{ title }}</p>
+      <p class="hota-upload-title">{{ title ?? hotaLabels.uploadDropHint ?? '将文件拖入此处或点击导入' }}</p>
       <p v-if="description" class="hota-upload-description">{{ description }}</p>
     </template>
-    <el-button v-else size="large">{{ buttonLabel }}</el-button>
+    <el-button v-else size="large">{{ buttonLabel ?? hotaLabels.uploadSelectHint ?? '选择本地文件' }}</el-button>
   </el-upload>
   <p v-if="error" class="hota-upload-error" role="alert">{{ error }}</p>
 </template>
@@ -18,13 +18,14 @@ import { Icon } from "../../../assets/shared/icon.js";
 
 export default {
   name: "HotaUpload",
+  inject: { hotaLabels: { default: () => ({}) } },
   inheritAttrs: false,
   components: { Icon },
   props: {
     drag: Boolean,
     autoUpload: Boolean,
-    title: { type: String, default: "将文件拖入此处或点击导入" },
-    buttonLabel: { type: String, default: "选择本地文件" },
+    title: { type: String, default: undefined },
+    buttonLabel: { type: String, default: undefined },
     description: String,
     error: String,
   },

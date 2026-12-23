@@ -10,7 +10,7 @@
         <span>{{ field.value == null || field.value === "" ? emptyText : field.value }}</span>
         <el-button
           v-if="field.editable" class="hota-icon-button hota-read-only-form__edit" size="small" text
-          :aria-label="'编辑' + field.label" @click="$emit('edit', field)"
+          :aria-label="(hotaLabels.edit ?? '编辑') + field.label" @click="$emit('edit', field)"
         ><Icon name="pencil" size="1rem" color="var(--color-text-secondary)" aria-hidden="true" /></el-button>
       </dd>
     </div>
@@ -31,6 +31,7 @@ type ReadOnlyField = {
 
 export default {
   name: "ReadOnlyForm",
+  inject: { hotaLabels: { default: () => ({}) } },
   components: { Icon },
   emits: ["edit"],
   props: {

@@ -4,7 +4,7 @@
       :class="{ 'hota-data-table--resize-scrolled': resizeScrollLeft > 0 }"
       :style="{ width: '100%', '--table-resize-scroll-left': resizeScrollLeft + 'px' }"
       @scroll="releaseScrollReserve">
-      <el-table-column v-if="leading === 'index'" type="index" label="序号" :width="auxWidth ?? 64" align="center" />
+      <el-table-column v-if="leading === 'index'" type="index" :label="hotaLabels.index ?? '序号'" :width="auxWidth ?? 64" align="center" />
       <el-table-column v-else-if="leading === 'selection'" type="selection" :width="auxWidth ?? 56" align="center" />
       <slot name="columns">
         <el-table-column v-for="(column, index) in visibleColumns" :key="column.key + '-' + index"
@@ -17,7 +17,7 @@
             <TableColumnResize v-if="index > 0 && visibleColumns[index - 1].resizable !== false" previous :title="visibleColumns[index - 1].title"
               @resize="resizeColumn($event, visibleColumns[index - 1].key)" />
             <TableColumnResize v-else-if="index === 0 && leading" previous :min-width="48"
-              :title="leading === 'index' ? '序号' : '复选框'" @resize="resizeColumn($event)" />
+              :title="leading === 'index' ? (hotaLabels.index ?? '序号') : (hotaLabels.checkbox ?? '复选框')" @resize="resizeColumn($event)" />
             <TableColumnResize v-if="index === visibleColumns.length - 1 && column.resizable !== false"
               :class="{ 'hota-data-table-resize-at-end': $slots['row-actions'] }"
               :title="column.title" @resize="resizeColumn($event, column.key)" />
@@ -27,14 +27,15 @@
           </template>
         </el-table-column>
       </slot>
-      <el-table-column v-if="$slots['row-actions']" label="操作" :width="actionWidth + spareWidth(true)" fixed="right">
+      <el-table-column v-if="$slots['row-actions']" :label="hotaLabels.operation ?? '操作'" :width="actionWidth + spareWidth(true)" fixed="right">
         <template #header>
           <TableColumnResize v-if="visibleColumns.length && visibleColumns.at(-1).resizable !== false && !$slots.columns" previous
             class="hota-data-table-resize-before-operation" :title="visibleColumns.at(-1).title"
             @resize="resizeColumn($event, visibleColumns.at(-1).key)" />
           <slot name="operation-header">
-            <TableColumnSettings :columns="orderedColumns" :hidden="hidden" :show-when-fits="showColumnSettingsWhenFits"
+            <TableColumnSettings v-if="!hideColumnSettings" :columns="orderedColumns" :hidden="hidden" :show-when-fits="showColumnSettingsWhenFits"
               @toggle="toggleColumn" @move="moveColumn" />
+            <span v-else>{{ hotaLabels.operation ?? '操作' }}</span>
           </slot>
         </template>
         <template #default="scope">
@@ -42,7 +43,7 @@
         </template>
       </el-table-column>
     </el-table>
-    <TableColumnSettings v-if="!$slots['row-actions'] && !$slots.columns && table"
+    <TableColumnSettings v-if="!hideColumnSettings && !$slots['row-actions'] && !$slots.columns && table"
       class="hota-data-table__settings" label="" :table-element="table.$el"
       :columns="orderedColumns" :hidden="hidden" :show-when-fits="showColumnSettingsWhenFits"
       @toggle="toggleColumn" @move="moveColumn" />
@@ -50,7 +51,7 @@
 </template>
 
 <script lang="ts">
-import { computed, nextTick, reactive, ref, watch, onMounted, onBeforeUnmount } from "vue";
+import { computed, inject, nextTick, reactive, ref, watch, onMounted, onBeforeUnmount } from "vue";
 import type { PropType } from "vue";
 import TableColumnResize from "./column-resize.vue";
 import TableColumnSettings from "./column-settings.vue";
@@ -82,9 +83,11 @@ export default {
     leading: String as PropType<"index" | "selection">,
     actionWidth: { type: Number, default: 112 },
     showColumnSettingsWhenFits: Boolean,
+    hideColumnSettings: Boolean,
     preferenceKey: String,
   },
   setup(props, { expose }) {
+    const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
     const table = ref<TableInstance | null>(null);
     const widths = reactive<Partial<Record<string, number>>>({});
     const hidden = reactive(new Set<string>());
@@ -196,7 +199,7 @@ export default {
       clearSelection: () => table.value?.clearSelection(),
       clearSort: () => table.value?.clearSort(),
     });
-    return { table, spareWidth, displayWidth, hidden, auxWidth, orderedColumns, visibleColumns, resizeScrollLeft,
+    return { hotaLabels, table, spareWidth, displayWidth, hidden, auxWidth, orderedColumns, visibleColumns, resizeScrollLeft,
       toggleColumn, moveColumn, releaseScrollReserve, resizeColumn };
   },
 };

@@ -10,8 +10,8 @@
         text
         size="large"
         class="hota-icon-button hota-aside-block__toggle"
-        :aria-label="collapsed ? '展开导航' : '收起导航'"
-        :title="collapsed ? '展开导航' : '收起导航'"
+        :aria-label="collapsed ? (hotaLabels.expandNav ?? '展开导航') : (hotaLabels.collapseNav ?? '收起导航')"
+        :title="collapsed ? (hotaLabels.expandNav ?? '展开导航') : (hotaLabels.collapseNav ?? '收起导航')"
         :aria-expanded="!collapsed"
         @click="$emit('update:collapsed', !collapsed)"
       >
@@ -28,6 +28,7 @@ import { Icon } from "../../../assets/shared/icon.js";
 
 export default {
   name: "AsideBlock",
+  inject: { hotaLabels: { default: () => ({}) } },
   components: { HotaMenu, Icon },
   props: { collapsed: Boolean, items: Array, active: String, opened: Array },
   emits: ["update:collapsed", "select"],

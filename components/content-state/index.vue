@@ -9,9 +9,23 @@
 <script lang="ts">
 export default {
   name: "ContentState",
+  inject: { hotaLabels: { default: () => ({}) } },
   props: { state: { type: String, default: "empty", validator: (value: string) => ["initial","loading","empty","filtered","error","forbidden"].includes(value) }, message: { type: String, default: "" }, description: { type: String, default: "" }, actionLabel: { type: String, default: "" } },
   emits: ["action"],
-  computed: { defaultMessage() { return ({ initial: "开始使用", loading: "正在加载", empty: "暂无数据", filtered: "没有符合条件的结果", error: "加载失败，请重试", forbidden: "暂无查看权限" } as Record<string,string>)[this.state] || "暂无数据"; } },
+  computed: {
+    defaultMessage() {
+      const labels = this.hotaLabels;
+      const map: Record<string, string> = {
+        initial: labels.stateInitial ?? "开始使用",
+        loading: labels.stateLoading ?? "正在加载",
+        empty: labels.noData ?? "暂无数据",
+        filtered: labels.stateFiltered ?? "没有符合条件的结果",
+        error: labels.stateError ?? "加载失败，请重试",
+        forbidden: labels.stateForbidden ?? "暂无查看权限",
+      };
+      return map[this.state] || labels.noData || "暂无数据";
+    },
+  },
 };
 </script>
 <style>

@@ -42,7 +42,7 @@ export async function getRecords(query: Query) {
 
 ## 研发交接
 
-- 保留有独立设计约束、键盘行为、复杂交互或复用价值的组件。仅传固定属性的包装直接使用底层组件。统计卡默认选 statistic 并传 variant="vertical-icon" 和单位，已有 DeviceStatistic 兼容保留。共享弹窗可统一提交和错误处理，复杂表单或文件读取独立维护。按职责判断，不设数量、行数指标。
-- 公共组件不导入页面服务、业务词典或模拟记录。先传 props 或具名插槽。Select、Dialog、Pagination 可统一注入 hotaLabels，提供 all、cancel、close 文本和 selected(count) 函数。未提供时保留中文默认值。通用词条用独立的 msg.hota.*，业务状态与规则由调用端格式化。
-- 服务返回展示模型，如分类的 count 与 rows，列表的 records 与 total。演示记录生成、持久化和成员计算留在服务或 mock。设备表格默认本地分页。接口已分页时传 total、records、filterOptions，监听 query-change 的 keyword、scope、filters、sort、page、pageSize。接口模式首次自动发出查询，不重复切片。
-- 用具名计算属性解释按钮状态和标题，保持模板短小。沿用可用的格式化工具。交付前检查空值、取消、失败、翻页与跨页返回，移除无用导入和会误导使用者的样例值。说明接入接口需要替换的函数。
+- **组件拆分（按职责而非数量/行数）**：保留有独立设计规范、键盘交互或复用价值的组件；仅传固定属性的薄包装直接使用底层组件（如统计卡默认选 `statistic` 并传 `variant="vertical-icon"` 与 `unit`，已有 `DeviceStatistic` 仅作兼容保留）。弹窗按业务领域或交互职责拆分独立组件（如设备操作弹窗、分组编辑弹窗、导入弹窗、选择器弹窗各自独立），禁止将多个不相关业务塞进单一“上帝弹窗”通过大 `action` 分支分发；公共提交与错误处理通过纯函数或轻量组合逻辑复用。页面骨架按实际需求选最浅一层，不引入未使用的嵌套层。
+- **公共组件稳定复用**：HOTA 公共组件（`src/components/` 中由 `copy-assets.mjs` 装配的资产）保持跨项目源码一致，禁止为当前业务需求修改公共组件内部实现，也禁止在公共组件中导入页面服务、业务词典（`msg.<业务>.*`）或模拟记录。业务差异通过 Props、Events、Slots 扩展（如 `HeaderBlock` 的 `accountItems`、`SectionCard` / `DeviceTableCard` 的 `embedded`、`hideColumnSettings`、`emptyText`、`batchActions`）。双语项目通过 `installI18n` 自动注入 `hotaLabels`（对应 `msg.hota.ui.*`）驱动所有公共组件内置文案，无需修改公共组件源码；中文项目零配置沿用默认文案。业务页面与业务子组件新增图标统一使用 `@element-plus/icons-vue` 静态命名导入并运行 `fetch-icons.mjs`（外网 Element Plus / 内网 IconPlus），保持与公共组件内部图标解耦。
+- **UI 与 Mock 解耦**：模拟数据生成、持久化、成员归属计算、分组树/下拉枚举提取及分页筛选留在 `api/` 或 `api/mock/`，页面和组件只消费服务返回的展示模型（如 `{ count, summary }`、`{ records, total, filterOptions }`、`{ staticTree, dynamicTree }`）。禁止在 `App.vue` 或页面组件中拉取全量表并在前端计算动态分组成员、去重下拉选项或把整库对象传入 `commit(allData, job)`。数据表格优先采用远程查询契约：传入 `:total`、`:records`、`:filter-options`，监听 `@query-change`（含 `keyword`、`scope`、`filters`、`sort`、`page`、`pageSize`）调用异步查询服务，让研发替换真实接口时无需重写表格 UI 与交互。
+- **代码可读性**：保持清晰缩进与语义命名，避免压缩式单行代码、逗号连续声明、深层嵌套判断、过长模板表达式及无意义包装组件。复杂条件和动态配置（如列定义、操作按钮、弹窗标题与禁用态）提取为具名 `computed` 或独立函数；双语项目不在 `data()` 或初始化常量中固化 `t()` / `translate()`，避免切换语言失效或被迫整页重建。使用明确语义的状态码配合展示映射，不用中文展示文案做业务判断；异步切换详情或分组前先清理旧实体数据，并在有异步加载的区域按需提供加载、失败重试与空态。清理无用导入和易误导研发的演示默认值；交付或修改已有项目时，同步更新交接说明与 `src/README.md`，确保引用的服务函数与组件名与最终源码一致。

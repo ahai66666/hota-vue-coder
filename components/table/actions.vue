@@ -5,7 +5,7 @@
       <Icon :name="action.icon" size="1rem" aria-hidden="true" />
     </el-button>
     <el-dropdown v-if="overflowActions.length" trigger="click" placement="bottom-start" :popper-options="{ modifiers: [{ name: 'flip', options: { fallbackPlacements: ['bottom-end', 'top-start', 'top-end'] } }] }" @command="$emit('action', $event)">
-      <el-button size="small" class="hota-icon-button" text aria-label="更多操作" title="更多操作">
+      <el-button size="small" class="hota-icon-button" text :aria-label="hotaLabels.moreActions ?? '更多操作'" :title="hotaLabels.moreActions ?? '更多操作'">
         <Icon name="ellipsis" size="1rem" aria-hidden="true" />
       </el-button>
       <template #dropdown>
@@ -25,6 +25,7 @@ import { Icon } from "../../../assets/shared/icon.js";
 
 export default {
   name: "TableActions",
+  inject: { hotaLabels: { default: () => ({}) } },
   components: { Icon },
   props: { actions: { type: Array, required: true } },
   emits: ["action"],
