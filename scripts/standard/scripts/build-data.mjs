@@ -23,7 +23,7 @@ import {resolveSource} from './source-tools.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const TEXT_EXT = new Set(['.vue', '.js', '.mjs', '.css', '.less', '.json']);
+const TEXT_EXT = new Set(['.vue', '.ts', '.js', '.mjs', '.css', '.less', '.json']);
 
 export function collectSources(srcDir) {
   const files = [];

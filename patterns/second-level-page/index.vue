@@ -13,24 +13,22 @@
   </FirstLevelPage>
 </template>
 
-<script lang="ts">
-import type { PropType } from "vue";
+<script setup lang="ts">
 import DeviceInfoCard from "../../components/card-block/device-info-card.vue";
 import FirstLevelPage from "../first-level-page/index.vue";
 
-type DeviceOverview = {
+defineOptions({ name: "SecondLevelPage", inheritAttrs: false });
+
+interface DeviceOverview {
   name: string;
   description: string;
   tags?: readonly { id: string; label: string; color: string }[];
   fields?: readonly { id: string; label: string; value?: string | number | null }[];
-};
+}
 
-export default {
-  name: "SecondLevelPage",
-  components: { DeviceInfoCard, FirstLevelPage },
-  inheritAttrs: false,
-  props: {
-    deviceOverview: { type: Object as PropType<DeviceOverview>, required: false },
-  },
-};
+interface Props {
+  deviceOverview?: DeviceOverview;
+}
+
+defineProps<Props>();
 </script>

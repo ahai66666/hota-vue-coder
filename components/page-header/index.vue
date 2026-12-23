@@ -3,7 +3,7 @@
     <div v-if="$slots.breadcrumb" :id="titleId" class="hota-page-header__breadcrumb">
       <slot name="breadcrumb" />
     </div>
-    <el-text v-else :id="titleId" :tag="titleTag" class="hota-text-page-title">{{ title }}</el-text>
+    <ElText v-else :id="titleId" :tag="titleTag" class="hota-text-page-title">{{ title }}</ElText>
     <div v-if="!$slots.breadcrumb && ($slots.description || $slots.actions)" class="hota-page-header__trailing">
       <div v-if="$slots.description" class="hota-page-header__description"><slot name="description" /></div>
       <div v-if="$slots.actions" class="hota-page-header__actions"><slot name="actions" /></div>
@@ -11,17 +11,20 @@
   </header>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
+import { ElText } from "element-plus";
 
-export default {
+defineOptions({ name: "PageHeader" });
 
-  name: "PageHeader",
-  props: {
-    title: String,
-    titleTag: { type: String, default: "h1" },
-    titleId: String,
-  },
-};
+interface Props {
+  title?: string;
+  titleTag?: string;
+  titleId?: string;
+}
+
+withDefaults(defineProps<Props>(), {
+  titleTag: "h1",
+});
 </script>
 
 <style>

@@ -8,8 +8,22 @@
     <p v-else-if="help" class="hota-field__help">{{ help }}</p>
   </div>
 </template>
-<script lang="ts">
-export default { name: "FormField", props: { forId: { type: String, required: true }, label: { type: String, required: true }, required: { type: Boolean, default: false }, error: { type: String, default: "" }, help: { type: String, default: "" } } };
+<script setup lang="ts">
+defineOptions({ name: "FormField" });
+
+interface Props {
+  forId: string;
+  label: string;
+  required?: boolean;
+  error?: string;
+  help?: string;
+}
+
+withDefaults(defineProps<Props>(), {
+  required: false,
+  error: "",
+  help: "",
+});
 </script>
 <style>
 .hota-field { display: flex; flex-direction: column; min-width: 0; gap: var(--spacing-2); }

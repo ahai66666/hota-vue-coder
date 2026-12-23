@@ -24,16 +24,18 @@ export function installTheme(root, bilingual) {
     const f = path.join(root,'src',name)
     fs.writeFileSync(f,fn(fs.readFileSync(f,'utf8')))
   }
-  patch('main.js',s=>s.replace('app.mount(', "installI18n(app)\napp.mount(").replace("import App from", "import { installI18n } from './i18n/index.js'\nimport App from"))
+  patch('main.ts',s=>s.replace('app.mount(', "installI18n(app)\napp.mount(").replace("import App from", "import { installI18n } from './i18n/index.ts'\nimport App from"))
   patch('App.vue',s=>s.replace('</script>', `import { computed, getCurrentInstance } from 'vue'
 import { ElConfigProvider } from 'element-plus'
-import i18n, { installI18n, EP_LOCALES } from './i18n/index.js'
-installI18n(getCurrentInstance().appContext.app)
-const epLocale = computed(() => EP_LOCALES[i18n.global.locale.value])
+import i18n, { installI18n, EP_LOCALES } from './i18n/index.ts'
+import type { SupportedLocale } from './i18n/index.ts'
+const app = getCurrentInstance()?.appContext.app
+if (app) installI18n(app)
+const epLocale = computed(() => EP_LOCALES[i18n.global.locale.value as SupportedLocale])
 </script>`).replace('<Page />','<ElConfigProvider :locale="epLocale"><Page /></ElConfigProvider>'))
   const dir = path.join(root,'src/pages')
   patch('pages/'+fs.readdirSync(dir)[0]+'/index.vue',s=>{
-    s=s.replace('<script setup>',"<script setup>\nimport { useI18n } from 'vue-i18n'\nconst { t } = useI18n()")
+    s=s.replace('<script setup lang="ts">',"<script setup lang=\"ts\">\nimport { useI18n } from 'vue-i18n'\nconst { t } = useI18n()")
     const labels={'演示工作台':'app.title','输入名称搜索':'search.placeholder','查询':'search.button','名称':'table.name','状态':'table.status','更新时间':'table.updatedAt','已启用':'status.enabled','已停用':'status.disabled','加载失败':'app.loadError','重试':'app.retry'}
     for(const [label,key] of Object.entries(labels)){
       const call="t('msg.demo."+key+"')"
@@ -42,5 +44,5 @@ const epLocale = computed(() => EP_LOCALES[i18n.global.locale.value])
     }
     return s
   })
-  for(const lang of ['en','zh-cn'])patch('i18n/locales/'+lang+'.js',s=>s.replace('export default {',"export default {\n  'msg.demo.app.loadError': '"+(lang==='en'?'Loading failed':'加载失败')+"',\n  'msg.demo.app.retry': '"+(lang==='en'?'Retry':'重试')+"',"))
+  for(const lang of ['en','zh-cn'])patch('i18n/locales/'+lang+'.ts',s=>s.replace('const messages: Record<string, string> = {',"const messages: Record<string, string> = {\n  'msg.demo.app.loadError': '"+(lang==='en'?'Loading failed':'加载失败')+"',\n  'msg.demo.app.retry': '"+(lang==='en'?'Retry':'重试')+"',"))
 }

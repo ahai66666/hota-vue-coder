@@ -3,55 +3,59 @@
     :style="{ '--form-block-columns': readonly ? 4 : labelPosition === 'left' ? 1 : Math.max(1, Math.min(fields.length, 4)) }">
     <ReadOnlyForm v-if="readonly" class="hota-form-block__fields"
       :fields="fields" :label-position="labelPosition" />
-    <el-form v-else class="hota-form-block__fields" :model="modelValue" :label-position="labelPosition"
+    <ElForm v-else class="hota-form-block__fields" :model="modelValue" :label-position="labelPosition"
       :class="{ 'hota-form--wide-label-gap': labelPosition === 'left' }"
       :label-width="labelPosition === 'left' ? 'auto' : undefined" @submit.prevent>
-      <el-form-item v-for="field in fields" :key="field.id" :label="field.label" :prop="field.id"
+      <ElFormItem v-for="field in fields" :key="field.id" :label="field.label" :prop="field.id"
         :rules="field.required ? requiredRule : undefined" :error="field.error">
         <slot name="field" :field="field" :value="modelValue[field.id]"
-          :update="value => updateField(field.id, value)">
-          <el-input :model-value="modelValue[field.id] ?? ''" @update:model-value="updateField(field.id, $event)" />
+          :update="(value) => updateField(field.id, value)">
+          <ElInput :model-value="String(modelValue[field.id] ?? '')" @update:model-value="updateField(field.id, $event)" />
         </slot>
-      </el-form-item>
-    </el-form>
+      </ElFormItem>
+    </ElForm>
   </div>
 </template>
 
-<script lang="ts">
-
-import type { PropType } from "vue";
+<script setup lang="ts">
+import { ElForm, ElFormItem, ElInput } from "element-plus";
 import ReadOnlyForm from "../read-only-form/index.vue";
 
+defineOptions({ name: "FormBlock" });
+
 type FieldValue = string | number | null;
-type Field = {
+interface Field {
   id: string;
   label: string;
   value?: FieldValue;
   required?: boolean;
   error?: string;
-};
+}
 type FormValue = FieldValue | (string | number)[];
 type FormValues = Record<string, FormValue>;
 
-export default {
-  name: "FormBlock",
-  components: { ReadOnlyForm },
-  props: {
-    fields: { type: Array as PropType<readonly Field[]>, required: true },
-    modelValue: { type: Object as PropType<FormValues>, default: () => ({}) },
-    readonly: Boolean,
-    labelPosition: { type: String as PropType<"top" | "left">, default: "top" },
-  },
-  emits: ["update:modelValue"],
-  setup(props: { modelValue: FormValues }, { emit }) {
-    function updateField(id: string, value: FormValue) {
-      emit("update:modelValue", { ...props.modelValue, [id]: value });
-    }
-    // The caller validates fields while editing and supplies its own error text.
-    const requiredRule = { required: true, trigger: "submit" };
-    return { updateField, requiredRule };
-  },
-};
+interface Props {
+  fields: readonly Field[];
+  modelValue?: FormValues;
+  readonly?: boolean;
+  labelPosition?: "top" | "left";
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  modelValue: () => ({}),
+  readonly: false,
+  labelPosition: "top",
+});
+
+const emit = defineEmits<{
+  "update:modelValue": [values: FormValues];
+}>();
+
+const requiredRule = { required: true, trigger: "submit" };
+
+function updateField(id: string, value: FormValue) {
+  emit("update:modelValue", { ...props.modelValue, [id]: value });
+}
 </script>
 
 <style>

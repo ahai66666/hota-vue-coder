@@ -4,23 +4,27 @@
   </SectionCard>
 </template>
 
-<script lang="ts">
-
+<script setup lang="ts">
 import HotaSteps from "../steps/index.vue";
-import type { PropType } from "vue";
 import SectionCard from "../section-card/index.vue";
 
-type CardStep = { id: string; title: string };
+defineOptions({ name: "StepsCard" });
 
-export default {
-  name: "StepsCard",
-  components: { HotaSteps, SectionCard },
-  props: {
-    steps: { type: Array as PropType<readonly CardStep[]>, required: true },
-    active: { type: Number, default: 0 },
-    label: { type: String, default: "流程进度" },
-  },
-};
+interface CardStep {
+  id: string;
+  title: string;
+}
+
+interface Props {
+  steps: readonly CardStep[];
+  active?: number;
+  label?: string;
+}
+
+withDefaults(defineProps<Props>(), {
+  active: 0,
+  label: "流程进度",
+});
 </script>
 
 <style>

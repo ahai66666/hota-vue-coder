@@ -11,30 +11,35 @@
   </div>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
 import { computed, ref, useId } from "vue";
 import { Icon } from "../../../assets/shared/icon.js";
 
-export default {
-  name: "CollapsibleMenu",
-  components: { Icon },
-  props: {
-    label: { type: String, required: true },
-    modelValue: { type: Boolean, default: undefined },
-    controls: String,
-  },
-  emits: ["update:modelValue"],
-  setup(props, { emit }) {
-    const localExpanded = ref(false);
-    const expanded = computed(() => props.modelValue ?? localExpanded.value);
-    function toggle() {
-      const next = !expanded.value;
-      localExpanded.value = next;
-      emit("update:modelValue", next);
-    }
-    return { contentId: useId(), expanded, toggle };
-  },
-};
+defineOptions({ name: "CollapsibleMenu" });
+
+interface Props {
+  label: string;
+  modelValue?: boolean;
+  controls?: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  modelValue: undefined,
+});
+
+const emit = defineEmits<{
+  "update:modelValue": [value: boolean];
+}>();
+
+const contentId = useId();
+const localExpanded = ref(false);
+const expanded = computed(() => props.modelValue ?? localExpanded.value);
+
+function toggle() {
+  const next = !expanded.value;
+  localExpanded.value = next;
+  emit("update:modelValue", next);
+}
 </script>
 
 <style>

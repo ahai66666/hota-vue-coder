@@ -12,8 +12,20 @@
     <footer v-if="$slots.footer" class="hota-section__footer"><slot name="footer" /></footer>
   </section>
 </template>
-<script lang="ts">
-export default { name: "SectionCard", props: { embedded: Boolean, title: { type: String, default: "" }, subtitle: { type: String, default: "" } } };
+<script setup lang="ts">
+defineOptions({ name: "SectionCard" });
+
+interface Props {
+  embedded?: boolean;
+  title?: string;
+  subtitle?: string;
+}
+
+withDefaults(defineProps<Props>(), {
+  embedded: false,
+  title: "",
+  subtitle: "",
+});
 </script>
 <style>
 .hota-embedded-content {

@@ -6,15 +6,21 @@
   </SecondLevelPage>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
 import SecondLevelPage from "../second-level-page/index.vue";
 
-export default {
-  name: "ThirdLevelPage",
-  components: { SecondLevelPage },
-  inheritAttrs: false,
-  props: {
-    deviceOverview: { ...SecondLevelPage.props.deviceOverview, required: true },
-  },
-};
+defineOptions({ name: "ThirdLevelPage", inheritAttrs: false });
+
+interface DeviceOverview {
+  name: string;
+  description: string;
+  tags?: readonly { id: string; label: string; color: string }[];
+  fields?: readonly { id: string; label: string; value?: string | number | null }[];
+}
+
+interface Props {
+  deviceOverview: DeviceOverview;
+}
+
+defineProps<Props>();
 </script>

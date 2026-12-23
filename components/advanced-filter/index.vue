@@ -16,10 +16,10 @@
       <FormBlock v-model="draft" :fields="fields" label-position="top">
         <template #field="{ field, value, update }">
           <slot name="field" :field="field" :value="value" :update="update">
-            <el-date-picker v-if="field.type === 'date'" :model-value="value" type="date"
+            <ElDatePicker v-if="field.type === 'date'" :model-value="value" type="date"
               value-format="YYYY-MM-DD" :editable="false" :placeholder="selectPlaceholder"
               placement="bottom-start" style="width: 100%" @update:model-value="update" />
-            <el-time-picker v-else-if="field.type === 'time'" :model-value="value" format="HH:mm"
+            <ElTimePicker v-else-if="field.type === 'time'" :model-value="value" format="HH:mm"
               value-format="HH:mm" :editable="false" :placeholder="selectPlaceholder"
               style="width: 100%" @update:model-value="update" />
             <HotaSelect v-else :model-value="selectedOptions(value)" multiple clearable :placeholder="selectPlaceholder"
@@ -33,120 +33,137 @@
   </div>
 </template>
 
-<script lang="ts">
-
+<script setup lang="ts">
+import { computed, inject, ref, useId, watch } from "vue";
+import { ElDatePicker, ElTimePicker } from "element-plus";
 import ClosableTag from "../tag/closable-tag.vue";
 import HotaSelect from "../select/index.vue";
-import { computed, inject, ref, useId, watch } from "vue";
-import type { PropType } from "vue";
 import { Icon } from "../../../assets/shared/icon.js";
 import ButtonActions from "../button-actions/index.vue";
 import FormBlock from "../form-block/index.vue";
 
+defineOptions({ name: "AdvancedFilter" });
+
 type FilterOption = string | number;
 type FilterValue = FilterOption | FilterOption[] | null;
 type FilterValues = Record<string, FilterValue>;
-type FilterField = {
+interface FilterField {
   id: string;
   label: string;
   type?: "select" | "date" | "time";
   options?: readonly { label: string; value: string | number }[];
-};
+}
 
-export default {
-  name: "AdvancedFilter",
-  components: { ClosableTag, HotaSelect, ButtonActions, FormBlock, Icon },
-  props: {
-    label: { type: String, default: undefined },
-    fields: { type: Array as PropType<readonly FilterField[]>, required: true },
-    modelValue: { type: Object as PropType<FilterValues | null>, default: () => ({}) },
-    defaults: { type: Object as PropType<FilterValues>, default: () => ({}) },
+interface Props {
+  label?: string;
+  fields: readonly FilterField[];
+  modelValue?: FilterValues | null;
+  defaults?: FilterValues;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  modelValue: () => ({}),
+  defaults: () => ({}),
+});
+
+const emit = defineEmits<{
+  "update:modelValue": [values: FilterValues];
+  apply: [values: FilterValues];
+  save: [values: FilterValues];
+  reset: [values: FilterValues];
+}>();
+
+const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
+const panelId = useId();
+const trigger = ref<HTMLButtonElement | null>(null);
+const expanded = ref(false);
+const draft = ref<FilterValues>({ ...props.modelValue });
+const resolvedLabel = computed(() => props.label ?? hotaLabels.advancedFilter ?? "高级筛选");
+const selectPlaceholder = computed(() => hotaLabels.selectPlaceholder ?? "请选择");
+
+function selectedOptions(value: FilterValue | undefined): FilterOption[] {
+  if (Array.isArray(value)) return value;
+  return value == null || value === "" ? [] : [value];
+}
+
+const selectedFields = computed(() =>
+  props.fields.flatMap(({ id, options }) =>
+    selectedOptions(props.modelValue?.[id]).map((value) => ({
+      id,
+      value,
+      key: JSON.stringify([id, value]),
+      label: String(options?.find((option) => option.value === value)?.label ?? value),
+    })),
+  ),
+);
+
+watch(
+  () => props.modelValue,
+  (value) => {
+    draft.value = { ...value };
   },
-  emits: ["update:modelValue", "apply", "save", "reset"],
-  setup(props, { emit }) {
-    const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
-    const panelId = useId();
-    const trigger = ref<HTMLButtonElement | null>(null);
-    const expanded = ref(false);
-    const draft = ref<FilterValues>({ ...props.modelValue });
-    const resolvedLabel = computed(() => props.label ?? hotaLabels.advancedFilter ?? "高级筛选");
-    const selectPlaceholder = computed(() => hotaLabels.selectPlaceholder ?? "请选择");
-    function selectedOptions(value: FilterValue | undefined) {
-      if (Array.isArray(value)) return value;
-      return value == null || value === "" ? [] : [value];
-    }
+  { deep: true },
+);
 
-    const selectedFields = computed(() => props.fields.flatMap(({ id, options }) =>
-      selectedOptions(props.modelValue?.[id]).map(value => ({
-        id, value, key: JSON.stringify([id, value]),
-        label: String(options?.find(option => option.value === value)?.label ?? value),
-      })),
-    ));
+const primaryAction = computed(() => ({ id: "apply", label: hotaLabels.confirm ?? "确定" }));
+const secondaryActions = computed(() => [
+  { id: "save", label: hotaLabels.saveFilter ?? "保存筛选条件" },
+  { id: "reset", label: hotaLabels.reset ?? "重置" },
+]);
 
-    watch(() => props.modelValue, value => {
-      draft.value = { ...value };
-    }, { deep: true });
-    const primaryAction = computed(() => ({ id: "apply", label: hotaLabels.confirm ?? "确定" }));
-    const secondaryActions = computed(() => [
-      { id: "save", label: hotaLabels.saveFilter ?? "保存筛选条件" },
-      { id: "reset", label: hotaLabels.reset ?? "重置" },
-    ]);
+function configuredValues(values: FilterValues | null): FilterValues {
+  return Object.fromEntries(
+    props.fields.map(({ id, type }) => {
+      const value = values?.[id] ?? null;
+      return [id, type === "date" || type === "time" ? value : [...selectedOptions(value)]];
+    }),
+  );
+}
 
-    function configuredValues(values: FilterValues | null) {
-      return Object.fromEntries(props.fields.map(({ id, type }) => {
-        const value = values?.[id] ?? null;
-        return [id, type === "date" || type === "time" ? value : [...selectedOptions(value)]];
-      }));
-    }
+function toggle() {
+  if (expanded.value) {
+    close();
+    return;
+  }
+  expanded.value = true;
+}
 
-    function toggle() {
-      if (expanded.value) {
-        close();
-        return;
-      }
-      expanded.value = true;
-    }
+function close() {
+  if (!expanded.value) return;
+  expanded.value = false;
+  trigger.value?.focus();
+}
 
-    function close() {
-      if (!expanded.value) return;
-      expanded.value = false;
-      trigger.value?.focus();
-    }
+function applyValues(values: FilterValues) {
+  draft.value = values;
+  emit("update:modelValue", values);
+  emit("apply", { ...values });
+}
 
-    function applyValues(values: FilterValues) {
-      draft.value = values;
-      emit("update:modelValue", values);
-      emit("apply", { ...values });
-    }
+function removeSelection(id: string, value: FilterOption) {
+  const values = configuredValues(props.modelValue ?? null);
+  const original = values[id];
+  values[id] = Array.isArray(original) ? original.filter((item) => item !== value) : null;
+  applyValues(values);
+  trigger.value?.focus();
+}
 
-    function removeSelection(id: string, value: FilterOption) {
-      const values = configuredValues(props.modelValue);
-      const original = values[id];
-      values[id] = Array.isArray(original) ? original.filter(item => item !== value) : null;
-      applyValues(values);
-      trigger.value?.focus();
-    }
-
-    function handleAction(action: string) {
-      if (action === "reset") {
-        draft.value = configuredValues(props.defaults);
-        emit("reset", { ...draft.value });
-        return;
-      }
-      const values = configuredValues(draft.value);
-      if (action === "save") {
-        emit("save", values);
-        return;
-      }
-      if (action === "apply") {
-        applyValues(values);
-        close();
-      }
-    }
-
-    return { hotaLabels, resolvedLabel, selectPlaceholder, panelId, trigger, expanded, draft, selectedFields, primaryAction, secondaryActions, toggle, close, selectedOptions, removeSelection, handleAction };
-  },
-};
+function handleAction(action: string) {
+  if (action === "reset") {
+    draft.value = configuredValues(props.defaults);
+    emit("reset", { ...draft.value });
+    return;
+  }
+  const values = configuredValues(draft.value);
+  if (action === "save") {
+    emit("save", values);
+    return;
+  }
+  if (action === "apply") {
+    applyValues(values);
+    close();
+  }
+}
 </script>
 
 <style>

@@ -2,8 +2,9 @@
 
 ## 拆分与状态
 页面放在 `src/pages/<Page>/index.vue`，视图专用的子组件放在同目录 `components/`；入口负责布局与协调。筛选、列表、详情等独立区域按职责拆开。简单页允许单文件，较长文件先审视职责，不为凑层数创建空模块。重复卡片、菜单和字段用配置与循环，使用稳定业务 key。
+所有 Vue 组件统一使用 Composition API + `<script setup lang="ts">`：Props 用 `interface Props` + `defineProps<Props>()`（需要默认值时配 `withDefaults`），Emits 用命名元组 `defineEmits<{ 'update:modelValue': [value: boolean]; confirm: [id: string] }>()`，并用 `emit()` 触发事件；避免 Options API（`export default { data() {}, methods: {} }`）和无参数类型的数组 `defineEmits([...])`。业务服务、Mock、工具与国际化配置统一使用 `.ts`，为数据结构、查询参数与返回值提供简洁明确的类型，避免滥用 `any` 或 `@ts-ignore`。
+样式统一使用原生 CSS + CSS Variables（不再使用 Less/Sass）；页面私有样式优先 `<style scoped>`，公共主题与浮层样式保持合理作用域与独有前缀（如 `hota-query__*`），避免 `.title`、`.content`、`button` 等未限定选择器。页面不覆盖 Element Plus 内部类与 `--el-*`；公共皮肤只在技能维护任务中变更。
 相邻组件用 props/emits；局部跨层可用 provide/inject。实例专有草稿在组件内创建，跨页面共享才进入 context。不要把实体表单做成意外共享的模块单例。
-CSS 为全局：每个组件使用独有根类及前缀（如 hota-query__*），避免 .title、.content、button 等未限定选择器。页面不覆盖 Element Plus 内部类与 --el-*；公共皮肤只在技能维护任务中变更。明确视觉需求的项目例外应局限到本项目并记录原因。
 
 ## 服务与演示数据
 - 可替换业务记录、指标、图表数据通过 Promise 服务函数获取。跨页服务放 `src/api/`，单页服务放 `src/pages/<Page>/api/`，mock 放对应的 `api/mock/`，由服务消费。静态菜单、按钮和枚举映射无需假 API。

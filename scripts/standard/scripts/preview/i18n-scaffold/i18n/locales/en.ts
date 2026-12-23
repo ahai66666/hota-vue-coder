@@ -1,5 +1,5 @@
-// 词典（en）：与 zh-cn.js 保持同一 key 集
-export default {
+// 词典（en）：与 zh-cn.ts 保持同一 key 集
+const messages: Record<string, string> = {
   'msg.hota.ui.all': 'All',
   'msg.hota.ui.cancel': 'Cancel',
   'msg.hota.ui.close': 'Close',
@@ -91,3 +91,5 @@ export default {
   'msg.demo.status.disabled': 'Disabled',
   'msg.demo.empty.description': 'No data',
 }
+
+export default messages

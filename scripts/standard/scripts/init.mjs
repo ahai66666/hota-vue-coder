@@ -114,16 +114,17 @@ mkdirSync(join(srcDir, 'pages', pageName, 'components'), { recursive: true });
 // ---------- 5. starter page + app shell ----------
 writeFileSync(
   join(srcDir, 'pages', pageName, 'index.vue'),
-  `<script setup>
+  `<script setup lang="ts">
 // ${pageName} — 页面主组件（交付入口；真实工程中由路由挂载）
 // 文案默认直接写中文。用户要求国际化时才 key 化（按需能力，参考实现由生成方提供）。
 import { ref, onMounted, onUnmounted } from 'vue'
 import { ElButton, ElInput, ElPagination, ElTable, ElTableColumn, ElTag, ElAlert } from 'element-plus'
 import { Search } from '@element-plus/icons-vue'
-import { getDeviceList } from '../../api/demo.js'
+import { getDeviceList } from '../../api/demo.ts'
+import type { DemoDevice } from '../../api/demo.ts'
 
 const keyword = ref('')
-const list = ref([])
+const list = ref<DemoDevice[]>([])
 const total = ref(0)
 const page = ref(1)
 const pageSize = ref(10)
@@ -133,7 +134,7 @@ let requestSeq = 0
 onUnmounted(() => { requestSeq++ })
 
 // 数据一律经服务层（src/api/）获取，页面不直接接触 mock 数据文件
-const fetchList = async () => {
+const fetchList = async (): Promise<void> => {
   const seq = ++requestSeq
   loading.value = true
   loadError.value = ''
@@ -143,18 +144,18 @@ const fetchList = async () => {
     list.value = res.list
     total.value = res.total
   } catch (error) {
-    if (seq === requestSeq) loadError.value = error.message || '加载失败'
+    if (seq === requestSeq) loadError.value = (error as Error)?.message || '加载失败'
   } finally {
     if (seq === requestSeq) loading.value = false
   }
 }
 
-const onSearch = () => {
+const onSearch = (): void => {
   page.value = 1
   fetchList()
 }
 
-const statusText = (status) => (status === 'enabled' ? '已启用' : '已停用')
+const statusText = (status: DemoDevice['status']): string => (status === 'enabled' ? '已启用' : '已停用')
 
 onMounted(fetchList)
 </script>
@@ -200,7 +201,7 @@ onMounted(fetchList)
   </div>
 </template>
 
-<style scoped lang="less">
+<style scoped>
 .page-root {
   min-height: 100%;
   padding: var(--spacing-6);
@@ -208,11 +209,11 @@ onMounted(fetchList)
 
 .page-header {
   margin-bottom: var(--spacing-4);
+}
 
-  .page-title {
-    font: var(--font-headline-2);
-    color: var(--color-text-primary);
-  }
+.page-title {
+  font: var(--font-headline-2);
+  color: var(--color-text-primary);
 }
 
 .search-bar {
@@ -220,11 +221,11 @@ onMounted(fetchList)
   flex-wrap: wrap;
   gap: var(--spacing-3);
   margin-bottom: var(--spacing-4);
+}
 
-  .search-input {
-    width: 240px;
-    max-width: 100%;
-  }
+.search-input {
+  width: 240px;
+  max-width: 100%;
 }
 
 .table {
@@ -242,7 +243,7 @@ onMounted(fetchList)
 
 writeFileSync(
   join(srcDir, 'App.vue'),
-  `<script setup>
+  `<script setup lang="ts">
 // 应用壳：只挂载目标页面（交付入口；真实工程中由路由/布局替换）
 // 无内置切换 UI —— 国际化按需启用，用户要求时在此接入，
 // 装配与参考实现由生成方提供，UI 形态按用户描述决定。

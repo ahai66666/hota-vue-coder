@@ -1,5 +1,5 @@
 // 词典（zh-cn）：扁平 key，命名 msg.{页面}.{分类}.{语义}
-export default {
+const messages: Record<string, string> = {
   'msg.hota.ui.all': '全部',
   'msg.hota.ui.cancel': '取消',
   'msg.hota.ui.close': '关闭',
@@ -91,3 +91,5 @@ export default {
   'msg.demo.status.disabled': '已停用',
   'msg.demo.empty.description': '暂无数据',
 }
+
+export default messages

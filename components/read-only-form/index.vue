@@ -8,39 +8,46 @@
       <dt class="hota-read-only-form__label">{{ field.label }}</dt>
       <dd class="hota-read-only-form__value" :class="{ 'hota-read-only-form__value--editable': field.editable }">
         <span>{{ field.value == null || field.value === "" ? emptyText : field.value }}</span>
-        <el-button
+        <ElButton
           v-if="field.editable" class="hota-icon-button hota-read-only-form__edit" size="small" text
-          :aria-label="(hotaLabels.edit ?? '编辑') + field.label" @click="$emit('edit', field)"
-        ><Icon name="pencil" size="1rem" color="var(--color-text-secondary)" aria-hidden="true" /></el-button>
+          :aria-label="(hotaLabels.edit ?? '编辑') + field.label" @click="emit('edit', field)"
+        ><Icon name="pencil" size="1rem" color="var(--color-text-secondary)" aria-hidden="true" /></ElButton>
       </dd>
     </div>
   </dl>
 </template>
 
-<script lang="ts">
-
-import type { PropType } from "vue";
+<script setup lang="ts">
+import { inject } from "vue";
+import { ElButton } from "element-plus";
 import { Icon } from "../../../assets/shared/icon.js";
 
-type ReadOnlyField = {
+defineOptions({ name: "ReadOnlyForm" });
+
+interface ReadOnlyField {
   id: string;
   label: string;
   value?: string | number | null;
   editable?: boolean;
-};
+}
 
-export default {
-  name: "ReadOnlyForm",
-  inject: { hotaLabels: { default: () => ({}) } },
-  components: { Icon },
-  emits: ["edit"],
-  props: {
-    fields: { type: Array as PropType<readonly ReadOnlyField[]>, required: true },
-    labelPosition: { type: String, default: "top", validator: (value: string) => value === "top" || value === "left" },
-    labelWidth: String,
-    emptyText: { type: String, default: "—" },
-  },
-};
+interface Props {
+  fields: readonly ReadOnlyField[];
+  labelPosition?: "top" | "left";
+  labelWidth?: string;
+  emptyText?: string;
+}
+
+withDefaults(defineProps<Props>(), {
+  labelPosition: "top",
+  emptyText: "—",
+});
+
+const emit = defineEmits<{
+  edit: [field: ReadOnlyField];
+}>();
+
+const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
 </script>
 
 <style>

@@ -1,12 +1,12 @@
 <template>
   <div class="hota-first-level-page">
-    <HeaderBlock :account-name="accountName" :account-items="accountItems" @account-click="$emit('account-click')"
-      @account-command="$emit('account-command', $event)">
+    <HeaderBlock :account-name="accountName" :account-items="accountItems" @account-click="emit('account-click')"
+      @account-command="emit('account-command', $event)">
       <template v-if="$slots.logo" #logo><slot name="logo" /></template>
       <template v-if="$slots['header-actions']" #actions><slot name="header-actions" /></template>
     </HeaderBlock>
     <div class="hota-first-level-page__body" :class="{ 'hota-first-level-page__body--collapsed': collapsed, 'hota-first-level-page__body--with-footer': $slots['main-footer'] }">
-      <AsideBlock :items="menuItems" :active="activeMenu" :opened="openedMenus" @select="$emit('menu-select', $event)" class="hota-first-level-page__aside" :collapsed="collapsed" @update:collapsed="$emit('update:collapsed', $event)">
+      <AsideBlock :items="menuItems" :active="activeMenu" :opened="openedMenus" @select="emit('menu-select', $event)" class="hota-first-level-page__aside" :collapsed="collapsed" @update:collapsed="emit('update:collapsed', $event)">
         <template v-if="$slots.navigation" #default="scope"><slot name="navigation" v-bind="scope" /></template>
       </AsideBlock>
       <section class="hota-first-level-page__main" :aria-labelledby="titleId">
@@ -26,28 +26,53 @@
   </div>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
 import { useId } from "vue";
 import HeaderBlock from "../../components/header-block/index.vue";
 import AsideBlock from "../../components/aside-block/index.vue";
 import PageHeader from "../../components/page-header/index.vue";
 
-export default {
-  name: "FirstLevelPage",
-  components: { HeaderBlock, AsideBlock, PageHeader },
-  props: {
-    menuItems: Array, activeMenu: String, openedMenus: Array,
-    title: { type: String, required: true },
-    titleTag: { type: String, default: "h1" },
-    collapsed: Boolean,
-    accountName: String,
-    accountItems: Array,
-  },
-  emits: ["menu-select", "update:collapsed", "account-click", "account-command"],
-  setup() {
-    return { titleId: useId() };
-  },
-};
+defineOptions({ name: "FirstLevelPage" });
+
+interface MenuItem {
+  id: string;
+  label: string;
+  icon?: string;
+  disabled?: boolean;
+  children?: readonly MenuItem[];
+}
+
+interface AccountMenuItem {
+  command: string;
+  label: string;
+}
+
+interface Props {
+  menuItems?: readonly MenuItem[];
+  activeMenu?: string;
+  openedMenus?: readonly string[];
+  title: string;
+  titleTag?: string;
+  collapsed?: boolean;
+  accountName?: string;
+  accountItems?: readonly AccountMenuItem[];
+}
+
+withDefaults(defineProps<Props>(), {
+  menuItems: () => [],
+  openedMenus: () => [],
+  titleTag: "h1",
+  collapsed: false,
+});
+
+const emit = defineEmits<{
+  "menu-select": [id: string];
+  "update:collapsed": [value: boolean];
+  "account-click": [];
+  "account-command": [command: string];
+}>();
+
+const titleId = useId();
 </script>
 
 <style>

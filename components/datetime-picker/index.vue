@@ -1,10 +1,16 @@
 <template>
-  <el-date-picker :type="type" placement="bottom-start" :fallback-placements="['top-start']" />
+  <ElDatePicker :type="type" placement="bottom-start" :fallback-placements="['top-start']" />
 </template>
-<script lang="ts">
+<script setup lang="ts">
+import { ElDatePicker } from "element-plus";
 
-export default {
-name: "HotaDateTimePicker", props: {
-  type: { type: String, default: "datetime", validator: value => ["datetime", "datetimerange"].includes(value) },
-} };
+defineOptions({ name: "HotaDateTimePicker" });
+
+interface Props {
+  type?: "datetime" | "datetimerange";
+}
+
+withDefaults(defineProps<Props>(), {
+  type: "datetime",
+});
 </script>

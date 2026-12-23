@@ -1,56 +1,57 @@
 <template>
-  <el-scrollbar class="hota-card-group-columns" view-class="hota-card-group-columns__layout"
+  <ElScrollbar class="hota-card-group-columns" view-class="hota-card-group-columns__layout"
     :class="{ 'hota-card-group-columns--fill': fillHeight }"
     :always="activeScrollbar === 'group'" :data-scrolling="activeScrollbar === 'group' || undefined"
     @scroll="showScrollbar('group')" @pointerleave="hideScrollbar('group')">
-    <el-scrollbar class="hota-card-group-columns__column hota-card-group-columns__column--left"
+    <ElScrollbar class="hota-card-group-columns__column hota-card-group-columns__column--left"
       view-class="hota-card-group-columns__stack hota-card-group-columns__stack--left"
       :always="activeScrollbar === 'left'" :data-scrolling="activeScrollbar === 'left' || undefined"
       @scroll="showScrollbar('left')" @pointerleave="hideScrollbar('left')">
       <slot name="left" />
-    </el-scrollbar>
-    <el-scrollbar class="hota-card-group-columns__column" view-class="hota-card-group-columns__stack"
+    </ElScrollbar>
+    <ElScrollbar class="hota-card-group-columns__column" view-class="hota-card-group-columns__stack"
       :always="activeScrollbar === 'right'" :data-scrolling="activeScrollbar === 'right' || undefined"
       @scroll="showScrollbar('right')" @pointerleave="hideScrollbar('right')">
       <slot name="right-top" />
       <slot name="right-bottom" />
-    </el-scrollbar>
-  </el-scrollbar>
+    </ElScrollbar>
+  </ElScrollbar>
 </template>
 
-<script lang="ts">
-
+<script setup lang="ts">
 import { onBeforeUnmount, ref, watch } from "vue";
+import { ElScrollbar } from "element-plus";
+
+defineOptions({ name: "CardGroupColumns" });
 
 type ScrollRegion = "group" | "left" | "right";
 
-export default {
+interface Props {
+  fillHeight?: boolean;
+}
 
-  name: "CardGroupColumns",
-  props: { fillHeight: Boolean },
-  setup(props) {
-    const activeScrollbar = ref<ScrollRegion | null>(null);
-    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+const props = withDefaults(defineProps<Props>(), {
+  fillHeight: false,
+});
 
-    function hideScrollbar(region?: ScrollRegion) {
-      if (region && activeScrollbar.value !== region) return;
-      clearTimeout(hideTimer);
-      activeScrollbar.value = null;
-    }
+const activeScrollbar = ref<ScrollRegion | null>(null);
+let hideTimer: ReturnType<typeof setTimeout> | undefined;
 
-    function showScrollbar(region: ScrollRegion) {
-      if (!props.fillHeight) return;
-      clearTimeout(hideTimer);
-      activeScrollbar.value = region;
-      hideTimer = setTimeout(() => hideScrollbar(region), 800);
-    }
+function hideScrollbar(region?: ScrollRegion) {
+  if (region && activeScrollbar.value !== region) return;
+  clearTimeout(hideTimer);
+  activeScrollbar.value = null;
+}
 
-    watch(() => props.fillHeight, () => hideScrollbar());
-    onBeforeUnmount(() => hideScrollbar());
+function showScrollbar(region: ScrollRegion) {
+  if (!props.fillHeight) return;
+  clearTimeout(hideTimer);
+  activeScrollbar.value = region;
+  hideTimer = setTimeout(() => hideScrollbar(region), 800);
+}
 
-    return { activeScrollbar, hideScrollbar, showScrollbar };
-  },
-};
+watch(() => props.fillHeight, () => hideScrollbar());
+onBeforeUnmount(() => hideScrollbar());
 </script>
 
 <style>

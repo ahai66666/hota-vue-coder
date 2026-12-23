@@ -23,8 +23,6 @@ function follow(target) {
   if(layout.output(target)!==target && fs.existsSync(path.join(root,target)))throw Error('Existing nested component: '+target+' — migrate it before copying')
   assertNoLinks(root,out)
   let body=read(src)
-  if(target.endsWith('.vue'))body=body.replace(/<script lang="ts">([\s\S]*?)<\/script>/g,(_,code)=>
-    '<script>\n'+stripTypeScriptTypes(code,{mode:'transform'}).trim()+'\n</script>')
   const imports=body
   body=layout.rewrite(target,body)
   body=body.replace(/(["'])(?:\.\.\/)+assets\/shared\/icon\.js\1/g,()=>JSON.stringify(slash(path.relative(path.dirname(out),path.join(root,'src/assets/icon.js')))))

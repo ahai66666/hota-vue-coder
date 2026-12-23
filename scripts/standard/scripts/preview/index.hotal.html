@@ -110,7 +110,7 @@
                     // 类型取自真实扩展名；.js 按 .mjs 处理 —— sfc-loader 只对 .mjs 走 ESM 解析，
                     // 而 Vite 语义中 src/ 下 .js 本就是 ESM，此处映射使预览与真实工程一致
                     var type = clean.slice(clean.lastIndexOf("."));
-                    if (type === ".js") type = ".mjs";
+                    if (type === ".js" || type === ".ts") type = ".mjs";
                     // 契约要求 getContentData 返回 Promise（部分调用链直接 .then）
                     return Promise.resolve({ getContentData: function () { return Promise.resolve(content); }, type: type });
                 },
@@ -153,10 +153,10 @@
                 // Icon barrel: if /src/assets/icons/index.js exists, pre-load it
                 // and create a Proxy that merges barrel exports with EP icons.
                 // Hit → company SVG (dual-theme CSS switch); miss → EP original.
-                var barrelSrc = SRC["/src/assets/icons/index.js"];
+                var barrelPath = SRC["/src/assets/icons/index.ts"] ? "/src/assets/icons/index.ts" : (SRC["/src/assets/icons/index.js"] ? "/src/assets/icons/index.js" : null);
                 var initPromise;
-                if (barrelSrc) {
-                    initPromise = window["vue3-sfc-loader"].loadModule("/src/assets/icons/index.js", options)
+                if (barrelPath) {
+                    initPromise = window["vue3-sfc-loader"].loadModule(barrelPath, options)
                         .then(function (barrel) {
                             options.moduleCache["@element-plus/icons-vue"] = new Proxy(ElementPlusIconsVue, {
                                 get: function (target, prop) {

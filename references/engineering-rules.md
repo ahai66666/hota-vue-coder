@@ -145,7 +145,7 @@ ElMessage.success('查询成功')
 
 ### 规则 10.2：中英文文件独立且key成对一致
 
-词典分别放src/i18n/locales/zh-cn.js与en.js，同一key表示同一语义且两边都提供翻译；按msg.模块.分类.语义命名，至少3个点。词典过大时才按模块拆分，由语言入口聚合，遵循800行审视约定。不生成两套Vue页面，不在组件里写locale条件大对象。
+词典分别放 `src/i18n/locales/zh-cn.ts` 与 `en.ts`，同一key表示同一语义且两边都提供翻译；按 `msg.模块.分类.语义` 命名，至少3个点。词典过大时才按模块拆分，由语言入口聚合，遵循800行审视约定。不生成两套Vue页面，不在组件里写locale条件大对象。
 
 公共安装接线复用i18n-scaffold；demo词典应按业务更新。安装必须先于useI18n与mount，语言状态只使用i18n的响应式locale；不复制一份locale状态。导航、校验、提示、空态、aria-label及图表界面文案都按适用场景覆盖。Element Plus内置文案通过ElConfigProvider跟随locale。中文回落不能当作英文已完成。
 

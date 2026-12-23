@@ -21,45 +21,48 @@
   </SecondLevelPage>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
 import { inject } from "vue";
-import type { PropType } from "vue";
 import ButtonActions from "../../components/button-actions/index.vue";
 import StepsCard from "../../components/card-block/steps-card.vue";
 import SectionCard from "../../components/section-card/index.vue";
 import SecondLevelPage from "../second-level-page/index.vue";
 
-type TaskStep = { id: string; title: string };
+defineOptions({ name: "StepTask", inheritAttrs: false });
 
-export default {
-  name: "StepTask",
-  components: { ButtonActions, SecondLevelPage, StepsCard, SectionCard },
-  inheritAttrs: false,
-  props: {
-    steps: {
-      type: Array as PropType<readonly TaskStep[]>,
-      required: true,
-      validator: (steps: readonly TaskStep[]) => steps.length >= 2,
-    },
-    active: { type: Number, default: 0 },
-    nextDisabled: Boolean,
-    submitLabel: { type: String, default: undefined },
-  },
-  emits: ["update:active", "submit"],
-  setup(props, { emit }) {
-    const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
-    function navigateStep(action: string) {
-      if (action === "back" && props.active > 0) {
-        emit("update:active", props.active - 1);
-        return;
-      }
-      if (action !== "next" || props.nextDisabled) return;
-      if (props.active === props.steps.length - 1) emit("submit");
-      else emit("update:active", props.active + 1);
-    }
-    return { hotaLabels, navigateStep };
-  },
-};
+interface TaskStep {
+  id: string;
+  title: string;
+}
+
+interface Props {
+  steps: readonly TaskStep[];
+  active?: number;
+  nextDisabled?: boolean;
+  submitLabel?: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  active: 0,
+  nextDisabled: false,
+});
+
+const emit = defineEmits<{
+  "update:active": [value: number];
+  submit: [];
+}>();
+
+const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
+
+function navigateStep(action: string) {
+  if (action === "back" && props.active > 0) {
+    emit("update:active", props.active - 1);
+    return;
+  }
+  if (action !== "next" || props.nextDisabled) return;
+  if (props.active === props.steps.length - 1) emit("submit");
+  else emit("update:active", props.active + 1);
+}
 </script>
 
 <style>

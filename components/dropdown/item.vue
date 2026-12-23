@@ -1,14 +1,22 @@
 <template>
-  <el-dropdown-item>
+  <ElDropdownItem>
     <span class="hota-dropdown-item__content">
       <Icon v-if="icon" :name="icon" size="var(--size_level8)" aria-hidden="true" />
       <slot />
     </span>
-  </el-dropdown-item>
+  </ElDropdownItem>
 </template>
-<script lang="ts">
+<script setup lang="ts">
+import { ElDropdownItem } from "element-plus";
 import { Icon } from "../../../assets/shared/icon.js";
-export default { name: "HotaDropdownItem", components: { Icon }, props: { icon: String } };
+
+defineOptions({ name: "HotaDropdownItem" });
+
+interface Props {
+  icon?: string;
+}
+
+defineProps<Props>();
 </script>
 <style>
 .hota-dropdown-item__content {

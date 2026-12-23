@@ -1,52 +1,60 @@
 <template>
-  <form class="hota-search-form" role="search" :aria-label="resolvedLabel" @submit.prevent="$emit('search', modelValue, scope)">
+  <form class="hota-search-form" role="search" :aria-label="resolvedLabel" @submit.prevent="emit('search', modelValue, scope)">
     <div :class="{ 'hota-composite-search': scopes.length }">
       <HotaSelect v-if="scopes.length" :model-value="scope" class="hota-search-scope" :aria-label="hotaLabels.searchScope ?? '搜索范围'"
-        popper-class="hota-search-scope-menu" @update:model-value="$emit('update:scope', $event)">
-        <el-option v-for="option in scopes" :key="option.value" :label="option.label" :value="option.value" />
+        popper-class="hota-search-scope-menu" @update:model-value="emit('update:scope', String($event ?? ''))">
+        <ElOption v-for="option in scopes" :key="option.value" :label="option.label" :value="option.value" />
       </HotaSelect>
-      <el-input :model-value="modelValue" class="hota-search-input" :aria-label="resolvedLabel"
+      <ElInput :model-value="modelValue" class="hota-search-input" :aria-label="resolvedLabel"
         :placeholder="resolvedPlaceholder" clearable
-        @update:model-value="$emit('update:modelValue', $event)" @clear="$emit('clear')">
+        @update:model-value="emit('update:modelValue', $event)" @clear="emit('clear')">
         <template #suffix>
-          <el-button size="small" text class="hota-icon-button" native-type="submit" :aria-label="hotaLabels.search ?? '搜索'">
+          <ElButton size="small" text class="hota-icon-button" native-type="submit" :aria-label="hotaLabels.search ?? '搜索'">
             <Icon name="search" size="var(--size_level8)" :stroke-width="1.5" aria-hidden="true" />
-          </el-button>
+          </ElButton>
         </template>
-      </el-input>
+      </ElInput>
     </div>
   </form>
 </template>
 
-<script lang="ts">
-
+<script setup lang="ts">
+import { computed, inject } from "vue";
+import { ElButton, ElInput, ElOption } from "element-plus";
 import HotaSelect from "../select/index.vue";
-import type { PropType } from "vue";
 import { Icon } from "../../../assets/shared/icon.js";
 
-type SearchScope = { label: string; value: string };
+defineOptions({ name: "SearchInput" });
 
-export default {
-  name: "SearchInput",
-  inject: { hotaLabels: { default: () => ({}) } },
-  components: { HotaSelect, Icon },
-  props: {
-    modelValue: { type: String, default: "" },
-    label: { type: String, default: undefined },
-    placeholder: { type: String, default: undefined },
-    scope: { type: String, default: "" },
-    scopes: { type: Array as PropType<readonly SearchScope[]>, default: () => [] },
-  },
-  emits: ["update:modelValue", "update:scope", "search", "clear"],
-  computed: {
-    resolvedLabel() {
-      return this.label ?? this.hotaLabels.keywordSearch ?? "关键词搜索";
-    },
-    resolvedPlaceholder() {
-      return this.placeholder ?? this.hotaLabels.searchPlaceholder ?? "请输入搜索关键词";
-    },
-  },
-};
+interface SearchScope {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  modelValue?: string;
+  label?: string;
+  placeholder?: string;
+  scope?: string;
+  scopes?: readonly SearchScope[];
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  modelValue: "",
+  scope: "",
+  scopes: () => [],
+});
+
+const emit = defineEmits<{
+  "update:modelValue": [value: string];
+  "update:scope": [value: string];
+  search: [keyword: string, scope: string];
+  clear: [];
+}>();
+
+const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
+const resolvedLabel = computed(() => props.label ?? hotaLabels.keywordSearch ?? "关键词搜索");
+const resolvedPlaceholder = computed(() => props.placeholder ?? hotaLabels.searchPlaceholder ?? "请输入搜索关键词");
 </script>
 
 <style>

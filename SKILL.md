@@ -26,7 +26,7 @@ metadata:
 3. 阅读[代码规则](references/engineering-rules.md)中相关章节。按上方三类索引选型。截图还原查[还原说明](references/reference-reconstruction.md)。视觉以 HOTA Token、皮肤和单项规范为准。
 4. 对每个业务动作运行 node scripts/query-assets.mjs "业务短语"，仅打开匹配的 JSON，说明选中资产的用途、内置能力和业务层负责的事件。先选 Pattern，再选 Block，最后补组件。装配用 node scripts/copy-assets.mjs --dir "<工程>" --assets drawer-page,device-table-card --check，确认后去掉 --check。使用具体说明 id 或 src/... 单文件路径。保留已有定制。直接控件按 Element Plus 导入，不生成纯转发文件。
 5. 完成页面后，新增或变更图标时运行 node scripts/fetch-icons.mjs --dir "<工程>"。使用 @element-plus/icons-vue 的静态命名导入。内网探测 IconPlus，命中后保存 .light.svg 和 .dark.svg 到 src/assets/icons 并接线。外网不可达或未命中使用 Element Plus。保留已缓存的双主题图标。支持 --base-url 和 --timeout。品牌图片单独保留。
-6. 运行 node scripts/build.mjs --dir "<工程>"。自动安全清理未修改且无引用的 starter，执行 Vue SFC 编译、模块与导出、Less、Token、资源检查并刷新源码映射。读取最后的 RESULT，修复错误后再交付实际 HTML_PATH。构建不证明浏览器运行或类型检查通过。交付整个目录时可用 node scripts/package.mjs --dir "<工程>"。
+6. 运行 node scripts/build.mjs --dir "<工程>"。自动安全清理未修改且无引用的 starter，执行 Vue SFC（`<script setup lang="ts">`）、TypeScript、模块与导出、原生 CSS、Token、运行库版本与资源检查，并将 TS 源码编译为离线预览可用的 `preview-data.js`（`src/` 保留原始 TS 源码）。读取最后的 RESULT，修复错误后再交付实际 HTML_PATH。构建不证明浏览器运行或 `vue-tsc` 类型检查通过。交付整个目录时可用 node scripts/package.mjs --dir "<工程>"。
 
 ## 交付给研发
 
@@ -36,14 +36,16 @@ metadata:
 
 先按导航与独立任务列出页面、数据归属和共享区，再写代码。每个独立入口放 src/pages/{Page}/index.vue，App.vue 管理公共外壳与导航，既有工程保留 URL、历史和存储键。弹窗和页签按所属页面维护。跨页实际共用的组件放 src/components，页面专属 Block 或组件用 copy-assets.mjs --dir "<工程>" --page DeviceList --assets src/components/card-block/device-statistic.vue 装配到局部 components/，文件用小写短横线。通用依赖保留共享路径，按 FILES 导入。先规划归属，避免两处复制同一实现。
 
-按业务拆分 api/{模块}.js 与 api/mock/{模块}-data.js，共享记录只维护一份，抽离复杂纯规则。双语工程在现有菜单提供切换入口，界面与枚举用成对词典，语言变化不得修改存储值。交付前运行 node scripts/check-project.mjs --dir "<工程>"，检查页面、数据和词典，再构建并核对实际页面。
+按业务拆分 api/{模块}.ts 与 api/mock/{模块}-data.ts，共享记录只维护一份，抽离复杂纯规则。双语工程在现有菜单提供切换入口，界面与枚举用成对词典（`src/i18n/locales/zh-cn.ts` 与 `en.ts`），语言变化不得修改存储值。交付前运行 node scripts/check-project.mjs --dir "<工程>"，检查页面、数据和词典，再构建并核对实际页面。
 
 - 交付目录与 Skill 资产目录分开。单文件组件直接使用 src/components/组件名.vue，例如 AdvancedFilter.vue、HotaDialog.vue。相关子组件或多个实现需要共同维护时才建领域目录，例如 table/。保留独立 SFC，禁止将所有组件合为一个文件。使用查询输出的 entry 和装配输出的 FILES 导入，不照抄资产源路径。
 
-- 运行源码放 src/。main.js 用于真实工程，App.vue 装配页面。src/pages/{Page}/index.vue 一页一目录，局部组件在同目录 components/，辅助文件用小写短横线。仅共享组件放 src/components/，HOTA 页面骨架在 src/views/。按职责拆分独立交互区，避免为单个原生控件建目录。
-- 页面只通过 Promise 服务获取业务数据。单页服务放 src/pages/{Page}/api/，跨页服务放 src/api/，mock 放对应 api/mock/，组件不直接导入 mock。保留分页、筛选、错误和重试语义。
-- 默认中文，不加切换 UI。国际化使用[按需装配](references/on-demand-toggle.md)，src/i18n/locales/zh-cn.js 与 en.js 使用同一 msg.模块.分类.语义 键，覆盖提示、校验、无障碍文案和封闭枚举。开放记录由服务提供。安装后再 useI18n，ElConfigProvider 跟随 locale。替换 starter 的演示词典。
-- 仅使用 JavaScript SFC、JS、CSS/Less 和字面量模块路径。保留 App 对 src/assets/themes/hota.css 的导入。用户素材在 src/assets/uploads/。预览使用 public/library/、固定 index.hotal.html 和生成的 preview-data.js。不得编辑生成文件来替代源码。双击预览需要同级资源。
+- 统一技术栈与编码规范：Vue `3.5.18`、TypeScript `5.4.5`、Element Plus `2.13.1`、`@element-plus/icons-vue` `2.3.2`、`vue-i18n` `11.2.8`、ECharts `6.1.0`，样式统一使用原生 CSS + CSS Variables（不再使用 Less/Sass），兼容 `vite@^5.0.0`、`@vitejs/plugin-vue@^5.0.0`、`vue-tsc@^1.8.0`。
+- 所有 Vue 组件统一使用 Composition API + `<script setup lang="ts">`：Props 用 TS `defineProps<Props>()` 与 `withDefaults`，Emits 用命名元组 `defineEmits<{ ... }>()`，禁止继续生成 Options API（`export default { data() {}, methods: {} }`）或无参数类型的数组 `defineEmits([...])`。
+- 运行源码放 src/。`main.ts` 用于真实工程，`App.vue` 装配页面。`src/pages/{Page}/index.vue` 一页一目录，局部组件在同目录 `components/`，辅助文件用小写短横线 `.ts`。仅共享组件放 `src/components/`，HOTA 页面骨架在 `src/views/`。按职责拆分独立交互区，避免为单个原生控件建目录。
+- 页面只通过 Promise 服务获取业务数据。单页服务放 `src/pages/{Page}/api/`，跨页服务放 `src/api/`，mock 放对应 `api/mock/`，组件不直接导入 mock。保留分页、筛选、错误和重试语义。
+- 默认中文，不加切换 UI。国际化使用[按需装配](references/on-demand-toggle.md)，`src/i18n/locales/zh-cn.ts` 与 `en.ts` 使用同一 `msg.模块.分类.语义` 键，覆盖提示、校验、无障碍文案和封闭枚举。开放记录由服务提供。安装后再 `useI18n`，`ElConfigProvider` 跟随 `locale`。替换 starter 的演示词典。
+- 使用 TypeScript SFC（`<script setup lang="ts">`）、`.ts`、原生 CSS（页面私有样式优先 `<style scoped>`）和字面量模块路径。保留 App 对 `src/assets/themes/hota.css` 的导入。用户素材在 `src/assets/uploads/`。离线双击预览使用 `public/library/`、固定 `index.hotal.html` 和 `build.mjs` 从同一份 TS 源码编译生成的 `preview-data.js`。不得编辑生成文件来替代源码。双击预览需要同级资源。
 - 组件展台使用 node scripts/preview-components.mjs，展台和旧工程仍用原资产。新工程装配时由脚本转换复用资产并解析真实依赖。
 
 维护资产时，按类别更新单项 JSON、对应的分类页和 references 下的用途索引。新增或移动实现时同步 references/asset-catalog.json，保持项目 target 路径稳定。运行 node scripts/index-guides.mjs 重建检索索引。查询只读取前四个命中的完整说明。

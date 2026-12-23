@@ -1,13 +1,12 @@
 // ============================================================
 // 真实工程接入入口（预览不执行此文件；预览由 index.hotal.html 加载）
-// 依赖：vue@^3.4、element-plus@2.13.1、@element-plus/icons-vue@^2.3、dayjs@^1.11、less@^4.2（组件按需使用 Less）
-//       （国际化按需启用，启用时另装 vue-i18n@^9.14 并接 src/i18n/）
+// 依赖：vue@3.5.18、typescript@5.4.5、element-plus@2.13.1、@element-plus/icons-vue@2.3.2、echarts@6.1.0、dayjs@^1.11
+//       （国际化按需启用：vue-i18n@11.2.8，配合 src/i18n/）
 // ============================================================
 import { createApp } from 'vue'
 import ElementPlus from 'element-plus'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import 'element-plus/dist/index.css'
-// App.vue 加载 HOTA 主题。
 import App from './App.vue'
 
 const app = createApp(App)

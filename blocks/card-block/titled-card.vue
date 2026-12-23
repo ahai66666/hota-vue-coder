@@ -6,14 +6,19 @@
   </SectionCard>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
 import SectionCard from "../section-card/index.vue";
 
-export default {
-  name: "TitledCard",
-  components: { SectionCard },
-  props: { statistics: Boolean, title: { type: String, required: true } },
-};
+defineOptions({ name: "TitledCard" });
+
+interface Props {
+  statistics?: boolean;
+  title: string;
+}
+
+withDefaults(defineProps<Props>(), {
+  statistics: false,
+});
 </script>
 
 <style>

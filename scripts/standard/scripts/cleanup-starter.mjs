@@ -10,15 +10,16 @@ try{
   const files=walkFiles(src),keys=Object.fromEntries(files.map(f=>['/src/'+path.relative(src,f).split(path.sep).join('/'),f]));
   const candidate=new Set(),warnings=new Set(),sfc=compilerRequire()('@vue/compiler-sfc');
   const normal=s=>s.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
-  for(const rel of ['api/demo.js','api/mock/demo-data.js']){
-    const key='/src/'+rel,file=path.join(src,rel);if(!fs.existsSync(file))continue;
+  for(const rel of ['api/demo.ts','api/mock/demo-data.ts','api/demo.js','api/mock/demo-data.js']){
+    const key='/src/'+rel,file=path.join(src,rel),tpl=path.join(scripts,'preview/src',rel);if(!fs.existsSync(file)||!fs.existsSync(tpl))continue;
     if(fs.lstatSync(file).isSymbolicLink()||fs.realpathSync(file)!==path.resolve(file)){warnings.add(rel+': symbolic link retained');continue;}
-    if(normal(fs.readFileSync(file,'utf8'))===normal(fs.readFileSync(path.join(scripts,'preview/src',rel),'utf8')))candidate.add(key);else warnings.add(rel+': edited file retained');
+    if(normal(fs.readFileSync(file,'utf8'))===normal(fs.readFileSync(tpl,'utf8')))candidate.add(key);else warnings.add(rel+': edited file retained');
   }
   const edges=[];let dynamic=false;
-  for(const file of files.filter(f=>/\.(vue|m?js)$/.test(f))){const key='/src/'+path.relative(src,file).split(path.sep).join('/');let source=fs.readFileSync(file,'utf8'),ast;
-    if(file.endsWith('.vue')){const p=sfc.parse(source,{filename:file});if(p.errors.length)throw Error('Cannot safely inspect '+key);const d=p.descriptor;source=[d.script?.content,d.scriptSetup?.content].filter(Boolean).join('\n');}
-    ast=sfc.babelParse(source,{sourceType:'module'}).program;
+  for(const file of files.filter(f=>/\.(vue|m?[jt]s)$/.test(f))){const key='/src/'+path.relative(src,file).split(path.sep).join('/');let source=fs.readFileSync(file,'utf8'),ast;
+    let isTs=file.endsWith('.ts');
+    if(file.endsWith('.vue')){const p=sfc.parse(source,{filename:file});if(p.errors.length)throw Error('Cannot safely inspect '+key);const d=p.descriptor;isTs=[d.script,d.scriptSetup].some(b=>b?.lang==='ts');source=[d.script?.content,d.scriptSetup?.content].filter(Boolean).join('\n');}
+    ast=sfc.babelParse(source,{sourceType:'module',plugins:isTs?['typescript']:[]}).program;
     for(const dep of dependencies(ast)){if(typeof dep.spec!=='string'){dynamic=true;continue;}const target=resolveSource(dep.spec,key,keys);if(target)edges.push([key,target]);}
   }
   // Fixed point: a retained service keeps its imported mock too.

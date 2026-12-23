@@ -1,8 +1,18 @@
 <template>
-  <el-tabs :class="{ 'hota-card-tabs': variant === 'card' }" :stretch="variant === 'card'">
+  <ElTabs :class="{ 'hota-card-tabs': variant === 'card' }" :stretch="variant === 'card'">
     <slot />
-  </el-tabs>
+  </ElTabs>
 </template>
-<script lang="ts">
-export default { name: "HotaTabs", props: { variant: { type: String, default: "text" } } };
+<script setup lang="ts">
+import { ElTabs } from "element-plus";
+
+defineOptions({ name: "HotaTabs" });
+
+interface Props {
+  variant?: "text" | "card";
+}
+
+withDefaults(defineProps<Props>(), {
+  variant: "text",
+});
 </script>

@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import {stripTypeScriptTypes} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {refresh} from './build-data.mjs';
 import {compilerRequire,resolveSource,walkFiles,dependencies,visitAST,scripts} from './source-tools.mjs';
@@ -17,8 +18,9 @@ async function build(){
   const files=walkFiles(src),key=f=>'/src/'+path.relative(src,f).split(path.sep).join('/');
   const byKey=Object.fromEntries(files.map(f=>[key(f),f]));
   const assets=/\.(png|jpe?g|gif|svg|webp|ico|bmp|woff2?|ttf|eot|otf|avif)$/i;
-  const texts=/\.(vue|m?js|css|less|json)$/;
-  for(const rel of ['App.vue','main.js','assets/themes/hota.css'])if(!byKey['/src/'+rel])fail('Missing src/'+rel);
+  const texts=/\.(vue|m?[jt]s|css|less|json)$/;
+  for(const rel of ['App.vue','assets/themes/hota.css'])if(!byKey['/src/'+rel])fail('Missing src/'+rel);
+  if(!byKey['/src/main.ts']&&!byKey['/src/main.js'])fail('Missing src/main.ts');
   if (byKey["/src/App.vue"] && !fs.readFileSync(byKey["/src/App.vue"],"utf8").includes("./assets/themes/hota.css")) fail("App.vue must import ./assets/themes/hota.css");
   for (const file of ["base","bridge","default","dark"]) if (byKey["/src/assets/themes/"+file+".less"]) fail("Conflicting starter theme: "+file+".less. Back up and migrate to HOTA before building.");
   const pages=files.filter(f=>/[\\/]pages[\\/][^\\/]+[\\/]index\.vue$/.test(f));if(!pages.length)fail('No src/pages/{Name}/index.vue');
@@ -44,7 +46,10 @@ async function build(){
   for(const name of runtimeFiles)try{vm.runInContext(fs.readFileSync(path.join(root,'public/library',name),'utf8'),context,{timeout:5000});}catch(e){fail('Runtime '+name+': '+e.message);}
   const packageObjects={'vue':context.Vue,'element-plus':context.ElementPlus,'@element-plus/icons-vue':context.ElementPlusIconsVue,'dayjs':context.dayjs,'echarts':context.echarts,'vue-i18n':context.VueI18n,'vue-echarts':context.VueECharts,'element-plus/es/locale/lang/zh-cn':context.ElementPlusLocaleZhCn,'element-plus/es/locale/lang/en':context.ElementPlusLocaleEn};
   for(const [name,obj]of Object.entries(packageObjects))if(!obj)fail('Runtime module global missing: '+name);
+  if(context.Vue?.version&&context.Vue.version!=='3.5.18')fail('Expected Vue 3.5.18, found '+context.Vue.version);
   if(context.ElementPlus?.version&&context.ElementPlus.version!=='2.13.1')fail('Expected Element Plus 2.13.1, found '+context.ElementPlus.version);
+  if(context.VueI18n?.VERSION&&context.VueI18n.VERSION!=='11.2.8')fail('Expected vue-i18n 11.2.8, found '+context.VueI18n.VERSION);
+  if(context.echarts?.version&&context.echarts.version!=='6.1.0')fail('Expected ECharts 6.1.0, found '+context.echarts.version);
   const packageExports=new Map(Object.entries(packageObjects).map(([name,obj])=>[name,new Set(Object.keys(obj||{}))]));
   for(const name of ['element-plus','dayjs','vue-echarts','element-plus/es/locale/lang/zh-cn','element-plus/es/locale/lang/en'])packageExports.get(name).add('default');
   const runtimeSources={},records=new Map(),tokenTexts=[],defined=new Set(),epVars=new Set();
@@ -55,8 +60,10 @@ async function build(){
     try{
       if(file.endsWith('.vue')){
         const parsed=sfc.parse(source,{filename:file});if(parsed.errors.length)throw Error(parsed.errors.map(e=>e.message||e).join('; '));const d=parsed.descriptor;
-        if([d.script,d.scriptSetup].some(b=>b?.lang&&!['js','javascript'].includes(b.lang)))fail(k+': offline SFC scripts support JavaScript only');
-        if(d.script||d.scriptSetup){const c=sfc.compileScript(d,{id:'gts-verify'});bindings=c.bindings||{};ast=[...(c.scriptAst||[]),...(c.scriptSetupAst||[])];
+        if([d.script,d.scriptSetup].some(b=>b?.lang&&!['js','javascript','ts'].includes(b.lang)))fail(k+': unsupported SFC script language');
+        let compiledScript=null;
+        const isTs=[d.script,d.scriptSetup].some(b=>b?.lang==='ts');
+        if(d.script||d.scriptSetup){const c=sfc.compileScript(d,{id:'gts-verify',inlineTemplate:false});compiledScript=c;bindings=c.bindings||{};ast=[...(c.scriptAst||[]),...(c.scriptSetupAst||[])];
           // Options API registers imported components locally. EP is also registered by both entry points.
           for(const n of ast) if(n.type==='ExportDefaultDeclaration'){
             const map=n.declaration.properties?.find(p=>p.key?.name==='components')?.value;
@@ -64,7 +71,8 @@ async function build(){
           }}
         if(!d.template){fail(k+': missing template');}else{
           const c=sfc.compileTemplate({source:d.template.content,filename:file,id:'gts-verify',compilerOptions:{bindingMetadata:bindings}});c.errors.forEach(e=>fail(k+': template '+(e.message||e)));
-          const builtin=new Set([...ast.flatMap(n=>n.type==='ExportDefaultDeclaration'?[n.declaration.properties?.find(p=>p.key?.name==='name')?.value?.value]:[]),'Teleport','Suspense','KeepAlive','Transition','TransitionGroup']);
+          const defineOptionsNames=ast.flatMap(n=>n.type==='ExpressionStatement'&&n.expression?.type==='CallExpression'&&n.expression.callee?.name==='defineOptions'?[n.expression.arguments?.[0]?.properties?.find(p=>p.key?.name==='name')?.value?.value].filter(Boolean):[]);
+          const builtin=new Set([...ast.flatMap(n=>n.type==='ExportDefaultDeclaration'?[n.declaration.properties?.find(p=>p.key?.name==='name')?.value?.value]:[]),...defineOptionsNames,'Teleport','Suspense','KeepAlive','Transition','TransitionGroup']);
           for(const m of d.template.content.matchAll(/<([A-Z][A-Za-z0-9]*)[\s/>]/g))if(!builtin.has(m[1])&&!Object.hasOwn(bindings,m[1]))fail(k+': unbound component <'+m[1]+'>');
           for(const m of d.template.content.matchAll(/<((?:el-)[a-z0-9-]+)[\s/>]/g)){const tag=m[1].replace(/(^|-)(\w)/g,(_,a,b)=>b.toUpperCase());if(!packageExports.get('element-plus').has(tag))fail(k+': unknown component '+m[1]);if(d.scriptSetup&&!Object.hasOwn(bindings,tag))fail(k+': use explicitly imported '+tag);}
           const shared=req('@vue/shared');
@@ -86,14 +94,33 @@ async function build(){
           if(/#[0-9a-f]{3,8}\b/i.test(st.content))warn(k+': hardcoded hex; prefer design tokens');
           if(/\bzoom\s*:|font-size\s*:[^;}]*\d(?:vw|vh)\b/.test(st.content))warn(k+': viewport/page scaling; use fluid layout');tokenSource(st.content,k);
         }
-        let previewSource=source;for(const edit of styleEdits.sort((a,b)=>b.start-a.start))previewSource=previewSource.slice(0,edit.start)+edit.css+previewSource.slice(edit.end);runtimeSources[k]=previewSource;
+        if(isTs&&compiledScript){
+          const compNames=Object.entries(compiledScript.imports||{}).filter(([name,meta])=>!meta.isType&&/^[A-Z]/.test(name)).map(([name])=>name);
+          let jsScript=stripTypeScriptTypes(compiledScript.content,{mode:'transform'})
+            .replace(/Object\.defineProperty\(__returned__,\s*['"]__isScriptSetup['"],\s*\{[\s\S]*?\}\);?/g,'')
+            .trim();
+          if(compNames.length)jsScript=jsScript.replace(/(_defineComponent\s*\(\s*\{)/,'$1\n  components: { '+compNames.join(', ')+' },');
+          const parts=[];
+          if(d.template)parts.push('<template>'+d.template.content+'</template>');
+          parts.push('<script>\n'+jsScript+'\n</script>');
+          for(let si=0;si<d.styles.length;si++){
+            const st=d.styles[si],edited=styleEdits[si]?.css??st.content;
+            parts.push('<style'+(st.scoped?' scoped':'')+'>\n'+edited+'\n</style>');
+          }
+          runtimeSources[k]=parts.join('\n\n');
+        }else{
+          let previewSource=source;for(const edit of styleEdits.sort((a,b)=>b.start-a.start))previewSource=previewSource.slice(0,edit.start)+edit.css+previewSource.slice(edit.end);runtimeSources[k]=previewSource;
+        }
+      }else if(/\.ts$/.test(file)){
+        ast=sfc.babelParse(source,{sourceType:'module',plugins:['typescript']}).program.body;
+        runtimeSources[k]=stripTypeScriptTypes(source,{mode:'transform'});
       }else if(/\.m?js$/.test(file))ast=sfc.babelParse(source,{sourceType:'module'}).program.body;
       else if(/\.(css|less)$/.test(file)){
         const css=file.endsWith('.less')?(await less.render(source,{filename:file})).css:source;postcss.parse(css,{from:file});cssResources(css,file);runtimeSources[k]=previewCSS(css,file);tokenSource(source,k);
         for(const m of source.matchAll(/(--[a-z][a-z0-9-]*)\s*:/g)){defined.add(m[1]);if(m[1].startsWith('--el-'))epVars.add(m[1]);}
       }else if(file.endsWith('.json'))JSON.parse(source);
       const rec={file,k,ast,deps:dependencies(ast),exports:new Set(file.endsWith('.vue')?['default']:file.endsWith('.json')?['default']:[])};
-      for(const n of ast){if(n.type==='ExportDefaultDeclaration')rec.exports.add('default');if(n.type==='ExportNamedDeclaration'){for(const spec of n.specifiers||[])rec.exports.add(spec.exported.name||spec.exported.value);const dec=n.declaration;if(dec?.id)getNames(dec.id,rec.exports);for(const d of dec?.declarations||[])getNames(d.id,rec.exports);}}
+      for(const n of ast){if(n.type==='ExportDefaultDeclaration')rec.exports.add('default');if(n.type==='ExportNamedDeclaration'&&n.exportKind!=='type'){for(const spec of n.specifiers||[])if(spec.exportKind!=='type')rec.exports.add(spec.exported.name||spec.exported.value);const dec=n.declaration;if(dec&&!['TSInterfaceDeclaration','TSTypeAliasDeclaration'].includes(dec.type)){if(dec.id)getNames(dec.id,rec.exports);for(const d of dec.declarations||[])getNames(d.id,rec.exports);}}}
       visitAST(ast,n=>{if(n.type==='StringLiteral')tokenSource(n.value,k);if(n.type==='TemplateElement')tokenSource(n.value.raw,k);});
       if(file.endsWith('.json'))rec.exports.add('default');records.set(k,rec);
     }catch(e){fail(k+': '+e.message);}
@@ -110,7 +137,7 @@ async function build(){
   }
   // Resolve export-star chains to a fixed point, then validate named bindings.
   for(let pass=0;pass<=records.size;pass++){let changed=false;for(const rec of records.values())for(const dep of rec.deps)if(dep.node.type==='ExportAllDeclaration'){const target=targetOf(dep,rec.k);for(const name of target?.exports||[])if(name!=='default'&&!rec.exports.has(name)){rec.exports.add(name);changed=true;}}if(!changed)break;}
-  for(const rec of records.values())for(const dep of rec.deps){const target=targetOf(dep,rec.k);if(!target)continue;for(const spec of dep.node.specifiers||[]){let name;if(spec.type==='ImportDefaultSpecifier')name='default';else if(spec.type==='ImportSpecifier')name=spec.imported.name||spec.imported.value;else if(spec.type==='ExportSpecifier'&&dep.node.source)name=spec.local.name||spec.local.value;if(name&&!target.exports.has(name))fail(rec.k+': '+dep.spec+' has no export '+name);}}
+  for(const rec of records.values())for(const dep of rec.deps){if(dep.node.importKind==='type'||dep.node.exportKind==='type')continue;const target=targetOf(dep,rec.k);if(!target)continue;for(const spec of dep.node.specifiers||[]){if(spec.importKind==='type'||spec.exportKind==='type')continue;let name;if(spec.type==='ImportDefaultSpecifier')name='default';else if(spec.type==='ImportSpecifier')name=spec.imported.name||spec.imported.value;else if(spec.type==='ExportSpecifier'&&dep.node.source)name=spec.local.name||spec.local.value;if(name&&!target.exports.has(name))fail(rec.k+': '+dep.spec+' has no export '+name);}}
   for(const [text,label]of tokenTexts)for(const m of text.matchAll(/var\(\s*(--[a-z][a-z0-9-]*)\s*([,)])/g)){const name=m[1];if(defined.has(name)||epVars.has(name))continue;const message=label+': unknown token '+name;if(m[2]===','&&name==='--ux-mix-base')continue;(m[2]===','?warn:fail)(message);}
   for(const message of warnings)console.log('WARN: '+message);
   if(errors.size){console.log('RESULT: FAIL | '+errors.size+' error(s)');for(const message of errors)console.log('ERROR: '+message);process.exitCode=1;return;}

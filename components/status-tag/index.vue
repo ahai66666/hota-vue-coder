@@ -1,6 +1,15 @@
 <template><span class="hota-status" :class="'hota-status--' + tone"><span class="hota-status__dot" aria-hidden="true"></span>{{ text }}</span></template>
-<script lang="ts">
-export default { name: "StatusTag", props: { text: { type: String, required: true }, tone: { type: String, default: "neutral", validator: (value: string) => ["success","warning","error","info","neutral"].includes(value) } } };
+<script setup lang="ts">
+defineOptions({ name: "StatusTag" });
+
+interface Props {
+  text: string;
+  tone?: "success" | "warning" | "error" | "info" | "neutral";
+}
+
+withDefaults(defineProps<Props>(), {
+  tone: "neutral",
+});
 </script>
 <style>
 .hota-status {

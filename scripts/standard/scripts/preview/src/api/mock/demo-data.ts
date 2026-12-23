@@ -1,5 +1,12 @@
 // mock 数据：语义化字段，供 api 层消费；页面不直接 import 本文件
-export const demoDevices = [
+export interface DemoDevice {
+  id: number
+  name: string
+  status: 'enabled' | 'disabled'
+  updatedAt: string
+}
+
+export const demoDevices: DemoDevice[] = [
   { id: 1, name: 'Ankara-Server-01', status: 'enabled', updatedAt: '2026-09-18 10:24' },
   { id: 2, name: 'Ankara-Server-02', status: 'disabled', updatedAt: '2026-09-17 16:40' },
   { id: 3, name: 'Ankara-Gateway-01', status: 'enabled', updatedAt: '2026-09-16 09:12' },

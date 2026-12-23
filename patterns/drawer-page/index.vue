@@ -7,12 +7,8 @@
   <slot name="drawer" />
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
 import SecondLevelPage from "../second-level-page/index.vue";
 
-export default {
-  name: "DrawerPage",
-  components: { SecondLevelPage },
-  inheritAttrs: false,
-};
+defineOptions({ name: "DrawerPage", inheritAttrs: false });
 </script>

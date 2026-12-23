@@ -39,7 +39,13 @@ import { readProject, previewName, libraryDir, assertNoLinks, sourceSnapshot, ha
 import { resolveIconPlus } from "./legacy-fetch-icons.mjs";
 import { readIconLibrary } from "./icon-library.mjs";
 import { checkAssetPlan } from "./asset-plan.mjs";
+import { compilerRequire } from "./standard/scripts/source-tools.mjs";
 const stripTypeScriptTypes = ensureEnvironment();
+let cachedSfcCompiler;
+function getSfcCompiler() {
+  if (!cachedSfcCompiler) cachedSfcCompiler = compilerRequire()("@vue/compiler-sfc");
+  return cachedSfcCompiler;
+}
 
 // 静默 stripTypeScriptTypes 的实验性警告(功能在 Node 22.13+ 稳定可用,警告噪音会干扰输出协议)
 process.removeAllListeners("warning");
@@ -172,6 +178,37 @@ function stripTs(code, label) {
 }
 
 function parseSfc(raw, label) {
+  if (/<script\b[^>]*\bsetup\b/i.test(raw)) {
+    const sfc = getSfcCompiler();
+    const { descriptor: d, errors } = sfc.parse(raw, { filename: label });
+    if (errors.length) throw new Error(`${label}: ${errors.map(String).join("; ")}`);
+    const compiled = sfc.compileScript(d, { id: label.replace(/[^a-z0-9]/gi, "_"), inlineTemplate: false });
+    const compNames = Object.entries(compiled.imports || {})
+      .filter(([name, meta]) => !meta.isType && /^[A-Z]/.test(name))
+      .map(([name]) => name);
+    let js = stripTypeScriptTypes(compiled.content, { mode: "transform" })
+      .replace(/Object\.defineProperty\(__returned__,\s*['"]__isScriptSetup['"],\s*\{[\s\S]*?\}\);?/g, "");
+    if (compNames.length) {
+      js = js.replace(/(_defineComponent\s*\(\s*\{)/, `$1\n  components: { ${compNames.join(", ")} },`);
+    }
+    const aliases = [];
+    js = js.replace(/import\s*\{([^}]+)\}\s*from\s*(['"])vue\2/g, (all, spec, q) => {
+      const cleaned = spec.replace(/\b(\w+)\s+as\s+(_\w+)\b/g, (_, orig, alias) => {
+        aliases.push([alias, orig]);
+        return orig;
+      });
+      return `import {${cleaned}} from ${q}vue${q}`;
+    });
+    for (const [alias, orig] of aliases) {
+      js = js.replace(new RegExp("\\b" + alias + "\\b", "g"), orig);
+    }
+    return {
+      template: d.template ? d.template.content : null,
+      script: js,
+      scriptLang: d.scriptSetup?.lang === "ts" || d.script?.lang === "ts" ? "ts" : "js",
+      styles: d.styles.map((s) => s.content),
+    };
+  }
   const out = { template: null, script: null, scriptLang: "js", styles: [] };
   let i = 0;
   while (i < raw.length) {

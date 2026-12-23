@@ -1,11 +1,11 @@
 # 离线运行契约
 
 ## Vue 与 TypeScript
-- 新版项目从 `src/App.vue` 装配页面，标准 Vue 入口为 `src/main.js`。业务 SFC 可用 JavaScript 或 `lang="ts"`，使用 Options API 或显式 setup()。旧工程沿用根目录 app.vue。
-- 一个 template、至多一个 script；支持多个纯 CSS style。禁止 script setup、scoped、Less、CSS modules 与 template/style 其他属性。
-- 原生类型擦除只支持可擦除 TS（interface/type/annotation/generics/as/import type 等），不做类型检查；enum、namespace、参数属性、decorator 等不支持。
-- HOTA 自有模板组件需在 components 注册；Element Plus 的 el-* 已由项目全局注册，可直接使用。仅命令式 API 才从 element-plus 显式导入。
-- Vue 插槽 template 可正常嵌套。不要把块闭合标签作为脚本字符串塞进 SFC 块中。
+- 新版项目从 `src/App.vue` 装配页面，标准 Vue 入口为 `src/main.ts`。所有 Vue 组件统一使用 Composition API + `<script setup lang="ts">`，配合 TS `defineProps<Props>()`、`withDefaults` 与命名元组 `defineEmits<{ ... }>()`；服务、Mock、工具、国际化统一使用 `.ts`。旧工程沿用根目录 `app.vue`。
+- 新版项目样式统一使用原生 CSS + CSS Variables，页面私有样式优先 `<style scoped>`，不再使用 Less/Sass。
+- `build.mjs` 在构建离线预览时自动通过 `@vue/compiler-sfc` + Node `stripTypeScriptTypes` 将 `<script setup lang="ts">` 与 `.ts` 编译为浏览器可直接执行的 JS 写入 `preview-data.js`，同时完整保留 `src/` 下的原始 TS 源码供研发交付与 `vue-tsc` / Vite 构建使用。
+- 仅支持可擦除 TypeScript 语法（`interface`/`type`/类型注解/泛型/`as`/`import type` 等），不使用 `enum`、`namespace`、参数属性或装饰器；`<template>` 内表达式保持纯 JS（不写 `as` 或 `!` 非空断言）。
+- `<script setup lang="ts">` 中使用的 Element Plus 组件与自定义组件均显式导入。
 
 ## 模块
 支持静态相对路径导入 .vue/.ts/.js/.mjs/.css，明确扩展名。导出按文件隔离，同名内容不会互相覆盖。
@@ -29,7 +29,7 @@ import IpInput from "./assets/shared/ip-input.js";
 不安装未映射 npm 包，不从源目录外导入模块；图片/字体通过路径字符串引用，不 import 文件。新版项目的业务图标支持 `@element-plus/icons-vue` 命名导入。构建前运行 `fetch-icons.mjs --dir <项目>` 通过内网 IconPlus 检索鸿蒙图标库 HM Symbol 浅色版。只使用来源可确认的结果，外网、未命中或来源不明确时回退到本地 Element Plus。预览使用本地命中图标或 Element Plus，迁入正式项目时可接入缓存 SVG 或继续使用 Element Plus。
 
 ## 官方组件与兼容版本
-随包运行时为 Vue 3.5 系列与 Element Plus 2.13.1。构建读取本地运行库验证版本、组件标签和导入。可用组件、服务与指令包括布局、表单、上传、穿梭框、引导和虚拟化组件。HOTA 构建对颜色选择器和颜色选择器面板报错。随包使用原版 Element Plus 运行库。使用此版本的实际 API。
+随包运行时锁定为：Vue `3.5.18`、Element Plus `2.13.1`、`@element-plus/icons-vue` `2.3.2`、`vue-i18n` `11.2.8`、ECharts `6.1.0`；源码规范对齐 TypeScript `5.4.5`、`vite@^5.0.0`、`@vitejs/plugin-vue@^5.0.0`、`vue-tsc@^1.8.0`。构建脚本在 `build.mjs` 中直接读取本地运行库验证版本、组件标签和导入。可用组件、服务与指令包括布局、表单、上传、穿梭框、引导和虚拟化组件。HOTA 构建对颜色选择器和颜色选择器面板报错。随包使用原版 Element Plus 运行库。使用此版本的实际 API。
 HOTA 自有资产与 Element Plus 可以组合使用。基础变量桥接与已提供的组件皮肤由技能统一加载，尚无独立皮肤的控件使用官方样式与共享变量。上传示例默认不自动上传，正式页面按业务需求接入服务。
 
 ## 图标与图表
@@ -41,7 +41,7 @@ IpInput 支持 IPv4、完整八段 IPv6 / :: 压缩展开和 MAC 冒号/连字�
 
 ## 主题与国际化
 页面使用浅色主题。普通 CSS 引用 theme.css 的语义别名。组件 CSS 禁止定义 :root、覆盖全局 Token 或在业务内重写 --el-*。
-默认中文。要求中英文时，初始化加 `--i18n`，生成 `src/i18n/index.js` 和两份 locale 字典。构建自动安装，词典与 Element Plus locale 共用语言状态。通过 `setLocale` 切换。
+默认中文。要求中英文时，初始化加 `--i18n`，生成 `src/i18n/index.ts` 和 `zh-cn.ts` / `en.ts` 两份 locale 字典。`installI18n` 自动注入 `hotaLabels` 驱动全部公共组件内置文案，词典与 Element Plus locale 共用语言状态，通过 `setLocale` 切换。
 context 仅供应用共享状态使用。
 
 ## 检查范围

@@ -10,51 +10,57 @@
     </div>
     <div class="hota-header-block__actions">
       <slot name="actions">
-        <el-dropdown trigger="click" placement="bottom-end" @command="$emit('account-command', $event)">
-          <el-button text class="hota-icon-button hota-icon-button--xl hota-header-block__account"
-            :aria-label="(hotaLabels.accountManagement ?? '账号管理：') + resolvedAccountName" :title="resolvedAccountName" @click="$emit('account-click')">
+        <ElDropdown trigger="click" placement="bottom-end" @command="emit('account-command', String($event))">
+          <ElButton text class="hota-icon-button hota-icon-button--xl hota-header-block__account"
+            :aria-label="(hotaLabels.accountManagement ?? '账号管理：') + resolvedAccountName" :title="resolvedAccountName" @click="emit('account-click')">
             <Icon name="circle-user-round" size="var(--size_level10)" :stroke-width="1.5" aria-hidden="true" />
-          </el-button>
+          </ElButton>
           <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item v-for="item in resolvedAccountItems" :key="item.command" :command="item.command">{{ item.label }}</el-dropdown-item>
-            </el-dropdown-menu>
+            <ElDropdownMenu>
+              <ElDropdownItem v-for="item in resolvedAccountItems" :key="item.command" :command="item.command">{{ item.label }}</ElDropdownItem>
+            </ElDropdownMenu>
           </template>
-        </el-dropdown>
+        </ElDropdown>
       </slot>
     </div>
   </header>
 </template>
 
-<script lang="ts">
-
-import type { PropType } from "vue";
+<script setup lang="ts">
+import { computed, inject } from "vue";
+import { ElButton, ElDropdown, ElDropdownItem, ElDropdownMenu } from "element-plus";
 import { Icon } from "../../../assets/shared/icon.js";
 
-type AccountMenuItem = { command: string; label: string };
+defineOptions({ name: "HeaderBlock" });
 
-export default {
-  name: "HeaderBlock",
-  inject: { hotaLabels: { default: () => ({}) } },
-  components: { Icon },
-  props: {
-    accountName: { type: String, default: undefined },
-    accountItems: { type: Array as PropType<readonly AccountMenuItem[]>, default: undefined },
-  },
-  emits: ["account-click", "account-command"],
-  computed: {
-    resolvedAccountName() {
-      return this.accountName ?? this.hotaLabels.administrator ?? "管理员";
-    },
-    resolvedAccountItems() {
-      if (this.accountItems?.length) return this.accountItems;
-      return [
-        { command: "password-management", label: this.hotaLabels.passwordManagement ?? "密码管理" },
-        { command: "logout", label: this.hotaLabels.logout ?? "退出登录" },
-      ];
-    },
-  },
-};
+interface AccountMenuItem {
+  command: string;
+  label: string;
+}
+
+interface Props {
+  accountName?: string;
+  accountItems?: readonly AccountMenuItem[];
+}
+
+const props = defineProps<Props>();
+
+const emit = defineEmits<{
+  "account-click": [];
+  "account-command": [command: string];
+}>();
+
+const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
+
+const resolvedAccountName = computed(() => props.accountName ?? hotaLabels.administrator ?? "管理员");
+
+const resolvedAccountItems = computed<readonly AccountMenuItem[]>(() => {
+  if (props.accountItems?.length) return props.accountItems;
+  return [
+    { command: "password-management", label: hotaLabels.passwordManagement ?? "密码管理" },
+    { command: "logout", label: hotaLabels.logout ?? "退出登录" },
+  ];
+});
 </script>
 
 <style>

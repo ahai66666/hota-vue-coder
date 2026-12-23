@@ -1,6 +1,6 @@
 <template>
   <HotaDrawer :model-value="modelValue" :title="title ?? hotaLabels.deviceDetails ?? '设备详情'"
-    @update:model-value="$emit('update:modelValue', $event)">
+    @update:model-value="emit('update:modelValue', $event)">
     <header class="hota-device-detail-drawer__overview">
       <DecorativeIcon size="large" tone="blue">
         <Icon name="server" size="1.5rem" aria-hidden="true" />
@@ -13,7 +13,7 @@
     </header>
 
     <HotaTabs v-model="activeTab">
-      <el-tab-pane :label="hotaLabels.basicInfo ?? '基础信息'" name="basic">
+      <ElTabPane :label="hotaLabels.basicInfo ?? '基础信息'" name="basic">
         <div class="hota-device-detail-drawer__sections">
           <section>
             <h3>{{ hotaLabels.deviceStatus ?? '设备状态' }}</h3>
@@ -40,79 +40,104 @@
             <p class="hota-device-detail-drawer__remark">{{ remark || "—" }}</p>
           </section>
         </div>
-      </el-tab-pane>
-      <el-tab-pane :label="hotaLabels.upgradeLogs ?? '升级日志'" name="upgrade" lazy>
+      </ElTabPane>
+      <ElTabPane :label="hotaLabels.upgradeLogs ?? '升级日志'" name="upgrade" lazy>
         <HotaDataTable :data="upgradeLogs" :columns="upgradeColumns" :empty-text="hotaLabels.noUpgradeLogs ?? '暂无升级日志'" />
-      </el-tab-pane>
-      <el-tab-pane :label="hotaLabels.userLogs ?? '用户日志'" name="user" lazy>
+      </ElTabPane>
+      <ElTabPane :label="hotaLabels.userLogs ?? '用户日志'" name="user" lazy>
         <HotaDataTable :data="userLogs" :columns="userColumns" :empty-text="hotaLabels.noUserLogs ?? '暂无用户日志'" />
-      </el-tab-pane>
+      </ElTabPane>
     </HotaTabs>
     <template v-if="showActions" #footer>
       <ButtonActions size="large"
         :primary-action="{ id: 'join-group', label: hotaLabels.joinGroup ?? '加入分组' }"
         :secondary-actions="[{ id: 'delete', label: hotaLabels.delete ?? '删除' }]"
-        @action="$emit('action', $event)" />
+        @action="emit('action', $event)" />
     </template>
   </HotaDrawer>
 </template>
 
-<script lang="ts">
-
+<script setup lang="ts">
+import { computed, inject, ref } from "vue";
+import { ElTabPane } from "element-plus";
 import HotaTabs from "../tabs/index.vue";
 import HotaTag from "../tag/index.vue";
-import { computed, inject, ref } from "vue";
-import type { PropType } from "vue";
 import { DecorativeIcon, Icon } from "../../../assets/shared/icon.js";
 import ButtonActions from "../button-actions/index.vue";
 import HotaDataTable from "../table/index.vue";
 import HotaDrawer from "../drawer/index.vue";
 import ReadOnlyForm from "../read-only-form/index.vue";
 
-type DeviceField = { id: string; label: string; value?: string | number | null };
-type DeviceGroup = { name: string; type: "static" | "dynamic"; level: string; joinedAt: string };
-type DeviceLog = { time: string; action: string; result: string; user?: string };
+defineOptions({ name: "DeviceDetailDrawer" });
 
-export default {
-  name: "DeviceDetailDrawer",
-  components: { HotaTabs, HotaTag, ButtonActions, DecorativeIcon, HotaDataTable, HotaDrawer, Icon, ReadOnlyForm },
-  props: {
-    modelValue: Boolean,
-    title: String,
-    showActions: { type: Boolean, default: true },
-    deviceName: { type: String, required: true },
-    serialNumber: { type: String, required: true },
-    systemVersion: { type: String, required: true },
-    statusFields: { type: Array as PropType<readonly DeviceField[]>, required: true },
-    fields: { type: Array as PropType<readonly DeviceField[]>, required: true },
-    groups: { type: Array as PropType<readonly DeviceGroup[]>, default: () => [] },
-    upgradeLogs: { type: Array as PropType<readonly DeviceLog[]>, default: () => [] },
-    userLogs: { type: Array as PropType<readonly DeviceLog[]>, default: () => [] },
-    remark: String,
-  },
-  emits: ["update:modelValue", "action"],
-  setup() {
-    const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
-    const groupColumns = computed(() => [
-      { key: "name", title: hotaLabels.groupNameCol ?? "归属分类", minWidth: 100 },
-      { key: "type", title: hotaLabels.groupTypeCol ?? "分组类型", minWidth: 88 },
-      { key: "level", title: hotaLabels.groupLevelCol ?? "分组等级", minWidth: 88 },
-      { key: "joinedAt", title: hotaLabels.joinedAtCol ?? "入组时间", minWidth: 152 },
-    ]);
-    const upgradeColumns = computed(() => [
-      { key: "time", title: hotaLabels.timeCol ?? "时间", minWidth: 152 },
-      { key: "action", title: hotaLabels.versionCol ?? "版本", minWidth: 104 },
-      { key: "result", title: hotaLabels.resultCol ?? "结果", minWidth: 84 },
-    ]);
-    const userColumns = computed(() => [
-      { key: "time", title: hotaLabels.timeCol ?? "时间", minWidth: 152 },
-      { key: "user", title: hotaLabels.userCol ?? "用户", minWidth: 80 },
-      { key: "action", title: hotaLabels.operation ?? "操作", minWidth: 104 },
-      { key: "result", title: hotaLabels.resultCol ?? "结果", minWidth: 68 },
-    ]);
-    return { hotaLabels, activeTab: ref("basic"), groupColumns, upgradeColumns, userColumns };
-  },
-};
+interface DeviceField {
+  id: string;
+  label: string;
+  value?: string | number | null;
+}
+
+interface DeviceGroup {
+  name: string;
+  type: "static" | "dynamic";
+  level: string;
+  joinedAt: string;
+}
+
+interface DeviceLog {
+  time: string;
+  action: string;
+  result: string;
+  user?: string;
+}
+
+interface Props {
+  modelValue?: boolean;
+  title?: string;
+  showActions?: boolean;
+  deviceName: string;
+  serialNumber: string;
+  systemVersion: string;
+  statusFields: readonly DeviceField[];
+  fields: readonly DeviceField[];
+  groups?: readonly DeviceGroup[];
+  upgradeLogs?: readonly DeviceLog[];
+  userLogs?: readonly DeviceLog[];
+  remark?: string;
+}
+
+withDefaults(defineProps<Props>(), {
+  modelValue: false,
+  showActions: true,
+  groups: () => [],
+  upgradeLogs: () => [],
+  userLogs: () => [],
+});
+
+const emit = defineEmits<{
+  "update:modelValue": [value: boolean];
+  action: [id: string];
+}>();
+
+const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
+const activeTab = ref("basic");
+
+const groupColumns = computed(() => [
+  { key: "name", title: hotaLabels.groupNameCol ?? "归属分类", minWidth: 100 },
+  { key: "type", title: hotaLabels.groupTypeCol ?? "分组类型", minWidth: 88 },
+  { key: "level", title: hotaLabels.groupLevelCol ?? "分组等级", minWidth: 88 },
+  { key: "joinedAt", title: hotaLabels.joinedAtCol ?? "入组时间", minWidth: 152 },
+]);
+const upgradeColumns = computed(() => [
+  { key: "time", title: hotaLabels.timeCol ?? "时间", minWidth: 152 },
+  { key: "action", title: hotaLabels.versionCol ?? "版本", minWidth: 104 },
+  { key: "result", title: hotaLabels.resultCol ?? "结果", minWidth: 84 },
+]);
+const userColumns = computed(() => [
+  { key: "time", title: hotaLabels.timeCol ?? "时间", minWidth: 152 },
+  { key: "user", title: hotaLabels.userCol ?? "用户", minWidth: 80 },
+  { key: "action", title: hotaLabels.operation ?? "操作", minWidth: 104 },
+  { key: "result", title: hotaLabels.resultCol ?? "结果", minWidth: 68 },
+]);
 </script>
 
 <style>

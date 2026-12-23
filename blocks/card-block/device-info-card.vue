@@ -6,7 +6,7 @@
         <div class="gallery-card-device__content">
           <div class="gallery-card-device__heading">
             <h3 :id="titleId" class="gallery-card-device__title">
-              <el-link v-if="titleHref" class="hota-link-title" :href="titleHref">{{ name }}</el-link>
+              <ElLink v-if="titleHref" class="hota-link-title" :href="titleHref">{{ name }}</ElLink>
               <template v-else>{{ name }}</template>
             </h3>
             <HotaTag v-for="tag in tags.slice(0, 3)" :key="tag.id" class="hota-tag"
@@ -35,40 +35,53 @@
   </SectionCard>
 </template>
 
-<script lang="ts">
-
+<script setup lang="ts">
+import { inject, ref, useId, watch } from "vue";
+import { ElLink } from "element-plus";
 import HotaTag from "../tag/index.vue";
-import { ref, useId, watch } from "vue";
-import type { PropType } from "vue";
 import { DecorativeIcon } from "../../../assets/shared/icon.js";
 import CollapsibleMenu from "../collapsible-menu/index.vue";
 import FormBlock from "../form-block/index.vue";
 import ReadOnlyForm from "../read-only-form/index.vue";
 import SectionCard from "../section-card/index.vue";
 
-type DeviceTag = { id: string; label: string; color: string };
-type DeviceField = { id: string; label: string; value?: string | number | null };
+defineOptions({ name: "DeviceInfoCard" });
 
-export default {
-  name: "DeviceInfoCard",
-  inject: { hotaLabels: { default: () => ({}) } },
-  components: { HotaTag, CollapsibleMenu, DecorativeIcon, FormBlock, ReadOnlyForm, SectionCard },
-  props: {
-    name: { type: String, required: true },
-    titleHref: String,
-    tags: { type: Array as PropType<readonly DeviceTag[]>, default: () => [] },
-    fields: { type: Array as PropType<readonly DeviceField[]>, default: () => [] },
-    description: String,
-    collapsible: { type: Boolean, default: true },
-  },
-  setup(props) {
-    const detailsExpanded = ref(true);
-    watch(() => props.collapsible, () => {
-      detailsExpanded.value = true;
-    });
-    return { titleId: useId(), detailsId: useId(), detailsExpanded };
-  },
-};
+interface DeviceTag {
+  id: string;
+  label: string;
+  color: string;
+}
+
+interface DeviceField {
+  id: string;
+  label: string;
+  value?: string | number | null;
+}
+
+interface Props {
+  name: string;
+  titleHref?: string;
+  tags?: readonly DeviceTag[];
+  fields?: readonly DeviceField[];
+  description?: string;
+  collapsible?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  tags: () => [],
+  fields: () => [],
+  collapsible: true,
+});
+
+const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
+const titleId = useId();
+const detailsId = useId();
+const detailsExpanded = ref(true);
+
+watch(() => props.collapsible, () => {
+  detailsExpanded.value = true;
+});
 </script>
 
 <style>
