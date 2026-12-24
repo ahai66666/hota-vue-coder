@@ -1,3 +1,4 @@
+/* <!-- Lucian UX/UI Prompt #416 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#416 --> */
 /* Tabs — Element Plus 组件换肤 */
 
 .el-tabs {
@@ -27,6 +28,9 @@
   transform: scale(1);
 }
 .el-tabs__active-bar {
+  transition: transform var(--motion-duration-base) var(--motion-ease-standard),
+    width var(--motion-duration-base) var(--motion-ease-standard),
+    height var(--motion-duration-base) var(--motion-ease-standard);
   background-color: var(--red-60);
 }
 .el-tabs__item {
@@ -227,7 +231,7 @@
 .tabs-overflow-trigger svg {
   width: auto;
   height: auto;
-  transition: transform 0.2s ease;
+  transition: transform var(--motion-duration-base) var(--motion-ease-standard);
 }
 .tabs-overflow-trigger.is-open svg {
   transform: rotate(180deg);

@@ -1,0 +1,4 @@
+/* Scrollbar: vertical track clearance from the right edge. */
+.el-scrollbar > .el-scrollbar__bar.is-vertical {
+  right: var(--spacing-0-5);
+}

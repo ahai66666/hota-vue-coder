@@ -80,6 +80,9 @@ const HOTA_LABEL_KEYS = [
   'columnSettings',
   'visibleColumns',
   'dragReorder',
+  'copy',
+  'copied',
+  'copyFailed',
   'uploadDropHint',
   'uploadSelectHint',
   'periodSuffix',
@@ -131,12 +134,11 @@ const HOTA_LABEL_KEYS = [
   'submit',
 ] as const
 
-export interface HotaLabels {
+export interface HotaLabels extends Partial<Record<typeof HOTA_LABEL_KEYS[number], string>> {
   selected: (count: number) => string
   resizeColumn: (title: string) => string
   moveColumn: (title: string) => string
   viewDetail: (name: string) => string
-  [key: string]: string | ((...args: any[]) => string)
 }
 
 function createHotaLabels(): HotaLabels {

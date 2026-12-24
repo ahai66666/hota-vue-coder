@@ -725,7 +725,8 @@
         "read-only-form",
         "table",
         "tabs",
-        "tag"
+        "tag",
+        "copy-button"
       ],
       "files": [
         {
@@ -1555,7 +1556,8 @@
         "icon",
         "iconTone",
         "unit",
-        "suffixText"
+        "suffixText",
+        "animated"
       ],
       "events": [
         "update:period"
@@ -3508,6 +3510,63 @@
       "version": "1.0.0",
       "compatibility": "Vue 3.5 / Element Plus 2.13.1",
       "runtimeTag": "el-badge"
+    },
+    {
+      "id": "table-skeleton",
+      "kind": "block",
+      "component": "TableSkeleton",
+      "description": "统计卡切换或首次查询时保留表头和工具栏，表格原位扫光占位，数据分三批淡入。",
+      "props": [
+        "loading",
+        "pageSize",
+        "resetKey"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "states": [
+        "loading",
+        "revealing",
+        "ready"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "blocks/table-skeleton/index.vue",
+          "target": "src/components/table-skeleton/index.vue"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
+    },
+    {
+      "id": "copy-button",
+      "kind": "component",
+      "component": "CopyButton",
+      "description": "复制设备序列号、MAC 或 IP 地址。",
+      "props": [
+        "text",
+        "label",
+        "copiedLabel",
+        "failedLabel"
+      ],
+      "events": [],
+      "slots": [],
+      "states": [
+        "idle",
+        "copied",
+        "failed"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "source": "components/copy-button/index.vue",
+          "target": "src/components/copy-button/index.vue"
+        }
+      ],
+      "version": "1.0.0",
+      "compatibility": "Vue 3.5 / Element Plus 2.13.1"
     }
   ]
 }

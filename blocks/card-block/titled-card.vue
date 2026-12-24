@@ -1,25 +1,29 @@
+<script setup lang="ts">
+import SectionCard from '../section-card/index.vue'
+
+defineOptions({ name: 'TitledCard' })
+
+interface Props {
+  statistics?: boolean
+  title: string
+}
+
+withDefaults(defineProps<Props>(), {
+  statistics: false,
+})
+</script>
+
 <template>
-  <SectionCard class="hota-section--flat" :class="{ 'hota-titled-card--statistics': statistics }" :title="title">
+  <SectionCard
+    class="hota-section--flat"
+    :class="{ 'hota-titled-card--statistics': statistics }"
+    :title="title"
+  >
     <template v-if="$slots.actions" #actions><slot name="actions" /></template>
     <div v-if="statistics" class="hota-titled-card__statistics"><slot /></div>
     <slot v-else />
   </SectionCard>
 </template>
-
-<script setup lang="ts">
-import SectionCard from "../section-card/index.vue";
-
-defineOptions({ name: "TitledCard" });
-
-interface Props {
-  statistics?: boolean;
-  title: string;
-}
-
-withDefaults(defineProps<Props>(), {
-  statistics: false,
-});
-</script>
 
 <style>
 .hota-titled-card--statistics > .hota-section__body {

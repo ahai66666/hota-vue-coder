@@ -1,16 +1,22 @@
-<template><span class="hota-status" :class="'hota-status--' + tone"><span class="hota-status__dot" aria-hidden="true"></span>{{ text }}</span></template>
 <script setup lang="ts">
-defineOptions({ name: "StatusTag" });
+defineOptions({ name: 'StatusTag' })
 
 interface Props {
-  text: string;
-  tone?: "success" | "warning" | "error" | "info" | "neutral";
+  text: string
+  tone?: 'success' | 'warning' | 'error' | 'info' | 'neutral'
 }
 
 withDefaults(defineProps<Props>(), {
-  tone: "neutral",
-});
+  tone: 'neutral',
+})
 </script>
+
+<template>
+  <span class="hota-status" :class="'hota-status--' + tone"
+    ><span class="hota-status__dot" aria-hidden="true"></span>{{ text }}</span
+  >
+</template>
+
 <style>
 .hota-status {
   --hota-status-dot-color: var(--on-surface-variant);

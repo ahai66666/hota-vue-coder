@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import { ElDropdownItem } from 'element-plus'
+import { Icon } from '../../../assets/shared/icon.js'
+
+defineOptions({ name: 'HotaDropdownItem' })
+
+interface Props {
+  icon?: string
+}
+
+defineProps<Props>()
+</script>
+
 <template>
   <ElDropdownItem>
     <span class="hota-dropdown-item__content">
@@ -6,18 +19,7 @@
     </span>
   </ElDropdownItem>
 </template>
-<script setup lang="ts">
-import { ElDropdownItem } from "element-plus";
-import { Icon } from "../../../assets/shared/icon.js";
 
-defineOptions({ name: "HotaDropdownItem" });
-
-interface Props {
-  icon?: string;
-}
-
-defineProps<Props>();
-</script>
 <style>
 .hota-dropdown-item__content {
   display: inline-flex;

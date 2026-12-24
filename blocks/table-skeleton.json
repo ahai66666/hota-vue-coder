@@ -1,0 +1,56 @@
+{
+  "id": "table-skeleton",
+  "name": "表格骨架屏",
+  "english": "Table Skeleton",
+  "keywords": [
+    "table-skeleton",
+    "表格骨架屏",
+    "卡片切换表格刷新",
+    "切换统计卡",
+    "表格加载",
+    "表格扫光",
+    "骨架图",
+    "表格刷新动效",
+    "统计卡联动表格"
+  ],
+  "when": "统计卡切换或首次查询时保留表头和工具栏，表格原位扫光占位，数据分三批淡入。",
+  "use": "按需装配 table-skeleton 和 device-table-card。TableSkeleton 从 src/components/TableSkeleton.vue 导入，包在表格外，统计卡放在外部。",
+  "api": "loading 绑定首次或切换分类的请求状态。pageSize 默认 10。resetKey 传当前分类 ID，兼容同一帧内完成的查询。默认插槽提供 placeholders 占位行。 插槽 pending 覆盖请求和自动页大小测量。用 pending 控制占位行与禁用状态，自动扩页时继续等待最新请求，禁止叠加整表遮罩。骨架与内容同位置、同曲线交叉淡化。",
+  "parts": [
+    "先将 initialLoading 设为 true。分类切换时更新 resetKey，清空旧记录；只允许最新查询写回并结束加载。失败显示重试，空结果使用表格空态。",
+    "占位行仅用于渲染，禁止传给服务或计入 total。自定义单元格在加载时跳过业务字段读取。表格加载中禁用操作，外层统计卡可继续切换。",
+    "仅在展台模拟网络等待。业务请求不加延时。搜索、排序和翻页保持原先反馈，不重播切卡动画。减少动态效果时使用静态占位。",
+    "初始阶段每次 query-change 均更新 pageSize 和请求状态，直到 pending 结束。后续翻页使用常规加载反馈。"
+  ],
+  "related": [
+    "device-statistic-tabs",
+    "device-table-card"
+  ],
+  "events": [],
+  "states": [
+    "加载",
+    "分批淡入",
+    "完成"
+  ],
+  "tokens": [
+    [
+      "--on-surface",
+      "骨架混色"
+    ],
+    [
+      "--surface-container",
+      "底色"
+    ]
+  ],
+  "language": "vue",
+  "example": "<TableSkeleton :loading=\"initialLoading\" :reset-key=\"category\" :page-size=\"pageSize\" v-slot=\"{ placeholders, pending }\">\n  <DeviceTableCard :records=\"pending ? placeholders : records\" :total=\"total\"\n    :inert=\"pending || undefined\" :columns=\"columns\" :filter-options=\"filterOptions\"\n    @query-change=\"fetchPage\" />\n</TableSkeleton>",
+  "preview": "#blocks/table-skeleton",
+  "source": "scripts/gallery/template/src/views/controls/table-skeleton/index.vue",
+  "assetId": "table-skeleton",
+  "assetSources": [
+    "blocks/table-skeleton/index.vue"
+  ],
+  "implementation": {
+    "source": "blocks/table-skeleton/index.vue"
+  }
+}

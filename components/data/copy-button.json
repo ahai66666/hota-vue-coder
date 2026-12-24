@@ -1,0 +1,26 @@
+{
+  "id": "copy-button",
+  "name": "复制按钮",
+  "english": "CopyButton",
+  "keywords": [
+    "复制序列号",
+    "复制 SN",
+    "复制 MAC",
+    "复制 IP",
+    "剪贴板"
+  ],
+  "when": "复制设备序列号、MAC 或 IP 等纯文本。",
+  "use": "装配 copy-button，导入 src/components/CopyButton.vue，放在目标文本旁。",
+  "api": "text 必填，空值禁用。label、copiedLabel 和 failedLabel 覆盖 hotaLabels.copy、copied 和 copyFailed。成功显示对勾，失败提示手动复制，1.8 秒后恢复。",
+  "language": "vue",
+  "example": "<CopyButton :text=\"device.sn\" />",
+  "source": "scripts/gallery/template/src/views/controls/copy-button/index.vue",
+  "preview": "#controls/copy-button",
+  "assetId": "copy-button",
+  "assetSources": [
+    "components/copy-button/index.vue"
+  ],
+  "implementation": {
+    "source": "components/copy-button/index.vue"
+  }
+}

@@ -1,0 +1,36 @@
+/* TextArea — Element Plus 组件换肤 */
+
+.el-textarea__inner {
+  padding: var(--spacing-1) var(--spacing-3);
+  resize: both;
+}
+.el-textarea__inner:disabled {
+  resize: none;
+}
+.el-textarea__inner:focus {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-action), 0 0 0 1px var(--color-brand-disabled);
+}
+.el-textarea__inner::-webkit-scrollbar {
+  width: 10px;
+}
+.el-textarea__inner::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+.el-textarea__inner::-webkit-scrollbar-track-piece {
+  background-color: transparent;
+}
+.el-textarea__inner::-webkit-scrollbar-thumb {
+  min-height: 30px;
+  border: 3px solid transparent;
+  border-radius: var(--radius-base);
+  background-clip: content-box;
+  transition: background-color var(--motion-duration-base) var(--motion-ease-standard);
+}
+.el-textarea__inner::-webkit-scrollbar-thumb:hover {
+  border: 2px solid transparent;
+  background-color: var(--gray-30);
+}
+.el-textarea__inner::-webkit-scrollbar-track {
+  background: transparent;
+}

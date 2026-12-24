@@ -1,3 +1,4 @@
+/* <!-- Lucian UX/UI Prompt #098 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#098 --> */
 /* Statistic — Element Plus 组件换肤 */
 
 .el-statistic {
@@ -79,4 +80,24 @@
 
 .hota-statistic-filter .hota-select--borderless .el-select__selected-item {
   color: var(--color-text-secondary);
+}
+
+.hota-rolling-digit {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.hota-rolling-digit > span {
+  display: block;
+  position: relative;
+  animation: hota-roll-digit var(--motion-duration-base) var(--motion-ease-standard);
+}
+.hota-rolling-digit > span::before {
+  content: attr(data-previous);
+  position: absolute;
+  top: -100%;
+}
+@keyframes hota-roll-digit {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 }

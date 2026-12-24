@@ -1,0 +1,450 @@
+/* Table — Element Plus 组件换肤 */
+
+.el-table {
+  --el-table-border-color: var(--el-border-color-light);
+  --el-table-header-text-color: var(--color-text-primary);
+  --el-table-text-color: var(--color-text-primary);
+  --el-table-bg-color: var(--gray-0);
+  --el-table-tr-bg-color: var(--gray-0);
+  --el-table-current-row-bg-color: var(--gray-0);
+  --el-table-row-hover-bg-color: var(--gray-05);
+  --el-table-header-bg-color: var(--surface-accent-subtle);
+  --table-expand-row-container-bg: rgb(from var(--gray-05) r g b / 0.5);
+  --el-table-height: var(--size_level20);
+}
+.el-table-v2 {
+  --el-table-row-hover-bg-color: var(--gray-05);
+  --el-table-border-color: var(--divider);
+  --el-table-header-bg-color: var(--surface-accent-subtle);
+}
+
+.el-table thead th.el-table__cell.is-leaf,
+.el-table :is(thead, tbody) > tr > .el-table__cell {
+  border-bottom-color: var(--divider);
+}
+
+.el-table .el-table__header-wrapper th:is(.el-table-fixed-column--left, .el-table-fixed-column--right) {
+  background-color: var(--el-table-bg-color);
+  background-image: linear-gradient(var(--el-table-header-bg-color), var(--el-table-header-bg-color));
+}
+
+/* 修改排序图标  */
+/* 隐藏默认的上下三角形 禁用三角形的事件 */
+.el-table .sort-caret.ascending,
+.el-table .sort-caret.descending {
+  border: none !important;
+  pointer-events: none;
+}
+/* 默认图标 */
+.el-table .caret-wrapper {
+  background: url("../icons/table-sort-default.svg") center center / 12px no-repeat;
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 12px;
+  height: 12px;
+  margin-left: var(--spacing-2);
+  margin-bottom: var(--spacing-0-5);
+}
+.el-table .caret-wrapper:hover {
+  background: url("../icons/table-sort-hover.svg") center center / 0.75rem no-repeat;
+}
+/* 下降 */
+.el-table .descending .caret-wrapper {
+  background: url("../icons/table-sort-desc.svg") center center / 0.75rem no-repeat;
+}
+.el-table .descending .caret-wrapper:hover {
+  background: url("../icons/table-sort-desc-hover.svg") center center / 12px no-repeat;
+}
+/* 上升 */
+.el-table .ascending .caret-wrapper {
+  background: url("../icons/table-sort-asc.svg") center center / 0.75rem no-repeat;
+}
+.el-table .ascending .caret-wrapper:hover {
+  background: url("../icons/table-sort-asc-hover.svg") center center / 12px no-repeat;
+}
+/* 隐藏默认的 SVG 筛选图标 */
+.el-table__column-filter-trigger .el-icon {
+  display: none !important;
+}
+/* 自定义的筛选图标 */
+.el-table .cell .el-table__column-filter-trigger {
+  background: url("../icons/table-filter-default.svg") center center / 12px no-repeat;
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: var(--spacing-2);
+  margin-bottom: var(--spacing-0-5);
+}
+.el-table .cell .el-table__column-filter-trigger:hover {
+  background: url("../icons/table-filter-hover.svg") center center / 12px no-repeat;
+}
+.el-table .cell.highlight .el-table__column-filter-trigger {
+  background: url("../icons/table-filter-active.svg") center center / 12px no-repeat;
+}
+.el-table .el-table__cell,
+.el-table-v2 .el-table-v2__row-cell {
+  font: var(--font-body-2);
+  color: var(--color-text-primary);
+}
+.el-table thead .el-table__cell,
+.el-table-v2 .el-table-v2__header-cell {
+  font: var(--font-headline-2);
+  color: var(--color-text-primary);
+}
+.el-table thead .el-table__cell:not(.el-table thead .el-table__cell:nth-of-type(1)) {
+  position: relative;
+}
+.el-table thead .el-table__cell:not(.el-table thead .el-table__cell:nth-of-type(1)) .cell::before {
+  content: "";
+  position: absolute;
+  left: 0px;
+  top: calc(50% - 0.5em);
+  width: 1px;
+  height: 1em;
+  background-color: var(--divider);
+}
+.el-table__header-wrapper .el-table-column--selection > .cell,
+.el-table__body-wrapper .el-table-column--selection > .cell {
+  height: auto;
+  display: flex;
+}
+.el-table .cell {
+  display: flex;
+  align-items: center;
+  height: calc(var(--el-table-height) - 1px);
+  min-height: 0;
+  line-height: inherit;
+  overflow: hidden;
+  padding: 0 var(--spacing-2);
+}
+.el-table .el-table__row > .el-table__cell > .cell:not(:has(> *)) {
+  display: block;
+  align-content: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.el-table .cell .hota-table-cell-text {
+  display: block;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.el-table-v2 .el-table-v2__header-cell {
+  padding-block-start: 2px;
+}
+.el-table thead .cell {
+  display: block;
+  align-content: center;
+  box-sizing: border-box;
+  padding-block-start: 2px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.el-table .hota-table-leading-data > .cell {
+  padding-inline-start: var(--spacing-3);
+}
+.el-table .el-table-column--selection .cell,
+.el-table .el-table__expand-column .cell {
+  padding: 0 var(--spacing-4);
+}
+.el-table .el-table__cell {
+  height: var(--el-table-height);
+  padding: 0;
+}
+.el-table .el-table__cell.is-left .cell {
+  justify-content: start;
+}
+.el-table .el-table__cell.is-center .cell {
+  justify-content: center;
+}
+.el-table .el-table__cell.is-right .cell {
+  justify-content: end;
+}
+.el-table__column-filter-trigger {
+  margin-left: var(--spacing-1);
+}
+.el-table__column-filter-trigger .el-icon {
+  font-size: var(--font-size-base);
+}
+.el-table .el-table__row:has(.el-table__expand-icon.el-table__expand-icon--expanded) {
+  background-color: var(--color-select);
+}
+
+.el-table .el-table__body .el-table__row:is(.current-row, :has(.el-table-column--selection .el-checkbox.is-checked)) > .el-table__cell {
+  background-color: var(--el-table-current-row-bg-color);
+}
+.el-table__inner-wrapper:before {
+  height: 0px;
+}
+.el-pagination .el-select {
+  width: 112px;
+}
+.el-pagination .el-select {
+  width: 112px;
+}
+.el-pagination .el-select .el-icon {
+  font-size: var(--font-size-sm);
+}
+.el-pagination.is-background {
+  width: 100%;
+  justify-content: space-between;
+}
+.el-pagination.is-background .el-pagination__total.is-first + .el-pagination__sizes {
+  margin-left: auto;
+}
+.el-pagination.is-background .btn-prev.is-active,
+.el-pagination.is-background .btn-next.is-active,
+.el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--gray-05);
+  color: var(--gray-90);
+  font-weight: var(--el-font-weight-primary);
+}
+.el-pagination.is-background .btn-prev.is-active:hover,
+.el-pagination.is-background .btn-next.is-active:hover,
+.el-pagination.is-background .el-pager li.is-active:hover {
+  background-color: var(--gray-05);
+  color: var(--gray-90);
+  font-weight: var(--el-font-weight-primary);
+}
+.el-pagination.is-background .btn-prev,
+.el-pagination.is-background .btn-next,
+.el-pagination.is-background .el-pager li {
+  background-color: transparent;
+}
+.el-pagination.is-background .btn-prev:hover,
+.el-pagination.is-background .btn-next:hover,
+.el-pagination.is-background .el-pager li:hover {
+  color: var(--el-text-color-primary);
+  background-color: rgb(from var(--gray-90) r g b / 0.05);
+}
+.el-pagination.is-background .btn-prev:disabled,
+.el-pagination.is-background .btn-prev.is-disabled,
+.el-pagination.is-background .btn-next:disabled,
+.el-pagination.is-background .btn-next.is-disabled,
+.el-pagination.is-background .el-pager li:disabled,
+.el-pagination.is-background .el-pager li.is-disabled {
+  color: var(--el-text-color-placeholder);
+  background-color: transparent;
+}
+.el-pagination.is-background .btn-prev {
+  margin-left: var(--spacing-2);
+}
+.el-pagination .btn-prev,
+.el-pagination .btn-next {
+  height: 24px;
+  min-width: 24px;
+}
+.el-pagination .more {
+  pointer-events: none;
+}
+.el-pagination .el-pagination__jump {
+  margin-left: var(--spacing-1);
+}
+.el-pagination.is-background .el-pager li {
+  border-radius: var(--radius-base);
+}
+.table-expanded-row {
+  margin: calc(-1 * var(--spacing-1)) 0 calc(-1 * var(--spacing-1)) 0;
+  padding: var(--spacing-5) var(--spacing-6);
+  background-color: var(--table-expand-row-container-bg);
+}
+.el-table__expand-icon {
+  cursor: pointer;
+  transition: transform var(--motion-duration-base) var(--motion-ease-standard);
+}
+.el-table__expand-icon > .el-icon {
+  font-size: 8px;
+  transform: scale(1);
+}
+.el-table__expand-icon.el-table__expand-icon--expanded {
+  transform: rotate(90deg);
+}
+.el-table-filter__checkbox-group {
+  padding: var(--spacing-1);
+  gap: var(--spacing-1) !important;
+  display: flex;
+  flex-direction: column;
+}
+.el-table-filter__checkbox-group .el-checkbox {
+  padding: var(--spacing-2);
+  margin: 0 !important;
+  width: 100%;
+  border-radius: var(--radius-base);
+  height: 32px !important;
+}
+.el-table-filter__checkbox-group .el-checkbox:hover {
+  background-color: rgb(from var(--gray-90) r g b / 0.05);
+}
+.el-table-filter__bottom {
+  padding: var(--spacing-stack);
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: row-reverse;
+}
+.el-table-filter__bottom button {
+  color: var(--color-brand);
+  font-size: var(--el-font-size-base);
+}
+.el-table-filter__bottom button.is-disabled {
+  color: var(--color-brand-disabled);
+}
+.el-table-filter__bottom button.is-disabled:hover,
+.el-table-filter__bottom button.is-disabled:active {
+  color: var(--color-brand-disabled);
+}
+.el-table-filter__bottom button:hover {
+  color: var(--color-brand-hover);
+}
+.el-table-filter__bottom button:active {
+  color: var(--color-brand-active);
+}
+
+.el-table-v2 .el-table-v2__header-cell,
+.el-table-v2 .el-table-v2__row-cell {
+  padding-inline: var(--spacing-2);
+}
+.el-table-v2 .el-table-v2__header-cell {
+  position: relative;
+}
+.el-table-v2__header-cell + .el-table-v2__header-cell::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc(50% - 0.5em);
+  width: 1px;
+  height: 1em;
+  background-color: var(--divider);
+}
+.el-table-v2 .el-table-v2__row:has(.el-checkbox.is-checked):not(:hover, .is-hovered) {
+  background-color: var(--color-select);
+}
+
+.el-table .el-table__row > .el-table__cell > .cell:has(> .hota-table-actions) {
+  justify-content: flex-start;
+  padding-inline-end: var(--spacing-4);
+}
+
+.hota-table-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.hota-table-actions > .el-button + .el-button {
+  margin-inline-start: 0;
+}
+
+.hota-table-settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  gap: var(--spacing-2);
+}
+
+.hota-table-settings > .el-button {
+  margin-inline-start: auto;
+}
+
+.hota-table-settings__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--color-text-primary);
+  font: var(--font-body-2);
+  max-block-size: 18rem;
+  overflow-y: auto;
+}
+
+.hota-table-settings__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--size_level16);
+  gap: var(--spacing-2);
+}
+
+.hota-table-settings__list li > span {
+  flex: 1;
+}
+.hota-column-grip {
+  cursor: grab;
+}
+.hota-column-grip:active {
+  cursor: grabbing;
+}
+
+.el-table thead th:has(.hota-column-resize) {
+  position: relative;
+}
+.hota-data-table thead .el-table__cell .cell::before,
+.gallery-card-table .el-table thead th:has(> .cell .hota-column-resize) + th > .cell::before,
+.hota-data-table .el-table-v2__header-cell::before {
+  display: none;
+}
+.hota-column-resize {
+  cursor: col-resize;
+  touch-action: none;
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: var(--spacing-2);
+}
+.hota-column-resize::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(50% - 0.5em);
+  inset-inline-end: 0;
+  inline-size: 1px;
+  block-size: 1em;
+  background: var(--divider);
+}
+.hota-column-resize--start {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+.hota-column-resize--start::after {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+/* The fixed operation column is adjacent to the last business column at the right edge. */
+.hota-data-table .el-table--scrollable-x:not(.is-scrolling-right) .hota-data-table-resize-before-operation,
+.hota-data-table .el-table:is(:not(.el-table--scrollable-x), .is-scrolling-right) .hota-data-table-resize-at-end {
+  display: none;
+}
+.hota-column-resize:is(:hover, :focus-visible, .hota-column-resize--dragging)::after {
+  background: var(--color-text-secondary);
+}
+.hota-data-table th:has(.hota-column-resize:not(.hota-column-resize--start):is(:hover, :focus-visible, .hota-column-resize--dragging)),
+.hota-data-table th:has(+ th .hota-column-resize--start:is(:hover, :focus-visible, .hota-column-resize--dragging)) {
+  box-shadow: inset 0 -2px var(--color-text-secondary);
+}
+
+.hota-data-table {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.hota-data-table__settings {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: var(--spacing-2);
+  inset-inline-end: var(--spacing-2);
+  inline-size: auto;
+}
+
+/* Keep the current horizontal viewport when a column is narrowed at the scroll boundary. */
+.hota-data-table--resize-scrolled {
+  --table-resize-scroll-left: 0px;
+}
+.hota-data-table--resize-scrolled .el-table__header-wrapper::after {
+  content: "";
+  display: block;
+  inline-size: calc(100% + var(--table-resize-scroll-left));
+}
+.hota-data-table--resize-scrolled .el-table__body-wrapper .el-scrollbar__view {
+  min-inline-size: calc(100% + var(--table-resize-scroll-left));
+}

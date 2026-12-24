@@ -1,0 +1,34 @@
+.el-cascader-panel {
+  --el-cascader-menu-radius: var(--radius-lg);
+}
+
+.el-cascader-node {
+  height: var(--cascader-option-height);
+  gap: var(--spacing-2);
+  line-height: var(--line-height-base);
+}
+
+.el-cascader-node__label {
+  padding-inline: 0;
+}
+
+.el-cascader-node__prefix,
+.el-cascader-node__postfix {
+  position: static;
+  flex-shrink: 0;
+}
+
+.el-cascader-node__prefix {
+  order: 1;
+}
+
+.el-cascader-node > .el-checkbox {
+  flex-shrink: 0;
+  align-items: center;
+  margin-inline-end: var(--spacing-0);
+}
+
+.el-cascader-node > .el-checkbox + .el-cascader-node__label {
+  /* Center the visible glyphs against the checkbox square. */
+  translate: 0 calc(var(--spacing-0-5) / 2);
+}

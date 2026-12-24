@@ -8,6 +8,7 @@
 | [Header · 页头](header-block.json) | 应用级页头需要统一展示品牌与账号入口，并在页面切换时保留。 | [打开](http://127.0.0.1:4173/#blocks/header-block) |
 | [Aside · 侧栏](aside-block.json) | 应用有常驻侧栏并允许折叠导航，例如在设备管理与运维报表之间往返。 | [打开](http://127.0.0.1:4173/#blocks/aside-block) |
 | [Card · 卡片](card-block.json) | 需要单张设备信息、说明、表格、图表或步骤条卡片，并希望沿用现有字段排列和操作区。 | [打开](http://127.0.0.1:4173/#blocks/card-block) · [有标题](http://127.0.0.1:4173/#blocks/card-block/titled) · [无标题](http://127.0.0.1:4173/#blocks/card-block/untitled) |
+| [Table Skeleton · 表格骨架屏](table-skeleton.json) | 统计卡切换或首次查询时保留表头和工具栏，表格原位扫光占位，数据分三批淡入。 | [打开](http://127.0.0.1:4173/#blocks/table-skeleton) |
 | [设备表格](device-table-card.json) | 页面工作集中在一张设备或同类实体列表，包含关键词、条件筛选、翻页、勾选或批量操作。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/device-table-card) |
 | [设备表格 · 带页签](tabbed-device-table-card.json) | 以文字页签作为卡片标题区，切换同一结构表格的互斥分类视图，例如全部、待处理、已完成。每个分类沿用相同列结构。 | [打开](http://127.0.0.1:4173/#blocks/card-block/titled/tabbed-device-table-card) |
 | [设备说明](device-description-card.json) | 已知当前设备，需要展示名称、概要及可展开的只读信息，例如在详情页顶部查看设备说明。 | [打开](http://127.0.0.1:4173/#blocks/card-block/untitled/device-description-card) |

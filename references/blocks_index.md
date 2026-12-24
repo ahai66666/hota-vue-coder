@@ -18,6 +18,7 @@
 | 在无标题卡片里展示一个只读指标，例如列表页的在线设备数量，使用图标、数值和指标名称。 | [无标题统计卡片](../blocks/untitled-statistic-card.json) |
 | 并列展示设备总数及各状态的只读数量，每项使用标准彩色设备图标、数值、单位和标签。 | [设备统计卡片 · Device Statistic Card](../blocks/device-statistic-card.json) |
 | 同一张表格有多种分类，且用户先看数量再钻取。顶部一张「全部」卡片和每类一张数量卡片，下方复用同一张表格。 | [设备统计页签 · Device Statistic Tabs](../blocks/device-statistic-tabs.json) |
+| 统计卡切换或首次查询时保留表头和工具栏，表格原位扫光占位，数据分三批淡入。 | [表格骨架屏 · Table Skeleton](../blocks/table-skeleton.json) |
 | 页面工作集中在一张设备或同类实体列表，包含关键词、条件筛选、翻页、勾选或批量操作。 | [设备表格 · Device Table Card](../blocks/device-table-card.json) |
 | 一组同一对象的字段需要一起编辑或只读展示，例如设备基本信息、一个配置区段。 | [表单组合 · Form Block](../blocks/form-block.json) |
 | 应用级页头需要统一展示品牌与账号入口，并在页面切换时保留。 | [页头 · Header](../blocks/header-block.json) |

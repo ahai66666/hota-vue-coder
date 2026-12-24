@@ -252,7 +252,7 @@
 }
 .el-table__expand-icon {
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: transform var(--motion-duration-base) var(--motion-ease-standard);
 }
 .el-table__expand-icon > .el-icon {
   font-size: 8px;

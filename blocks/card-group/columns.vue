@@ -1,58 +1,75 @@
+<script setup lang="ts">
+import { onBeforeUnmount, ref, watch } from 'vue'
+import { ElScrollbar } from 'element-plus'
+
+defineOptions({ name: 'CardGroupColumns' })
+
+type ScrollRegion = 'group' | 'left' | 'right'
+
+interface Props {
+  fillHeight?: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  fillHeight: false,
+})
+
+const activeScrollbar = ref<ScrollRegion | null>(null)
+let hideTimer: ReturnType<typeof setTimeout> | undefined
+
+function hideScrollbar(region?: ScrollRegion) {
+  if (region && activeScrollbar.value !== region) return
+  clearTimeout(hideTimer)
+  activeScrollbar.value = null
+}
+
+function showScrollbar(region: ScrollRegion) {
+  if (!props.fillHeight) return
+  clearTimeout(hideTimer)
+  activeScrollbar.value = region
+  hideTimer = setTimeout(() => hideScrollbar(region), 800)
+}
+
+watch(
+  () => props.fillHeight,
+  () => hideScrollbar(),
+)
+onBeforeUnmount(() => hideScrollbar())
+</script>
+
 <template>
-  <ElScrollbar class="hota-card-group-columns" view-class="hota-card-group-columns__layout"
+  <ElScrollbar
+    class="hota-card-group-columns"
+    view-class="hota-card-group-columns__layout"
     :class="{ 'hota-card-group-columns--fill': fillHeight }"
-    :always="activeScrollbar === 'group'" :data-scrolling="activeScrollbar === 'group' || undefined"
-    @scroll="showScrollbar('group')" @pointerleave="hideScrollbar('group')">
-    <ElScrollbar class="hota-card-group-columns__column hota-card-group-columns__column--left"
+    :always="activeScrollbar === 'group'"
+    :data-scrolling="activeScrollbar === 'group' || undefined"
+    @scroll="showScrollbar('group')"
+    @pointerleave="hideScrollbar('group')"
+  >
+    <ElScrollbar
+      class="hota-card-group-columns__column hota-card-group-columns__column--left"
       view-class="hota-card-group-columns__stack hota-card-group-columns__stack--left"
-      :always="activeScrollbar === 'left'" :data-scrolling="activeScrollbar === 'left' || undefined"
-      @scroll="showScrollbar('left')" @pointerleave="hideScrollbar('left')">
+      :always="activeScrollbar === 'left'"
+      :data-scrolling="activeScrollbar === 'left' || undefined"
+      @scroll="showScrollbar('left')"
+      @pointerleave="hideScrollbar('left')"
+    >
       <slot name="left" />
     </ElScrollbar>
-    <ElScrollbar class="hota-card-group-columns__column" view-class="hota-card-group-columns__stack"
-      :always="activeScrollbar === 'right'" :data-scrolling="activeScrollbar === 'right' || undefined"
-      @scroll="showScrollbar('right')" @pointerleave="hideScrollbar('right')">
+    <ElScrollbar
+      class="hota-card-group-columns__column"
+      view-class="hota-card-group-columns__stack"
+      :always="activeScrollbar === 'right'"
+      :data-scrolling="activeScrollbar === 'right' || undefined"
+      @scroll="showScrollbar('right')"
+      @pointerleave="hideScrollbar('right')"
+    >
       <slot name="right-top" />
       <slot name="right-bottom" />
     </ElScrollbar>
   </ElScrollbar>
 </template>
-
-<script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from "vue";
-import { ElScrollbar } from "element-plus";
-
-defineOptions({ name: "CardGroupColumns" });
-
-type ScrollRegion = "group" | "left" | "right";
-
-interface Props {
-  fillHeight?: boolean;
-}
-
-const props = withDefaults(defineProps<Props>(), {
-  fillHeight: false,
-});
-
-const activeScrollbar = ref<ScrollRegion | null>(null);
-let hideTimer: ReturnType<typeof setTimeout> | undefined;
-
-function hideScrollbar(region?: ScrollRegion) {
-  if (region && activeScrollbar.value !== region) return;
-  clearTimeout(hideTimer);
-  activeScrollbar.value = null;
-}
-
-function showScrollbar(region: ScrollRegion) {
-  if (!props.fillHeight) return;
-  clearTimeout(hideTimer);
-  activeScrollbar.value = region;
-  hideTimer = setTimeout(() => hideScrollbar(region), 800);
-}
-
-watch(() => props.fillHeight, () => hideScrollbar());
-onBeforeUnmount(() => hideScrollbar());
-</script>
 
 <style>
 /* A standalone group fills the page below its heading; embedded groups use their host. */

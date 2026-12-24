@@ -23,3 +23,4 @@
 | [Timeline · 时间线](timeline.json) | 按发生时间追溯已经发生或陆续记录的事件，例如设备上线、告警和处理日志。预先定义的任务阶段用 Steps。 | [打开](http://127.0.0.1:4173/#controls/timeline) |
 | [Tree · 树形控件](tree.json) | 用户在页面中持续浏览、展开或勾选层级节点，例如浏览设备分组树。作为表单里的收起式取值控件时用 Tree Select。 | [打开](http://127.0.0.1:4173/#controls/tree) |
 | [Virtualized Tree · 虚拟化树形控件](tree-v2.json) | 持续展开和滚动大量层级节点，需要虚拟渲染当前区域可见节点，例如大型组织目录。常规分组浏览用 Tree。 | [打开](http://127.0.0.1:4173/#controls/tree-v2) |
+| [CopyButton · 复制按钮](copy-button.json) | 复制序列号等文本。 | [打开](http://127.0.0.1:4173/#controls/copy-button) |

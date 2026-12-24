@@ -1,3 +1,4 @@
+/* <!-- Lucian UX/UI Prompt #072 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#072 --> */
 /* Alert — HOTA semantic status colors */
 
 .el-alert {
@@ -63,4 +64,19 @@
 
 .el-alert.is-dark :is(.el-alert__description, .el-alert__close-btn) {
   color: inherit;
+}
+
+.hota-inline-alert {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--motion-duration-base) var(--motion-ease-standard),
+    opacity var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.hota-inline-alert > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.hota-inline-alert[aria-hidden="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
 }

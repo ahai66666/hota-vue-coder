@@ -13,7 +13,7 @@
   ],
   "when": "展示一个通用数值和单位，或通过标题后的单选器切换单个指标的统计范围。设备首页的只读状态计数选设备统计卡片，点击指标筛选同页表格选设备统计页签。",
   "use": "装配 statistic，从 src/components/statistic/index.vue 默认导入 HotaStatistic。",
-  "api": "variant 可选 vertical、vertical-icon、vertical-filter、inline。title、value、unit 指定标题、数值与单位。icon、icon-tone 配置图标。筛选时 period-options 传字符串列表，v-model:period 绑定周期，suffix-text 配置后缀。",
+  "api": "animated 默认开启，仅变化数字滚动，传 false 或系统减少动态效果时直接显示目标值。variant 可选 vertical、vertical-icon、vertical-filter、inline。title、value、unit 指定标题、数值与单位。icon、icon-tone 配置图标。筛选时 period-options 传字符串列表，v-model:period 绑定周期，suffix-text 配置后缀。",
   "language": "vue",
   "example": "<HotaStatistic variant=\"vertical-icon\" title=\"在线设备\" :value=\"online\" unit=\"台\" />\n<HotaStatistic variant=\"vertical-filter\" title=\"在线设备\" :value=\"peaks[period]\" unit=\"台\" v-model:period=\"period\" :period-options=\"Object.keys(peaks)\" />",
   "source": "scripts/gallery/template/src/views/controls/statistic/index.vue",

@@ -1,0 +1,32 @@
+/* Carousel — Element Plus 组件换肤 */
+
+.el-carousel {
+  --el-carousel-arrow-font-size: var(--size_level8);
+  --el-carousel-arrow-size: var(--size_level16);
+  --el-carousel-arrow-background: transparent;
+  --el-carousel-arrow-hover-background: transparent;
+  --el-carousel-indicator-width: 4px;
+  --el-carousel-indicator-height: 4px;
+  --el-carousel-indicator-padding-horizontal: var(--spacing-1);
+  --el-carousel-indicator-padding-vertical: var(--spacing-3);
+  --el-carousel-indicator-out-color: var(--el-border-color-hover);
+}
+.el-carousel__arrow {
+  color: var(--on-surface);
+  border-radius: var(--radius-none);
+  box-shadow: none;
+}
+.el-carousel__arrow--right {
+  right: var(--spacing-4);
+}
+.el-carousel__arrow--left {
+  left: var(--spacing-4);
+}
+.el-carousel__indicator.is-active .el-carousel__button {
+  background-color: var(--color-action);
+  width: 8px;
+}
+.el-carousel__button {
+  background-color: var(--gray-10);
+  border-radius: var(--radius-xs);
+}

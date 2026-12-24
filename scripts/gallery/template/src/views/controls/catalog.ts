@@ -304,6 +304,12 @@ export const componentGroups = [
         "api": "ElSkeleton"
       },
       {
+        "id": "copy-button",
+        "label": "复制按钮",
+        "english": "CopyButton",
+        "api": "CopyButton"
+      },
+      {
         "id": "statistic",
         "label": "统计数据",
         "english": "Statistic",

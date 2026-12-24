@@ -1,31 +1,34 @@
+<script setup lang="ts">
+import { ElText } from 'element-plus'
+
+defineOptions({ name: 'PageHeader' })
+
+interface Props {
+  title?: string
+  titleTag?: string
+  titleId?: string
+}
+
+withDefaults(defineProps<Props>(), {
+  titleTag: 'h1',
+})
+</script>
+
 <template>
   <header class="hota-page-header" :class="{ 'hota-page-header--breadcrumb': $slots.breadcrumb }">
     <div v-if="$slots.breadcrumb" :id="titleId" class="hota-page-header__breadcrumb">
       <slot name="breadcrumb" />
     </div>
     <ElText v-else :id="titleId" :tag="titleTag" class="hota-text-page-title">{{ title }}</ElText>
-    <div v-if="!$slots.breadcrumb && ($slots.description || $slots.actions)" class="hota-page-header__trailing">
+    <div
+      v-if="!$slots.breadcrumb && ($slots.description || $slots.actions)"
+      class="hota-page-header__trailing"
+    >
       <div v-if="$slots.description" class="hota-page-header__description"><slot name="description" /></div>
       <div v-if="$slots.actions" class="hota-page-header__actions"><slot name="actions" /></div>
     </div>
   </header>
 </template>
-
-<script setup lang="ts">
-import { ElText } from "element-plus";
-
-defineOptions({ name: "PageHeader" });
-
-interface Props {
-  title?: string;
-  titleTag?: string;
-  titleId?: string;
-}
-
-withDefaults(defineProps<Props>(), {
-  titleTag: "h1",
-});
-</script>
 
 <style>
 .hota-page-header {

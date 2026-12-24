@@ -1,0 +1,9 @@
+/* Slider — Element Plus 组件换肤 */
+
+.el-slider {
+  --el-slider-border-radius: var(--radius-base);
+  --el-slider-height: 4px;
+  --el-slider-button-size: 16px;
+  --el-slider-button-wrapper-size: 24px;
+  --el-slider-button-wrapper-offset: -10px;
+}

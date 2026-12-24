@@ -1,17 +1,18 @@
-<template>
-  <ElTag class="hota-tag" :data-hota-tag-color="colorName" :data-hota-tag-size="scale"><slot /></ElTag>
-</template>
 <script setup lang="ts">
-import { ElTag } from "element-plus";
+import { ElTag } from 'element-plus'
 
-defineOptions({ name: "HotaTag" });
+defineOptions({ name: 'HotaTag' })
 
 interface Props {
-  colorName?: string;
-  scale?: string;
+  colorName?: string
+  scale?: string
 }
 
 withDefaults(defineProps<Props>(), {
-  scale: "small",
-});
+  scale: 'small',
+})
 </script>
+
+<template>
+  <ElTag class="hota-tag" :data-hota-tag-color="colorName" :data-hota-tag-size="scale"><slot /></ElTag>
+</template>

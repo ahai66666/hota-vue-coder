@@ -1,35 +1,44 @@
-<template>
-  <ElTag type="info" effect="light" size="small" disable-transitions class="hota-closable-tag">
-    <span class="hota-closable-tag__label">{{ label }}</span>
-    <button v-if="!disabled" type="button" class="hota-closable-tag__close"
-      :aria-label="(hotaLabels.remove ?? '移除') + label" @click.stop="emit('close', $event)">
-      <Icon name="x" size="var(--size_level6)" aria-hidden="true" />
-    </button>
-  </ElTag>
-</template>
-
 <script setup lang="ts">
-import { inject } from "vue";
-import { ElTag } from "element-plus";
-import { Icon } from "../../../assets/shared/icon.js";
+import { inject } from 'vue'
+import { ElTag } from 'element-plus'
+import { Icon } from '../../../assets/shared/icon.js'
 
-defineOptions({ name: "ClosableTag" });
+defineOptions({ name: 'ClosableTag' })
 
 interface Props {
-  label: string;
-  disabled?: boolean;
+  label: string
+  disabled?: boolean
 }
 
 withDefaults(defineProps<Props>(), {
   disabled: false,
-});
+})
 
 const emit = defineEmits<{
-  close: [event: MouseEvent];
-}>();
+  close: [event: MouseEvent]
+}>()
 
-const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
+interface HotaLabels {
+  remove?: string
+}
+
+const hotaLabels = inject<HotaLabels>('hotaLabels', {})
 </script>
+
+<template>
+  <ElTag type="info" effect="light" size="small" disable-transitions class="hota-closable-tag">
+    <span class="hota-closable-tag__label">{{ label }}</span>
+    <button
+      v-if="!disabled"
+      type="button"
+      class="hota-closable-tag__close"
+      :aria-label="(hotaLabels.remove ?? '移除') + label"
+      @click.stop="emit('close', $event)"
+    >
+      <Icon name="x" size="var(--size_level6)" aria-hidden="true" />
+    </button>
+  </ElTag>
+</template>
 
 <style>
 .el-tag.hota-closable-tag {

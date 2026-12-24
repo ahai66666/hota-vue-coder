@@ -31,11 +31,12 @@
   ],
   "related": [
     "device-table-card",
-    "statistic"
+    "statistic",
+    "table-skeleton"
   ],
   "when": "同一张表格有多种分类，且用户先看数量再钻取。顶部一张「全部」卡片和每类一张数量卡片，下方复用同一张表格。",
   "use": "按资产 ID card-group 装配，从项目 src/components/card-group/index.vue 导入 CardGroup。",
-  "api": "由服务提供 tabs，每项包含 id、label、iconTone、count、records。统计值独立于当页条数。按需装配 statistic、section-card 和 device-table-card。",
+  "api": "由服务提供 tabs，每项包含 id、label、iconTone、count、records。统计值独立于当页条数。按需装配 statistic、section-card 和 device-table-card。 统计卡切换联动远程表格时，优先组合 table-skeleton，保留表头并分批淡入。",
   "parts": [
     "选型边界。只显示文字分类用带页签设备表格；需要同时筛选区域、日期、状态等多个维度用 Advanced Filter。",
     "交互接线。点击卡片切换当前类别，统计与列表采用同一数据口径；批量改状态后来源和目标分类同步刷新。",

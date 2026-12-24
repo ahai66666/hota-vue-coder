@@ -8,7 +8,7 @@ import { componentGroups } from "../gallery/template/src/views/controls/catalog.
 
 const skill = fileURLToPath(new URL("../../", import.meta.url));
 const entry = path.join(skill, "references/assets.md");
-const directory = path.join(skill, "references/product-assets");
+const directory = path.join(skill, "components");
 const manifest = JSON.parse(readFileSync(path.join(skill, "references/asset-catalog.json"), "utf8"));
 
 function localLinks(file, suffix) {
@@ -21,7 +21,7 @@ function localLinks(file, suffix) {
 test("every gallery component and reusable asset is reachable from the three-layer library", () => {
   const indexes = localLinks(entry, "/index.md");
   const records = indexes.flatMap(index => localLinks(index, ".json"));
-  const guides = readProductAssetGuides(directory);
+  const guides = readProductAssetGuides();
   const galleryEntries = componentGroups.flatMap(category => category.items).filter(item => item.id !== "index");
   const expected = new Set([...galleryEntries.map(item => item.id), ...manifest.assets.map(item => item.id)]);
 
@@ -87,6 +87,23 @@ test("every gallery component and reusable asset is reachable from the three-lay
     for (const source of guide.assetSources || []) assert.ok(existsSync(path.join(skill, source)), source);
     for (const file of item.files || []) {
       assert.ok(guide.assetSources?.includes(file.source), item.id + " " + file.source);
+    }
+  }
+});
+
+test("selection indexes cover every guide and match the generated search paths", () => {
+  const index = JSON.parse(readFileSync(path.join(skill,"references/guide-index.json"),"utf8"));
+  const guides = readProductAssetGuides();
+  assert.deepEqual(index.map(g=>g.id).sort(), [...guides.keys()].sort());
+  for (const layer of ["components","blocks","patterns"]) {
+    const links = localLinks(path.join(skill,"references",layer+"_index.md"),".json");
+    const records = index.filter(g=>g.path.startsWith(layer+"/"));
+    for (const link of links) assert.ok(existsSync(link),link);
+    const own = links.filter(link=>link.startsWith(path.join(skill,layer)+path.sep));
+    assert.deepEqual(own.sort(),records.map(g=>path.join(skill,g.path)).sort());
+    for (const record of records) {
+      assert.equal(guides.get(record.id).when,record.when);
+      assert.equal(path.basename(record.path,".json"),record.id);
     }
   }
 });

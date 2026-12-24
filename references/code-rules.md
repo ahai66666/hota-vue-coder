@@ -25,6 +25,10 @@ export async function getRecords(query: Query) {
 ```
 页面持有请求序号：每次调用递增，只让最新序号写回；finally 中也核对序号。独立请求可以并行，有依赖时按顺序。
 
+### 统计卡联动表格
+
+首屏和切卡时按 [表格骨架屏](../blocks/table-skeleton.json) 装配 TableSkeleton，按当前页大小提供占位行。真实查询完成后立即交付数据，禁止为播放动画延迟请求。不要同时叠加 v-loading。保留请求序号、错误重试和空态，普通刷新不触发切卡动画。
+
 ## 表单与反馈
 表单可使用 Element Plus Form/FormItem 或 HOTA 的 FormField。复用 FormField 时，forId 唯一，控件绑定插槽的 inputId / errorId / invalid，或自行补齐 label for、aria-invalid、aria-describedby。
 校验应返回字段错误；提交前校验，失败聚焦第一个错误控件；执行中禁用重复提交，失败保留输入。FormField 只管理标签和消息，不替业务校验或上传。

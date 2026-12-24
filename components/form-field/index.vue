@@ -1,3 +1,21 @@
+<script setup lang="ts">
+defineOptions({ name: 'FormField' })
+
+interface Props {
+  forId: string
+  label: string
+  required?: boolean
+  error?: string
+  help?: string
+}
+
+withDefaults(defineProps<Props>(), {
+  required: false,
+  error: '',
+  help: '',
+})
+</script>
+
 <template>
   <div class="hota-field" :class="{ 'is-error': error }">
     <label class="hota-field__label" :for="forId">
@@ -8,23 +26,7 @@
     <p v-else-if="help" class="hota-field__help">{{ help }}</p>
   </div>
 </template>
-<script setup lang="ts">
-defineOptions({ name: "FormField" });
 
-interface Props {
-  forId: string;
-  label: string;
-  required?: boolean;
-  error?: string;
-  help?: string;
-}
-
-withDefaults(defineProps<Props>(), {
-  required: false,
-  error: "",
-  help: "",
-});
-</script>
 <style>
 .hota-field { display: flex; flex-direction: column; min-width: 0; gap: var(--spacing-2); }
 .hota-field__label { align-self: flex-start; font: var(--font-body-2); color: var(--on-surface); }

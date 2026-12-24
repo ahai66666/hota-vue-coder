@@ -13,9 +13,11 @@ metadata:
 
 ## 按任务选型
 
-[组件](references/components_index.md) · [Block](references/blocks_index.md) · [Pattern](references/patterns_index.md) · [设计规范](references/design-language.md)
+[组件](references/components_index.md) · [Block](references/blocks_index.md) · [Pattern](references/patterns_index.md) · [设计规范](references/design-language.md) · 涉及过渡、数字更新或折叠时查[动效规范](references/motion-rules.md)
 
 先用 patterns/ 确定页面层级和流程，再从 blocks/ 选择业务区块，最后从 components/ 补充单项交互。只打开命中项的说明与必要示例。跨层组合查[选型示例](references/selection-examples.md)。组件样式和行为遵守 [HOTA 代码与交互规则](references/code-rules.md)。
+
+统计卡切换联动异步表格时，优先按 [table-skeleton](blocks/table-skeleton.json) 装配原位骨架屏。保留表头和工具栏，搜索、排序、翻页不重播。
 
 ## 先确认项目
 
@@ -46,6 +48,8 @@ metadata:
 - 页面只通过 Promise 服务获取业务数据。单页服务放 `src/pages/{Page}/api/`，跨页服务放 `src/api/`，mock 放对应 `api/mock/`，组件不直接导入 mock。保留分页、筛选、错误和重试语义。
 - 默认中文，不加切换 UI。国际化使用[按需装配](references/on-demand-toggle.md)，`src/i18n/locales/zh-cn.ts` 与 `en.ts` 使用同一 `msg.模块.分类.语义` 键，覆盖提示、校验、无障碍文案和封闭枚举。开放记录由服务提供。安装后再 `useI18n`，`ElConfigProvider` 跟随 `locale`。替换 starter 的演示词典。
 - 使用 TypeScript SFC（`<script setup lang="ts">`）、`.ts`、原生 CSS（页面私有样式优先 `<style scoped>`）和字面量模块路径。保留 App 对 `src/assets/themes/hota.css` 的导入。用户素材在 `src/assets/uploads/`。离线双击预览使用 `public/library/`、固定 `index.hotal.html` 和 `build.mjs` 从同一份 TS 源码编译生成的 `preview-data.js`。不得编辑生成文件来替代源码。双击预览需要同级资源。
-- 组件展台使用 node scripts/preview-components.mjs，展台和旧工程仍用原资产。新工程装配时由脚本转换复用资产并解析真实依赖。
+- Skill 自带 `preview/index.hotal.html` 和配套资源，可直接双击浏览组件、Block、Pattern 和图标库，不需启动服务。资产变更后运行 `node scripts/index-guides.mjs` 更新预览。实时展台使用 node scripts/preview-components.mjs，展台和旧工程仍用原资产。新工程装配时由脚本转换复用资产并解析真实依赖。
 
-维护资产时，按类别更新单项 JSON、对应的分类页和 references 下的用途索引。新增或移动实现时同步 references/asset-catalog.json，保持项目 target 路径稳定。运行 node scripts/index-guides.mjs 重建检索索引。查询只读取前四个命中的完整说明。
+维护资产时，按类别更新单项 JSON、对应的分类页和 references 下的用途索引。新增或移动实现时同步 references/asset-catalog.json，保持项目 target 路径稳定。查询只读取前四个命中的完整说明。
+
+每次维护组件、Block、Pattern、Token、图标、示例或说明后，即使只改样式或交互，也在 Skill 根目录执行 `node scripts/index-guides.mjs`。这一步重建索引并自动导出到 Skill 内的 `preview/index.hotal.html` 和 `preview/assets/`。需要其他输出位置时传 `--out <目录>`。以成功输出的 HTML_PATH 为准，失败时修复后重跑。普通业务项目生成无需执行这一步。

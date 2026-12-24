@@ -59,5 +59,6 @@
 }
 
 .el-collapse-transition-enter-active {
-  transition-timing-function: cubic-bezier(0.2, 0.75, 0.35, 1);
+  transition-duration: var(--motion-duration-base);
+  transition-timing-function: var(--motion-ease-standard);
 }

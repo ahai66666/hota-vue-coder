@@ -1,0 +1,132 @@
+/* Pagination — Element Plus 组件换肤 */
+
+.el-pagination .el-pagination__sizes .el-select {
+  width: max-content;
+}
+
+.el-pagination .el-pagination__sizes .el-select__placeholder {
+  position: static;
+  width: auto;
+  transform: none;
+}
+.el-pagination .el-select .el-icon {
+  font-size: var(--font-size-sm);
+}
+.el-pagination.is-background {
+  width: 100%;
+  justify-content: space-between;
+}
+.el-pagination.is-background .el-pagination__total.is-first + .el-pagination__sizes {
+  margin-left: auto;
+}
+.el-pagination.is-background .btn-prev.is-active,
+.el-pagination.is-background .btn-next.is-active,
+.el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--gray-05);
+  color: var(--gray-90);
+  font-weight: var(--el-font-weight-primary);
+}
+.el-pagination.is-background .btn-prev.is-active:hover,
+.el-pagination.is-background .btn-next.is-active:hover,
+.el-pagination.is-background .el-pager li.is-active:hover {
+  background-color: var(--gray-05);
+  color: var(--gray-90);
+  font-weight: var(--el-font-weight-primary);
+}
+.el-pagination.is-background .btn-prev,
+.el-pagination.is-background .btn-next,
+.el-pagination.is-background .el-pager li {
+  background-color: transparent;
+}
+.el-pagination.is-background .btn-prev:hover,
+.el-pagination.is-background .btn-next:hover,
+.el-pagination.is-background .el-pager li:hover {
+  color: var(--el-text-color-primary);
+  background-color: rgb(from var(--gray-90) r g b / 0.05);
+}
+.el-pagination.is-background .btn-prev:disabled,
+.el-pagination.is-background .btn-prev.is-disabled,
+.el-pagination.is-background .btn-next:disabled,
+.el-pagination.is-background .btn-next.is-disabled,
+.el-pagination.is-background .el-pager li:disabled,
+.el-pagination.is-background .el-pager li.is-disabled {
+  color: var(--el-text-color-placeholder);
+  background-color: transparent;
+}
+.el-pagination.is-background .btn-prev {
+  margin-left: var(--spacing-2);
+}
+.el-pagination .btn-prev,
+.el-pagination .btn-next {
+  height: 24px;
+  min-width: 24px;
+}
+.el-pagination .btn-prev .el-icon,
+.el-pagination .btn-next .el-icon {
+  font-size: var(--size_level8);
+}
+.el-pagination .more {
+  pointer-events: none;
+}
+.el-pagination .el-pagination__jump {
+  margin-left: var(--spacing-1);
+}
+.el-pagination.is-background .el-pager li {
+  border-radius: var(--radius-base);
+}
+
+.el-pagination:not(.is-background) .el-pager li.number.is-active {
+  background-color: var(--gray-05);
+  color: var(--gray-90);
+  border-radius: var(--radius-base);
+}
+
+.el-pagination .el-pager li.number {
+  inline-size: var(--size_level14);
+  min-inline-size: var(--size_level14);
+  block-size: var(--size_level14);
+  padding-inline: 0;
+  box-sizing: border-box;
+}
+
+.el-pagination .el-pagination__editor.el-input {
+  --el-input-height: var(--size_level14);
+  width: var(--size_level14);
+}
+
+.el-pagination .el-pagination__editor .el-input__wrapper {
+  padding-inline: var(--spacing-0-5);
+}
+
+.el-pagination .el-pagination__sizes .el-select > .el-select__wrapper {
+  min-height: var(--size_level14);
+  padding-block: var(--spacing-0);
+}
+
+.el-pagination.hota-pagination {
+  inline-size: 100%;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+.el-pagination.hota-pagination > .el-pagination__total,
+.el-pagination.hota-pagination > .gallery-card-selection {
+  color: var(--color-text-secondary);
+}
+
+.el-pagination.hota-pagination > .el-pagination__total.is-first {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+.el-pagination.hota-pagination .btn-next + .el-pagination__jump {
+  margin-inline-start: var(--spacing-4);
+}
+
+.hota-pagination .el-pagination__rightwrapper {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  margin-inline-start: auto;
+  row-gap: var(--spacing-2);
+}

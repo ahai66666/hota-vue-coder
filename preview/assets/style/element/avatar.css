@@ -1,0 +1,5 @@
+/* Avatar — Element Plus 组件换肤 */
+
+.el-avatar:not(.el-avatar--large) {
+  --el-avatar-size: var(--size_level12);
+}

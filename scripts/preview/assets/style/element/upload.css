@@ -1,6 +1,9 @@
+/* <!-- Lucian UX/UI Prompt #432 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#432 --> */
 /* Upload — Element Plus 组件换肤 */
 
 .hota-upload-dropzone .el-upload-dragger {
+  transition: border-color var(--motion-duration-fast) var(--motion-ease-standard),
+    background-color var(--motion-duration-base) var(--motion-ease-standard);
   display: grid;
   justify-items: center;
   gap: var(--spacing-2);
@@ -51,4 +54,16 @@
 .hota-upload-error {
   font: var(--font-body-1);
   color: var(--error);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hota-upload-illustration {
+    transition: transform var(--motion-duration-base) var(--motion-ease-spring);
+  }
+  .hota-upload-dropzone .el-upload:not(.is-disabled) .el-upload-dragger:hover .hota-upload-illustration {
+    transform: translateY(-2px);
+  }
+  .hota-upload-dropzone .el-upload:not(.is-disabled) .el-upload-dragger.is-dragover .hota-upload-illustration {
+    transform: translateY(-4px) scale(1.04);
+  }
 }

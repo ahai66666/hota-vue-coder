@@ -11,7 +11,7 @@
     ],
     "preview": "#blocks/aside-block",
     "when": "应用有常驻侧栏并允许折叠导航，例如在设备管理与运维报表之间往返。",
-    "api": "底部按钮切换 v-model:collapsed。默认插槽提供 collapsed 状态，绑定到 Menu 的 collapse。由页面布局确定左侧导航区域的高度和折叠宽度。Grid 或 Flex 布局可让 AsideBlock 拉伸填满导航区域，也可在父容器高度明确时使用 block-size: 100%。导航区滚动时操作区留在底部。 items、active、opened 配置内置 HotaMenu，select 返回选中项 ID。默认插槽可替换导航。",
+    "api": "底部按钮切换 v-model:collapsed。默认插槽提供 collapsed 状态，绑定到 Menu 的 collapse。由页面布局确定左侧导航区域的高度和折叠宽度。Grid 或 Flex 布局可让 AsideBlock 拉伸填满导航区域，也可在父容器高度明确时使用 block-size: 100%。导航区滚动时操作区留在底部。 items、active、opened 配置内置 HotaMenu，select 返回选中项 ID。默认插槽可替换导航。 图标随 collapsed 状态直接切换 panel-left-close 与 panel-left-open，不旋转图标。",
     "path": "blocks/aside-block.json"
   },
   {
@@ -87,7 +87,7 @@
     ],
     "preview": "#blocks/device-detail-drawer",
     "when": "用户在列表、分组或页签里临时查看单条设备的基本信息、分组或日志，并需要回到原列表继续操作。",
-    "api": "v-model 控制抽屉显隐，device-name、serial-number、system-version 配置概览，status-fields 和 fields 分别传入设备状态和设备信息，groups、upgrade-logs、user-logs、remark 配置分组、日志和备注。action 事件返回 delete 或 join-group，由调用方处理。",
+    "api": "非空 serialNumber 自带复制按钮。v-model 控制抽屉显隐，device-name、serial-number、system-version 配置概览，status-fields 和 fields 分别传入设备状态和设备信息，groups、upgrade-logs、user-logs、remark 配置分组、日志和备注。可选 groupsLoading（默认 false）在归属分组请求期间显示骨架屏，保持标题不变。action 事件返回 delete 或 join-group，由调用方处理。",
     "path": "blocks/device-detail-drawer.json"
   },
   {
@@ -148,7 +148,7 @@
     ],
     "preview": "#blocks/card-group/device-statistic-tabs",
     "when": "同一张表格有多种分类，且用户先看数量再钻取。顶部一张「全部」卡片和每类一张数量卡片，下方复用同一张表格。",
-    "api": "由服务提供 tabs，每项包含 id、label、iconTone、count、records。统计值独立于当页条数。按需装配 statistic、section-card 和 device-table-card。",
+    "api": "由服务提供 tabs，每项包含 id、label、iconTone、count、records。统计值独立于当页条数。按需装配 statistic、section-card 和 device-table-card。 统计卡切换联动远程表格时，优先组合 table-skeleton，保留表头并分批淡入。",
     "path": "blocks/device-statistic-tabs.json"
   },
   {
@@ -169,7 +169,7 @@
     ],
     "preview": "#blocks/card-block/untitled/device-table-card",
     "when": "页面工作集中在一张设备或同类实体列表，包含关键词、条件筛选、翻页、勾选或批量操作。",
-    "api": "records 必传，每行包含 id、name、location、status。title 和 #actions 配置标题区。embedded 开启弹窗/抽屉内嵌无外框模式，hide-column-settings 隐藏列设置按钮，empty-text / search-label 可覆盖默认空态与搜索无障碍文案。show-toolbar 控制搜索和批量操作区。selectable 默认开启，single-select 开启行单选，selection-change 同步当前勾选行。columns 定义业务列，#cell 定制单元格，#row-actions 启用右侧固定操作列，#operation-header 可改表头。 列支持 searchable（默认开）、filterable（默认关）、sortable（默认关，整组结果排序后分页）、resizable 和 configurable（默认开，分别控制列宽与显隐）。 接口分页传 total、当前页 records 与按列键提供的 filterOptions（每项为 label、value）。首次及查询变化时监听 query-change 获取 keyword、scope、filters、sort、page、pageSize。传入 batchActions 配置实际操作。",
+    "api": "records 必传，每行包含 id、name、location、status。title 和 #actions 配置标题区。embedded 开启弹窗/抽屉内嵌无外框模式，hide-column-settings 隐藏列设置按钮，empty-text / search-label 可覆盖默认空态与搜索无障碍文案。show-toolbar 控制搜索和批量操作区。selectable 默认开启，single-select 开启行单选，selection-change 同步当前勾选行。columns 定义业务列，#cell 定制单元格，#row-actions 启用右侧固定操作列，#operation-header 可改表头。 列支持 searchable（默认开）、filterable（默认关）、sortable（默认关，整组结果排序后分页）、resizable 和 configurable（默认开，分别控制列宽与显隐）。 接口分页传 total、当前页 records 与按列键提供的 filterOptions（每项为 label、value）。首次及查询变化时监听 query-change 获取 keyword、scope、filters、sort、page、pageSize。传入 batchActions 配置实际操作。 统计卡切换联动远程表格时，优先组合 table-skeleton，保留表头并分批淡入。",
     "path": "blocks/device-table-card.json"
   },
   {
@@ -218,6 +218,26 @@
     "when": "卡片以文字页签作为标题区，切换同一结构表格的互斥分类视图，例如全部、待处理、已完成。每个分类沿用相同列结构。",
     "api": "tabs 必传，每项包含 id、label、records；记录含 id、name、location、status。v-model 绑定当前页签 ID。current-change 接收页签 ID 和当前行。可选 selectable 启用复选框与批量操作。开启 link-names 后，名称链接发出 name-click(row, tabId)，可打开对应设备抽屉。",
     "path": "blocks/tabbed-device-table-card.json"
+  },
+  {
+    "id": "table-skeleton",
+    "name": "表格骨架屏",
+    "english": "Table Skeleton",
+    "keywords": [
+      "table-skeleton",
+      "表格骨架屏",
+      "卡片切换表格刷新",
+      "切换统计卡",
+      "表格加载",
+      "表格扫光",
+      "骨架图",
+      "表格刷新动效",
+      "统计卡联动表格"
+    ],
+    "preview": "#blocks/table-skeleton",
+    "when": "统计卡切换或首次查询时保留表头和工具栏，表格原位扫光占位，数据分三批淡入。",
+    "api": "loading 绑定首次或切换分类的请求状态。pageSize 默认 10。resetKey 传当前分类 ID，兼容同一帧内完成的查询。默认插槽提供 placeholders 占位行。 插槽 pending 覆盖请求和自动页大小测量。用 pending 控制占位行与禁用状态，自动扩页时继续等待最新请求，禁止叠加整表遮罩。骨架与内容同位置、同曲线交叉淡化。",
+    "path": "blocks/table-skeleton.json"
   },
   {
     "id": "untitled-statistic-card",
@@ -462,6 +482,22 @@
     "path": "components/data/content-state.json"
   },
   {
+    "id": "copy-button",
+    "name": "复制按钮",
+    "english": "CopyButton",
+    "keywords": [
+      "复制序列号",
+      "复制 SN",
+      "复制 MAC",
+      "复制 IP",
+      "剪贴板"
+    ],
+    "preview": "#controls/copy-button",
+    "when": "复制设备序列号、MAC 或 IP 等纯文本。",
+    "api": "text 必填，空值禁用。label、copiedLabel 和 failedLabel 覆盖 hotaLabels.copy、copied 和 copyFailed。成功显示对勾，失败提示手动复制，1.8 秒后恢复。",
+    "path": "components/data/copy-button.json"
+  },
+  {
     "id": "empty",
     "name": "空状态",
     "english": "Empty",
@@ -542,7 +578,7 @@
     ],
     "preview": "#controls/statistic",
     "when": "展示一个通用数值和单位，或通过标题后的单选器切换单个指标的统计范围。设备首页的只读状态计数选设备统计卡片，点击指标筛选同页表格选设备统计页签。",
-    "api": "variant 可选 vertical、vertical-icon、vertical-filter、inline。title、value、unit 指定标题、数值与单位。icon、icon-tone 配置图标。筛选时 period-options 传字符串列表，v-model:period 绑定周期，suffix-text 配置后缀。",
+    "api": "animated 默认开启，仅变化数字滚动，传 false 或系统减少动态效果时直接显示目标值。variant 可选 vertical、vertical-icon、vertical-filter、inline。title、value、unit 指定标题、数值与单位。icon、icon-tone 配置图标。筛选时 period-options 传字符串列表，v-model:period 绑定周期，suffix-text 配置后缀。",
     "path": "components/data/statistic.json"
   },
   {

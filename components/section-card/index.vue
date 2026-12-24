@@ -1,3 +1,19 @@
+<script setup lang="ts">
+defineOptions({ name: 'SectionCard' })
+
+interface Props {
+  embedded?: boolean
+  title?: string
+  subtitle?: string
+}
+
+withDefaults(defineProps<Props>(), {
+  embedded: false,
+  title: '',
+  subtitle: '',
+})
+</script>
+
 <template>
   <div v-if="embedded" class="hota-embedded-content">
     <div><slot /></div>
@@ -5,28 +21,19 @@
   </div>
   <section v-else class="hota-section" :aria-label="title || undefined">
     <header v-if="title || $slots.header || $slots.actions" class="hota-section__header">
-      <slot name="header"><div><h2 class="hota-section__title">{{ title }}</h2><p v-if="subtitle" class="hota-section__subtitle">{{ subtitle }}</p></div></slot>
+      <slot name="header"
+        ><div>
+          <h2 class="hota-section__title">{{ title }}</h2>
+          <p v-if="subtitle" class="hota-section__subtitle">{{ subtitle }}</p>
+        </div></slot
+      >
       <div v-if="$slots.actions" class="hota-section__actions"><slot name="actions" /></div>
     </header>
     <div v-if="$slots.default" class="hota-section__body"><slot /></div>
     <footer v-if="$slots.footer" class="hota-section__footer"><slot name="footer" /></footer>
   </section>
 </template>
-<script setup lang="ts">
-defineOptions({ name: "SectionCard" });
 
-interface Props {
-  embedded?: boolean;
-  title?: string;
-  subtitle?: string;
-}
-
-withDefaults(defineProps<Props>(), {
-  embedded: false,
-  title: "",
-  subtitle: "",
-});
-</script>
 <style>
 .hota-embedded-content {
   display: grid;

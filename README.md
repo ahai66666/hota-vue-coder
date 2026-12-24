@@ -9,6 +9,7 @@ HOTA 的 Vue 3、Element Plus 和 TypeScript 设计资产库，提供组件、�
 - [patterns/](references/patterns_index.md) 页面骨架、流程和源码
 - [references/](references/assets.md) 用途索引、设计与工程规范
 - [scripts/](scripts/) 检索、装配、构建和组件展台
+- [preview/](preview/index.hotal.html) 可双击打开的组件、Block、Pattern 预览
 - agents/ 宿主展示元数据
 
 ## 从哪里找一个资产
@@ -27,9 +28,15 @@ HOTA 的 Vue 3、Element Plus 和 TypeScript 设计资产库，提供组件、�
 
 ## 维护验证
 
-更新单项说明后运行 `node scripts/index-guides.mjs`。用 `node --test scripts/tests/product-assets.test.mjs` 校验选型入口和资产说明，再用 `node scripts/preview-components.mjs --check` 构建展台并检查挂载，无需启动服务器。
+每次更新组件、Block、Pattern、设计变量、图标、示例或说明后，在 Skill 根目录运行 `node scripts/index-guides.mjs`。脚本先更新索引，再生成 `preview/index.hotal.html` 和配套资源，输出 HTML_PATH 后退出。需要输出到其他位置时可用 `--out <目录>` 指定。构建失败时修复后重新运行。
 
 ## 打开预览
+
+### 离线预览
+
+直接双击 Skill 内的 `preview/index.hotal.html` 即可浏览组件、Block、Pattern 和图标库，无需启动服务。分享或下载 Skill 时请保留整个 `preview/` 目录，其中包含 HTML 和配套的 `assets/`。资产维护命令会重建此预览，打开中的页面刷新后显示最新内容。
+
+### 实时预览
 
 在仓库根目录运行以下命令。
 

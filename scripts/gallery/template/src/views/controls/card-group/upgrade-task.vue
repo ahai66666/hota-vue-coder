@@ -90,7 +90,7 @@ export default {
         busy.value = false;
         error.value = "原分组页面未响应，请返回设备分组重新创建。";
       }, 3000);
-      window.opener?.postMessage({ type: "upgrade-submit", name: name.value.trim(), version: version.value }, window.location.origin);
+      window.opener?.postMessage({ type: "upgrade-submit", name: name.value.trim(), version: version.value }, window.location.protocol === "file:" ? "*" : window.location.origin);
     }
     function receive(event: MessageEvent) {
       if (event.origin !== window.location.origin || event.source !== window.opener || event.data?.type !== "upgrade-result") return;

@@ -35,11 +35,12 @@
     "table",
     "search-input",
     "advanced-filter",
-    "dialog"
+    "dialog",
+    "table-skeleton"
   ],
   "when": "页面工作集中在一张设备或同类实体列表，包含关键词、条件筛选、翻页、勾选或批量操作。",
   "use": "按资产 ID card-block 装配，从项目 src/components/card-block/device-table-card.vue 导入。",
-  "api": "records 必传，每行包含 id、name、location、status。title 和 #actions 配置标题区。embedded 开启弹窗/抽屉内嵌无外框模式，hide-column-settings 隐藏列设置按钮，empty-text / search-label 可覆盖默认空态与搜索无障碍文案。show-toolbar 控制搜索和批量操作区。selectable 默认开启，single-select 开启行单选，selection-change 同步当前勾选行。columns 定义业务列，#cell 定制单元格，#row-actions 启用右侧固定操作列，#operation-header 可改表头。 列支持 searchable（默认开）、filterable（默认关）、sortable（默认关，整组结果排序后分页）、resizable 和 configurable（默认开，分别控制列宽与显隐）。 接口分页传 total、当前页 records 与按列键提供的 filterOptions（每项为 label、value）。首次及查询变化时监听 query-change 获取 keyword、scope、filters、sort、page、pageSize。传入 batchActions 配置实际操作。",
+  "api": "records 必传，每行包含 id、name、location、status。title 和 #actions 配置标题区。embedded 开启弹窗/抽屉内嵌无外框模式，hide-column-settings 隐藏列设置按钮，empty-text / search-label 可覆盖默认空态与搜索无障碍文案。show-toolbar 控制搜索和批量操作区。selectable 默认开启，single-select 开启行单选，selection-change 同步当前勾选行。columns 定义业务列，#cell 定制单元格，#row-actions 启用右侧固定操作列，#operation-header 可改表头。 列支持 searchable（默认开）、filterable（默认关）、sortable（默认关，整组结果排序后分页）、resizable 和 configurable（默认开，分别控制列宽与显隐）。 接口分页传 total、当前页 records 与按列键提供的 filterOptions（每项为 label、value）。首次及查询变化时监听 query-change 获取 keyword、scope、filters、sort、page、pageSize。传入 batchActions 配置实际操作。 统计卡切换联动远程表格时，优先组合 table-skeleton，保留表头并分批淡入。",
   "parts": [
     "有标题、无标题和带页签的分页表格均按内容定高，分页紧跟末行，由页面纵向滚动。默认每页 10 条，仅当表格卡片位于页面正文末尾，且按 10 条测得卡片底边至页面可视区底边的留白大于 200px 时，默认每页 20 条。留白恰好 200px 时仍为 10 条。优先保留手动选择或已恢复的每页条数。",
     "选型边界。只需展示少量结构化数据用 Table。服务端分页传 total 并监听 query-change。",

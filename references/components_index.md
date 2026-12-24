@@ -35,6 +35,7 @@
 | 列表或表格按页加载，需要切换页码、跳页或改变每页条数。把页码与页大小传给同一列表查询。 | [分页 · Pagination](../components/data/pagination.json) |
 | 在同一个工作区域里用少量短选项切换互斥模式，例如把同一批资源在列表与卡片视图之间切换。内容面板各自独立时用 Tabs。 | [分段控件 · Segmented](../components/data/segmented.json) |
 | 首次加载且已知内容的大致结构时，先展示占位形状，例如为即将出现的列表行预留空间。等待当前区域操作结束时可用 Loading。 | [骨架屏 · Skeleton](../components/data/skeleton.json) |
+| 复制序列号、MAC、IP 等纯文本。 | [复制按钮 · CopyButton](../components/data/copy-button.json) |
 | 展示单个通用指标的数值和单位。设备概览的只读状态计数使用设备统计卡片。 | [统计数据 · Statistic](../components/data/statistic.json) |
 | 用文字和语义圆点标记对象的业务状态，例如在线、离线和维护中。自由分类或可选标签用 Tag 或 Check Tag。 | [状态标签 · Status Tag](../components/data/status-tag.json) |
 | 单个表格在滚动区中要连续浏览大量记录，需要虚拟渲染可见行。常规分页或每页行数较少时先用 Table。 | [虚拟化表格 · Virtualized Table](../components/data/table-v2.json) |

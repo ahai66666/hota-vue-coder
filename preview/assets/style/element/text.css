@@ -1,0 +1,15 @@
+.el-text:not(.el-text--small, .el-text--large) {
+  font: var(--font-body-2);
+}
+
+.el-text.hota-text-description {
+  font: var(--font-body-1);
+}
+
+.el-text.hota-text-heading {
+  font: var(--font-headline-3);
+}
+
+.el-text.hota-text-page-title {
+  font: var(--font-headline-5);
+}

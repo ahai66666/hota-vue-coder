@@ -1,0 +1,11 @@
+.hota-page-header-icon-only .el-page-header__icon {
+  margin-right: 0;
+}
+
+.hota-page-header-icon-only .el-page-header__title {
+  display: none;
+}
+
+.hota-page-header-icon-only .hota-text-page-title {
+  margin: 0;
+}

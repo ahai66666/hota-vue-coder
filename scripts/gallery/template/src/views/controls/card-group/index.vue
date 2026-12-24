@@ -321,7 +321,7 @@ export default {
           upgradeStatus: "升级中", upgradeTone: "info",
         } : row);
       }
-      page.postMessage({ type: "upgrade-result", exists }, event.origin);
+      page.postMessage({ type: "upgrade-result", exists }, window.location.protocol === "file:" ? "*" : event.origin);
       upgradePages.delete(page);
     }
     window.addEventListener("message", receiveUpgrade);

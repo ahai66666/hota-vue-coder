@@ -27,7 +27,7 @@
   ],
   "when": "应用有常驻侧栏并允许折叠导航，例如在设备管理与运维报表之间往返。",
   "use": "按资产 ID aside-block 复制，并从项目 src/components/aside-block/index.vue 导入。",
-  "api": "底部按钮切换 v-model:collapsed。默认插槽提供 collapsed 状态，绑定到 Menu 的 collapse。由页面布局确定左侧导航区域的高度和折叠宽度。Grid 或 Flex 布局可让 AsideBlock 拉伸填满导航区域，也可在父容器高度明确时使用 block-size: 100%。导航区滚动时操作区留在底部。 items、active、opened 配置内置 HotaMenu，select 返回选中项 ID。默认插槽可替换导航。",
+  "api": "底部按钮切换 v-model:collapsed。默认插槽提供 collapsed 状态，绑定到 Menu 的 collapse。由页面布局确定左侧导航区域的高度和折叠宽度。Grid 或 Flex 布局可让 AsideBlock 拉伸填满导航区域，也可在父容器高度明确时使用 block-size: 100%。导航区滚动时操作区留在底部。 items、active、opened 配置内置 HotaMenu，select 返回选中项 ID。默认插槽可替换导航。 图标随 collapsed 状态直接切换 panel-left-close 与 panel-left-open，不旋转图标。",
   "tokens": [
     [
       "--spacing-4",
@@ -46,8 +46,8 @@
       "展开和收起导航按钮的圆角 8px"
     ],
     [
-      "--size_level8",
-      "展开和收起导航按钮的图标 16 × 16px，在热区内居中"
+      "--size_level10",
+      "展开和收起导航按钮的图标 20 × 20px，在热区内居中"
     ],
     [
       "--size_level24 + 2 × --spacing-2",

@@ -1,0 +1,15 @@
+.el-splitter .el-splitter-bar__dragger::before,
+.el-splitter .el-splitter-bar__dragger:hover:not(.is-disabled)::before,
+.el-splitter .el-splitter-bar__dragger::after {
+  background-color: var(--divider);
+}
+
+.el-splitter-bar__dragger-horizontal::before,
+.el-splitter-bar__dragger-horizontal::after {
+  width: var(--border-width-thin);
+}
+
+.el-splitter-bar__dragger-vertical::before,
+.el-splitter-bar__dragger-vertical::after {
+  height: var(--border-width-thin);
+}

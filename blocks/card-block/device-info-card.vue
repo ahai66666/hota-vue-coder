@@ -1,7 +1,70 @@
+<script setup lang="ts">
+import { inject, ref, useId, watch } from 'vue'
+import { ElLink } from 'element-plus'
+import HotaTag from '../tag/index.vue'
+import { DecorativeIcon } from '../../../assets/shared/icon.js'
+import CollapsibleMenu from '../collapsible-menu/index.vue'
+import FormBlock from '../form-block/index.vue'
+import ReadOnlyForm from '../read-only-form/index.vue'
+import SectionCard from '../section-card/index.vue'
+
+defineOptions({ name: 'DeviceInfoCard' })
+
+interface DeviceTag {
+  id: string
+  label: string
+  color: string
+}
+
+interface DeviceField {
+  id: string
+  label: string
+  value?: string | number | null
+}
+
+interface Props {
+  name: string
+  titleHref?: string
+  tags?: readonly DeviceTag[]
+  fields?: readonly DeviceField[]
+  description?: string
+  collapsible?: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  tags: () => [],
+  fields: () => [],
+  collapsible: true,
+})
+
+interface HotaLabels {
+  collapse?: string
+  expand?: string
+}
+
+const hotaLabels = inject<HotaLabels>('hotaLabels', {})
+const titleId = useId()
+const detailsId = useId()
+const detailsExpanded = ref(true)
+
+watch(
+  () => props.collapsible,
+  () => {
+    detailsExpanded.value = true
+  },
+)
+</script>
+
 <template>
   <SectionCard class="hota-section--flat" :aria-labelledby="titleId">
-    <div class="gallery-card-device-layout" :class="{ 'gallery-card-device-layout--actions': $slots.actions }">
-      <div class="gallery-card-device" :class="{ 'gallery-card-device--description': description !== undefined }">
+    <div
+      class="gallery-card-device-layout"
+      :class="{ 'gallery-card-device-layout--actions': $slots.actions }"
+    >
+      <div
+        class="gallery-card-device"
+        :class="{ 'gallery-card-device--description': description !== undefined }"
+      >
         <DecorativeIcon size="large" tone="blue" />
         <div class="gallery-card-device__content">
           <div class="gallery-card-device__heading">
@@ -9,13 +72,23 @@
               <ElLink v-if="titleHref" class="hota-link-title" :href="titleHref">{{ name }}</ElLink>
               <template v-else>{{ name }}</template>
             </h3>
-            <HotaTag v-for="tag in tags.slice(0, 3)" :key="tag.id" class="hota-tag"
-              data-hota-tag-size="mini" :data-hota-tag-color="tag.color">{{ tag.label }}</HotaTag>
+            <HotaTag
+              v-for="tag in tags.slice(0, 3)"
+              :key="tag.id"
+              class="hota-tag"
+              data-hota-tag-size="mini"
+              :data-hota-tag-color="tag.color"
+              >{{ tag.label }}</HotaTag
+            >
           </div>
           <div v-if="description !== undefined" class="gallery-card-device__description-row">
             <p class="gallery-card-device__description" :title="description">{{ description }}</p>
-            <CollapsibleMenu v-if="collapsible && fields.length" v-model="detailsExpanded"
-              :label="detailsExpanded ? (hotaLabels.collapse ?? '收起') : (hotaLabels.expand ?? '展开')" :controls="detailsId" />
+            <CollapsibleMenu
+              v-if="collapsible && fields.length"
+              v-model="detailsExpanded"
+              :label="detailsExpanded ? (hotaLabels.collapse ?? '收起') : (hotaLabels.expand ?? '展开')"
+              :controls="detailsId"
+            />
           </div>
           <FormBlock v-else :fields="fields" readonly label-position="left" />
         </div>
@@ -34,55 +107,6 @@
     />
   </SectionCard>
 </template>
-
-<script setup lang="ts">
-import { inject, ref, useId, watch } from "vue";
-import { ElLink } from "element-plus";
-import HotaTag from "../tag/index.vue";
-import { DecorativeIcon } from "../../../assets/shared/icon.js";
-import CollapsibleMenu from "../collapsible-menu/index.vue";
-import FormBlock from "../form-block/index.vue";
-import ReadOnlyForm from "../read-only-form/index.vue";
-import SectionCard from "../section-card/index.vue";
-
-defineOptions({ name: "DeviceInfoCard" });
-
-interface DeviceTag {
-  id: string;
-  label: string;
-  color: string;
-}
-
-interface DeviceField {
-  id: string;
-  label: string;
-  value?: string | number | null;
-}
-
-interface Props {
-  name: string;
-  titleHref?: string;
-  tags?: readonly DeviceTag[];
-  fields?: readonly DeviceField[];
-  description?: string;
-  collapsible?: boolean;
-}
-
-const props = withDefaults(defineProps<Props>(), {
-  tags: () => [],
-  fields: () => [],
-  collapsible: true,
-});
-
-const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
-const titleId = useId();
-const detailsId = useId();
-const detailsExpanded = ref(true);
-
-watch(() => props.collapsible, () => {
-  detailsExpanded.value = true;
-});
-</script>
 
 <style>
 .gallery-card-device-layout--actions {

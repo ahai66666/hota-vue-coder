@@ -30,7 +30,7 @@
   ],
   "when": "用户在列表、分组或页签里临时查看单条设备的基本信息、分组或日志，并需要回到原列表继续操作。",
   "use": "按资产 ID device-detail-drawer 复制，从项目 src/components/device-detail-drawer/index.vue 导入。",
-  "api": "v-model 控制抽屉显隐，device-name、serial-number、system-version 配置概览，status-fields 和 fields 分别传入设备状态和设备信息，groups、upgrade-logs、user-logs、remark 配置分组、日志和备注。action 事件返回 delete 或 join-group，由调用方处理。",
+  "api": "非空 serialNumber 自带复制按钮。v-model 控制抽屉显隐，device-name、serial-number、system-version 配置概览，status-fields 和 fields 分别传入设备状态和设备信息，groups、upgrade-logs、user-logs、remark 配置分组、日志和备注。可选 groupsLoading（默认 false）在归属分组请求期间显示骨架屏，保持标题不变。action 事件返回 delete 或 join-group，由调用方处理。",
   "parts": [
     "选型边界。需要独立地址、主工作区或长编辑流程时用三级页面；需要组合完整列表页与抽屉时用抽屉式页面 Pattern 承载此 Block。只需确认一个动作时用 Dialog。",
     "交互接线。由行操作传入 deviceId，关闭后保留分组、筛选和页码。查看模式可隐藏写操作。",

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
-import { createReadStream, cpSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createReadStream, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,9 +20,13 @@ const template = path.join(gallery, "template");
 const catalogFile = path.join(skill, "references/asset-catalog.json");
 const args = process.argv.slice(2);
 const check = args.length === 1 && args[0] === "--check";
-const port = !check && args.length ? Number(args[1]) : 4173;
-if ((!check && args.length && (args.length !== 2 || args[0] !== "--port")) || !Number.isInteger(port) || port < 1024 || port > 65535) {
-  throw new Error("Usage: node preview-components.mjs [--port 1024-65535 | --check]");
+const output = args.length === 2 && args[0] === "--out" && args[1].trim()
+  ? path.resolve(args[1])
+  : null;
+const validArgs = args.length === 0 || check || Boolean(output) || (args.length === 2 && args[0] === "--port");
+const port = !output && !check && args.length ? Number(args[1]) : 4173;
+if (!validArgs || !Number.isInteger(port) || port < 1024 || port > 65535) {
+  throw new Error("Usage: node preview-components.mjs [--port 1024-65535 | --check | --out <directory>]");
 }
 
 const temp = mkdtempSync(path.join(tmpdir(), "hota-gallery-"));
@@ -95,6 +99,16 @@ async function buildGallery() {
   }
 }
 
+function writeOfflinePreview() {
+  const entry = path.join(output, "index.hotal.html");
+  const html = readFileSync(path.join(current, "index.page.html"), "utf8")
+    .replace("<title>HOTA 页面</title>", "<title>HOTA 组件预览</title>");
+  mkdirSync(output, { recursive: true });
+  cpSync(path.join(current, "assets"), path.join(output, "assets"), { recursive: true });
+  writeFileSync(entry, html);
+  console.log("HTML_PATH: " + entry);
+}
+
 async function refresh() {
   if (building || stopped) return;
   building = true;
@@ -154,7 +168,10 @@ server.on("error", error => {
   console.error(error.code === "EADDRINUSE" ? "Preview port " + port + " is in use. Choose another with --port." : error.message);
   process.exitCode = 1;
 });
-if (check) await buildGallery();
+if (output) {
+  await buildGallery();
+  writeOfflinePreview();
+} else if (check) await buildGallery();
 else server.listen(port,"127.0.0.1", () => {
   console.log("HOTA component preview: http://127.0.0.1:" + port + "/");
   void refresh();
@@ -163,6 +180,6 @@ else server.listen(port,"127.0.0.1", () => {
 for (const signal of ["SIGINT","SIGTERM"]) process.once(signal,() => {
   stopped = true;
   clearInterval(timer);
-  server.close();
+  if (server.listening) server.close();
   server.closeAllConnections();
 });

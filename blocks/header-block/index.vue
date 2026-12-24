@@ -1,3 +1,47 @@
+<script setup lang="ts">
+import { computed, inject } from 'vue'
+import { ElButton, ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus'
+import { Icon } from '../../../assets/shared/icon.js'
+
+defineOptions({ name: 'HeaderBlock' })
+
+interface AccountMenuItem {
+  command: string
+  label: string
+}
+
+interface Props {
+  accountName?: string
+  accountItems?: readonly AccountMenuItem[]
+}
+
+const props = defineProps<Props>()
+
+const emit = defineEmits<{
+  'account-click': []
+  'account-command': [command: string]
+}>()
+
+interface HotaLabels {
+  accountManagement?: string
+  administrator?: string
+  logout?: string
+  passwordManagement?: string
+}
+
+const hotaLabels = inject<HotaLabels>('hotaLabels', {})
+
+const resolvedAccountName = computed(() => props.accountName ?? hotaLabels.administrator ?? '管理员')
+
+const resolvedAccountItems = computed<readonly AccountMenuItem[]>(() => {
+  if (props.accountItems?.length) return props.accountItems
+  return [
+    { command: 'password-management', label: hotaLabels.passwordManagement ?? '密码管理' },
+    { command: 'logout', label: hotaLabels.logout ?? '退出登录' },
+  ]
+})
+</script>
+
 <template>
   <header class="hota-header-block">
     <div class="hota-header-block__logo">
@@ -11,13 +55,28 @@
     <div class="hota-header-block__actions">
       <slot name="actions">
         <ElDropdown trigger="click" placement="bottom-end" @command="emit('account-command', String($event))">
-          <ElButton text class="hota-icon-button hota-icon-button--xl hota-header-block__account"
-            :aria-label="(hotaLabels.accountManagement ?? '账号管理：') + resolvedAccountName" :title="resolvedAccountName" @click="emit('account-click')">
-            <Icon name="circle-user-round" size="var(--size_level10)" :stroke-width="1.5" aria-hidden="true" />
+          <ElButton
+            text
+            class="hota-icon-button hota-icon-button--xl hota-header-block__account"
+            :aria-label="(hotaLabels.accountManagement ?? '账号管理：') + resolvedAccountName"
+            :title="resolvedAccountName"
+            @click="emit('account-click')"
+          >
+            <Icon
+              name="circle-user-round"
+              size="var(--size_level10)"
+              :stroke-width="1.5"
+              aria-hidden="true"
+            />
           </ElButton>
           <template #dropdown>
             <ElDropdownMenu>
-              <ElDropdownItem v-for="item in resolvedAccountItems" :key="item.command" :command="item.command">{{ item.label }}</ElDropdownItem>
+              <ElDropdownItem
+                v-for="item in resolvedAccountItems"
+                :key="item.command"
+                :command="item.command"
+                >{{ item.label }}</ElDropdownItem
+              >
             </ElDropdownMenu>
           </template>
         </ElDropdown>
@@ -25,43 +84,6 @@
     </div>
   </header>
 </template>
-
-<script setup lang="ts">
-import { computed, inject } from "vue";
-import { ElButton, ElDropdown, ElDropdownItem, ElDropdownMenu } from "element-plus";
-import { Icon } from "../../../assets/shared/icon.js";
-
-defineOptions({ name: "HeaderBlock" });
-
-interface AccountMenuItem {
-  command: string;
-  label: string;
-}
-
-interface Props {
-  accountName?: string;
-  accountItems?: readonly AccountMenuItem[];
-}
-
-const props = defineProps<Props>();
-
-const emit = defineEmits<{
-  "account-click": [];
-  "account-command": [command: string];
-}>();
-
-const hotaLabels = inject<Record<string, any>>("hotaLabels", {});
-
-const resolvedAccountName = computed(() => props.accountName ?? hotaLabels.administrator ?? "管理员");
-
-const resolvedAccountItems = computed<readonly AccountMenuItem[]>(() => {
-  if (props.accountItems?.length) return props.accountItems;
-  return [
-    { command: "password-management", label: hotaLabels.passwordManagement ?? "密码管理" },
-    { command: "logout", label: hotaLabels.logout ?? "退出登录" },
-  ];
-});
-</script>
 
 <style>
 .hota-header-block {

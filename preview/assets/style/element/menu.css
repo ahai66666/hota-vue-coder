@@ -1,0 +1,320 @@
+/* Menu — Element Plus 组件换肤 */
+
+.el-menu {
+  --el-menu-horizontal-height: 48px;
+  --el-menu-item-height: 48px;
+  --el-menu-base-level-padding: var(--spacing-4);
+  --el-menu-level-padding: calc(var(--spacing-6) + var(--spacing-1));
+  --el-menu-text-color: var(--color-text-primary);
+  --el-menu-bg-color: var(--color-bg-2);
+  --el-menu-border-color: var(--gray-10);
+}
+.el-sub-menu .el-sub-menu__icon-arrow {
+  font-size: 10px;
+}
+.el-sub-menu .el-sub-menu__icon-arrow svg path {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 80px;
+}
+.el-menu--vertical {
+  --el-menu-base-level-padding: var(--spacing-2);
+  --el-menu-item-height: var(--size_level24);
+  --el-menu-sub-item-height: var(--size_level24);
+  --el-menu-level-padding: var(--spacing-3);
+  padding-block-start: var(--spacing-0);
+}
+.el-menu--vertical .el-menu--inline {
+  --el-menu-base-level-padding: var(--spacing-2);
+  --el-menu-level-padding: var(--spacing-3);
+  --el-menu-item-height: var(--size_level24);
+  --el-menu-sub-item-height: var(--size_level24);
+}
+.el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container),
+.el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) :is(.el-sub-menu, .el-menu--inline) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+/* Keep rows at their full height while Element Plus measures the animated list. */
+.el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) .el-menu--inline > li {
+  flex-shrink: 0;
+}
+
+/* When nested submenus enter together, let the outer list follow the inner
+   transition. Element Plus measures the outer max-height before the inner
+   list has expanded, which otherwise clips the rows until the outer enter ends. */
+.el-menu--vertical .el-menu--inline.el-collapse-transition-enter-active:has(.el-menu--inline.el-collapse-transition-enter-active) {
+  max-height: none !important;
+  transition: none;
+}
+
+.el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) .el-sub-menu:has(> .el-menu--inline) {
+  gap: var(--spacing-0);
+}
+
+.el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) .el-menu--inline > li:first-child {
+  margin-block-start: var(--spacing-1);
+}
+
+.el-menu.el-menu--vertical {
+  border-right: 0;
+}
+.el-menu--vertical :is(.el-menu-item, .el-sub-menu__title) {
+  font: var(--font-body-2);
+  border-radius: var(--radius-lg);
+}
+/* Keep the additional leading-icon space on the left only. */
+.el-menu--vertical:not(.el-menu--inline) > .el-sub-menu:has(> .el-sub-menu__title > :is(.hota-menu-leading-icon, .el-icon:not(.el-sub-menu__icon-arrow))) > .el-menu--inline {
+  --hota-menu-icon-indent: calc(var(--size_level8) + var(--spacing-2));
+}
+.el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) :is(.el-menu-item, .el-sub-menu__title, .el-menu-item-group__title) {
+  padding-inline-start: calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding) + var(--hota-menu-icon-indent, 0px));
+}
+/* Normalize leading icons supplied through the navigation slot, including ElIcon. */
+.el-menu--vertical:not(.el-menu--popup-container) > .el-menu-item > .el-icon,
+.el-menu--vertical:not(.el-menu--popup-container) > .el-sub-menu > .el-sub-menu__title > .el-icon:not(.el-sub-menu__icon-arrow),
+.el-menu--vertical .hota-menu-leading-icon {
+  width: var(--size_level8);
+  height: var(--size_level8);
+  font-size: var(--size_level8);
+  flex: none;
+  margin-inline-end: var(--spacing-2);
+}
+.el-menu--vertical .el-sub-menu .el-menu .hota-menu-leading-icon {
+  display: none;
+}
+.el-menu--vertical .el-sub-menu__title {
+  overflow: hidden;
+}
+.el-menu--vertical .el-sub-menu__title > span:not(.hui-svg-icon) {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.el-menu--vertical .el-menu-item:hover,
+.el-menu--vertical .el-sub-menu__title:hover {
+  background-color: rgb(from var(--gray-90) r g b / 0.05);
+}
+.el-menu--vertical .el-sub-menu .el-icon.el-sub-menu__icon-arrow {
+  width: var(--size_level8);
+  height: var(--size_level8);
+  margin-top: calc(var(--size_level8) / -2);
+  font-size: var(--size_level8);
+  transform: rotateZ(0deg) !important;
+}
+.el-menu--vertical .el-sub-menu .el-sub-menu__icon-arrow svg[viewBox="0 0 1024 1024"] > path {
+  d: path("M 208 360 L 512 664 L 816 360");
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.el-menu--vertical .el-sub-menu.is-opened > .el-sub-menu__title {
+  color: var(--color-action);
+}
+.el-menu--vertical .el-sub-menu.is-opened > .el-sub-menu__title .el-icon.el-sub-menu__icon-arrow {
+  transform: rotateZ(180deg) !important;
+}
+.el-menu--vertical .el-sub-menu.is-opened > .el-sub-menu__title .el-icon.el-sub-menu__icon-arrow svg path {
+  stroke: var(--color-action);
+}
+.el-menu--vertical .el-sub-menu.is-opened > .el-menu {
+  background-color: transparent;
+}
+.el-menu--vertical .el-menu-item.is-active {
+  position: relative;
+  font: var(--font-headline-2);
+  color: var(--color-action);
+  background-color: var(--surface-accent-subtle);
+}
+.el-menu--vertical .el-menu-item.is-active::before,
+.el-menu--vertical.el-menu--collapse > .el-sub-menu.is-active > .el-sub-menu__title::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc(50% - var(--size_level10) / 2);
+  inline-size: var(--size_level1);
+  block-size: var(--size_level10);
+  border-radius: var(--radius-full);
+  background-color: var(--red-60);
+  pointer-events: none;
+}
+.el-menu--horizontal.el-menu {
+  background-color: transparent;
+  border-bottom-color: transparent !important;
+}
+.el-menu--horizontal .el-menu-item {
+  transition: none;
+  font-weight: 400;
+  border-bottom: none;
+}
+.el-menu--horizontal .el-menu-item:not(.is-disabled):hover,
+.el-menu--horizontal .el-menu-item:not(.is-disabled):focus {
+  background-color: transparent;
+  color: var(--color-brand-hover);
+}
+.el-menu--horizontal > .el-menu-item.is-active {
+  position: relative;
+  border-bottom-color: transparent;
+  color: var(--color-action) !important;
+}
+.el-menu--horizontal > .el-menu-item.is-active::after {
+  content: '';
+  position: absolute;
+  left: var(--el-menu-base-level-padding);
+  right: var(--el-menu-base-level-padding);
+  bottom: 0px;
+  height: 2px;
+  background-color: var(--color-action);
+}
+.el-popper:has(> .el-menu--vertical.el-menu--popup-container),
+.el-menu--vertical.el-menu--popup-container > .el-menu--popup {
+  border-radius: var(--radius-lg);
+}
+
+.el-menu--vertical.el-menu--popup-container > .el-menu--popup {
+  padding: var(--spacing-1);
+}
+
+.el-menu--vertical.el-menu--collapse {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  width: var(--size_level24);
+  max-width: 100%;
+}
+
+.el-menu--collapse > .el-menu-item,
+.el-menu--collapse > .el-sub-menu > .el-sub-menu__title,
+.el-menu--collapse > .el-menu-item-group > ul > .el-sub-menu > .el-sub-menu__title,
+.el-menu--collapse > .el-menu-item > .el-menu-tooltip__trigger {
+  justify-content: center;
+  padding-inline: var(--spacing-0);
+}
+
+.el-menu--collapse > .el-sub-menu > .el-sub-menu__title > span:not(.hota-menu-leading-icon) {
+  display: none;
+}
+
+.el-menu.el-menu--collapse > .el-sub-menu > .el-sub-menu__title > .el-icon:not(.el-sub-menu__icon-arrow),
+.el-menu.el-menu--collapse > .el-menu-item .el-icon,
+.el-menu--collapse .hota-menu-leading-icon {
+  flex: none;
+  visibility: visible;
+  margin-inline-end: var(--spacing-0);
+}
+
+/* The first popup is level two. Level three opens inside that popup. */
+.el-menu--vertical.el-menu--popup-container .el-sub-menu > .el-sub-menu__title .el-icon.el-sub-menu__icon-arrow {
+  transform: rotateZ(-90deg) !important;
+}
+
+.el-menu--vertical.el-menu--collapse > .el-sub-menu.is-active > .el-sub-menu__title,
+.el-menu--vertical.el-menu--popup-container:not(.el-menu--popup-container *) > .el-menu--popup > .el-sub-menu.is-active > .el-sub-menu__title {
+  font: var(--font-headline-2);
+  color: var(--color-action);
+  background-color: var(--surface-accent-subtle);
+}
+
+.el-menu--vertical.el-menu--popup-container:not(.el-menu--popup-container *) > .el-menu--popup > .el-menu-item.is-active::before {
+  content: none;
+}
+
+/* Sidebar motion adapted from Lucian UX/UI Prompt #417, MIT (c) 2026 Seokwoooo. */
+@property --hota-menu-motion-icon-inset {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 8px;
+}
+.el-menu--vertical.hota-menu-motion {
+  --hota-menu-motion-icon-inset: var(--spacing-2);
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  transition: width var(--motion-duration-base) var(--motion-ease-standard),
+    --hota-menu-motion-icon-inset var(--motion-duration-base) var(--motion-ease-standard);
+}
+.el-menu--vertical.hota-menu-motion--rail {
+  width: var(--size_level24);
+  --hota-menu-motion-icon-inset: calc((var(--size_level24) - var(--size_level8)) / 2);
+}
+.hota-menu-motion--collapsing .el-sub-menu__icon-arrow {
+  opacity: 0;
+  transition: opacity 90ms linear;
+}
+.el-menu--vertical.hota-menu-motion > .el-sub-menu > .el-sub-menu__title,
+.el-menu--vertical.hota-menu-motion:not(.el-menu--collapse) > .el-menu-item,
+.el-menu--vertical.hota-menu-motion.el-menu--collapse > .el-menu-item > .el-menu-tooltip__trigger {
+  justify-content: flex-start;
+  padding-inline-start: var(--hota-menu-motion-icon-inset);
+}
+.hota-menu-motion .hota-menu-motion__label {
+  display: inline-block;
+  white-space: nowrap;
+  transition: opacity 300ms var(--motion-ease-standard) 120ms,
+    transform 450ms var(--motion-ease-standard) 100ms;
+}
+.hota-menu-motion--rail .hota-menu-motion__label {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 150ms, transform 250ms;
+}
+/* The grid owns the width in FirstLevelPage. Avoid interpolating it twice. */
+.hota-first-level-page__aside .el-menu--vertical.hota-menu-motion {
+  width: 100%;
+}
+.hota-menu-motion__pill {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: var(--radius-lg);
+  background: var(--surface-accent-subtle);
+  transition: transform 550ms cubic-bezier(.3, 1.45, .5, 1);
+}
+.el-menu--vertical.hota-menu-motion:has(> .hota-menu-motion__pill:not([hidden])) :is(
+  .el-menu-item.is-active, .el-sub-menu.is-active > .el-sub-menu__title
+) {
+  background-color: transparent;
+}
+.el-menu--vertical.hota-menu-motion :is(.el-menu-item, .el-sub-menu__title) {
+  overflow: hidden;
+}
+.hota-menu-motion .el-menu-item:focus-visible,
+.hota-menu-motion .el-sub-menu:focus-visible > .el-sub-menu__title {
+  outline: var(--outline-width-focus) solid var(--focus-ring);
+  outline-offset: calc(-1 * var(--outline-width-focus));
+}
+.el-menu--vertical.hota-menu-motion :is(.hota-menu-leading-icon, .el-icon:not(.el-sub-menu__icon-arrow)) {
+  transition: transform 450ms var(--motion-ease-spring), color 200ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hota-menu-motion :is(.el-menu-item, .el-sub-menu__title):active:not(.is-disabled, .is-disabled *)
+    :is(.hota-menu-leading-icon, .el-icon:not(.el-sub-menu__icon-arrow)) {
+    transform: scale(.85);
+  }
+}
+@starting-style {
+  .hota-menu-motion:not(.hota-menu-motion--rail) .hota-menu-motion__label {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hota-menu-motion__pill,
+  .el-menu--vertical.hota-menu-motion,
+  .hota-menu-motion .hota-menu-motion__label,
+  .hota-menu-motion--collapsing .el-sub-menu__icon-arrow {
+    transition: none;
+  }
+}
+
+.el-menu--vertical svg.hota-menu-leading-icon > *,
+.el-menu--vertical .hota-menu-leading-icon svg > * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1px;
+}
